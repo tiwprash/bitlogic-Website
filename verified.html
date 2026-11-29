@@ -1,30 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-YLMLJEYY7R');
-</script>
-    <title>BitLogic - Verified</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BitLogic - Email confirmation</title>
     <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <script>
+      // The confirmation service sends the result in the address: "error" when the link failed, a one-time
+      // "code" or "access_token" when it worked. Read it first, then take it out of the address, so that it is
+      // neither kept in the browser history nor sent to analytics.
+      var bitlogicResult = (function () {
+        var found = {};
+        [location.search.slice(1), location.hash.slice(1)].forEach(function (part) {
+          new URLSearchParams(part).forEach(function (value, key) { found[key] = true; });
+        });
+        if (found.error || found.error_code || found.error_description) return 'failed';
+        if (found.code || found.access_token) return 'verified';
+        return 'unknown';
+      })();
+      if (location.search || location.hash) history.replaceState(null, '', location.pathname);
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YLMLJEYY7R');
+      gtag('event', 'email_confirmation_page', { result: bitlogicResult });
+    </script>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin-top: 100px; background-color: #121212; color: white; }
-        .container { padding: 40px; border-radius: 16px; background-color: #1C1C1E; display: inline-block; border: 1px solid rgba(255,255,255,0.1); }
-        h1 { color: #05C270; }
-        p { font-size: 1.1em; color: #A0A0A5; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin: 0; padding: 80px 16px; background-color: #121212; color: white; }
+        .container { padding: 32px; border-radius: 16px; background-color: #1C1C1E; display: inline-block; border: 1px solid rgba(255,255,255,0.1); max-width: 460px; }
+        h1 { font-size: 1.6em; margin-top: 0; }
+        .ok h1 { color: #05C270; }
+        .failed h1 { color: #FF9500; }
+        p { font-size: 1.05em; line-height: 1.5; color: #B0B0B5; }
+        ol { text-align: left; font-size: 1.05em; line-height: 1.6; color: #E0E0E5; padding-left: 22px; }
+        a { color: #828DF8; }
+        [hidden] { display: none; }
     </style>
     <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
-    <div class="container">
-        <h1>✅ Email Verified!</h1>
-        <p>Your BitLogic account has been successfully verified.</p>
-        <p>You can safely close this window and return to the app to log in.</p>
+    <div class="container ok" id="verified" hidden>
+        <h1>&#9989; Email verified</h1>
+        <p>Your BitLogic account is confirmed.</p>
+        <p>Close this window, open BitLogic and sign in.</p>
     </div>
+
+    <div class="container failed" id="failed" hidden>
+        <h1>&#9888;&#65039; This link did not work</h1>
+        <p>It may have expired, been used already, or been replaced by a newer email.</p>
+        <ol>
+            <li>Open BitLogic and sign in with your email and password.</li>
+            <li>If you get in, your email is already confirmed and there is nothing more to do.</li>
+            <li>If it says your email is not confirmed, tap <strong>Resend Email</strong> and open the newest message. No Resend button? Update BitLogic, or write to us.</li>
+        </ol>
+        <p>Need help? <a href="mailto:support@bitlogic.info">support@bitlogic.info</a></p>
+    </div>
+
+    <div class="container" id="unknown">
+        <h1>Email confirmation</h1>
+        <p>Open BitLogic and sign in. If it says your email is not confirmed, tap <strong>Resend Email</strong> and open the newest message.</p>
+        <p>Need help? <a href="mailto:support@bitlogic.info">support@bitlogic.info</a></p>
+    </div>
+
+    <script>
+      if (bitlogicResult !== 'unknown') {
+        document.getElementById('unknown').hidden = true;
+        document.getElementById(bitlogicResult).hidden = false;
+      }
+    </script>
 </body>
 </html>
