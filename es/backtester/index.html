@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic Backtester: Backtesting sin Código para Cripto y Acciones</title>
+    <meta name="description" content="Backtesting sin código para criptomonedas y acciones en Windows: más de 60 indicadores, comisiones, slippage, funding, walk-forward y paper trading. 3 backtests gratis.">
+    <link rel="canonical" href="https://bitlogic.info/es/backtester/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/backtester/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/backtester/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/backtester/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="es_LA">
+    <meta property="og:title" content="BitLogic Backtester: Backtesting sin Código para Cripto y Acciones">
+    <meta property="og:description" content="Backtesting sin código para criptomonedas y acciones en Windows: más de 60 indicadores, comisiones, slippage, funding, walk-forward y paper trading. 3 backtests gratis.">
+    <meta property="og:url" content="https://bitlogic.info/es/backtester/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic Backtester: Backtesting sin Código para Cripto y Acciones">
+    <meta name="twitter:description" content="Backtesting sin código para criptomonedas y acciones en Windows: más de 60 indicadores, comisiones, slippage, funding, walk-forward y paper trading. 3 backtests gratis.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "BitLogic Backtester",
+      "url": "https://bitlogic.info/backtester/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Windows",
+      "@id": "https://bitlogic.info/es/backtester/#app",
+      "inLanguage": "es",
+      "description": "App de backtesting sin código para criptomonedas y acciones, con comisiones, slippage, funding, optimización walk-forward y paper trading.",
+      "image": "https://bitlogic.info/backtester/images/og-backtester.jpg",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Cuenta gratis",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Week pass",
+          "price": "3.50",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "4.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Annual",
+          "price": "49.99",
+          "priceCurrency": "USD"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "url": "https://bitlogic.info/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bitlogic.info/es/backtester/",
+      "url": "https://bitlogic.info/es/backtester/",
+      "name": "BitLogic Backtester: Backtesting sin Código para Cripto y Acciones",
+      "description": "Backtesting sin código para criptomonedas y acciones en Windows: más de 60 indicadores, comisiones, slippage, funding, walk-forward y paper trading. 3 backtests gratis.",
+      "inLanguage": "es",
+      "about": {
+        "@id": "https://bitlogic.info/es/backtester/#app"
+      },
+      "dateModified": "2026-12-05"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es BitLogic Backtester?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es una app de backtesting sin código para criptomonedas y acciones. Creas una estrategia con más de 60 indicadores y patrones, la pruebas con años de datos reales con comisiones y slippage incluidos, la optimizas con pruebas walk-forward y haces paper trading con precios en vivo. Está en Windows (Microsoft Store), y Mac, iPhone, iPad y Android llegarán pronto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo hacer backtesting sin programar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Eliges indicadores, patrones y condiciones desde menús y los combinas con reglas AND y OR. No hay código ni lenguaje de scripts que aprender, y 16 plantillas listas te dan un punto de partida."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué mercados puedo probar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cripto spot y futuros, y acciones de 8 países, entre ellos Estados Unidos, el Reino Unido, Alemania y Japón, en temporalidades de 1 minuto a 1 semana."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿BitLogic Backtester es gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes empezar gratis: una cuenta gratis de BitLogic incluye 3 backtests y 1 optimización. El Week pass cuesta US$3.50 (pago único) por todas las funciones durante 7 días. Los planes Monthly (US$4.99) y Annual (US$49.99) incluyen todas las funciones del Backtester y BitLogic Pro para la app del screener."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ya pago BitLogic Pro. ¿Tengo el Backtester?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Inicia sesión en BitLogic Backtester con la misma cuenta de BitLogic: el Backtester está incluido en una membresía de pago de BitLogic Pro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Está en Mac, iPhone o Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todavía no. Hoy está disponible en Windows desde Microsoft Store, y las versiones para Mac, iPhone, iPad y Android llegarán pronto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La app está en español?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, por ahora la interfaz está en inglés. Las guías de esta sección explican en español cómo usarla, y los indicadores usan nombres estándar (RSI, EMA, MACD)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿BitLogic Backtester ejecuta operaciones reales o da consejos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Es una herramienta de análisis para educación e investigación. No ejecuta operaciones reales ni da asesoría financiera. Los resultados pasados no garantizan rendimientos futuros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué se diferencia del screener de BitLogic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El screener revisa los mercados en vivo y te avisa cuando una moneda cumple tus reglas hoy. El Backtester prueba cómo habría funcionado un conjunto de reglas durante años de datos pasados. Muchos traders usan el screener para encontrar ideas y el Backtester para comprobarlas primero."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://bitlogic.info/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BitLogic Backtester",
+          "item": "https://bitlogic.info/es/backtester/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../es/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Abrir el menú" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../es/screener-criptomonedas-gratis/">Screener</a>
+                    <a href="../../es/alternativa-tradingview-gratis/">Alternativa a TradingView</a>
+                    <a href="../../es/backtester/">Backtester</a>
+                    <a href="../../es/#guias">Guías</a>
+                    <a href="../../crypto-screener/#screener">Probar el screener</a>
+                    <a href="../../backtester/" hreflang="en" lang="en">English</a>
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Descargar gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone y iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Ruta de navegación" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">BitLogic Backtester</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtester</span>
+                <span>Por el <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">equipo de BitLogic</a></span>
+                <span>Publicado el <time datetime="2026-12-05">5 de diciembre de 2026</time></span>
+                <span>Actualizado el <time datetime="2026-12-05">5 de diciembre de 2026</time></span>
+            </div>
+
+            <h1>BitLogic Backtester: Software de Backtesting sin Código para Cripto y Acciones</h1>
+
+            <p><strong>En pocas palabras:</strong> BitLogic Backtester es una app de backtesting sin código para criptomonedas y acciones. Creas una estrategia con más de 60 indicadores y patrones, la pruebas con años de datos reales del mercado con comisiones y slippage incluidos, la optimizas con pruebas walk-forward y haces paper trading con precios en vivo. Está disponible para Windows en Microsoft Store; las versiones para Mac, iPhone, iPad y Android llegarán pronto. Puedes empezar gratis con 3 backtests y 1 optimización.</p>
+            <p class="post-disclaimer">Datos revisados el 26 de noviembre de 2026 con la ficha de Microsoft Store. La interfaz de la app está en inglés. BitLogic Backtester es una herramienta de análisis para educación e investigación: no ejecuta operaciones reales ni da asesoría financiera.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">Descargar BitLogic Backtester</span></div>
+                </a>
+                <a href="#precios" class="ghost-btn">Ver planes y precios ↓</a>
+            </div>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/01-backtest-crypto-and-stocks.webp" alt="BitLogic Backtester probando una estrategia sobre criptomonedas y acciones" width="1280" height="720" loading="lazy">
+                <figcaption>Prueba cualquier idea de trading en cripto y acciones.</figcaption>
+            </figure>
+
+
+            <h2>BitLogic Backtester de un vistazo</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Qué es</td><td>Un backtester sin código para estrategias de criptomonedas y acciones</td></tr>
+                        <tr><td>Quién lo hace</td><td>BitLogic, el equipo detrás del screener y la app de alertas BitLogic</td></tr>
+                        <tr><td>Plataformas</td><td>Windows (Microsoft Store). Mac, iPhone, iPad y Android próximamente</td></tr>
+                        <tr><td>Mercados</td><td>Cripto spot y futuros; acciones de 8 países</td></tr>
+                        <tr><td>Temporalidades</td><td>De 1 minuto a 1 semana</td></tr>
+                        <tr><td>Constructor de estrategias</td><td>Más de 60 indicadores y patrones de velas, reglas AND/OR, cruces y filtros de temporalidad mayor, sin código</td></tr>
+                        <tr><td>Salidas</td><td>Stop loss y take profit por porcentaje, precio o ATR, trailing stops y entradas con orden límite</td></tr>
+                        <tr><td>Realismo</td><td>Comisiones, slippage y funding de futuros incluidos</td></tr>
+                        <tr><td>Informes</td><td>Curva de capital, operaciones en el gráfico, tasa de acierto, profit factor, drawdown máximo, ratios de Sharpe y Sortino, riesgo con Monte Carlo</td></tr>
+                        <tr><td>Optimizador</td><td>Busca entre miles de ajustes, con prueba walk-forward sobre datos no vistos</td></tr>
+                        <tr><td>Varios mercados</td><td>Una estrategia en hasta 10 monedas o acciones a la vez</td></tr>
+                        <tr><td>Paper trading</td><td>Ejecuta tu estrategia con precios en vivo y dinero virtual</td></tr>
+                        <tr><td>Plantillas</td><td>16 estrategias listas, entre ellas Turtle Breakout, Golden Cross, Supertrend Follower, RSI Oversold Bounce y Bollinger Breakout</td></tr>
+                        <tr><td>Precio</td><td>Cuenta gratis con 3 backtests y 1 optimización. Week pass US$3.50 (pago único); Monthly US$4.99 o Annual US$49.99 (incluyen BitLogic Pro)</td></tr>
+                        <tr><td>¿Opera con dinero real?</td><td>No. Es una herramienta de análisis y no ejecuta operaciones reales</td></tr>
+                        <tr><td>Soporte</td><td>backtester_support@bitlogic.info (en inglés)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Crea reglas con RSI, EMA, rupturas y velas, sin código</h2>
+            <ul>
+                <li><strong>Más de 60 indicadores y patrones:</strong> RSI, MACD, EMA y SMA, Bandas de Bollinger, ATR, SuperTrend, estocástico, ADX, VWAP, Ichimoku, OBV, CCI, MFI, patrones de velas y más.</li>
+                <li><strong>Reglas de entrada y salida</strong> combinadas con AND / OR, cruces hacia arriba o hacia abajo y filtros de temporalidad mayor.</li>
+                <li><strong>Stop loss y take profit</strong> por porcentaje, precio o ATR, trailing stops y entradas con orden límite (ver <a href="../stop-loss-take-profit-indicadores/">cómo poner stop loss y take profit</a>).</li>
+                <li><strong>16 plantillas listas</strong> para empezar sin construir nada desde cero.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/02-no-code-strategy-builder.webp" alt="Constructor de estrategias sin código de BitLogic Backtester" width="1280" height="720" loading="lazy">
+                <figcaption>Crea estrategias sin escribir código. Las reglas se muestran en inglés sencillo.</figcaption>
+            </figure>
+
+
+            <h2>Datos reales de cripto y acciones</h2>
+            <ul>
+                <li>Cripto spot y futuros.</li>
+                <li>Acciones de 8 países, entre ellos Estados Unidos, el Reino Unido, Alemania y Japón, en la moneda de cada mercado.</li>
+                <li>Temporalidades de 1 minuto a 1 semana.</li>
+                <li>Comisiones, slippage y funding de futuros incluidos para que los resultados sean realistas.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/03-stocks-and-crypto-markets.webp" alt="Selector de mercados de BitLogic Backtester con acciones y criptomonedas en la misma app" width="1280" height="720" loading="lazy">
+                <figcaption>Acciones y cripto en la misma app.</figcaption>
+            </figure>
+
+
+            <h2>El panorama completo, no solo la ganancia</h2>
+            <ul>
+                <li>Curva de capital frente a comprar y mantener, con cada operación en el gráfico.</li>
+                <li>Tasa de acierto, profit factor, drawdown máximo y ratios de Sharpe y Sortino (ver <a href="../profit-factor-sharpe-drawdown/">qué valores son buenos</a>).</li>
+                <li>Rendimientos mensuales y análisis de riesgo con Monte Carlo.</li>
+                <li>Un veredicto claro que te dice cuándo simplemente mantener habría sido mejor, o cuándo hay muy pocas operaciones para confiar (ver <a href="../cuantos-datos-operaciones-backtesting/">cuántas operaciones necesitas</a>).</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/04-equity-curve-drawdown-report.webp" alt="Informe de BitLogic Backtester con la curva de capital, el drawdown y los rendimientos mensuales" width="1280" height="720" loading="lazy">
+                <figcaption>Curva de capital, drawdown y rendimientos mensuales en el mismo informe.</figcaption>
+            </figure>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/05-honest-verdict-vs-buy-and-hold.webp" alt="Veredicto de BitLogic Backtester comparando la estrategia con comprar y mantener" width="1280" height="720" loading="lazy">
+                <figcaption>Cada resultado se compara con comprar y mantener, y la app te dice claramente si la estrategia lo hizo peor.</figcaption>
+            </figure>
+
+
+            <h2>Optimiza sin sobreajustar</h2>
+            <p>El optimizador prueba miles de ajustes automáticamente, y la prueba walk-forward comprueba que los mejores sigan funcionando con datos que nunca vieron. Así evitas quedarte con ajustes que solo encajaban con el pasado (ver <a href="../walk-forward-fuera-de-muestra/">pruebas walk-forward y fuera de muestra</a>).</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/07-walk-forward-optimizer.webp" alt="Optimizador walk-forward de BitLogic Backtester" width="1280" height="720" loading="lazy">
+                <figcaption>Optimización walk-forward con un veredicto en lenguaje sencillo.</figcaption>
+            </figure>
+
+
+            <h2>Una estrategia en hasta 10 mercados</h2>
+            <p>Ejecuta la misma estrategia en hasta 10 monedas o acciones a la vez, en una sola cuenta. Puedes limitar las operaciones abiertas y ordenar las señales, para encontrar reglas que funcionen en todas partes y no solo en un gráfico con suerte.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/06-test-on-10-markets.webp" alt="BitLogic Backtester probando una estrategia en 10 mercados a la vez" width="1280" height="720" loading="lazy">
+                <figcaption>Una estrategia en 10 mercados a la vez.</figcaption>
+            </figure>
+
+
+            <h2>Paper trading con precios en vivo</h2>
+            <p>Ejecuta tu estrategia con precios en tiempo real y dinero virtual y mira cómo opera, sin riesgo, antes de decidir nada. El backtest filtra ideas en segundos; el paper trading confirma las que sobreviven (ver <a href="../paper-trading-o-backtesting/">paper trading vs backtesting</a>).</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/08-paper-trading-live-prices.webp" alt="Paper trading de BitLogic Backtester con precios en vivo" width="1280" height="720" loading="lazy">
+                <figcaption>Paper trading con precios en vivo y dinero virtual.</figcaption>
+            </figure>
+
+
+            <h2>Por qué importan las comisiones, el slippage, el funding y los datos no vistos</h2>
+            <p>La mayoría de los backtests se ven mejor que el trading real porque se saltan los costos o ajustan los parámetros al pasado. Una estrategia que gana en promedio +0.3% por operación se queda con solo un tercio después de pagar 0.1% de comisión en la entrada y en la salida, y una estrategia cripto que opera mucho puede pasar de ganar a perder cuando se cuentan el slippage y el funding de los perpetuos.</p>
+            <p>BitLogic Backtester incluye comisiones, slippage y funding de futuros en cada resultado, ejecuta las órdenes en la apertura de la vela siguiente y juzga los ajustes optimizados con datos que nunca vieron. Lee <a href="../por-que-backtest-falla-en-real/">por qué un backtest gana y el trading real pierde</a> para ver todas las trampas.</p>
+
+            <h2>BitLogic Backtester vs el Strategy Tester de TradingView</h2>
+            <p>TradingView es la mejor plataforma de gráficos. BitLogic Backtester está pensado para probar reglas sin código.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>BitLogic Backtester</th><th>Strategy Tester de TradingView</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Crear una estrategia</td><td>Menús y reglas en inglés sencillo, sin código</td><td>Pine Script para reglas propias, o scripts de la comunidad</td></tr>
+                        <tr><td>Varios símbolos a la vez</td><td>Una estrategia en hasta 10 monedas o acciones</td><td>Prueba el símbolo del gráfico</td></tr>
+                        <tr><td>Comisiones y slippage</td><td>Activados por defecto</td><td>Se configuran a mano en las propiedades de la estrategia</td></tr>
+                        <tr><td>Funding de futuros</td><td>Incluido</td><td>No integrado</td></tr>
+                        <tr><td>Optimización walk-forward</td><td>Integrada, con veredicto en lenguaje sencillo</td><td>No integrada</td></tr>
+                        <tr><td>Paper trading</td><td>Ejecuta tu estrategia automáticamente con precios en vivo</td><td>Cuenta de paper trading para órdenes manuales</td></tr>
+                        <tr><td>Gráficos</td><td>Gráficos de resultados</td><td>Gráficos de primer nivel</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>TradingView es una marca de su propietario y se menciona solo para comparar; revisa sus funciones actuales antes de decidir. Más detalle en la <a href="../alternativa-strategy-tester-tradingview/">alternativa al Strategy Tester de TradingView</a>.</p>
+
+            <h2 id="precios">Planes y precios</h2>
+            <p>Empieza gratis con una cuenta de BitLogic. Precios en dólares estadounidenses; Microsoft Store muestra el precio en tu moneda local.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Plan</th><th>Precio</th><th>Qué incluye</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Cuenta gratis</td><td>US$0</td><td>3 backtests y 1 optimización</td></tr>
+                        <tr><td>Week pass</td><td>US$3.50, pago único</td><td>Todas las funciones del Backtester durante 7 días, paper trading incluido</td></tr>
+                        <tr><td>Monthly</td><td>US$4.99 al mes</td><td>Todas las funciones del Backtester, más BitLogic Pro para la app del screener en Windows, iPhone, iPad y Android</td></tr>
+                        <tr><td>Annual</td><td>US$49.99 al año</td><td>Lo mismo que Monthly, con pago anual</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>¿Ya pagas BitLogic Pro? Inicia sesión con la misma cuenta: el Backtester está incluido.</p>
+
+            <h2>Encuentra ideas con el screener, pruébalas con el Backtester</h2>
+            <p>BitLogic hace dos apps que comparten una cuenta. El <a href="../screener-criptomonedas-gratis/">screener de BitLogic</a> vigila los mercados en vivo en 11 exchanges y te avisa cuando una moneda cumple tus reglas. BitLogic Backtester responde la pregunta que va primero: ¿esas reglas habrían funcionado?</p>
+            <p>Un flujo sensato: prueba una idea en el Backtester, compruébala en varios mercados y con walk-forward, haz paper trading y solo entonces conviértela en una alerta en vivo en el screener. Nuestras guías de estrategias, como la <a href="../estrategia-triple-ema/">triple EMA</a> y la <a href="../estrategia-rsi-rebote-criptomonedas/">RSI de rebote</a>, son buenas ideas para probar primero.</p>
+
+            <h2>Guías de backtesting en español</h2>
+            <ol>
+                <li><a href="../que-es-backtesting/">Qué es el backtesting</a>: cómo probar estrategias de acciones y cripto sin programar.</li>
+                <li><a href="../cuantos-datos-operaciones-backtesting/">Cuántos datos y operaciones necesitas</a>.</li>
+                <li><a href="../profit-factor-sharpe-drawdown/">Profit factor, Sharpe y drawdown</a>: qué números son buenos.</li>
+                <li><a href="../stop-loss-take-profit-indicadores/">Stop loss, take profit e indicadores</a>.</li>
+                <li><a href="../por-que-backtest-falla-en-real/">Por qué el backtest falla en real</a>.</li>
+                <li><a href="../walk-forward-fuera-de-muestra/">Walk-forward y fuera de muestra</a>.</li>
+                <li><a href="../paper-trading-o-backtesting/">Paper trading vs backtesting</a>.</li>
+            </ol>
+
+            <h2>Preguntas frecuentes</h2>
+            <h3 class="faq-q">¿Qué es BitLogic Backtester?</h3>
+            <p>Es una app de backtesting sin código para criptomonedas y acciones. Creas una estrategia con más de 60 indicadores y patrones, la pruebas con años de datos reales con comisiones y slippage incluidos, la optimizas con pruebas walk-forward y haces paper trading con precios en vivo. Está en Windows (Microsoft Store), y Mac, iPhone, iPad y Android llegarán pronto.</p>
+            <h3 class="faq-q">¿Puedo hacer backtesting sin programar?</h3>
+            <p>Sí. Eliges indicadores, patrones y condiciones desde menús y los combinas con reglas AND y OR. No hay código ni lenguaje de scripts que aprender, y 16 plantillas listas te dan un punto de partida.</p>
+            <h3 class="faq-q">¿Qué mercados puedo probar?</h3>
+            <p>Cripto spot y futuros, y acciones de 8 países, entre ellos Estados Unidos, el Reino Unido, Alemania y Japón, en temporalidades de 1 minuto a 1 semana.</p>
+            <h3 class="faq-q">¿BitLogic Backtester es gratis?</h3>
+            <p>Puedes empezar gratis: una cuenta gratis de BitLogic incluye 3 backtests y 1 optimización. El Week pass cuesta US$3.50 (pago único) por todas las funciones durante 7 días. Los planes Monthly (US$4.99) y Annual (US$49.99) incluyen todas las funciones del Backtester y BitLogic Pro para la app del screener.</p>
+            <h3 class="faq-q">Ya pago BitLogic Pro. ¿Tengo el Backtester?</h3>
+            <p>Sí. Inicia sesión en BitLogic Backtester con la misma cuenta de BitLogic: el Backtester está incluido en una membresía de pago de BitLogic Pro.</p>
+            <h3 class="faq-q">¿Está en Mac, iPhone o Android?</h3>
+            <p>Todavía no. Hoy está disponible en Windows desde Microsoft Store, y las versiones para Mac, iPhone, iPad y Android llegarán pronto.</p>
+            <h3 class="faq-q">¿La app está en español?</h3>
+            <p>No, por ahora la interfaz está en inglés. Las guías de esta sección explican en español cómo usarla, y los indicadores usan nombres estándar (RSI, EMA, MACD).</p>
+            <h3 class="faq-q">¿BitLogic Backtester ejecuta operaciones reales o da consejos?</h3>
+            <p>No. Es una herramienta de análisis para educación e investigación. No ejecuta operaciones reales ni da asesoría financiera. Los resultados pasados no garantizan rendimientos futuros.</p>
+            <h3 class="faq-q">¿En qué se diferencia del screener de BitLogic?</h3>
+            <p>El screener revisa los mercados en vivo y te avisa cuando una moneda cumple tus reglas hoy. El Backtester prueba cómo habría funcionado un conjunto de reglas durante años de datos pasados. Muchos traders usan el screener para encontrar ideas y el Backtester para comprobarlas primero.</p>
+
+            <h2>Descarga BitLogic Backtester para Windows</h2>
+            <p>Gratis en Windows: 3 backtests y 1 optimización con una cuenta gratis de BitLogic. Mac, iPhone, iPad y Android próximamente.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">Descargar BitLogic Backtester</span></div>
+                </a>
+                <a href="../que-es-backtesting/" class="ghost-btn">Qué es el backtesting →</a>
+            </div>
+
+            <p class="post-disclaimer">BitLogic Backtester es una herramienta de análisis para educación e investigación. No ejecuta operaciones reales y no da asesoría financiera. Un backtest muestra cómo se habrían comportado unas reglas con datos pasados; los resultados pasados no garantizan rendimientos futuros. ¿Prefieres inglés? Visita la página de <a href="../../backtester/" hreflang="en" lang="en">BitLogic Backtester</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Sigue leyendo</h3>
+                <div class="related-grid">
+                    <a href="../que-es-backtesting/" class="related-card">
+                        <h4>Qué es el backtesting</h4>
+                        <p>Cómo probar una estrategia de acciones o cripto sin programar, en 6 pasos.</p>
+                        <div class="read-more">Leer la guía &rarr;</div>
+                    </a>
+                    <a href="../backtesting-criptomonedas-sin-codigo/" class="related-card">
+                        <h4>Backtesting sin código</h4>
+                        <p>Prueba una estrategia con datos históricos antes de arriesgar dinero.</p>
+                        <div class="read-more">Leer la guía &rarr;</div>
+                    </a>
+                    <a href="../walk-forward-fuera-de-muestra/" class="related-card">
+                        <h4>Walk-forward y fuera de muestra</h4>
+                        <p>Optimiza sin sobreajustar y juzga la estrategia con datos no vistos.</p>
+                        <div class="read-more">Leer la guía &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener de criptomonedas con alertas y estrategias sin código para iPhone, Android, Windows y la web.</p>
+                    <p class="disclaimer">
+                        <strong>Aviso:</strong> BitLogic es una herramienta de análisis técnico y un escáner de mercado. No está asociada con ninguno de los exchanges mencionados en este sitio. No ofrece asesoría financiera ni ejecuta operaciones automáticas por ti. Investiga siempre por tu cuenta antes de operar con criptomonedas.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En español</h4>
+                    <div class="footer-links">
+                        <a href="../../es/">Inicio</a>
+                        <a href="../../es/screener-criptomonedas-gratis/">Screener de criptomonedas gratis</a>
+                        <a href="../../es/alternativa-tradingview-gratis/">Alternativa gratis a TradingView</a>
+                        <a href="../../es/screener-binance/">Screener de Binance</a>
+                        <a href="../../es/screener-futuros-bybit/">Screener de futuros de Bybit</a>
+                        <a href="../../es/screener-okx/">Screener de OKX</a>
+                        <a href="../../es/screener-kucoin/">Screener de KuCoin</a>
+                        <a href="../../es/estrategia-rsi-rebote-criptomonedas/">Estrategia RSI de rebote</a>
+                        <a href="../../es/estrategia-squeeze-bandas-bollinger/">Squeeze de Bandas de Bollinger</a>
+                        <a href="../../es/backtesting-criptomonedas-sin-codigo/">Backtesting sin código</a>
+                        <a href="../../es/profit-factor-sharpe-drawdown/">Profit factor, Sharpe y drawdown</a>
+                        <a href="../../es/alertas-liquidaciones-cripto/">Alertas de liquidaciones</a>
+                        <a href="../../es/estrategia-triple-ema/">Estrategia triple EMA</a>
+                        <a href="../../es/estrategia-macd-cruce-cero/">Estrategia MACD cruce de cero</a>
+                        <a href="../../es/por-que-backtest-falla-en-real/">Por qué el backtest falla en real</a>
+                        <a href="../../es/walk-forward-fuera-de-muestra/">Walk-forward y fuera de muestra</a>
+                        <a href="../../es/alertas-funding-rate/">Alertas de funding rate</a>
+                        <a href="../../es/estrategia-vwap-pullback/">Estrategia VWAP Pullback</a>
+                        <a href="../../es/estrategia-supertrend-rsi/">Estrategia SuperTrend + RSI</a>
+                        <a href="../../es/paper-trading-o-backtesting/">Paper trading vs backtesting</a>
+                        <a href="../../es/cuantos-datos-operaciones-backtesting/">Cuántos datos y operaciones</a>
+                        <a href="../../es/screener-kraken/">Screener de Kraken</a>
+                        <a href="../../es/alertas-coinbase/">Alertas para Coinbase</a>
+                        <a href="../../es/alternativa-strategy-tester-tradingview/">Alternativa al Strategy Tester</a>
+                        <a href="../../es/estrategia-rsi-estocastico/">Estrategia RSI estocástico</a>
+                        <a href="../../es/stop-loss-take-profit-indicadores/">Stop loss, take profit e indicadores</a>
+                        <a href="../../es/backtester/">BitLogic Backtester</a>
+                        <a href="../../es/que-es-backtesting/">Qué es el backtesting</a>
+                        <a href="../../es/que-es-bitlogic/">Qué es BitLogic</a>
+                        <a href="../../es/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../es/screener-bitstamp/">Screener de Bitstamp</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Empresa y legal (en inglés)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Sobre BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Política de privacidad</a>
+                        <a href="../../terms.html" hreflang="en">Términos y condiciones</a>
+                        <a href="../../data-deletion.html" hreflang="en">Eliminación de datos</a>
+                        <a href="../../support.html" hreflang="en">Soporte</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

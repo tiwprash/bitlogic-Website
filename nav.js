@@ -38,15 +38,15 @@ var BITLOGIC_BACKTESTING = ['what-is-backtesting-without-coding', 'how-much-data
 // Spanish pages live under /es/ and use the same page types as their English twins.
 BITLOGIC_COMPARISON.push('alternativa-tradingview-gratis', 'alternativa-strategy-tester-tradingview');
 BITLOGIC_EXCHANGE.push('screener-binance', 'screener-futuros-bybit', 'screener-okx', 'screener-kucoin',
-    'screener-kraken', 'alertas-coinbase');
+    'screener-kraken', 'alertas-coinbase', 'screener-bitstamp');
 BITLOGIC_BACKTESTING.push('backtesting-criptomonedas-sin-codigo', 'profit-factor-sharpe-drawdown',
     'por-que-backtest-falla-en-real', 'walk-forward-fuera-de-muestra', 'paper-trading-o-backtesting',
-    'cuantos-datos-operaciones-backtesting', 'stop-loss-take-profit-indicadores');
+    'cuantos-datos-operaciones-backtesting', 'stop-loss-take-profit-indicadores', 'que-es-backtesting');
 
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
     if (path === '/' || path === '/es/') return 'homepage';
-    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/screener-criptomonedas-gratis)\//.test(path)) return 'product_page';
+    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic))\//.test(path)) return 'product_page';
     var m = path.match(/^\/(?:blog|es)\/([^\/]+)\//);
     if (!m) return 'other';
     var slug = m[1];

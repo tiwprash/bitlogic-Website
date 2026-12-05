@@ -93,6 +93,11 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Alternativa al Strategy Tester de TradingView](https://bitlogic.info/es/alternativa-strategy-tester-tradingview/): cuándo conviene el Strategy Tester y cuándo un backtester sin Pine Script, con funding, pruebas en varias monedas y walk-forward
 - [Estrategia RSI estocástico](https://bitlogic.info/es/estrategia-rsi-estocastico/): %K bajo 20 que cruza sobre %D (compra) o sobre 80 que cruza bajo %D (venta), en velas de 15 minutos y 1 hora
 - [Stop loss, take profit e indicadores](https://bitlogic.info/es/stop-loss-take-profit-indicadores/): cómo poner el stop y el objetivo (ATR, swing, riesgo/beneficio, trailing), cómo calcular el tamaño y qué indicadores combinar
+- [BitLogic Backtester](https://bitlogic.info/es/backtester/): la app de backtesting sin código para cripto y acciones en Windows: constructor de reglas, comisiones, slippage y funding, optimización walk-forward, paper trading y precios (3 backtests gratis)
+- [Qué es el backtesting](https://bitlogic.info/es/que-es-backtesting/): qué es, en qué cambia entre acciones y cripto, y cómo hacer un backtest sin programar en 6 pasos, con Turtle Breakout en Bitcoin y NVIDIA
+- [Qué es BitLogic](https://bitlogic.info/es/que-es-bitlogic/): datos clave de la app (plataformas, precios, 11 exchanges, indicadores, alertas, límites) en español
+- [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/es/bitlogic-vs-tradingview-vs-3commas/): alertas, gráficos o bots: qué hace cada herramienta, quién pide claves API y dónde pierde cada una
+- [Screener de Bitstamp](https://bitlogic.info/es/screener-bitstamp/): escanear los 124 pares spot de Bitstamp con reglas propias, tres reglas para spot y una prueba real (20 coincidencias en 22 segundos)
 
 ## Optional
 - [About](https://bitlogic.info/about.html)
