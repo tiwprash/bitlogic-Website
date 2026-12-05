@@ -83,6 +83,11 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Estrategia MACD cruce de cero](https://bitlogic.info/es/estrategia-macd-cruce-cero/): cruce del MACD con su señal mientras el histograma está del lado contrario de cero, en velas de 1 y 4 horas
 - [Por qué el backtest falla en real](https://bitlogic.info/es/por-que-backtest-falla-en-real/): sobreoptimización, sesgo de anticipación, repintado, sesgo de supervivencia, costos y pocas operaciones, con un plan de 7 pasos
 - [Walk-forward y fuera de muestra](https://bitlogic.info/es/walk-forward-fuera-de-muestra/): pruebas walk-forward y fuera de muestra con un ejemplo real en Bitcoin, y cómo hacerlas sin código
+- [Alertas de funding rate](https://bitlogic.info/es/alertas-funding-rate/): qué es el funding rate de los perpetuos, quién paga, qué valor es extremo, cuánto cuesta en dinero real y cómo configurar las alertas
+- [Estrategia VWAP Pullback](https://bitlogic.info/es/estrategia-vwap-pullback/): EMA 9 sobre EMA 20, cierre que recupera el VWAP y volumen sobre el promedio de 10 velas, en velas de 5 y 15 minutos
+- [Estrategia SuperTrend + RSI](https://bitlogic.info/es/estrategia-supertrend-rsi/): giro del SuperTrend (10, 3) con el RSI(14) entre 45 y 65 (compras) o entre 35 y 55 (ventas)
+- [Paper trading vs backtesting](https://bitlogic.info/es/paper-trading-o-backtesting/): qué es el paper trading, cuánto tiempo hacerlo, la lista antes de pasar a real y cómo hacerlo sin código en acciones y cripto
+- [Cuántos datos y operaciones necesita un backtest](https://bitlogic.info/es/cuantos-datos-operaciones-backtesting/): años de historial por temporalidad, margen de error según el número de operaciones y prueba de suerte
 
 ## Optional
 - [About](https://bitlogic.info/about.html)

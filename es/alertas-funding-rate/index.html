@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Funding Rate en Cripto: Qué Es y Cómo Usar las Alertas | BitLogic</title>
+    <meta name="description" content="Qué es el funding rate de los futuros perpetuos, quién paga, qué valor es extremo, cuánto cuesta en dinero real y cómo recibir alertas cuando el mercado se satura.">
+    <link rel="canonical" href="https://bitlogic.info/es/alertas-funding-rate/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/funding-rate-alerts-explained/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-funding-rate/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/funding-rate-alerts-explained/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="es_LA">
+    <meta property="og:title" content="Funding Rate en Cripto: Qué Es y Cómo Usar las Alertas | BitLogic">
+    <meta property="og:description" content="Qué es el funding rate de los futuros perpetuos, quién paga, qué valor es extremo, cuánto cuesta en dinero real y cómo recibir alertas cuando el mercado se satura.">
+    <meta property="og:url" content="https://bitlogic.info/es/alertas-funding-rate/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Funding Rate en Cripto: Qué Es y Cómo Usar las Alertas | BitLogic">
+    <meta name="twitter:description" content="Qué es el funding rate de los futuros perpetuos, quién paga, qué valor es extremo, cuánto cuesta en dinero real y cómo recibir alertas cuando el mercado se satura.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Funding Rate en Criptomonedas: Qué Es, Cómo Leerlo y Cómo Usar las Alertas",
+      "description": "Qué es el funding rate de los futuros perpetuos, quién paga, qué valor es extremo, cuánto cuesta en dinero real y cómo recibir alertas cuando el mercado se satura.",
+      "inLanguage": "es",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/es/alertas-funding-rate/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Equipo de BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Tasa de financiación"
+        },
+        {
+          "@type": "Thing",
+          "name": "Futuros perpetuos"
+        },
+        {
+          "@type": "Thing",
+          "name": "Apalancamiento"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es un funding rate normal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alrededor de 0.01% por intervalo de 8 horas es la referencia habitual, cerca de 11% anualizado. Lecturas sostenidas por encima de 0.05% indican que el posicionamiento se está cargando hacia un lado; 0.20% o más es muy saturado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Un funding negativo significa que el precio va a subir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Significa que los cortos pagan a los largos, así que la mayoría está vendida. Eso aumenta el riesgo de un short squeeze si el precio gira, pero el funding puede seguir negativo durante toda una tendencia bajista. Mide saturación, no dirección."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Quién paga el funding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El lado saturado. Con funding positivo, los largos pagan a los cortos; con funding negativo, los cortos pagan a los largos. El pago es entre traders, no al exchange."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué umbral conviene para las alertas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Entre 0.05% y 0.10% para la mayoría de los traders. Usa 0.20% o más si solo quieres extremos de verdad, y 0.01% si quieres ver el posicionamiento de todo el mercado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Las alertas llegan con la app cerrada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Llegan como notificaciones push con la app cerrada, y con Pro también llegan a Telegram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tengo que operar en Binance para usar estas alertas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Las alertas solo leen datos públicos de funding y no necesitan una cuenta en ningún exchange. Si quieres operar futuros, verifica si el exchange está disponible en tu jurisdicción."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://bitlogic.info/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alertas de funding rate",
+          "item": "https://bitlogic.info/es/alertas-funding-rate/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../es/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Abrir el menú" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../es/screener-criptomonedas-gratis/">Screener</a>
+                    <a href="../../es/alternativa-tradingview-gratis/">Alternativa a TradingView</a>
+                    <a href="../../es/backtesting-criptomonedas-sin-codigo/">Backtesting</a>
+                    <a href="../../es/#guias">Guías</a>
+                    <a href="../../crypto-screener/#screener">Probar el screener</a>
+                    <a href="../../blog/funding-rate-alerts-explained/" hreflang="en" lang="en">English</a>
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Descargar gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone y iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Ruta de navegación" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Alertas de funding rate</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Alertas</span>
+                <span>Por el <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">equipo de BitLogic</a></span>
+                <span>Publicado el <time datetime="2026-12-05">5 de diciembre de 2026</time></span>
+                <span>Actualizado el <time datetime="2026-12-05">5 de diciembre de 2026</time></span>
+            </div>
+
+            <h1>Funding Rate en Criptomonedas: Qué Es, Cómo Leerlo y Cómo Usar las Alertas</h1>
+
+            <p><strong>En pocas palabras:</strong> el <strong>funding rate</strong> (tasa de financiación) es el pago periódico entre largos y cortos en los futuros perpetuos. Si es positivo, los largos pagan a los cortos y la mayoría está comprada; si es negativo, los cortos pagan a los largos y la mayoría está vendida. Un funding extremo indica que el mercado está desequilibrado y que el riesgo de un <em>squeeze</em> es mayor, pero no predice la dirección. Las <strong>alertas de funding rate</strong> de BitLogic te avisan cuando un par supera el umbral que eliges.</p>
+            <p class="post-disclaimer">Escrito por el equipo de BitLogic. Publicado el 5 de diciembre de 2026. Contenido educativo, no asesoría financiera. El funding corta en las dos direcciones, y una operación saturada puede seguir saturada mucho más tiempo del que aguanta una posición.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONIBLE EN</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">DESCARGAR EN</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="../../crypto-screener/#screener" class="ghost-btn">Probar el screener web →</a>
+            </div>
+
+
+            <h2>Qué es el funding rate</h2>
+            <p>Un contrato perpetuo no vence nunca. Sin un vencimiento que obligue a converger, nada impide que el precio del contrato se aleje del precio spot. El funding es la solución: cada pocas horas, un lado le paga al otro.</p>
+            <ul>
+                <li><strong>Funding positivo:</strong> el perpetuo cotiza por encima del spot. Los largos pagan a los cortos. La mayoría está comprada.</li>
+                <li><strong>Funding negativo:</strong> el perpetuo cotiza por debajo del spot. Los cortos pagan a los largos. La mayoría está vendida.</li>
+            </ul>
+            <p>El pago encarece mantener el lado saturado y empuja el contrato hacia el spot. En Binance, el funding se liquida por defecto cada 8 horas (a las 00:00, 08:00 y 16:00 UTC), y algunos contratos pasan a intervalos de 4 horas o de 1 hora cuando la tasa llega a su límite. El pago va directamente entre traders, no al exchange (los detalles están en la <a href="https://www.binance.com/en/support/faq/introduction-to-binance-futures-funding-rates-360033525031" target="_blank" rel="noopener">documentación de funding de Binance</a>, en inglés).</p>
+            <ul>
+                <li><strong>El funding es un costo por mantener la posición, no una comisión por operar.</strong> Quien hace scalping casi no lo nota; quien mantiene apalancamiento varios días, sí.</li>
+                <li><strong>El signo muestra el consenso.</strong> Un funding positivo sostenido significa que el mercado paga una prima por estar comprado: esa es la definición de una operación saturada.</li>
+            </ul>
+
+            <h2>Cómo leer el número</h2>
+            <p>El funding se expresa por intervalo, no por año, y por eso parece pequeño hasta que lo anualizas. La tabla supone el intervalo estándar de 8 horas.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Funding (por 8 h)</th><th>Por día</th><th>Aprox. por año</th><th>Qué indica</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0.01% (la referencia "normal")</td><td>0.03%</td><td>~11%</td><td>Mercado equilibrado</td></tr>
+                        <tr><td>0.05%</td><td>0.15%</td><td>~55%</td><td>Empieza a cargarse hacia un lado</td></tr>
+                        <tr><td>0.10%</td><td>0.30%</td><td>~110%</td><td>Saturado</td></tr>
+                        <tr><td>0.20%</td><td>0.60%</td><td>~220%</td><td>Muy saturado</td></tr>
+                        <tr><td>0.60%</td><td>1.80%</td><td>~657%</td><td>Extremo: poco común y no dura</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Las cifras anuales suponen que la tasa se mantiene, y casi nunca lo hace. Sirven para ver cuánto está dispuesto a pagar el mercado ahora. Con 0.20% por intervalo, los largos pagan cerca de 0.6% al día solo por mantener la posición: el precio tiene que moverse a su favor solo para quedar en equilibrio.</p>
+
+            <h2>Por qué importa un funding extremo</h2>
+            <p>Un funding muy alto tiene tres consecuencias, y solo la primera es segura:</p>
+            <ol>
+                <li><strong>Mantener la posición cuesta dinero.</strong> Seguro. Si estás del lado que paga, el reloj juega en tu contra.</li>
+                <li><strong>El posicionamiento está desequilibrado.</strong> Muy probable. El funding es un precio: subió porque subió la demanda de ese lado.</li>
+                <li><strong>Un squeeze es más probable.</strong> Posible, no garantizado. Mucho apalancamiento del mismo lado es justo lo que alimenta una cascada cuando el precio gira.</li>
+            </ol>
+            <p>El error habitual es usar un funding alto como señal para ir en contra por sí sola. El funding puede seguir extremo durante toda una tendencia mientras atropella a quien la contradice. Tómalo como combustible, no como disparador: te dice qué tan violento sería un movimiento si empieza, no que vaya a empezar.</p>
+            <p>Por eso el funding se lee junto con las liquidaciones: el funding muestra cómo se acumula la multitud; las liquidaciones, cómo se limpia. Lee la guía de <a href="../alertas-liquidaciones-cripto/">alertas de liquidaciones</a> para la otra mitad de la historia.</p>
+
+            <h2>Cuánto cuesta en la práctica</h2>
+            <p>Los porcentajes cada 8 horas son difíciles de sentir; el dinero no. Toma una posición de $5,000 con apalancamiento 10× ($50,000 de exposición) del lado que paga:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Funding</th><th>Por intervalo</th><th>Por día</th><th>Por semana</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0.01%</td><td>$5</td><td>$15</td><td>$105</td></tr>
+                        <tr><td>0.05%</td><td>$25</td><td>$75</td><td>$525</td></tr>
+                        <tr><td>0.10%</td><td>$50</td><td>$150</td><td>$1,050</td></tr>
+                        <tr><td>0.20%</td><td>$100</td><td>$300</td><td>$2,100</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Con 0.20%, esa posición pierde $300 al día sobre $5,000 de capital propio: un 6% del margen diario antes de que el precio se mueva. En una semana, el funding solo se habría llevado más del 40% del margen. Por eso el posicionamiento saturado es inestable: no es una cuestión de opinión, es una factura que llega cada 8 horas y obliga al lado saturado a acertar rápido o a salir.</p>
+
+            <h2>Cómo configurar las alertas de funding rate</h2>
+            <p>BitLogic consulta el funding de los futuros perpetuos de todo el mercado y te avisa cuando un símbolo supera el umbral que defines.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/funding-rate-alerts-explained/images/01-funding-alert-settings.webp" alt="Ajustes de alertas de funding rate en BitLogic con un umbral de 0.01%" width="540" height="565" loading="lazy">
+                <figcaption>Ajustes de las alertas de funding con el campo del umbral. La interfaz de la app está en inglés.</figcaption>
+            </figure>
+
+            <p>El valor por defecto es 0.01%, la referencia normal, útil si quieres ver todo el panorama. La mayoría de los traders prefiere un umbral más alto:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Umbral</th><th>Avisa cuando</th><th>Para quién</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0.005%</td><td>Casi cualquier cosa fuera de lo neutral</td><td>Investigación, no alertas</td></tr>
+                        <tr><td>0.01%</td><td>De normal a elevado</td><td>Vigilar todo el mercado</td></tr>
+                        <tr><td>0.05%</td><td>Claramente cargado hacia un lado</td><td>La mayoría</td></tr>
+                        <tr><td>0.10%</td><td>Saturado</td><td>Swing traders</td></tr>
+                        <tr><td>0.20%</td><td>Muy saturado</td><td>Quien busca squeezes</td></tr>
+                        <tr><td>0.60%</td><td>Extremos</td><td>Solo eventos raros</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Entre 0.05% y 0.10% está el punto justo para la mayoría: lo bastante frecuente para detectar saturación real y lo bastante tranquilo para que cada alerta signifique algo. La alerta indica el símbolo, la tasa y qué lado paga, así que distingues al instante un mercado saturado de largos de uno saturado de cortos.</p>
+
+            <h2>Por qué no te llenan de notificaciones</h2>
+            <p>Una alerta ingenua volvería a sonar en cada consulta mientras el símbolo siga elevado. Las alertas de BitLogic están diseñadas para evitarlo:</p>
+            <ul>
+                <li><strong>Avisan cuando algo cambia, no porque siga igual.</strong> Un símbolo que simplemente sigue extremo no vuelve a avisar. Tiene que pasar a un nivel superior, cambiar de signo o seguir creciendo.</li>
+                <li><strong>Hay un periodo de silencio entre avisos.</strong> Después de una alerta, el símbolo espera horas antes de poder avisar de nuevo, y solo si la tasa creció de forma clara.</li>
+                <li><strong>Sin avalanchas al reiniciar.</strong> Cuando el servidor se reinicia, la primera pasada registra dónde está cada símbolo sin enviar nada.</li>
+            </ul>
+
+            <figure class="blog-shot">
+                <img src="../../blog/funding-rate-alerts-explained/images/02-alert-feeds.webp" alt="Feeds de alertas de BitLogic: funding rates, picos de volumen, anomalías de precio e interés abierto" width="540" height="590" loading="lazy">
+                <figcaption>El feed de Funding Rates dentro de Smart Alerts, junto a los demás feeds.</figcaption>
+            </figure>
+
+            <p>El funding está junto a las liquidaciones, los picos de volumen, las anomalías de precio y el interés abierto, cada uno con su propio umbral y cada uno se activa por separado. Las notificaciones push son gratis; el envío a Telegram es parte de BitLogic Pro (US$4.99 al mes o US$49.99 al año), con una prueba gratis de 14 días.</p>
+
+            <h2>Preguntas frecuentes</h2>
+            <h3 class="faq-q">¿Qué es un funding rate normal?</h3>
+            <p>Alrededor de 0.01% por intervalo de 8 horas es la referencia habitual, cerca de 11% anualizado. Lecturas sostenidas por encima de 0.05% indican que el posicionamiento se está cargando hacia un lado; 0.20% o más es muy saturado.</p>
+            <h3 class="faq-q">¿Un funding negativo significa que el precio va a subir?</h3>
+            <p>No. Significa que los cortos pagan a los largos, así que la mayoría está vendida. Eso aumenta el riesgo de un short squeeze si el precio gira, pero el funding puede seguir negativo durante toda una tendencia bajista. Mide saturación, no dirección.</p>
+            <h3 class="faq-q">¿Quién paga el funding?</h3>
+            <p>El lado saturado. Con funding positivo, los largos pagan a los cortos; con funding negativo, los cortos pagan a los largos. El pago es entre traders, no al exchange.</p>
+            <h3 class="faq-q">¿Qué umbral conviene para las alertas?</h3>
+            <p>Entre 0.05% y 0.10% para la mayoría de los traders. Usa 0.20% o más si solo quieres extremos de verdad, y 0.01% si quieres ver el posicionamiento de todo el mercado.</p>
+            <h3 class="faq-q">¿Las alertas llegan con la app cerrada?</h3>
+            <p>Sí. Llegan como notificaciones push con la app cerrada, y con Pro también llegan a Telegram.</p>
+            <h3 class="faq-q">¿Tengo que operar en Binance para usar estas alertas?</h3>
+            <p>No. Las alertas solo leen datos públicos de funding y no necesitan una cuenta en ningún exchange. Si quieres operar futuros, verifica si el exchange está disponible en tu jurisdicción.</p>
+
+            <h2>En resumen</h2>
+            <p>El funding rate te dice cuánto paga la multitud por mantener su opinión. Cuando ese costo se dispara, el posicionamiento está desequilibrado y el mercado se vuelve frágil, hacia donde sea que termine rompiendo. Pon el umbral donde la saturación empieza a interesarte, mira el signo para saber qué lado está atrapado y usa el funding como contexto junto al precio y las liquidaciones, no como una señal aislada.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONIBLE EN</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">DESCARGAR EN</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="../alertas-liquidaciones-cripto/" class="ghost-btn">Alertas de liquidaciones →</a>
+            </div>
+
+            <p class="post-disclaimer">Contenido educativo, no asesoría financiera. El funding corta en las dos direcciones, y una operación saturada puede seguir saturada mucho más tiempo del que aguanta una posición. BitLogic no ejecuta operaciones ni pide claves API. ¿Prefieres inglés? Lee <a href="../../blog/funding-rate-alerts-explained/" hreflang="en" lang="en">Funding rate alerts explained</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Sigue leyendo</h3>
+                <div class="related-grid">
+                    <a href="../alertas-liquidaciones-cripto/" class="related-card">
+                        <h4>Alertas de liquidaciones</h4>
+                        <p>Qué es una liquidación, cómo leer largos y cortos y qué umbral elegir.</p>
+                        <div class="read-more">Leer la guía &rarr;</div>
+                    </a>
+                    <a href="../screener-futuros-bybit/" class="related-card">
+                        <h4>Screener de futuros de Bybit</h4>
+                        <p>Detecta pumps, rupturas y tendencias en los contratos perpetuos de Bybit.</p>
+                        <div class="read-more">Leer la guía &rarr;</div>
+                    </a>
+                    <a href="../screener-binance/" class="related-card">
+                        <h4>Screener de Binance</h4>
+                        <p>Alertas de RSI, EMA y volumen en todos los pares spot y futuros de Binance.</p>
+                        <div class="read-more">Leer la guía &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener de criptomonedas con alertas y estrategias sin código para iPhone, Android, Windows y la web.</p>
+                    <p class="disclaimer">
+                        <strong>Aviso:</strong> BitLogic es una herramienta de análisis técnico y un escáner de mercado. No está asociada con ninguno de los exchanges mencionados en este sitio. No ofrece asesoría financiera ni ejecuta operaciones automáticas por ti. Investiga siempre por tu cuenta antes de operar con criptomonedas.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En español</h4>
+                    <div class="footer-links">
+                        <a href="../../es/">Inicio</a>
+                        <a href="../../es/screener-criptomonedas-gratis/">Screener de criptomonedas gratis</a>
+                        <a href="../../es/alternativa-tradingview-gratis/">Alternativa gratis a TradingView</a>
+                        <a href="../../es/screener-binance/">Screener de Binance</a>
+                        <a href="../../es/screener-futuros-bybit/">Screener de futuros de Bybit</a>
+                        <a href="../../es/screener-okx/">Screener de OKX</a>
+                        <a href="../../es/screener-kucoin/">Screener de KuCoin</a>
+                        <a href="../../es/estrategia-rsi-rebote-criptomonedas/">Estrategia RSI de rebote</a>
+                        <a href="../../es/estrategia-squeeze-bandas-bollinger/">Squeeze de Bandas de Bollinger</a>
+                        <a href="../../es/backtesting-criptomonedas-sin-codigo/">Backtesting sin código</a>
+                        <a href="../../es/profit-factor-sharpe-drawdown/">Profit factor, Sharpe y drawdown</a>
+                        <a href="../../es/alertas-liquidaciones-cripto/">Alertas de liquidaciones</a>
+                        <a href="../../es/estrategia-triple-ema/">Estrategia triple EMA</a>
+                        <a href="../../es/estrategia-macd-cruce-cero/">Estrategia MACD cruce de cero</a>
+                        <a href="../../es/por-que-backtest-falla-en-real/">Por qué el backtest falla en real</a>
+                        <a href="../../es/walk-forward-fuera-de-muestra/">Walk-forward y fuera de muestra</a>
+                        <a href="../../es/alertas-funding-rate/">Alertas de funding rate</a>
+                        <a href="../../es/estrategia-vwap-pullback/">Estrategia VWAP Pullback</a>
+                        <a href="../../es/estrategia-supertrend-rsi/">Estrategia SuperTrend + RSI</a>
+                        <a href="../../es/paper-trading-o-backtesting/">Paper trading vs backtesting</a>
+                        <a href="../../es/cuantos-datos-operaciones-backtesting/">Cuántos datos y operaciones</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Empresa y legal (en inglés)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Sobre BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Política de privacidad</a>
+                        <a href="../../terms.html" hreflang="en">Términos y condiciones</a>
+                        <a href="../../data-deletion.html" hreflang="en">Eliminación de datos</a>
+                        <a href="../../support.html" hreflang="en">Soporte</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

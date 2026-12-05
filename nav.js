@@ -39,7 +39,8 @@ var BITLOGIC_BACKTESTING = ['what-is-backtesting-without-coding', 'how-much-data
 BITLOGIC_COMPARISON.push('alternativa-tradingview-gratis');
 BITLOGIC_EXCHANGE.push('screener-binance', 'screener-futuros-bybit', 'screener-okx', 'screener-kucoin');
 BITLOGIC_BACKTESTING.push('backtesting-criptomonedas-sin-codigo', 'profit-factor-sharpe-drawdown',
-    'por-que-backtest-falla-en-real', 'walk-forward-fuera-de-muestra');
+    'por-que-backtest-falla-en-real', 'walk-forward-fuera-de-muestra', 'paper-trading-o-backtesting',
+    'cuantos-datos-operaciones-backtesting');
 
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
