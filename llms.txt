@@ -98,6 +98,10 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Qué es BitLogic](https://bitlogic.info/es/que-es-bitlogic/): datos clave de la app (plataformas, precios, 11 exchanges, indicadores, alertas, límites) en español
 - [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/es/bitlogic-vs-tradingview-vs-3commas/): alertas, gráficos o bots: qué hace cada herramienta, quién pide claves API y dónde pierde cada una
 - [Screener de Bitstamp](https://bitlogic.info/es/screener-bitstamp/): escanear los 124 pares spot de Bitstamp con reglas propias, tres reglas para spot y una prueba real (20 coincidencias en 22 segundos)
+- [Alertas cripto para traders en EE. UU.](https://bitlogic.info/es/alertas-cripto-estados-unidos/): screener y alertas para Coinbase, Kraken, Bitstamp y Binance.US, y cómo llegan las alertas de Binance Futures desde servidores fuera de EE. UU. (solo información de mercado)
+- [Screener de Binance.US](https://bitlogic.info/es/screener-binance-us/): Binance.com frente a Binance.US, cómo escanear los pares en USDT y USD de Binance.US y tres reglas para spot
+- [Screener de Upbit](https://bitlogic.info/es/screener-upbit/): seguir el mercado coreano en KRW desde fuera de Corea, con una prueba real (23 señales en 400 mercados) y tres reglas de volumen e impulso
+- [Optimizador de estrategias cripto](https://bitlogic.info/es/optimizador-estrategias-cripto/): qué parámetros optimizar y cuáles no, por qué el mejor resultado histórico engaña y cómo validar con walk-forward
 
 ## Optional
 - [About](https://bitlogic.info/about.html)
