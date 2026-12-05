@@ -24,14 +24,16 @@ document.addEventListener('DOMContentLoaded', function () {
 // Parameters: product (screener | backtester), store (google_play | app_store |
 // microsoft_store), page_type (see bitlogicPageType). No personal data is sent;
 // country comes from GA4's own geography reports.
-var BITLOGIC_COMPARISON = ['free-tradingview-alternative-crypto-alerts', 'bitlogic-vs-tradingview-vs-3commas'];
+var BITLOGIC_COMPARISON = ['free-tradingview-alternative-crypto-alerts', 'bitlogic-vs-tradingview-vs-3commas',
+    'tradingview-strategy-tester-alternative'];
 var BITLOGIC_EXCHANGE = ['binance-crypto-screener', 'binance-us-screener', 'bitstamp-screener-alerts',
     'bybit-futures-screener', 'coinbase-custom-alerts', 'crypto-alerts-for-us-traders', 'kraken-crypto-screener',
     'krypto-screener-mit-alarmen', 'kucoin-altcoin-screener', 'okx-crypto-screener', 'upbit-screener-korean-market',
     'valr-crypto-screener', 'how-to-screen-crypto-on-coindcx'];
 var BITLOGIC_BACKTESTING = ['what-is-backtesting-without-coding', 'how-much-data-and-trades-for-backtesting',
     'good-win-rate-profit-factor-sharpe-drawdown', 'why-backtest-wins-but-loses-live',
-    'stop-loss-take-profit-best-indicators', 'walk-forward-out-of-sample-testing', 'paper-trading-vs-backtesting'];
+    'stop-loss-take-profit-best-indicators', 'walk-forward-out-of-sample-testing', 'paper-trading-vs-backtesting',
+    'crypto-backtester', 'no-code-crypto-backtesting', 'crypto-strategy-optimizer-walk-forward-testing'];
 
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
