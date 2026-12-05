@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
 <script>
@@ -325,6 +328,8 @@ AND  EMA(50)  [1h]               Is Greater Than  EMA(200) [1h]</code></pre>
 
             <h3 class="faq-q">Does BitLogic need my Bybit API key?</h3>
             <p>No. BitLogic reads Bybit's public market data and never places trades.</p>
+
+            <p><strong>Find it live, then check it historically.</strong> Want to find this setup live? Use the <a href="../../crypto-screener/">free crypto screener</a> to scan multiple exchanges. Want to see how it performed historically? Test it in the <a href="../../backtester/">BitLogic Backtester</a>. New to testing? Start with <a href="../what-is-backtesting-without-coding/">what backtesting is and how to do it without code</a>.</p>
 
             <h2>The Bottom Line</h2>
             <p>Bybit's alerts are built for one coin and one price. Moves in perps happen everywhere at once. A screener that checks all 400 contracts against your rule, and stays quiet until something real happens, is the tool for that job.</p>

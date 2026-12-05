@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
 <script>
@@ -304,6 +307,8 @@
 
             <h3 class="faq-q">Do funding alerts work when the app is closed?</h3>
             <p>Yes. They arrive as push notifications with the app closed, and on Pro they are delivered to Telegram as well.</p>
+
+            <p><strong>Find it live, then check it historically.</strong> Want to find this setup live? Use the <a href="../../crypto-screener/">free crypto screener</a> to scan multiple exchanges. Want to see how it performed historically? Test it in the <a href="../../backtester/">BitLogic Backtester</a>. New to testing? Start with <a href="../what-is-backtesting-without-coding/">what backtesting is and how to do it without code</a>.</p>
 
             <h2>The Bottom Line</h2>
             <p>Funding rates tell you what the crowd is paying to hold its opinion. When that cost spikes, positioning is lopsided and the market has become fragile, whichever way it eventually breaks.</p>

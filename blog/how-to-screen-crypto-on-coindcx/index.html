@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
 <script>
@@ -335,6 +338,8 @@
 
             <h3 class="faq-q">Do I need Pro to get alerts?</h3>
             <p>No. Push notifications and the five alert feeds work on the free plan. Pro adds delivery to Telegram, an ad-free experience, live monitors without an ad and priority support.</p>
+
+            <p><strong>Find it live, then check it historically.</strong> Want to find this setup live? Use the <a href="../../crypto-screener/">free crypto screener</a> to scan multiple exchanges. Want to see how it performed historically? Test it in the <a href="../../backtester/">BitLogic Backtester</a>. New to testing? Start with <a href="../what-is-backtesting-without-coding/">what backtesting is and how to do it without code</a>.</p>
 
             <h2>Start Screening CoinDCX Today</h2>
             <p>Screening turns an unmanageable list of CoinDCX pairs into a short list that matches rules you chose. Build the strategy once, scan on demand, and let Live Monitoring watch the market while you do something else.</p>

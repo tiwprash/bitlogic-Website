@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
 <script>
@@ -378,6 +381,8 @@
 
             <h3 class="faq-q">Which devices does BitLogic run on?</h3>
             <p>iPhone and iPad, Android and Windows, plus a free web screener.</p>
+
+            <p><strong>Find it live, then check it historically.</strong> Want to find this setup live? Use the <a href="../../crypto-screener/">free crypto screener</a> to scan multiple exchanges. Want to see how it performed historically? Test it in the <a href="../../backtester/">BitLogic Backtester</a>. New to testing? Start with <a href="../what-is-backtesting-without-coding/">what backtesting is and how to do it without code</a>.</p>
 
             <h2>The Bottom Line</h2>
             <p>The usual crypto scanner fails for US traders at the first step: the exchange refuses the connection. BitLogic moves the watching to a server outside the US, includes Binance.US for scans you run yourself, and delivers results to your phone or Telegram without any API keys.</p>

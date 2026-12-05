@@ -20,16 +20,42 @@ document.addEventListener('DOMContentLoaded', function () {
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 });
 
-// Conversion tracking (GA4). Mark `download_click` as a key event in GA4 to
-// measure how many visitors go on to install the app.
+// Conversion tracking (GA4). `download_click` is the key event for app installs.
+// Parameters: product (screener | backtester), store (google_play | app_store |
+// microsoft_store), page_type (see bitlogicPageType). No personal data is sent;
+// country comes from GA4's own geography reports.
+var BITLOGIC_COMPARISON = ['free-tradingview-alternative-crypto-alerts', 'bitlogic-vs-tradingview-vs-3commas'];
+var BITLOGIC_EXCHANGE = ['binance-crypto-screener', 'binance-us-screener', 'bitstamp-screener-alerts',
+    'bybit-futures-screener', 'coinbase-custom-alerts', 'crypto-alerts-for-us-traders', 'kraken-crypto-screener',
+    'krypto-screener-mit-alarmen', 'kucoin-altcoin-screener', 'okx-crypto-screener', 'upbit-screener-korean-market',
+    'valr-crypto-screener', 'how-to-screen-crypto-on-coindcx'];
+var BITLOGIC_BACKTESTING = ['what-is-backtesting-without-coding', 'how-much-data-and-trades-for-backtesting',
+    'good-win-rate-profit-factor-sharpe-drawdown', 'why-backtest-wins-but-loses-live',
+    'stop-loss-take-profit-best-indicators', 'walk-forward-out-of-sample-testing', 'paper-trading-vs-backtesting'];
+
+function bitlogicPageType(path) {
+    path = path.replace(/index\.html$/, '');
+    if (path === '/') return 'homepage';
+    if (/^\/(crypto-screener|backtester|what-is-bitlogic)\//.test(path)) return 'product_page';
+    var m = path.match(/^\/blog\/([^\/]+)\//);
+    if (!m) return 'other';
+    var slug = m[1];
+    if (BITLOGIC_COMPARISON.indexOf(slug) !== -1) return 'comparison';
+    if (BITLOGIC_EXCHANGE.indexOf(slug) !== -1) return 'exchange_guide';
+    if (BITLOGIC_BACKTESTING.indexOf(slug) !== -1) return 'backtesting_guide';
+    return 'strategy_guide';
+}
+
 document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href]') : null;
     if (!a || typeof window.gtag !== 'function') return;
 
     var href = a.getAttribute('href') || '';
-    var params = { link_url: a.href, page_path: location.pathname };
-    // Which app the store link is for (the Backtester has its own Store listing)
-    params.app = href.toUpperCase().indexOf('9NMV7F8CNQCQ') !== -1 ? 'backtester' : 'screener';
+    var params = { link_url: a.href, page_path: location.pathname, page_type: bitlogicPageType(location.pathname) };
+    // Which app the store link is for (the Backtester has its own Store listing).
+    // `app` is kept alongside `product` so older reports keep working.
+    params.product = href.toUpperCase().indexOf('9NMV7F8CNQCQ') !== -1 ? 'backtester' : 'screener';
+    params.app = params.product;
 
     if (href.indexOf('play.google.com') !== -1) {
         params.store = 'google_play';

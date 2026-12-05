@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
 <script>
@@ -13,21 +16,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#06080f">
-    <title>Free Online Crypto Screener &amp; Alerts | BitLogic</title>
-    <meta name="description" content="Free crypto screener in your browser: scan Binance, Kraken, OKX and more for RSI, EMA, MACD and volume setups. No signup, no code. Alerts in the app.">
+    <title>Free Crypto Screener: RSI, EMA, MACD &amp; Volume Alerts | BitLogic</title>
+    <meta name="description" content="Use BitLogic&#x27;s free crypto screener to scan Binance, Coinbase, Kraken, Bybit, OKX and more for RSI, EMA, MACD, volume and candlestick setups. No code or API keys needed.">
     <link rel="canonical" href="https://bitlogic.info/crypto-screener/">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BitLogic">
-    <meta property="og:title" content="Free Online Crypto Screener &amp; Alerts | BitLogic">
-    <meta property="og:description" content="Try BitLogic's free crypto screener in your browser, then get instant push alerts with the iOS, Android and Windows app. No signup, no code.">
+    <meta property="og:title" content="Free Crypto Screener: RSI, EMA, MACD &amp; Volume Alerts | BitLogic">
+    <meta property="og:description" content="Use BitLogic&#x27;s free crypto screener to scan Binance, Coinbase, Kraken, Bybit, OKX and more for RSI, EMA, MACD, volume and candlestick setups. No code or API keys needed.">
     <meta property="og:url" content="https://bitlogic.info/crypto-screener/">
     <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Free Crypto Screener &amp; Alerts | BitLogic">
-    <meta name="twitter:description" content="A free, no-signup crypto screener in your browser. The BitLogic app adds alerts on 11 exchanges.">
+    <meta name="twitter:title" content="Free Crypto Screener: RSI, EMA, MACD &amp; Volume Alerts | BitLogic">
+    <meta name="twitter:description" content="Use BitLogic&#x27;s free crypto screener to scan Binance, Coinbase, Kraken, Bybit, OKX and more for RSI, EMA, MACD, volume and candlestick setups. No code or API keys needed.">
     <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,12 +118,12 @@
         <section class="page-hero">
             <div class="container">
                 <div class="eyebrow"><span class="dot"></span>Free · No signup · No code</div>
-                <h1>Free crypto screener with <span class="highlight">real-time alerts</span></h1>
+                <h1>Free Crypto Screener for <span class="highlight">RSI, EMA, MACD and Volume</span> Setups</h1>
                 <p>Scan hundreds of coins across Binance, Bybit, CoinDCX, OKX and more by indicator, volume and momentum. Try the screener right here in your browser, then take your alerts with you in the iOS, Android or Windows app.</p>
             </div>
         </section>
 
-        <section style="padding: 0 0 4rem;">
+        <section id="screener" style="padding: 0 0 4rem;">
             <div class="tool-embed">
                 <div class="frame">
                     <iframe src="/crypto-screener/app.html" title="BitLogic web crypto screener" loading="eager" allow="clipboard-write"></iframe>
@@ -131,6 +134,32 @@
                 </div>
             </div>
         </section>
+
+        <section>
+            <div class="container" style="max-width: 900px;">
+                <div class="section-header">
+                    <h2>BitLogic vs. a typical exchange price alert</h2>
+                    <p>An exchange app tells you when one coin hits a price. BitLogic tells you which coins match your whole setup.</p>
+                </div>
+                <div class="compare-wrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr><th>BitLogic</th><th>Typical exchange alert</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Scans every available pair</td><td>Tracks one symbol at a time</td></tr>
+                            <tr><td>Combines RSI, EMA, MACD and volume</td><td>Usually price-only alerts</td></tr>
+                            <tr><td>Works in the background (in the app)</td><td>Often requires manual setup</td></tr>
+                            <tr><td>No exchange API keys</td><td>May require account connection</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="cta-actions" style="justify-content: center; margin-top: 2rem;">
+                    <a href="#screener" class="download-btn primary-download"><div class="btn-text"><span class="btn-small">No signup · No code</span><span class="btn-large">Scan Your First Setup Free</span></div></a>
+                </div>
+            </div>
+        </section>
+
 
         <section class="section-alt">
             <div class="container">

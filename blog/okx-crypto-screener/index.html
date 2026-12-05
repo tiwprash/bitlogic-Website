@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
 <script>
@@ -322,6 +325,8 @@ AND  Volume   [15m]               Is Greater Than  Volume SMA(20) × 2</code></p
 
             <h3 class="faq-q">Can I get OKX alerts on Telegram?</h3>
             <p>Yes. BitLogic Pro sends every Live Monitoring match to Telegram. You connect with one tap and press Start in the bot.</p>
+
+            <p><strong>Find it live, then check it historically.</strong> Want to find this setup live? Use the <a href="../../crypto-screener/">free crypto screener</a> to scan multiple exchanges. Want to see how it performed historically? Test it in the <a href="../../backtester/">BitLogic Backtester</a>. New to testing? Start with <a href="../what-is-backtesting-without-coding/">what backtesting is and how to do it without code</a>.</p>
 
             <h2>The Bottom Line</h2>
             <p>OKX alerts watch a price. A screener watches a setup, across every contract at once. Filter out thin markets, write the rule, and let Live Monitoring tell you when OKX lines up.</p>

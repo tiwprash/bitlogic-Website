@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
 <script>
@@ -302,6 +305,8 @@
 
             <h3 class="faq-q">Do I need all three?</h3>
             <p>Very few people do. Pick by job: charting (TradingView), finding setups and alerts (BitLogic), automated execution (3Commas).</p>
+
+            <p><strong>Find it live, then check it historically.</strong> Want to find this setup live? Use the <a href="../../crypto-screener/">free crypto screener</a> to scan multiple exchanges. Want to see how it performed historically? Test it in the <a href="../../backtester/">BitLogic Backtester</a>. New to testing? Start with <a href="../what-is-backtesting-without-coding/">what backtesting is and how to do it without code</a>.</p>
 
             <h2>The Bottom Line</h2>
             <p>That is the honest summary of BitLogic vs TradingView vs 3Commas: three tools, three jobs. TradingView wins on charting. 3Commas wins on execution. BitLogic wins on finding setups across an entire exchange, including CoinDCX, and telling you the moment one appears, without asking for API keys or a monthly fee to get started.</p>

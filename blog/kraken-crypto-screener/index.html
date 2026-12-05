@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
 <script>
@@ -342,6 +345,8 @@ AND  RSI(14)  [4h]               Is Less Than  35</code></pre>
 
             <h3 class="faq-q">How much does BitLogic cost?</h3>
             <p>Scanning, the rule builder, Live Monitoring and push alerts are free. Guests get 3 scans per 24 hours, and a free account removes the limit. Pro adds Telegram delivery, an ad-free app, live monitors without an ad and priority support for US$4.99/month or US$49.99/year (2 months free), with a 14-day free trial. Stores show the price in your local currency.</p>
+
+            <p><strong>Find it live, then check it historically.</strong> Want to find this setup live? Use the <a href="../../crypto-screener/">free crypto screener</a> to scan multiple exchanges. Want to see how it performed historically? Test it in the <a href="../../backtester/">BitLogic Backtester</a>. New to testing? Start with <a href="../what-is-backtesting-without-coding/">what backtesting is and how to do it without code</a>.</p>
 
             <h2>The Bottom Line</h2>
             <p>Kraken Pro tells you when a price is hit. It can't tell you which of Kraken's hundreds of pairs just set up. A screener can. Write the rule once, filter out illiquid pairs, and let Live Monitoring watch Kraken for you.</p>
