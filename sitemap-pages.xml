@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bitlogic.info/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/binance-crypto-screener/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/bybit-futures-screener/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/free-tradingview-alternative-crypto-alerts/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -140,7 +140,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/no-code-crypto-backtesting/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/crypto-screener/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -254,37 +254,67 @@
   </url>
   <url>
     <loc>https://bitlogic.info/es/</loc>
-    <lastmod>2026-12-05T10:56:56+00:00</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/alternativa-tradingview-gratis/</loc>
-    <lastmod>2026-12-05T10:56:56+00:00</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/backtesting-criptomonedas-sin-codigo/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/estrategia-rsi-rebote-criptomonedas/</loc>
+    <lastmod>2026-12-05T11:10:19+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/estrategia-squeeze-bandas-bollinger/</loc>
+    <lastmod>2026-12-05T11:10:19+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/profit-factor-sharpe-drawdown/</loc>
+    <lastmod>2026-12-05T11:10:19+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/screener-binance/</loc>
-    <lastmod>2026-12-05T10:56:56+00:00</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/screener-criptomonedas-gratis/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/screener-futuros-bybit/</loc>
-    <lastmod>2026-12-05T10:56:56+00:00</lastmod>
+    <lastmod>2026-12-05T16:31:03+05:30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/screener-kucoin/</loc>
+    <lastmod>2026-12-05T11:10:19+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/screener-okx/</loc>
+    <lastmod>2026-12-05T11:10:19+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

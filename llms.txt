@@ -73,6 +73,11 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Alternativa gratis a TradingView para alertas cripto](https://bitlogic.info/es/alternativa-tradingview-gratis/): límites de alertas de TradingView, modelo de tablero vs reglas, cómo crear alertas sobre tus propias reglas en todo el exchange
 - [Screener de Binance](https://bitlogic.info/es/screener-binance/): escanear spot y futuros de Binance con alertas de RSI, EMA y volumen; prueba real con 400 perpetuos
 - [Screener de futuros de Bybit](https://bitlogic.info/es/screener-futuros-bybit/): detectar pumps, rupturas y tendencias en los perpetuos de Bybit; dos pruebas reales
+- [Screener de OKX](https://bitlogic.info/es/screener-okx/): escanear spot y swaps perpetuos de OKX con alertas personalizadas; prueba real con 400 perpetuos
+- [Screener de KuCoin](https://bitlogic.info/es/screener-kucoin/): encontrar rupturas de altcoins entre más de 800 pares de KuCoin; prueba real con StochRSI Cross
+- [Estrategia RSI de rebote](https://bitlogic.info/es/estrategia-rsi-rebote-criptomonedas/): RSI(14) cruza sobre 30 con el precio sobre la EMA de 50 y volumen sobre el promedio; reglas, riesgo/beneficio y cómo cargar la plantilla
+- [Squeeze de Bandas de Bollinger](https://bitlogic.info/es/estrategia-squeeze-bandas-bollinger/): rupturas tras una compresión de volatilidad confirmadas con 1.5 veces el volumen promedio
+- [Profit factor, Sharpe y drawdown](https://bitlogic.info/es/profit-factor-sharpe-drawdown/): valores buenos de tasa de acierto, profit factor, ratio de Sharpe y drawdown en un backtest, con ejemplos reales en Bitcoin y NVIDIA
 
 ## Optional
 - [About](https://bitlogic.info/about.html)

@@ -37,8 +37,8 @@ var BITLOGIC_BACKTESTING = ['what-is-backtesting-without-coding', 'how-much-data
 
 // Spanish pages live under /es/ and use the same page types as their English twins.
 BITLOGIC_COMPARISON.push('alternativa-tradingview-gratis');
-BITLOGIC_EXCHANGE.push('screener-binance', 'screener-futuros-bybit');
-BITLOGIC_BACKTESTING.push('backtesting-criptomonedas-sin-codigo');
+BITLOGIC_EXCHANGE.push('screener-binance', 'screener-futuros-bybit', 'screener-okx', 'screener-kucoin');
+BITLOGIC_BACKTESTING.push('backtesting-criptomonedas-sin-codigo', 'profit-factor-sharpe-drawdown');
 
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
