@@ -78,6 +78,11 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Estrategia RSI de rebote](https://bitlogic.info/es/estrategia-rsi-rebote-criptomonedas/): RSI(14) cruza sobre 30 con el precio sobre la EMA de 50 y volumen sobre el promedio; reglas, riesgo/beneficio y cómo cargar la plantilla
 - [Squeeze de Bandas de Bollinger](https://bitlogic.info/es/estrategia-squeeze-bandas-bollinger/): rupturas tras una compresión de volatilidad confirmadas con 1.5 veces el volumen promedio
 - [Profit factor, Sharpe y drawdown](https://bitlogic.info/es/profit-factor-sharpe-drawdown/): valores buenos de tasa de acierto, profit factor, ratio de Sharpe y drawdown en un backtest, con ejemplos reales en Bitcoin y NVIDIA
+- [Alertas de liquidaciones cripto](https://bitlogic.info/es/alertas-liquidaciones-cripto/): qué es una liquidación, cómo leer largos y cortos liquidados, qué umbral elegir y cómo recibir alertas del flujo de liquidaciones de Binance
+- [Estrategia triple EMA](https://bitlogic.info/es/estrategia-triple-ema/): EMA 9 sobre EMA 21, EMA 21 sobre EMA 200 y volumen sobre el promedio; reglas, riesgo/beneficio y la plantilla EMA Cross Momentum
+- [Estrategia MACD cruce de cero](https://bitlogic.info/es/estrategia-macd-cruce-cero/): cruce del MACD con su señal mientras el histograma está del lado contrario de cero, en velas de 1 y 4 horas
+- [Por qué el backtest falla en real](https://bitlogic.info/es/por-que-backtest-falla-en-real/): sobreoptimización, sesgo de anticipación, repintado, sesgo de supervivencia, costos y pocas operaciones, con un plan de 7 pasos
+- [Walk-forward y fuera de muestra](https://bitlogic.info/es/walk-forward-fuera-de-muestra/): pruebas walk-forward y fuera de muestra con un ejemplo real en Bitcoin, y cómo hacerlas sin código
 
 ## Optional
 - [About](https://bitlogic.info/about.html)
