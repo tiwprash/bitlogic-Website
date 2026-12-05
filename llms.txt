@@ -67,8 +67,12 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/blog/bitlogic-vs-tradingview-vs-3commas/)
 
 ## En español (Spanish)
+- [BitLogic en español](https://bitlogic.info/es/): página de inicio en español con el screener, las alertas, los exchanges, el Backtester y todas las guías en español
 - [Screener de criptomonedas gratis con alertas en tiempo real](https://bitlogic.info/es/screener-criptomonedas-gratis/): qué hace un screener de criptomonedas, cómo funciona BitLogic, screener web vs app, exchanges y precio
 - [Backtesting de criptomonedas sin código](https://bitlogic.info/es/backtesting-criptomonedas-sin-codigo/): backtesting con RSI, EMA, MACD y rupturas, comisiones, slippage y financiación, sobreoptimización, walk-forward y paper trading con BitLogic Backtester
+- [Alternativa gratis a TradingView para alertas cripto](https://bitlogic.info/es/alternativa-tradingview-gratis/): límites de alertas de TradingView, modelo de tablero vs reglas, cómo crear alertas sobre tus propias reglas en todo el exchange
+- [Screener de Binance](https://bitlogic.info/es/screener-binance/): escanear spot y futuros de Binance con alertas de RSI, EMA y volumen; prueba real con 400 perpetuos
+- [Screener de futuros de Bybit](https://bitlogic.info/es/screener-futuros-bybit/): detectar pumps, rupturas y tendencias en los perpetuos de Bybit; dos pruebas reales
 
 ## Optional
 - [About](https://bitlogic.info/about.html)

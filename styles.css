@@ -1885,6 +1885,13 @@ footer {
 @media (min-width: 769px) and (max-width: 940px) {
     .nav-links { gap: 0.75rem; }
     .nav-links > a[href$="about.html"] { display: none; }
+    /* Room for the Español / English language link: these sections are also reachable from the page itself */
+    .nav-links > a[href$="#indicators"],
+    .nav-links > a[href$="#alerts"],
+    .nav-links > a[href$="crypto-screener/#screener"] { display: none; }
+}
+@media (min-width: 941px) and (max-width: 1060px) {
+    .nav-links > a[href$="#indicators"] { display: none; }
 }
 
 /* Divider between the screener downloads and other BitLogic apps in the download menu */

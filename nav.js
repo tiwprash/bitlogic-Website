@@ -35,13 +35,16 @@ var BITLOGIC_BACKTESTING = ['what-is-backtesting-without-coding', 'how-much-data
     'stop-loss-take-profit-best-indicators', 'walk-forward-out-of-sample-testing', 'paper-trading-vs-backtesting',
     'crypto-backtester', 'no-code-crypto-backtesting', 'crypto-strategy-optimizer-walk-forward-testing'];
 
+// Spanish pages live under /es/ and use the same page types as their English twins.
+BITLOGIC_COMPARISON.push('alternativa-tradingview-gratis');
+BITLOGIC_EXCHANGE.push('screener-binance', 'screener-futuros-bybit');
+BITLOGIC_BACKTESTING.push('backtesting-criptomonedas-sin-codigo');
+
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
-    if (path === '/') return 'homepage';
-    if (/^\/(crypto-screener|backtester|what-is-bitlogic)\//.test(path)) return 'product_page';
-    if (/^\/es\/screener-/.test(path)) return 'product_page';
-    if (/^\/es\/backtesting-/.test(path)) return 'backtesting_guide';
-    var m = path.match(/^\/blog\/([^\/]+)\//);
+    if (path === '/' || path === '/es/') return 'homepage';
+    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/screener-criptomonedas-gratis)\//.test(path)) return 'product_page';
+    var m = path.match(/^\/(?:blog|es)\/([^\/]+)\//);
     if (!m) return 'other';
     var slug = m[1];
     if (BITLOGIC_COMPARISON.indexOf(slug) !== -1) return 'comparison';
