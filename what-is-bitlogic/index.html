@@ -46,7 +46,7 @@
       "url": "https://bitlogic.info/what-is-bitlogic/",
       "name": "What is BitLogic?",
       "description": "BitLogic is a no-code crypto screener and alert app for iOS, Android and Windows, with a free web screener. It scans hundreds of coins on 11 exchanges against rules you build and sends matches as push notifications or Telegram messages. It does not place trades, hold funds or ask for exchange API keys, and it gives no financial advice.",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-05",
       "about": {
         "@id": "https://bitlogic.info/#app"
       },
@@ -74,14 +74,14 @@
           "name": "BitLogic (free)",
           "price": "0",
           "priceCurrency": "USD",
-          "description": "Free to download. Optional BitLogic Pro subscription (monthly or yearly) removes ads, adds Telegram delivery and starts live monitors without an ad. 14-day free trial; price set by each store."
+          "description": "Free to download. Optional BitLogic Pro subscription (monthly or yearly) removes ads, adds Telegram delivery, syncs your setup between devices, raises the watchlist and price-alert limits and starts live monitors without an ad. 14-day free trial; price set by each store."
         },
         {
           "@type": "Offer",
           "name": "BitLogic Pro (monthly)",
           "price": "4.99",
           "priceCurrency": "USD",
-          "description": "Telegram alerts, no ads, live monitors without an ad, priority support. 14-day free trial."
+          "description": "Telegram alerts, no ads, sync between devices, 5 watchlists of 30 coins, 25 price alerts, up to 3 rules for volume spike and price move alerts, live monitors without an ad, priority support. 14-day free trial."
         },
         {
           "@type": "Offer",
@@ -97,7 +97,10 @@
         "Free alert feeds on Binance Futures market data: liquidations, funding rates, open interest, volume spikes, price moves",
         "No-code strategy builder with 60+ indicators and 60+ candlestick patterns, AND/OR logic, take profit and stop loss",
         "Live monitoring in the background: up to 5 monitors, alerts arrive with the app closed",
-        "Push notifications; Telegram delivery with BitLogic Pro",
+        "Watchlists: keep your coins in lists, then scan or monitor only those coins",
+        "Price alerts: one notification when a coin goes above or below your price",
+        "Euro (EUR) pairs on 7 exchanges, and Binance futures on stocks, funds and commodities",
+        "Push notifications; Telegram delivery and sync between devices with BitLogic Pro",
         "No exchange API keys required; BitLogic does not place trades or hold funds"
       ],
       "publisher": {
@@ -128,7 +131,7 @@
           "name": "Is BitLogic free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The app is free to download, scanning is free, and the five market alert feeds are free. Guests get 3 scans per 24 hours; a free account removes the limit. Free users start a live monitor after watching one short ad (one ad unlocks two monitors). The optional BitLogic Pro subscription removes ads, delivers alerts to Telegram, starts monitors without an ad and adds priority support."
+            "text": "Yes. The app is free to download. On iPhone and Android, scanning, the five market alert feeds, watchlists and price alerts are free. Guests get 3 scans per 24 hours; a free account removes the limit. Free users start a live monitor after watching one short ad (one ad unlocks two monitors). On Windows, the free plan includes 7 scans a month and one alert feed. The optional BitLogic Pro subscription removes ads and plan limits, delivers alerts to Telegram, syncs your strategies, watchlists, alert feeds and monitors between devices, raises the limits to 5 watchlists of 30 coins and 25 price alerts, allows up to 3 rules each for volume spike and price move alerts, starts monitors without an ad and adds priority support."
           }
         },
         {
@@ -160,7 +163,7 @@
           "name": "How does live monitoring work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You pick a strategy, an exchange and a market, and BitLogic keeps re-checking it in the background. When your rules match, you get a push notification, even when the app is closed, and every scan sends all the matching signals. You can run up to five monitors at once."
+            "text": "You pick a strategy, an exchange and a market, and BitLogic keeps re-checking it in the background. When your rules match, you get a push notification, even when the app is closed, and every scan sends all the matching signals. You can run up to five monitors at once, and a monitor can watch a whole market or just the coins in one of your watchlists. On Windows, live monitoring is part of BitLogic Pro."
           }
         },
         {
@@ -267,7 +270,7 @@
             <div class="blog-meta">
                 <span class="blog-badge">Fact Sheet</span>
                 <span>By <a href="../about.html" style="color: var(--text-secondary);">BitLogic Team</a></span>
-                <span>Last verified <time datetime="2026-10-07">Oct 7, 2026</time></span>
+                <span>Last verified <time datetime="2026-12-05">Dec 5, 2026</time></span>
             </div>
 
             <h1>What is BitLogic?</h1>
@@ -285,13 +288,16 @@
                         <tr><th scope="row">Platforms</th><td>iOS (<a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">App Store</a>), Android (<a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Google Play</a>), Windows (<a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Microsoft Store</a>), and a basic <a href="../crypto-screener/">web screener</a></td></tr>
                         <tr><th scope="row">Price</th><td>Free to download. Optional BitLogic Pro subscription: US$4.99/month or US$49.99/year (2 months free), with a 14-day free trial; stores show local prices</td></tr>
                         <tr><th scope="row">Exchanges (11)</th><td>Coinbase, Kraken, Binance, Binance.US, Bybit, OKX, KuCoin, Bitstamp, Upbit, VALR and CoinDCX</td></tr>
-                        <tr><th scope="row">Markets</th><td>Spot, and perpetual futures where the exchange offers them</td></tr>
+                        <tr><th scope="row">Markets</th><td>Spot, and perpetual futures where the exchange offers them. Euro (EUR) pairs on Kraken, Coinbase, Binance, Bitstamp, OKX, Bybit and KuCoin. On Binance, also futures on stocks, funds and commodities</td></tr>
                         <tr><th scope="row">Scan size</th><td>Up to 400 trading pairs per scan</td></tr>
                         <tr><th scope="row">Timeframes</th><td>1 minute up to 1 week (depends on the exchange)</td></tr>
                         <tr><th scope="row">Indicators</th><td>60+ technical indicators and 60+ candlestick patterns, combined with AND/OR logic</td></tr>
                         <tr><th scope="row">Alert types</th><td>Liquidations, funding rates, open interest, volume spikes, price moves, and your own strategy alerts</td></tr>
-                        <tr><th scope="row">Live monitoring</th><td>Up to 5 monitors running in the background; alerts arrive when the app is closed</td></tr>
+                        <tr><th scope="row">Live monitoring</th><td>Up to 5 monitors running in the background; alerts arrive when the app is closed (on Windows, part of BitLogic Pro)</td></tr>
+                        <tr><th scope="row">Watchlists</th><td>Lists of your own coins to scan or monitor. Free: up to 2 lists of 15 coins (1 on Windows). Pro: 5 lists of 30 coins</td></tr>
+                        <tr><th scope="row">Price alerts</th><td>One notification when a coin goes above or below your price. Free: 3 active. Pro: 25</td></tr>
                         <tr><th scope="row">Delivery</th><td>Push notification; Telegram with BitLogic Pro</td></tr>
+                        <tr><th scope="row">Sync</th><td>With BitLogic Pro, your strategies, watchlists, alert feeds and live monitors sync between your devices</td></tr>
                         <tr><th scope="row">Account</th><td>Optional. Guests get 3 scans per 24 hours; a free account has unlimited scans</td></tr>
                         <tr><th scope="row">Interface language</th><td>English</td></tr>
                         <tr><th scope="row">Contact</th><td><a href="mailto:support@bitlogic.info">support@bitlogic.info</a></td></tr>
@@ -300,10 +306,10 @@
             </div>
 
             <h2>What does BitLogic do?</h2>
-            <p>BitLogic checks market data against rules you set. You choose an exchange and a market, add conditions such as "RSI is less than 35" or "price crosses above the 50-period EMA", and press scan. BitLogic returns every pair that matches, with a calculated entry, target and stop level based on your own take-profit and stop-loss settings. You can also turn on five free market alert feeds, or run a strategy as a live monitor.</p>
+            <p>BitLogic checks market data against rules you set. You choose an exchange and a market, add conditions such as "RSI is less than 35" or "price crosses above the 50-period EMA", and press scan. BitLogic returns every pair that matches, with a calculated entry, target and stop level based on your own take-profit and stop-loss settings. You can also turn on five free market alert feeds, set price alerts, keep your favorite coins in watchlists, or run a strategy as a live monitor.</p>
 
             <h2>Is BitLogic free?</h2>
-            <p>Yes. The app is free to download, scanning is free, and the five market alert feeds are free. Guests get 3 scans per 24 hours; a free account removes the limit. Free users start a live monitor after watching one short ad (one ad unlocks two monitors). The optional BitLogic Pro subscription removes ads, delivers alerts to Telegram, starts monitors without an ad and adds priority support, for US$4.99/month or US$49.99/year with a 14-day free trial.</p>
+            <p>Yes. The app is free to download. On iPhone and Android, scanning, the five market alert feeds, watchlists and price alerts are free. Guests get 3 scans per 24 hours; a free account removes the limit. Free users start a live monitor after watching one short ad (one ad unlocks two monitors). On Windows, the free plan includes 7 scans a month and one alert feed. The optional BitLogic Pro subscription removes ads and plan limits, delivers alerts to Telegram, syncs your strategies, watchlists, alert feeds and monitors between devices, raises the limits to 5 watchlists of 30 coins and 25 price alerts, allows up to 3 rules each for volume spike and price move alerts, starts monitors without an ad and adds priority support, for US$4.99/month or US$49.99/year with a 14-day free trial.</p>
 
             <h2>Does BitLogic trade for me or need my exchange API keys?</h2>
             <p>No. BitLogic reads public market data. It does not connect to your exchange account, never asks for API keys, does not hold or move funds and does not place orders.</p>
@@ -315,7 +321,7 @@
             <p>Five free market feeds use Binance Futures market data and are sent from BitLogic's servers: liquidation alerts (large forced liquidations), funding rate alerts (extreme funding), open interest alerts (fast changes in open interest), volume spike alerts (volume far above its recent average) and price move alerts (sudden pumps and dumps on high-volume pairs). The sixth type, strategy alerts, uses the exchange you pick and fires when your own rules match. The app keeps a 24-hour history of the alerts you received.</p>
 
             <h2>How does live monitoring work?</h2>
-            <p>You pick a strategy, an exchange and a market, and BitLogic keeps re-checking it in the background. When your rules match, you get a push notification, even when the app is closed, and every scan sends all the matching signals. You can run up to five monitors at once.</p>
+            <p>You pick a strategy, an exchange and a market, and BitLogic keeps re-checking it in the background. When your rules match, you get a push notification, even when the app is closed, and every scan sends all the matching signals. You can run up to five monitors at once, and a monitor can watch a whole market or just the coins in one of your watchlists. On Windows, live monitoring is part of BitLogic Pro.</p>
 
             <h2>Which indicators does BitLogic have?</h2>
             <p>More than 60 technical indicators (for example RSI, SMA, EMA, MACD, Bollinger Bands, VWAP, ADX, Stochastic, ATR and OBV) and more than 60 candlestick patterns (for example engulfing, hammer, doji and morning star). Indicator values follow the standard TA-Lib method that TradingView also uses. Rules can be combined with AND/OR and set for long or short positions.</p>
@@ -358,7 +364,7 @@
                 <li>Support: <a href="../support.html">bitlogic.info/support.html</a></li>
             </ul>
 
-            <p class="post-disclaimer">Last verified 7 October 2026 against BitLogic 1.0.38. Prices and exchange availability change; check the store listing. BitLogic is an information tool, not financial advice.</p>
+            <p class="post-disclaimer">Last verified 5 December 2026 against BitLogic 1.0.48. Prices and exchange availability change; check the store listing. BitLogic is an information tool, not financial advice.</p>
         </article>
     </main>
 
