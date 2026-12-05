@@ -29,7 +29,7 @@ var BITLOGIC_COMPARISON = ['free-tradingview-alternative-crypto-alerts', 'bitlog
 var BITLOGIC_EXCHANGE = ['binance-crypto-screener', 'binance-us-screener', 'bitstamp-screener-alerts',
     'bybit-futures-screener', 'coinbase-custom-alerts', 'crypto-alerts-for-us-traders', 'kraken-crypto-screener',
     'krypto-screener-mit-alarmen', 'kucoin-altcoin-screener', 'okx-crypto-screener', 'upbit-screener-korean-market',
-    'valr-crypto-screener', 'how-to-screen-crypto-on-coindcx'];
+    'valr-crypto-screener', 'how-to-screen-crypto-on-coindcx', 'crypto-screener-india-coindcx'];
 var BITLOGIC_BACKTESTING = ['what-is-backtesting-without-coding', 'how-much-data-and-trades-for-backtesting',
     'good-win-rate-profit-factor-sharpe-drawdown', 'why-backtest-wins-but-loses-live',
     'stop-loss-take-profit-best-indicators', 'walk-forward-out-of-sample-testing', 'paper-trading-vs-backtesting',
@@ -39,6 +39,8 @@ function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
     if (path === '/') return 'homepage';
     if (/^\/(crypto-screener|backtester|what-is-bitlogic)\//.test(path)) return 'product_page';
+    if (/^\/es\/screener-/.test(path)) return 'product_page';
+    if (/^\/es\/backtesting-/.test(path)) return 'backtesting_guide';
     var m = path.match(/^\/blog\/([^\/]+)\//);
     if (!m) return 'other';
     var slug = m[1];

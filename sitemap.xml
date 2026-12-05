@@ -14,13 +14,13 @@
   </url>
   <url>
     <loc>https://bitlogic.info/backtester/</loc>
-    <lastmod>2026-12-05T15:33:16+05:30</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/blog/</loc>
-    <lastmod>2026-12-05T15:33:16+05:30</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/crypto-backtester/</loc>
-    <lastmod>2026-12-05T10:24:14+00:00</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -79,14 +79,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bitlogic.info/blog/crypto-screener-india-coindcx/</loc>
+    <lastmod>2026-12-05T10:34:25+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bitlogic.info/blog/crypto-strategy-optimizer-walk-forward-testing/</loc>
-    <lastmod>2026-12-05T10:24:15+00:00</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/blog/free-tradingview-alternative-crypto-alerts/</loc>
-    <lastmod>2026-12-05T15:33:16+05:30</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -134,7 +140,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/no-code-crypto-backtesting/</loc>
-    <lastmod>2026-12-05T10:24:14+00:00</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -200,7 +206,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/tradingview-strategy-tester-alternative/</loc>
-    <lastmod>2026-12-05T10:24:14+00:00</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -218,19 +224,19 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/walk-forward-out-of-sample-testing/</loc>
-    <lastmod>2026-12-05T15:33:16+05:30</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/blog/what-is-backtesting-without-coding/</loc>
-    <lastmod>2026-12-05T15:33:16+05:30</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/blog/why-backtest-wins-but-loses-live/</loc>
-    <lastmod>2026-12-05T15:33:16+05:30</lastmod>
+    <lastmod>2026-12-05T15:56:16+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -245,6 +251,18 @@
     <lastmod>2026-12-05T15:33:15+05:30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/backtesting-criptomonedas-sin-codigo/</loc>
+    <lastmod>2026-12-05T10:34:25+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/screener-criptomonedas-gratis/</loc>
+    <lastmod>2026-12-05T10:34:25+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/packfacts/</loc>
