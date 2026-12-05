@@ -88,6 +88,11 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Estrategia SuperTrend + RSI](https://bitlogic.info/es/estrategia-supertrend-rsi/): giro del SuperTrend (10, 3) con el RSI(14) entre 45 y 65 (compras) o entre 35 y 55 (ventas)
 - [Paper trading vs backtesting](https://bitlogic.info/es/paper-trading-o-backtesting/): qué es el paper trading, cuánto tiempo hacerlo, la lista antes de pasar a real y cómo hacerlo sin código en acciones y cripto
 - [Cuántos datos y operaciones necesita un backtest](https://bitlogic.info/es/cuantos-datos-operaciones-backtesting/): años de historial por temporalidad, margen de error según el número de operaciones y prueba de suerte
+- [Screener de Kraken](https://bitlogic.info/es/screener-kraken/): Kraken Pro no tiene screener técnico; escanear los 400 pares más negociados de Kraken con reglas propias, con una prueba real
+- [Alertas para Coinbase](https://bitlogic.info/es/alertas-coinbase/): alertas de RSI, EMA y volumen en cientos de pares de Coinbase, por qué fallan las alertas de precio de Coinbase y una prueba real con 282 pares
+- [Alternativa al Strategy Tester de TradingView](https://bitlogic.info/es/alternativa-strategy-tester-tradingview/): cuándo conviene el Strategy Tester y cuándo un backtester sin Pine Script, con funding, pruebas en varias monedas y walk-forward
+- [Estrategia RSI estocástico](https://bitlogic.info/es/estrategia-rsi-estocastico/): %K bajo 20 que cruza sobre %D (compra) o sobre 80 que cruza bajo %D (venta), en velas de 15 minutos y 1 hora
+- [Stop loss, take profit e indicadores](https://bitlogic.info/es/stop-loss-take-profit-indicadores/): cómo poner el stop y el objetivo (ATR, swing, riesgo/beneficio, trailing), cómo calcular el tamaño y qué indicadores combinar
 
 ## Optional
 - [About](https://bitlogic.info/about.html)

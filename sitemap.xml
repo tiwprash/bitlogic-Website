@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/funding-rate-alerts-explained/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/how-much-data-and-trades-for-backtesting/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/paper-trading-vs-backtesting/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -182,7 +182,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/prebuilt-supertrend-flip-rsi-crypto-screener/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://bitlogic.info/blog/prebuilt-vwap-pullback-bounce-screener/</loc>
-    <lastmod>2026-12-05T16:08:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -254,127 +254,157 @@
   </url>
   <url>
     <loc>https://bitlogic.info/es/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/alertas-coinbase/</loc>
+    <lastmod>2026-12-05T11:38:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/alertas-funding-rate/</loc>
-    <lastmod>2026-12-05T11:32:09+00:00</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/alertas-liquidaciones-cripto/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/alternativa-strategy-tester-tradingview/</loc>
+    <lastmod>2026-12-05T11:38:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/alternativa-tradingview-gratis/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/backtesting-criptomonedas-sin-codigo/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/cuantos-datos-operaciones-backtesting/</loc>
-    <lastmod>2026-12-05T11:32:09+00:00</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/estrategia-macd-cruce-cero/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/estrategia-rsi-estocastico/</loc>
+    <lastmod>2026-12-05T11:38:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/estrategia-rsi-rebote-criptomonedas/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/estrategia-squeeze-bandas-bollinger/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/estrategia-supertrend-rsi/</loc>
-    <lastmod>2026-12-05T11:32:09+00:00</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/estrategia-triple-ema/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/estrategia-vwap-pullback/</loc>
-    <lastmod>2026-12-05T11:32:09+00:00</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/paper-trading-o-backtesting/</loc>
-    <lastmod>2026-12-05T11:32:09+00:00</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/por-que-backtest-falla-en-real/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/profit-factor-sharpe-drawdown/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/screener-binance/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/screener-criptomonedas-gratis/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/screener-futuros-bybit/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/screener-kraken/</loc>
+    <lastmod>2026-12-05T11:38:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/screener-kucoin/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/screener-okx/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitlogic.info/es/stop-loss-take-profit-indicadores/</loc>
+    <lastmod>2026-12-05T11:38:46+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bitlogic.info/es/walk-forward-fuera-de-muestra/</loc>
-    <lastmod>2026-12-05T16:57:02+05:30</lastmod>
+    <lastmod>2026-12-05T17:03:28+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
