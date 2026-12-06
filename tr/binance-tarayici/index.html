@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Binance Tarayıcı (Screener): Ücretsiz RSI, EMA ve Hacim Alarmları | BitLogic</title>
+    <meta name="description" content="Binance&#x27;teki tüm spot ve vadeli çiftleri RSI, EMA ve hacim kurallarınızla tarayın, alarmları telefonunuza veya Telegram&#x27;a alın. Ücretsiz ve kodsuz.">
+    <link rel="canonical" href="https://bitlogic.info/tr/binance-tarayici/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/binance-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-binance/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/binance-tarayici/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/binance-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Binance Tarayıcı (Screener): Ücretsiz RSI, EMA ve Hacim Alarmları | BitLogic">
+    <meta property="og:description" content="Binance&#x27;teki tüm spot ve vadeli çiftleri RSI, EMA ve hacim kurallarınızla tarayın, alarmları telefonunuza veya Telegram&#x27;a alın. Ücretsiz ve kodsuz.">
+    <meta property="og:url" content="https://bitlogic.info/tr/binance-tarayici/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Binance Tarayıcı (Screener): Ücretsiz RSI, EMA ve Hacim Alarmları | BitLogic">
+    <meta name="twitter:description" content="Binance&#x27;teki tüm spot ve vadeli çiftleri RSI, EMA ve hacim kurallarınızla tarayın, alarmları telefonunuza veya Telegram&#x27;a alın. Ücretsiz ve kodsuz.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Binance Tarayıcı: Spot ve Vadeli Piyasaları RSI ve Hacim Alarmlarıyla Tarama",
+      "description": "Binance'teki tüm spot ve vadeli çiftleri RSI, EMA ve hacim kurallarınızla tarayın, alarmları telefonunuza veya Telegram'a alın. Ücretsiz ve kodsuz.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg",
+        "https://bitlogic.info/blog/binance-crypto-screener/images/02-binance-results.webp"
+      ],
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/binance-tarayici/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "Binance"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Crypto Alert Screener",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android, iOS, Windows, Web"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "BitLogic ile Binance nasıl taranır?",
+      "inLanguage": "tr",
+      "description": "Binance'teki tüm spot veya perpetual çiftleri kendi kuralınızla kontrol edin ve kuralı alarma dönüştürün.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Binance'i ve piyasayı seçin",
+          "text": "Binance'i, ardından Spot veya Futures'ı seçin ve bir minimum hacim filtresi ekleyin."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Bir kural oluşturun veya yükleyin",
+          "text": "EMA, RSI ve hacim gibi indikatörleri VE / VEYA mantığıyla birleştirin."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Tarayın",
+          "text": "Stratejiyi çalıştırın ve kuralı sağlayan çiftleri giriş, hedef ve stop seviyeleriyle inceleyin."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Alarma dönüştürün",
+          "text": "Taramayı arka planda tekrarlamak ve bildirim almak için canlı izlemeyi açın."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Binance'in bir tarayıcısı (screener) var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Binance'te piyasa listeleri ve fiyat alarmları vardır, ancak tüm çiftleri sizin teknik kuralınızla kontrol eden bir tarayıcı yoktur. BitLogic bunu ekler: Her çalıştırmada 400'e kadar Binance spot veya perpetual çiftini tarar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Binance'te RSI alarmı nasıl kurulur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BitLogic'te \"1 saatlik mumda RSI(14) 30'un altında\" gibi bir kural oluşturun, Binance'i seçin ve canlı izlemeyi açın. BitLogic tüm çiftleri otomatik olarak yeniden kontrol eder ve biri kuralı sağladığında size haber verir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Binance alarmlarını Telegram'dan alabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. BitLogic Pro, canlı izlemedeki her eşleşmeyi Telegram'a gönderir. Tek dokunuşla bağlanır ve botta Start'a basarsınız."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Binance'i bulunduğum ülkeden kullanabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bu, yargı bölgenize bağlıdır. BitLogic yalnızca herkese açık piyasa verilerini okur ve hesap açıp açamayacağınızı kontrol etmez. Binance hizmetlerinin, özellikle vadeli işlemlerin, bulunduğunuz yerde sunulup sunulmadığını Binance'in resmî sitesinden kontrol edin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Binance API anahtarımı istiyor mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. BitLogic Binance'in herkese açık piyasa verilerini okur ve asla işlem açmaz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Uygulama Türkçe mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Uygulamanın arayüzü şimdilik İngilizcedir. İndikatörler standart adlarıyla (RSI, EMA, MACD, Bollinger) geçtiği için kuralları aynı şekilde kurarsınız."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Binance tarayıcı",
+          "item": "https://bitlogic.info/tr/binance-tarayici/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/binance-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-binance/" hreflang="es" lang="es">Español</a>
+                            <a href="/tr/binance-tarayici/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Binance tarayıcı</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Borsa rehberi</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-06">6 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-06">6 Aralık 2026</time></span>
+            </div>
+
+            <h1>Binance Tarayıcı: Spot ve Vadeli Piyasaları RSI ve Hacim Alarmlarıyla Tarama</h1>
+
+            <p><strong>Kısaca:</strong> Binance uygulamasındaki alarmlar tek bir coinin fiyatına tepki verir. Binance'teki yüzlerce çiftten hangisinin az önce RSI 30'a indiğini, bir hareketli ortalamayı kestiğini ya da hacmini ikiye katladığını söylemez. Bir <strong>Binance tarayıcı (screener)</strong> bunu yapar. 26 Eylül 2026 tarihli bir testte BitLogic, 400 Binance sürekli vadeli kontratını (perpetual) bir trend kuralıyla 121 saniyede kontrol etti ve her biri giriş, hedef ve stop seviyeli 53 eşleşme buldu.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 6 Aralık 2026. Test sonuçları 26 Eylül 2026 tarihlidir. BitLogic bir analiz aracıdır: İşlem açmaz ve API anahtarı istemez. Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
+                </a>
+                <a href="#indir" class="ghost-btn">BitLogic'i indirin ↓</a>
+            </div>
+
+            <p>BitLogic; iPhone, Android ve Windows için alarmlı, kodsuz bir kripto tarayıcıdır ve ücretsiz bir web sürümü de vardır. Bir borsadaki tüm çiftleri sizin kurduğunuz kurallarla kontrol eder ve eşleşmeleri anlık bildirim olarak, Pro ile de Telegram üzerinden gönderir.</p>
+
+            <h2>Başlamadan önce: Binance'i bulunduğunuz yerde kullanabilir misiniz?</h2>
+            <div class="post-callout"><strong>Önemli:</strong> Binance'in herkese açık verilerini taramak, Binance'te işlem yapabilmekle aynı şey değildir. Binance'in ve özellikle vadeli işlemlerinin erişilebilirliği ülkeye göre değişir ve düzenlemelerle birlikte farklılaşabilir. Hesap açmadan veya para yatırmadan önce, <strong>Binance'in bulunduğunuz yerde hizmet verip vermediğini ve hangi şirket aracılığıyla verdiğini Binance'in resmî sitesinden kontrol edin</strong>.</div>
+
+            <h2>Binance neden taranır?</h2>
+            <p>Binance'te hesabı olmayanlar bile onu izler. Altcoin hacminin büyük bir kısmı burada işlem gördüğü için pek çok hareket ilk önce burada görünür. Binance'in kendi araçlarında eksik olan şey, tüm borsaya tek seferde soru sorabilmektir:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Soru</th><th>Binance fiyat alarmı</th><th>BitLogic kuralı</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>"BTC X'e gelince haber ver"</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>"1 saatlikte RSI'ı 30'un altında olan çiftler hangileri?"</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>"Hangi çiftler yüksek hacimle 200 EMA'yı yukarı kesti?"</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>"Telegram'dan haber ver"</td><td>✗</td><td>✓ (Pro)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="nasil-taranir">BitLogic'te Binance nasıl taranır?</h2>
+            <h3>Adım 1: Binance'i, ardından Spot veya Futures'ı seçin</h3>
+            <p>Futures, USDⓈ-M sürekli vadeli kontratlarını; Spot ise spot piyasayı tarar. Bir minimum hacim filtresi ekleyin: Binance'te yüzlerce çift listelenir ve bu test yalnızca likit olanları tutmak için günlük 10 milyon US$ kullandı. Ekran görüntüleri, arayüzü İngilizce olan uygulamaya aittir.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/binance-crypto-screener/images/01-binance-setup.webp" alt="BitLogic strateji oluşturucu: Binance Futures ve günlük 10 milyonluk minimum hacim filtresi" width="540" height="1205" loading="lazy">
+                <figcaption>Günlük 10 milyon US$ minimum hacim filtresiyle Binance Futures.</figcaption>
+            </figure>
+
+            <h3>Adım 2: Bir kural oluşturun veya yükleyin</h3>
+            <p>Bir çiftin listelenmesi için tüm koşulların sağlanması gerekir. Testteki kural üç hareketli ortalamayı sıralar ve ortalamanın üzerinde hacim ister:</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Kural oluşturucu: EMA 9, EMA 21 üzerinde; EMA 21, EMA 200 üzerinde ve hacim 20 mumluk ortalamasının üzerinde" width="540" height="1205" loading="lazy">
+                <figcaption>Üç koşullu bir kural: Bir çift ancak üçünü de sağlarsa listelenir.</figcaption>
+            </figure>
+
+            <h3>Adım 3: Tarayın</h3>
+
+            <figure class="blog-shot">
+                <img src="../../blog/binance-crypto-screener/images/02-binance-results.webp" alt="BitLogic Binance tarama sonuçları: 121 saniyede 53 eşleşme, aralarında LINKUSDT ve TAOUSDT" width="540" height="1205" loading="lazy">
+                <figcaption>400 perpetual kontrat arasından 121 saniyede 53 eşleşme.</figcaption>
+            </figure>
+
+            <h3>Adım 4: Alarma dönüştürün</h3>
+            <p>Canlı izleme stratejiyi arka planda tekrarlar (5, 15 veya 30 dakikada bir, saatte bir, 4 saatte bir ya da günde bir kez) ve uygulama kapalı olsa bile yeni bir çift çıktığında size haber verir. Aynı anda beş stratejiye kadar izleyebilirsiniz. Pro ile alarmlar Telegram'a da gelir: Connect Telegram'a dokunun, botta Start'a basın, hazır.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/06-telegram.webp" alt="BitLogic ayarlarında Connect Telegram düğmeli Telegram bağlantı kartı" width="540" height="1200" loading="lazy">
+                <figcaption>Telegram ile gönderim bir Pro özelliğidir.</figcaption>
+            </figure>
+
+
+            <h2>Test: 400 Binance çifti, 26 Eylül 2026</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Ayar</th><th>Değer</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Piyasa</td><td>Binance USDⓈ-M sürekli vadeli kontratlar, 1 saatlik mumlar</td></tr>
+                        <tr><td>Kural</td><td>EMA 9 > EMA 21 > EMA 200, hacim 20 mumluk ortalamasının üzerinde</td></tr>
+                        <tr><td>Filtre</td><td>Günlük 10 milyon US$ hacim</td></tr>
+                        <tr><td>Çift</td><td>400</td></tr>
+                        <tr><td>Süre</td><td>121 saniye</td></tr>
+                        <tr><td>Sonuç</td><td>Aralarında LINK ve TAO bulunan 53 eşleşme</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>400'de 53, yaklaşık %13 eder. Güçlü trendli bir günde bir trend kuralı çok şey yakalar. İncelemek istediğinizden fazla sonuç çıkıyorsa kuralı sıkılaştırın: Hacim filtresini yükseltin veya bir RSI aralığı ekleyin.</p>
+            <p>Bunlar tarama sonuçlarıdır, öneri değildir. Bir eşleşme yalnızca çiftin o anda kuralı sağladığı anlamına gelir.</p>
+
+            <h2>Binance'te RSI, EMA ve hacim alarmları için kurallar</h2>
+            <p>Kurallar, uygulamada bu şekilde göründükleri için İngilizce yazılmıştır. Öğrenmek için örneklerdir, işlem kurulumu değildir.</p>
+            <h3>1. Klasik RSI alarmı, tüm çiftlerde</h3>
+            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
+    Is Less Than 30</code></pre>
+            <p>Tek bir koşul ve tüm borsayı kapsar. En çok istenen Binance alarmıdır ve Binance uygulaması bunu yapamaz.</p>
+            <h3>2. Aşırı satım, ama yalnızca yükseliş trendinde</h3>
+            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
+    Is Less Than 35
+AND Close [4h]
+    Is Greater Than EMA(200) [4h]</code></pre>
+            <p>Tek başına aşırı satım sinyalleri düşüş trendlerinde sürekli tetiklenir. 4 saatlik trend filtresi bunların çoğunu eler. 1 ve 4 saatlik mumları karıştırmak için Multi-Timeframe modunu kullanın.</p>
+            <h3>3. Hacimli kırılım</h3>
+            <pre class="rule-block"><code>IF  Close [1h, Last Closed]
+    Crosses Above
+    Bollinger upper (20, 2)
+AND Volume [1h] Is Greater Than
+    Volume SMA(20) x 2</code></pre>
+            <p>Bandın dışındaki bir kapanış ancak hacim onaylarsa anlam taşır. İki farklı kurulumu tek bir alarmda mı istiyorsunuz? İkinci bir Long kuralı ekleyin: BitLogic her kuralı ayrı kontrol eder ve herhangi biri sağlandığında haber verir.</p>
+
+            <h2>BitLogic'te Binance zaman dilimleri</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Piyasa</th><th>Zaman dilimleri</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Spot ve Futures</td><td>1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1d, 3d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Binance, BitLogic'in taradığı borsalar arasında 8 saatlik ve 3 günlük mumlar dahil en geniş aralığa sahiptir.</p>
+
+            <h2>Binance likidasyon alarmları</h2>
+            <p>BitLogic'in likidasyon akışının kaynağı da Binance'tir: Büyük kaldıraçlı pozisyonlar zorla kapatıldığında size haber verir. Long'ların veya short'ların ne zaman fazla yığıldığını görmek için fonlama oranı (funding) alarmlarıyla birlikte kullanın. İki akış da ücretsizdir.</p>
+            <div id="indir"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Binance'i ücretsiz tarayın</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>İşlem yapmadan önce: kuralı geçmiş verilerle test edin</h2>
+            <p>Tarayıcı, bugün hangi Binance çiftlerinin kuralınızı sağladığını söyler. Bu kuralın son yıllarda işe yarayıp yaramadığını söylemez. Para riske atmadan önce kuralı komisyon ve kayma (slippage) dahil geçmiş verilerle test edin. Windows için <a href="../../backtester/" hreflang="en">BitLogic Backtester</a> (İngilizce sayfa) bunu kod yazmadan yapar.</p>
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">Binance'in bir tarayıcısı (screener) var mı?</h3>
+            <p>Binance'te piyasa listeleri ve fiyat alarmları vardır, ancak tüm çiftleri sizin teknik kuralınızla kontrol eden bir tarayıcı yoktur. BitLogic bunu ekler: Her çalıştırmada 400'e kadar Binance spot veya perpetual çiftini tarar.</p>
+            <h3 class="faq-q">Binance'te RSI alarmı nasıl kurulur?</h3>
+            <p>BitLogic'te "1 saatlik mumda RSI(14) 30'un altında" gibi bir kural oluşturun, Binance'i seçin ve canlı izlemeyi açın. BitLogic tüm çiftleri otomatik olarak yeniden kontrol eder ve biri kuralı sağladığında size haber verir.</p>
+            <h3 class="faq-q">Binance alarmlarını Telegram'dan alabilir miyim?</h3>
+            <p>Evet. BitLogic Pro, canlı izlemedeki her eşleşmeyi Telegram'a gönderir. Tek dokunuşla bağlanır ve botta Start'a basarsınız.</p>
+            <h3 class="faq-q">Binance'i bulunduğum ülkeden kullanabilir miyim?</h3>
+            <p>Bu, yargı bölgenize bağlıdır. BitLogic yalnızca herkese açık piyasa verilerini okur ve hesap açıp açamayacağınızı kontrol etmez. Binance hizmetlerinin, özellikle vadeli işlemlerin, bulunduğunuz yerde sunulup sunulmadığını Binance'in resmî sitesinden kontrol edin.</p>
+            <h3 class="faq-q">BitLogic Binance API anahtarımı istiyor mu?</h3>
+            <p>Hayır. BitLogic Binance'in herkese açık piyasa verilerini okur ve asla işlem açmaz.</p>
+            <h3 class="faq-q">Uygulama Türkçe mi?</h3>
+            <p>Uygulamanın arayüzü şimdilik İngilizcedir. İndikatörler standart adlarıyla (RSI, EMA, MACD, Bollinger) geçtiği için kuralları aynı şekilde kurarsınız.</p>
+
+            <h2>Sonuç</h2>
+            <p>Binance en fazla çifte ve hacme sahiptir; tam da bu yüzden onu elle izleyemezsiniz. Bir tarayıcı her çifti kuralınızla kontrol eder, canlı izleme de siz başka işlerle uğraşırken kontrol etmeye devam eder. Ama önce Binance'in sizin için erişilebilir olduğunu doğrulayın.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
+                </a>
+                <a href="../ucretsiz-tradingview-alternatifi/" class="ghost-btn">TradingView alternatifi →</a>
+            </div>
+
+            <p class="post-disclaimer">Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir. Türev ürünler kaldıraç içerir ve yüksek risklidir; borsaların erişilebilirliği de değişir: Ülkeniz için Binance'in koşullarını inceleyin. BitLogic, Binance ile bağlantılı değildir. İngilizce mi tercih edersiniz? <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance crypto screener</a> rehberini okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../ucretsiz-kripto-tarayici/" class="related-card">
+                        <h4>Ücretsiz kripto tarayıcı</h4>
+                        <p>Tarayıcı ne yapar, BitLogic nasıl çalışır; web sürümü mü, uygulama mı?</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../ucretsiz-tradingview-alternatifi/" class="related-card">
+                        <h4>Ücretsiz TradingView alternatifi</h4>
+                        <p>Pine Script olmadan, tüm borsada kendi kurallarınıza alarm.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

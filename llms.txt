@@ -103,6 +103,19 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Screener de Upbit](https://bitlogic.info/es/screener-upbit/): seguir el mercado coreano en KRW desde fuera de Corea, con una prueba real (23 señales en 400 mercados) y tres reglas de volumen e impulso
 - [Optimizador de estrategias cripto](https://bitlogic.info/es/optimizador-estrategias-cripto/): qué parámetros optimizar y cuáles no, por qué el mejor resultado histórico engaña y cómo validar con walk-forward
 
+## Auf Deutsch (German)
+- [BitLogic auf Deutsch](https://bitlogic.info/de/): deutsche Startseite mit Screener, Alarmen, Börsen, Backtester und allen deutschen Ratgebern
+- [Kostenloser Krypto-Screener mit Echtzeit-Alarmen](https://bitlogic.info/de/krypto-screener-kostenlos/): was ein Krypto-Screener macht, wie BitLogic funktioniert, Web oder App, Börsen und Preis
+- [Kostenlose TradingView-Alternative für Krypto-Alarme](https://bitlogic.info/de/tradingview-alternative-kostenlos/): Alarm-Limits von TradingView, Dashboard oder Regeln, Alarme auf eigene Regeln über die ganze Börse
+- [Krypto-Backtesting ohne Code](https://bitlogic.info/de/krypto-backtesting-ohne-code/): Strategien mit Gebühren, Slippage und Funding testen, Überoptimierung, Walk-Forward und Papierhandel mit BitLogic Backtester
+- [Krypto-Screener mit Alarmen (MiCA-Börsen)](https://bitlogic.info/blog/krypto-screener-mit-alarmen/): Setups auf Kraken, Bitstamp und OKX finden
+
+## Türkçe (Turkish)
+- [BitLogic Türkçe](https://bitlogic.info/tr/): tarayıcı, alarmlar, borsalar, Backtester ve tüm Türkçe rehberlerle Türkçe ana sayfa
+- [Ücretsiz kripto tarayıcı ve gerçek zamanlı alarmlar](https://bitlogic.info/tr/ucretsiz-kripto-tarayici/): kripto tarayıcı ne yapar, BitLogic nasıl çalışır, web sürümü mü uygulama mı, borsalar ve fiyat
+- [Kripto alarmları için ücretsiz TradingView alternatifi](https://bitlogic.info/tr/ucretsiz-tradingview-alternatifi/): TradingView alarm limitleri, gösterge paneli mi kurallar mı, tüm borsada kendi kurallarınıza alarm
+- [Binance tarayıcı](https://bitlogic.info/tr/binance-tarayici/): Binance spot ve vadeli piyasalarını RSI, EMA ve hacim alarmlarıyla tarama; 400 perpetual kontratla gerçek test
+
 ## Optional
 - [About](https://bitlogic.info/about.html)
 - [Blog](https://bitlogic.info/blog/)

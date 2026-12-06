@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic: Kostenloser Krypto-Screener mit Echtzeit-Alarmen</title>
+    <meta name="description" content="Scanne Hunderte Kryptowährungen auf 11 Börsen mit kostenlosen Alarmen für RSI, EMA, MACD, Volumen und Liquidationen. Strategien ohne Code, Alarme auf iPhone, Android und Windows.">
+    <link rel="canonical" href="https://bitlogic.info/de/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/">
+    <meta name="apple-itunes-app" content="app-id=6817704342">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="BitLogic: Kostenloser Krypto-Screener mit Echtzeit-Alarmen">
+    <meta property="og:description" content="Scanne Hunderte Kryptowährungen auf 11 Börsen mit kostenlosen Alarmen für RSI, EMA, MACD, Volumen und Liquidationen. Strategien ohne Code, Alarme auf iPhone, Android und Windows.">
+    <meta property="og:url" content="https://bitlogic.info/de/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic: Kostenloser Krypto-Screener mit Echtzeit-Alarmen">
+    <meta name="twitter:description" content="Scanne Hunderte Kryptowährungen auf 11 Börsen mit kostenlosen Alarmen für RSI, EMA, MACD, Volumen und Liquidationen. Strategien ohne Code, Alarme auf iPhone, Android und Windows.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preload" as="image" href="../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://bitlogic.info/de/",
+      "url": "https://bitlogic.info/de/",
+      "name": "BitLogic: Kostenloser Krypto-Screener mit Echtzeit-Alarmen",
+      "description": "Scanne Hunderte Kryptowährungen auf 11 Börsen mit kostenlosen Alarmen für RSI, EMA, MACD, Volumen und Liquidationen. Strategien ohne Code, Alarme auf iPhone, Android und Windows.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "BitLogic",
+        "url": "https://bitlogic.info/"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "BitLogic Crypto Alert Screener",
+      "alternateName": "BitLogic",
+      "description": "Krypto-Screener ohne Code mit Alarmen: prüft Hunderte Coins auf 11 Börsen nach deinen eigenen Regeln und schickt Treffer als Push-Benachrichtigung oder Telegram-Nachricht.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "iOS, Android, Windows, Web",
+      "url": "https://bitlogic.info/de/",
+      "downloadUrl": [
+        "https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342",
+        "https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro",
+        "https://apps.microsoft.com/detail/9PGBXSLTP4DS"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "name": "BitLogic (kostenlos)"
+        },
+        {
+          "@type": "Offer",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "name": "BitLogic Pro (monatlich)"
+        },
+        {
+          "@type": "Offer",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "name": "BitLogic Pro (jährlich)"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ist BitLogic kostenlos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Auf iPhone und Android sind Screener, alle sechs Alarmarten, Live-Monitore, Watchlists und Kursalarme kostenlos, mit Werbung. Gäste haben 3 Scans pro 24 Stunden, ein kostenloses Konto hebt das Limit auf. Unter Windows enthält der kostenlose Plan 7 Scans pro Monat und einen Alarm-Feed, und den Basis-Screener kannst du auf dieser Website testen. BitLogic Pro ergänzt Telegram, entfernt die Werbung, synchronisiert deine Geräte, erweitert Watchlists und Kursalarme und bietet bevorzugten Support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gibt es die BitLogic-App auf Deutsch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die App-Oberfläche ist derzeit auf Englisch. Dieser Bereich der Website ist auf Deutsch, damit du die Bedienung verstehst. Die Indikatoren haben Standardnamen (RSI, EMA, MACD, Bollinger), deshalb baust du Regeln genauso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss ich programmieren können?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. BitLogic ist ein Strategie-Baukasten ohne Code: Du verknüpfst Bedingungen mit UND / ODER aus Menüs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Börsen scannt BitLogic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die App scannt 11 Börsen: Binance, Bybit, OKX, KuCoin, Kraken, Coinbase, Bitstamp, Binance.US, Upbit, VALR und CoinDCX. Der Web-Screener scannt 9 davon. Dass BitLogic eine Börse scannt, heißt nicht, dass du dort handeln kannst: Prüfe, ob sie in deinem Land verfügbar ist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hat BitLogic Backtesting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. BitLogic Backtester ist eine eigene App, mit der du Krypto- und Aktienstrategien auf Jahren echter Daten testest, mit Optimierer und Papierhandel. Sie ist für Windows verfügbar; Versionen für Mac, iPhone, iPad und Android sind in Arbeit. Sie nutzt dasselbe BitLogic-Konto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Brauche ich ein Konto, um BitLogic auszuprobieren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Im Gastmodus scannst du ohne Registrierung und ohne E-Mail-Adresse. Gäste haben 3 Scans pro 24 Stunden; ein kostenloses Konto hebt das Limit auf."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will BitLogic meine API-Schlüssel oder verwaltet es mein Geld?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. BitLogic fragt nie nach den API-Schlüsseln deiner Börse und berührt nie dein Geld."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gibt BitLogic Anlageberatung oder handelt es für mich?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. BitLogic ist ein Informationswerkzeug: Es führt keine Trades aus, verwahrt kein Geld, fragt nach keinen Schlüsseln und bietet keine Anlageberatung."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://bitlogic.info/de/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../de/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../de/krypto-screener-kostenlos/">Screener</a>
+                    <a href="../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
+                    <a href="../de/krypto-backtesting-ohne-code/">Backtesting</a>
+                    <a href="../de/#ratgeber">Ratgeber</a>
+                    <a href="../crypto-screener/#screener">Screener testen</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/" hreflang="en" lang="en">English</a>
+                            <a href="/es/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+                            <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Kostenlos laden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone und iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="start">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="eyebrow"><span class="dot"></span>Kostenlose Krypto-Alarme · Ohne Anmeldung</div>
+                    <h1>Krypto-Screener mit <span class="highlight">Echtzeit-Alarmen</span>, ganz ohne Code</h1>
+                    <p class="hero-subtitle">Hör auf, den ganzen Tag Charts anzustarren. BitLogic prüft Hunderte Coins für dich und meldet sich, sobald dein Setup erfüllt ist.</p>
+                    <p class="hero-description">Lege deine Bedingungen einmal fest: RSI unter 30, ein EMA-Kreuz, ein MACD-Wechsel oder jede Kombination davon. BitLogic scannt Binance, Bybit, OKX, KuCoin, Kraken, Coinbase, Bitstamp, Binance.US, Upbit, VALR und CoinDCX und benachrichtigt dich bei jedem Treffer.</p>
+
+                    <div class="hero-actions">
+                        <a href="../crypto-screener/#screener" class="download-btn primary-download">
+                            <svg viewBox="0 0 24 24" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#05130d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Kostenlos · Im Browser</span>
+                                <span class="btn-large">Screener kostenlos testen</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="hero-download-label">BitLogic kostenlos herunterladen</p>
+                    <div class="hero-actions hero-stores">
+                        <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Kostenlos laden</span>
+                                <span class="btn-large">App Store</span>
+                            </div>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Kostenlos laden</span>
+                                <span class="btn-large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Kostenlos laden</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="hero-note">Teste den Basis-Screener kostenlos im Browser. Für <strong>Überwachung im Hintergrund und Benachrichtigungen</strong> lade die App für iPhone, Android oder Windows. Die App-Oberfläche ist auf Englisch.</p>
+
+                    <div class="stat-strip">
+                        <div class="stat"><strong>128</strong><span>Indikatoren und Daten</span></div>
+                        <div class="stat"><strong>11</strong><span>Börsen</span></div>
+                        <div class="stat"><strong>6</strong><span>Kostenlose Alarmarten</span></div>
+                        <div class="stat"><strong>0 US$</strong><span>Zum Start</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="glow-ring"></div>
+                    <div class="mockup-frame">
+                        <img src="../App%20Images/unnamed.webp" alt="Strategie-Baukasten ohne Code von BitLogic" width="320" height="640">
+                    </div>
+                    <div class="floating-chip chip-1"><span class="chip-dot"></span>11 Börsen</div>
+                    <div class="floating-chip chip-2"><span class="chip-dot"></span>Ohne Konto</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-alt products-section" id="produkte">
+            <div class="container">
+                <p class="products-lead">Prüfe alle Paare auf Binance, Bybit, OKX, Kraken und mehr auf genau das Setup, das du handelst. Ohne API-Schlüssel, ohne Code und ohne Konto zum Start.</p>
+                <div class="features-grid products-grid">
+                    <div class="feature-card product-card">
+                        <h3>BitLogic Screener</h3>
+                        <p>Finde Live-Setups auf 11 Krypto-Börsen.</p>
+                        <div class="product-actions"><a href="krypto-screener-kostenlos/" class="ghost-btn">Zum Screener →</a></div>
+                        <div class="product-stores">
+                        <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Kostenlos laden</span>
+                                <span class="btn-large">App Store</span>
+                            </div>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Kostenlos laden</span>
+                                <span class="btn-large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Kostenlos laden</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                        </div>
+                    </div>
+                    <div class="feature-card product-card">
+                        <h3>BitLogic Backtester</h3>
+                        <p>Teste eine Strategie, bevor du echtes Geld riskierst.</p>
+                        <div class="product-actions"><a href="krypto-backtesting-ohne-code/" class="ghost-btn">Backtesting ohne Code →</a></div>
+                        <div class="product-stores">
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#05130d"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">WINDOWS</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="so-funktionierts">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Von der Idee zum Alarm in drei Schritten</h2>
+                    <p>Keine Server, keine Skripte, kein Code: nur Bedingungen und Logikbausteine.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-num">SCHRITT 01</span>
+                        <h3>Strategie bauen</h3>
+                        <p>Kombiniere Indikatoren, Kursdaten und Kerzenmuster mit UND / ODER in einem visuellen Baukasten.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">SCHRITT 02</span>
+                        <h3>Börsen und Zeiteinheiten wählen</h3>
+                        <p>Wähle aus elf Börsen und scanne mehrere Zeiteinheiten gleichzeitig, von 1 Minute bis 1 Woche je nach Börse.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">SCHRITT 03</span>
+                        <h3>Sofort benachrichtigt werden</h3>
+                        <p>BitLogic führt deine Strategie im Hintergrund aus und meldet sich, sobald ein Coin dein Setup erfüllt.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="alarme">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Sechs Arten von Echtzeit-Alarmen, kostenlos</h2>
+                    <p>Fortgeschrittene Alarme, für die andere Apps Geld verlangen, sind in BitLogic kostenlos. Du legst die Schwellenwerte fest, und die App speichert die Alarme der letzten 24 Stunden.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card"><h3>Liquidations-Alarme</h3><p>Erfahre, wenn große Zwangsliquidationen auf Binance einschlagen, bevor die Kaskade den Kurs bewegt.</p></div>
+                    <div class="feature-card"><h3>Funding-Rate-Alarme</h3><p>Erkenne extreme Funding Rates, die auf einen überhebelten Markt hindeuten können.</p></div>
+                    <div class="feature-card"><h3>Open-Interest-Alarme</h3><p>Sieh rechtzeitig, wenn die Positionierung schnell steigt oder fällt.</p></div>
+                    <div class="feature-card"><h3>Volumenspitzen-Alarme</h3><p>Erkenne ungewöhnliches Volumen, bevor der Kurs voll reagiert.</p></div>
+                    <div class="feature-card"><h3>Kursbewegungs-Alarme</h3><p>Werde benachrichtigt, sobald sich ein Coin schnell in eine Richtung bewegt.</p></div>
+                    <div class="feature-card"><h3>Alarme mit mehreren Bedingungen</h3><p>Kombiniere RSI, EMA, MACD, Volumen und über 60 Indikatoren mit UND / ODER auf jeder Zeiteinheit.</p></div>
+                </div>
+                <div class="pro-card" style="margin-top: 2.5rem;">
+                    <h3>BitLogic Pro</h3>
+                    <p>Screener und Alarme oben bleiben auf iPhone und Android kostenlos. Pro ergänzt:</p>
+                    <ul>
+                        <li>Echtzeit-Alarme per Telegram für jeden Monitor und Feed</li>
+                        <li>Synchronisierung von Strategien, Watchlists, Feeds und Monitoren zwischen deinen Geräten</li>
+                        <li>Bis zu 5 Watchlists mit je 30 Coins und 25 Kursalarme</li>
+                        <li>Bis zu 3 Regeln für Volumenspitzen- und Kursbewegungs-Alarme</li>
+                        <li>Live-Monitore ohne Werbevideo starten</li>
+                        <li>Keine Werbung</li>
+                        <li>Bevorzugter Support</li>
+                    </ul>
+                    <p style="margin: 1rem 0 0; font-size: 0.9rem;">14 Tage kostenlos testen, danach 4,99 US$ im Monat oder 49,99 US$ im Jahr (2 Monate gratis). Der Store zeigt dir den Preis vor dem Bestätigen in deiner Landeswährung.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ratgeber" class="section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Ratgeber auf Deutsch</h2>
+                    <p>So nutzt du BitLogic Schritt für Schritt, mit echten Screenshots und Beispielregeln zum Nachbauen.</p>
+                </div>
+                <h3 style="margin: 2rem 0 1rem;">Screener und Alarme</h3>
+                <div class="features-grid">
+                    <a href="krypto-screener-kostenlos/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Kostenloser Krypto-Screener</h4>
+                        <p>Was ein Screener macht, wie BitLogic funktioniert und wann Browser oder App passt.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Zum Ratgeber →</p>
+                    </a>
+                    <a href="tradingview-alternative-kostenlos/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Kostenlose TradingView-Alternative</h4>
+                        <p>Alarme auf deine eigenen Regeln für die ganze Börse, ohne Pine Script.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Zum Ratgeber →</p>
+                    </a>
+                </div>
+                <h3 style="margin: 2rem 0 1rem;">Börsen</h3>
+                <div class="features-grid">
+                    <a href="../blog/krypto-screener-mit-alarmen/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Krypto-Screener mit Alarmen</h4>
+                        <p>Setups auf Kraken, Bitstamp und OKX finden, mit Hinweisen zu MiCA.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Zum Ratgeber →</p>
+                    </a>
+                </div>
+                <h3 style="margin: 2rem 0 1rem;">Backtesting</h3>
+                <div class="features-grid">
+                    <a href="krypto-backtesting-ohne-code/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Krypto-Backtesting ohne Code</h4>
+                        <p>Teste eine Strategie mit historischen Daten, bevor du echtes Geld riskierst.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Zum Ratgeber →</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="funktionen">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Die wichtigsten Funktionen</h2>
+                    <p>Automatisiere deine Marktanalyse mit Werkzeugen, die für Trader gebaut sind.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 4-4-4-4"/><path d="m8 8-4 4 4 4"/><path d="m12 4v16"/></svg>
+                        </div>
+                        <h3>Strategie-Baukasten ohne Code</h3>
+                        <p>Kombiniere Bedingungen mit UND / ODER-Bausteinen, ohne eine Zeile Code zu schreiben.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3>Echte Überwachung im Hintergrund</h3>
+                        <p>Bis zu fünf Live-Monitore. Alarme kommen auch bei geschlossener App, und jeder Scan liefert alle Treffer. Im kostenlosen Plan startest du einen Monitor nach einem kurzen Werbevideo, mit Pro ohne. Unter Windows gehört die Live-Überwachung zu Pro.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3>Mehrere Zeiteinheiten gleichzeitig</h3>
+                        <p>Scanne mehrere Intervalle auf einmal, von 1 Minute bis 1 Woche je nach Börse, um kurzfristiges Momentum mit dem übergeordneten Trend abzugleichen.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <h3>Gastmodus ohne Hürden</h3>
+                        <p>Fang an zu scannen, ohne Konto und ohne E-Mail-Adresse. Gäste haben 3 Scans pro 24 Stunden, ein kostenloses Konto hebt das Limit auf.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+                        </div>
+                        <h3>Standard-Berechnung der Indikatoren</h3>
+                        <p>Die Werte folgen der Standardmethode von TA-Lib, die auch TradingView nutzt, und jedes Kerzenmuster der Bibliothek kann ein Signal auslösen.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3>Keine Schlüssel, kein automatischer Handel</h3>
+                        <p>Ein Informationswerkzeug: BitLogic liest nur öffentliche Marktdaten. Es fragt nie nach API-Schlüsseln, verwahrt kein Geld und führt keine Trades aus.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <h3>Einstieg, Ziel und Stop für jeden Treffer</h3>
+                        <p>Jeder Treffer zeigt einen berechneten Einstieg, ein Ziel und einen Stop mit Chance-Risiko-Verhältnis, nach deinen eigenen Take-Profit- und Stop-Loss-Prozenten.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        </div>
+                        <h3>10 fertige Strategien</h3>
+                        <p>Lade eine vorgefertigte Strategie, etwa einen RSI-Rebound oder einen Bollinger-Squeeze, und passe sie an. Vorgefertigte Strategien brauchen ein kostenloses Konto.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                        </div>
+                        <h3>Watchlists</h3>
+                        <p>Speichere deine Coins in Listen und scanne oder überwache nur diese. Kostenlose Konten haben bis zu 2 Listen mit 15 Coins (unter Windows 1), Pro 5 Listen mit 30.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        </div>
+                        <h3>Kursalarme</h3>
+                        <p>Wähle einen Coin und einen Preis und werde benachrichtigt, wenn er darüber steigt oder darunter fällt. 3 aktive Alarme kostenlos, 25 mit Pro.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg>
+                        </div>
+                        <h3>Euro-Paare und weitere Märkte</h3>
+                        <p>Scanne BTC/EUR und andere Euro-Paare auf Kraken, Coinbase, Binance, Bitstamp, OKX, Bybit und KuCoin. Dazu kommen Binance-Futures auf Aktien, Fonds und Rohstoffe.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                        </div>
+                        <h3>Geräte-Synchronisierung (Pro)</h3>
+                        <p>Strategien, Watchlists, Alarm-Feeds und Monitore folgen dir zwischen Handy, Tablet und Computer, wenn du dich mit demselben Konto anmeldest.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="indikatoren" class="section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Verfügbare Indikatoren und Daten</h2>
+                    <p>BitLogic baut deine Strategien aus <span class="highlight-text">128 Datenpunkten</span>: 64 Indikatoren und Kursbedingungen plus 64 Kerzenmuster.</p>
+                </div>
+                <div class="indicators-grid">
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">19</span>
+                            <h3>Trend</h3>
+                        </div>
+                        <p>SMA, EMA, MACD, Bollinger-Bänder, Ichimoku, Supertrend und mehr.</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">23</span>
+                            <h3>Momentum und Oszillatoren</h3>
+                        </div>
+                        <p>RSI, Stochastik, MFI, ADX, CCI, MACD und mehr.</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">6</span>
+                            <h3>Volatilität</h3>
+                        </div>
+                        <p>ATR, Keltner-Kanäle, Donchian-Kanäle und mehr.</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">8</span>
+                            <h3>Volumen</h3>
+                        </div>
+                        <p>OBV, Chaikin Money Flow, VWMA, Volume SMA und mehr.</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">8</span>
+                            <h3>Kursverlauf</h3>
+                        </div>
+                        <p>Eröffnung, Hoch, Tief, Schluss, Volumen und ihre Durchschnitte.</p>
+                    </div>
+                    <div class="indicator-group accent-group">
+                        <div class="group-header">
+                            <span class="count highlight-badge">64</span>
+                            <h3>Kerzenmuster</h3>
+                        </div>
+                        <p>Hammer, Engulfing, Morning Star, Pin Bar, Inside Bar und viele mehr.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="boersen">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Unterstützte Börsen</h2>
+                    <p>Scanne Märkte von elf Börsen mit einem einzigen Screener. Dass BitLogic eine Börse scannt, heißt nicht, dass du dort handeln kannst: Prüfe vor der Kontoeröffnung, ob die Börse in deinem Land verfügbar und zugelassen ist.</p>
+                </div>
+                <div class="exchange-grid">
+                    <div class="exchange-card">
+                        <h3>Binance</h3>
+                        <p>Hohe Liquidität, Spot und Futures</p>
+                        <p><a href="../blog/binance-crypto-screener/" hreflang="en">Binance-Screener (Englisch) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Bybit</h3>
+                        <p>Spot und Perpetual Futures</p>
+                        <p><a href="../blog/bybit-futures-screener/" hreflang="en">Bybit-Futures-Screener (Englisch) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>OKX</h3>
+                        <p>Spot, Perpetuals und Altcoins</p>
+                        <p><a href="../blog/okx-crypto-screener/" hreflang="en">OKX-Screener (Englisch) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>KuCoin</h3>
+                        <p>Große Auswahl an Altcoins</p>
+                        <p><a href="../blog/kucoin-altcoin-screener/" hreflang="en">KuCoin-Screener (Englisch) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Kraken</h3>
+                        <p>Spot, mit Euro-Paaren</p>
+                        <p><a href="../blog/krypto-screener-mit-alarmen/">Krypto-Screener mit Alarmen →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Coinbase</h3>
+                        <p>Spot, mit Euro-Paaren</p>
+                        <p><a href="../blog/coinbase-custom-alerts/" hreflang="en">Coinbase-Alarme (Englisch) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Bitstamp</h3>
+                        <p>Spot, mit Euro-Paaren</p>
+                        <p><a href="../blog/bitstamp-screener-alerts/" hreflang="en">Bitstamp-Screener (Englisch) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Binance.US</h3>
+                        <p>US-Spotmarkt</p>
+                        <p><a href="../blog/binance-us-screener/" hreflang="en">Binance.US-Screener (Englisch) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Upbit</h3>
+                        <p>Markt in Won (KRW)</p>
+                        <p><a href="../blog/upbit-screener-korean-market/" hreflang="en">Upbit-Screener (Englisch) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>VALR</h3>
+                        <p>Markt in Rand (ZAR)</p>
+                        <p><a href="../blog/valr-crypto-screener/" hreflang="en">VALR-Ratgeber (Englisch) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>CoinDCX</h3>
+                        <p>Markt in Rupien (INR)</p>
+                        <p><a href="../blog/how-to-screen-crypto-on-coindcx/" hreflang="en">CoinDCX-Ratgeber (Englisch) →</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="backtester" class="section-alt">
+            <div class="container">
+                <div class="bt-home">
+                    <div>
+                        <span class="bt-badge">Neu von BitLogic</span>
+                        <h2>BitLogic Backtester: Teste eine Strategie, bevor du sie handelst</h2>
+                        <p>Baue eine Strategie ohne Code, teste sie auf Jahren echter Krypto- und Aktiendaten, optimiere sie mit Walk-Forward-Tests und handle sie auf Papier mit Live-Kursen.</p>
+                        <ul class="bt-list">
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Über 60 Indikatoren und Muster, 16 fertige Vorlagen</span></li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Krypto Spot und Futures sowie Aktien aus 8 Ländern</span></li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Gebühren, Slippage und Funding inklusive; bis zu 10 Märkte gleichzeitig testen</span></li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Kostenlos starten: 3 Backtests und 1 Optimierung. Monats- und Jahresplan enthalten BitLogic Pro</span></li>
+                        </ul>
+                        <div class="hero-actions">
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                            <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#05130d"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">WINDOWS</span>
+                                <span class="btn-large">BitLogic Backtester laden</span>
+                            </div>
+                        </a>
+                            <a href="krypto-backtesting-ohne-code/" class="ghost-btn">Backtesting ohne Code →</a>
+                        </div>
+                        <p style="font-size: 0.9rem; margin: 0;">Bald auch für Mac, iPhone, iPad und Android.</p>
+                    </div>
+                    <figure class="bt-shot">
+                        <img src="../backtester/images/01-backtest-crypto-and-stocks.webp" alt="Ergebnisse von BitLogic Backtester für eine Turtle-Breakout-Strategie auf Bitcoin, mit Kapitalkurve und Kennzahlen" width="1280" height="720" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-banner-wrap">
+            <div class="cta-banner">
+                <div class="container text-center">
+                    <h2>Lass Daten entscheiden, nicht Emotionen</h2>
+                    <p>Lade BitLogic noch heute und automatisiere deine Krypto-Marktanalyse.</p>
+                    <div class="cta-actions">
+                        <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn pulse">
+                            <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">LADEN IM</span>
+                                <span class="btn-large">App Store</span>
+                            </div>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn pulse">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">JETZT BEI</span>
+                                <span class="btn-large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn pulse">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">BEZIEHEN VON</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                        <a href="../crypto-screener/#screener" class="ghost-btn">Oder teste den Web-Screener kostenlos →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container" style="max-width: 800px; margin: 0 auto;">
+                <div class="section-header" style="margin-bottom: 2.5rem;">
+                    <h2>Häufige Fragen</h2>
+                </div>
+                <div class="faq-item">
+                    <h3>Ist BitLogic kostenlos?</h3>
+                    <p>Ja. Auf iPhone und Android sind Screener, alle sechs Alarmarten, Live-Monitore, Watchlists und Kursalarme kostenlos, mit Werbung. Gäste haben 3 Scans pro 24 Stunden, ein kostenloses Konto hebt das Limit auf. Unter Windows enthält der kostenlose Plan 7 Scans pro Monat und einen Alarm-Feed, und den Basis-Screener kannst du auf dieser Website testen. BitLogic Pro ergänzt Telegram, entfernt die Werbung, synchronisiert deine Geräte, erweitert Watchlists und Kursalarme und bietet bevorzugten Support.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Gibt es die BitLogic-App auf Deutsch?</h3>
+                    <p>Die App-Oberfläche ist derzeit auf Englisch. Dieser Bereich der Website ist auf Deutsch, damit du die Bedienung verstehst. Die Indikatoren haben Standardnamen (RSI, EMA, MACD, Bollinger), deshalb baust du Regeln genauso.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Muss ich programmieren können?</h3>
+                    <p>Nein. BitLogic ist ein Strategie-Baukasten ohne Code: Du verknüpfst Bedingungen mit UND / ODER aus Menüs.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Welche Börsen scannt BitLogic?</h3>
+                    <p>Die App scannt 11 Börsen: Binance, Bybit, OKX, KuCoin, Kraken, Coinbase, Bitstamp, Binance.US, Upbit, VALR und CoinDCX. Der Web-Screener scannt 9 davon. Dass BitLogic eine Börse scannt, heißt nicht, dass du dort handeln kannst: Prüfe, ob sie in deinem Land verfügbar ist.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Hat BitLogic Backtesting?</h3>
+                    <p>Ja. BitLogic Backtester ist eine eigene App, mit der du Krypto- und Aktienstrategien auf Jahren echter Daten testest, mit Optimierer und Papierhandel. Sie ist für Windows verfügbar; Versionen für Mac, iPhone, iPad und Android sind in Arbeit. Sie nutzt dasselbe BitLogic-Konto.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Brauche ich ein Konto, um BitLogic auszuprobieren?</h3>
+                    <p>Nein. Im Gastmodus scannst du ohne Registrierung und ohne E-Mail-Adresse. Gäste haben 3 Scans pro 24 Stunden; ein kostenloses Konto hebt das Limit auf.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Will BitLogic meine API-Schlüssel oder verwaltet es mein Geld?</h3>
+                    <p>Nein. BitLogic fragt nie nach den API-Schlüsseln deiner Börse und berührt nie dein Geld.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Gibt BitLogic Anlageberatung oder handelt es für mich?</h3>
+                    <p>Nein. BitLogic ist ein Informationswerkzeug: Es führt keine Trades aus, verwahrt kein Geld, fragt nach keinen Schlüsseln und bietet keine Anlageberatung.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto-Screener mit Alarmen und Strategien ohne Code für iPhone, Android, Windows und das Web.</p>
+                    <p class="disclaimer">
+                        <strong>Hinweis:</strong> BitLogic ist ein Werkzeug für technische Analyse und ein Markt-Scanner. BitLogic ist mit keiner der auf dieser Website genannten Börsen verbunden, bietet keine Anlageberatung und führt keine Trades für dich aus. Recherchiere immer selbst, bevor du mit Kryptowährungen handelst.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Auf Deutsch</h4>
+                    <div class="footer-links">
+                        <a href="../de/">Startseite</a>
+                        <a href="../de/krypto-screener-kostenlos/">Kostenloser Krypto-Screener</a>
+                        <a href="../de/tradingview-alternative-kostenlos/">Kostenlose TradingView-Alternative</a>
+                        <a href="../de/krypto-backtesting-ohne-code/">Krypto-Backtesting ohne Code</a>
+                        <a href="../blog/krypto-screener-mit-alarmen/">Krypto-Screener mit Alarmen (MiCA-Börsen)</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Unternehmen und Rechtliches (auf Englisch)</h4>
+                    <div class="footer-links">
+                        <a href="../about.html" hreflang="en">Über BitLogic</a>
+                        <a href="../privacy.html" hreflang="en">Datenschutz</a>
+                        <a href="../terms.html" hreflang="en">Nutzungsbedingungen</a>
+                        <a href="../data-deletion.html" hreflang="en">Datenlöschung</a>
+                        <a href="../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../nav.js"></script>
+</body>
+</html>
