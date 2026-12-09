@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Funding Rate bei Krypto: Was sie ist und wie Alarme helfen | BitLogic</title>
+    <meta name="description" content="Was die Funding Rate bei Perpetual Futures ist, wer zahlt, welcher Wert extrem ist, was es in echtem Geld kostet und wie du Alarme bekommst, wenn der Markt überfüllt ist.">
+    <link rel="canonical" href="https://bitlogic.info/de/funding-rate-alarme/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/funding-rate-alerts-explained/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-funding-rate/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/funding-rate-alarme/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/fonlama-orani-alarmlari/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/funding-rate-alerts-explained/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Funding Rate bei Krypto: Was sie ist und wie Alarme helfen | BitLogic">
+    <meta property="og:description" content="Was die Funding Rate bei Perpetual Futures ist, wer zahlt, welcher Wert extrem ist, was es in echtem Geld kostet und wie du Alarme bekommst, wenn der Markt überfüllt ist.">
+    <meta property="og:url" content="https://bitlogic.info/de/funding-rate-alarme/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Funding Rate bei Krypto: Was sie ist und wie Alarme helfen | BitLogic">
+    <meta name="twitter:description" content="Was die Funding Rate bei Perpetual Futures ist, wer zahlt, welcher Wert extrem ist, was es in echtem Geld kostet und wie du Alarme bekommst, wenn der Markt überfüllt ist.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Funding Rate bei Kryptowährungen: Was sie ist, wie du sie liest und wie Alarme helfen",
+      "description": "Was die Funding Rate bei Perpetual Futures ist, wer zahlt, welcher Wert extrem ist, was es in echtem Geld kostet und wie du Alarme bekommst, wenn der Markt überfüllt ist.",
+      "inLanguage": "de",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/de/funding-rate-alarme/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-Team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Funding Rate"
+        },
+        {
+          "@type": "Thing",
+          "name": "Perpetual Futures"
+        },
+        {
+          "@type": "Thing",
+          "name": "Hebel"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist eine normale Funding Rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Etwa 0,01 % pro 8-Stunden-Intervall ist die übliche Basis, rund 11 % aufs Jahr gerechnet. Anhaltende Werte über 0,05 % zeigen, dass die Positionierung einseitig wird; ab 0,20 % ist der Markt stark überfüllt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heißt negatives Funding, dass der Kurs steigt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Es heißt, dass Shorts an Longs zahlen, die Mehrheit also short ist. Das erhöht das Risiko eines Short Squeezes, wenn der Kurs dreht, aber Funding kann einen ganzen Abwärtstrend lang negativ bleiben. Es misst Überfüllung, nicht Richtung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wer zahlt das Funding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die überfüllte Seite. Bei positivem Funding zahlen Longs an Shorts, bei negativem Funding Shorts an Longs. Die Zahlung geht zwischen Tradern, nicht an die Börse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welcher Schwellenwert passt für die Alarme?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Für die meisten Trader 0,05 % bis 0,10 %. Nimm 0,20 % oder mehr, wenn du nur echte Extreme willst, und 0,01 %, wenn du die Positionierung des ganzen Marktes sehen willst."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kommen die Alarme bei geschlossener App?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Sie kommen als Push-Benachrichtigung auch bei geschlossener App, mit Pro zusätzlich per Telegram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss ich auf Binance handeln, um diese Alarme zu nutzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Die Alarme lesen nur öffentliche Funding-Daten und brauchen kein Konto bei einer Börse. Willst du Futures handeln, prüfe, ob die Börse und ihre Derivate in deinem Land verfügbar sind."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://bitlogic.info/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Funding-Rate-Alarme",
+          "item": "https://bitlogic.info/de/funding-rate-alarme/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../de/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../de/krypto-screener-kostenlos/">Screener</a>
+                    <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
+                    <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
+                    <a href="../../de/#ratgeber">Ratgeber</a>
+                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/funding-rate-alerts-explained/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-funding-rate/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/funding-rate-alarme/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+                            <a href="/tr/fonlama-orani-alarmlari/" hreflang="tr" lang="tr">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Kostenlos laden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone und iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brotkrümelnavigation" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Startseite</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Funding-Rate-Alarme</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Alarme</span>
+                <span>Vom <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-Team</a></span>
+                <span>Veröffentlicht am <time datetime="2026-12-09">9. Dezember 2026</time></span>
+                <span>Aktualisiert am <time datetime="2026-12-09">9. Dezember 2026</time></span>
+            </div>
+
+            <h1>Funding Rate bei Kryptowährungen: Was sie ist, wie du sie liest und wie Alarme helfen</h1>
+
+            <p><strong>Kurz gesagt:</strong> Die <strong>Funding Rate</strong> ist die regelmäßige Zahlung zwischen Longs und Shorts bei Perpetual Futures. Ist sie positiv, zahlen die Longs an die Shorts und die Mehrheit ist long; ist sie negativ, zahlen die Shorts an die Longs und die Mehrheit ist short. Extremes Funding zeigt einen einseitigen Markt mit höherem <em>Squeeze</em>-Risiko, sagt aber nicht die Richtung voraus. Die <strong>Funding-Rate-Alarme</strong> von BitLogic melden sich, wenn ein Paar deinen Schwellenwert überschreitet.</p>
+            <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 9. Dezember 2026. Bildungsinhalt, keine Anlageberatung. Funding schneidet in beide Richtungen, und ein überfüllter Trade kann viel länger überfüllt bleiben, als eine Position durchhält.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LADEN IM</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">JETZT BEI</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="../../crypto-screener/#screener" class="ghost-btn">Web-Screener testen →</a>
+            </div>
+
+
+            <h2>Was ist die Funding Rate?</h2>
+            <p>Ein Perpetual-Kontrakt läuft nie aus. Ohne Verfallstag, der eine Annäherung erzwingt, hindert nichts den Kontraktpreis daran, sich vom Spotpreis zu entfernen. Funding ist die Lösung: Alle paar Stunden zahlt eine Seite an die andere.</p>
+            <ul>
+                <li><strong>Positives Funding:</strong> Der Perpetual notiert über dem Spotpreis. Longs zahlen an Shorts. Die Mehrheit ist long.</li>
+                <li><strong>Negatives Funding:</strong> Der Perpetual notiert unter dem Spotpreis. Shorts zahlen an Longs. Die Mehrheit ist short.</li>
+            </ul>
+            <p>Die Zahlung verteuert das Halten der überfüllten Seite und zieht den Kontrakt Richtung Spot. Bei Binance wird Funding standardmäßig alle 8 Stunden abgerechnet (00:00, 08:00 und 16:00 UTC), und manche Kontrakte wechseln auf 4- oder 1-Stunden-Intervalle, wenn die Rate ihre Obergrenze erreicht. Die Zahlung geht direkt zwischen Tradern, nicht an die Börse (Details in der <a href="https://www.binance.com/en/support/faq/introduction-to-binance-futures-funding-rates-360033525031" target="_blank" rel="noopener">Funding-Dokumentation von Binance</a>, auf Englisch).</p>
+            <ul>
+                <li><strong>Funding sind Haltekosten, keine Handelsgebühr.</strong> Scalper merken es kaum, wer tagelang mit Hebel hält, sehr wohl.</li>
+                <li><strong>Das Vorzeichen zeigt den Konsens.</strong> Anhaltend positives Funding heißt, der Markt zahlt eine Prämie, um long zu sein: genau das ist ein überfüllter Trade.</li>
+            </ul>
+
+            <h2>Die Zahl lesen</h2>
+            <p>Funding wird pro Intervall angegeben, nicht pro Jahr, deshalb wirkt es klein, bis du es hochrechnest. Die Tabelle geht vom üblichen 8-Stunden-Intervall aus.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Funding (pro 8 h)</th><th>Pro Tag</th><th>Etwa pro Jahr</th><th>Was es zeigt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,01 % (die „normale“ Basis)</td><td>0,03 %</td><td>~11 %</td><td>Ausgeglichener Markt</td></tr>
+                        <tr><td>0,05 %</td><td>0,15 %</td><td>~55 %</td><td>Beginnt, einseitig zu werden</td></tr>
+                        <tr><td>0,10 %</td><td>0,30 %</td><td>~110 %</td><td>Überfüllt</td></tr>
+                        <tr><td>0,20 %</td><td>0,60 %</td><td>~220 %</td><td>Stark überfüllt</td></tr>
+                        <tr><td>0,60 %</td><td>1,80 %</td><td>~657 %</td><td>Extrem: selten und nicht von Dauer</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Die Jahreswerte setzen voraus, dass die Rate bleibt, und das tut sie fast nie. Sie zeigen, wie viel der Markt gerade zu zahlen bereit ist. Bei 0,20 % pro Intervall zahlen Longs rund 0,6 % am Tag nur fürs Halten: Der Kurs muss sich zu ihren Gunsten bewegen, nur damit sie bei null bleiben.</p>
+
+            <h2>Warum extremes Funding wichtig ist</h2>
+            <p>Sehr hohes Funding hat drei Folgen, und nur die erste ist sicher:</p>
+            <ol>
+                <li><strong>Halten kostet Geld.</strong> Sicher. Stehst du auf der zahlenden Seite, arbeitet die Uhr gegen dich.</li>
+                <li><strong>Die Positionierung ist einseitig.</strong> Sehr wahrscheinlich. Funding ist ein Preis: Er ist gestiegen, weil die Nachfrage nach dieser Seite gestiegen ist.</li>
+                <li><strong>Ein Squeeze wird wahrscheinlicher.</strong> Möglich, nicht garantiert. Viel Hebel auf derselben Seite ist genau der Treibstoff für eine Kaskade, wenn der Kurs dreht.</li>
+            </ol>
+            <p>Der typische Fehler ist, hohes Funding allein als Signal zum Gegenhalten zu nutzen. Funding kann einen ganzen Trend lang extrem bleiben und dabei jeden überrollen, der dagegen wettet. Sieh es als Treibstoff, nicht als Auslöser: Es sagt dir, wie heftig eine Bewegung würde, wenn sie beginnt, nicht dass sie beginnt.</p>
+            <p>Deshalb liest man Funding zusammen mit Liquidationen: Funding zeigt, wie sich die Masse aufbaut, Liquidationen zeigen, wie sie abgebaut wird. Die andere Hälfte der Geschichte steht in <a href="../krypto-liquidationen-alarme/">Liquidations-Alarme erklärt</a>.</p>
+
+            <h2>Was es in der Praxis kostet</h2>
+            <p>Prozente alle 8 Stunden sind schwer zu fühlen, Geld nicht. Nimm eine Position mit 5.000 US$ Einsatz und 10× Hebel (50.000 US$ Exposure) auf der zahlenden Seite:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Funding</th><th>Pro Intervall</th><th>Pro Tag</th><th>Pro Woche</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,01 %</td><td>5 US$</td><td>15 US$</td><td>105 US$</td></tr>
+                        <tr><td>0,05 %</td><td>25 US$</td><td>75 US$</td><td>525 US$</td></tr>
+                        <tr><td>0,10 %</td><td>50 US$</td><td>150 US$</td><td>1.050 US$</td></tr>
+                        <tr><td>0,20 %</td><td>100 US$</td><td>300 US$</td><td>2.100 US$</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Bei 0,20 % verliert diese Position 300 US$ am Tag auf 5.000 US$ Eigenkapital: 6 % der Margin täglich, bevor sich der Kurs überhaupt bewegt. In einer Woche hätte allein das Funding über 40 % der Margin aufgezehrt. Deshalb ist überfüllte Positionierung instabil: Es ist keine Meinungsfrage, sondern eine Rechnung, die alle 8 Stunden kommt und die überfüllte Seite zwingt, schnell recht zu haben oder auszusteigen.</p>
+
+            <h2>Funding-Rate-Alarme einrichten</h2>
+            <p>BitLogic fragt das Funding der Perpetual Futures im ganzen Markt ab und meldet sich, wenn ein Symbol den von dir gewählten Schwellenwert überschreitet.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/funding-rate-alerts-explained/images/01-funding-alert-settings.webp" alt="Einstellungen der Funding-Rate-Alarme in BitLogic mit einem Schwellenwert von 0,01 %" width="540" height="565" loading="lazy">
+                <figcaption>Einstellungen der Funding-Alarme mit dem Feld für den Schwellenwert. Die App-Oberfläche ist auf Englisch.</figcaption>
+            </figure>
+
+            <p>Der Standardwert ist 0,01 %, die normale Basis, nützlich für einen Gesamtüberblick. Die meisten Trader wählen einen höheren Wert:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Schwellenwert</th><th>Meldet sich bei</th><th>Für wen</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,005 %</td><td>Fast allem, was nicht neutral ist</td><td>Recherche, nicht Alarme</td></tr>
+                        <tr><td>0,01 %</td><td>Normal bis erhöht</td><td>Den ganzen Markt beobachten</td></tr>
+                        <tr><td>0,05 %</td><td>Deutlich einseitig</td><td>Die meisten</td></tr>
+                        <tr><td>0,10 %</td><td>Überfüllt</td><td>Swingtrader</td></tr>
+                        <tr><td>0,20 %</td><td>Stark überfüllt</td><td>Squeeze-Jäger</td></tr>
+                        <tr><td>0,60 %</td><td>Extreme</td><td>Nur seltene Ereignisse</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Zwischen 0,05 % und 0,10 % liegt für die meisten der richtige Punkt: oft genug, um echte Überfüllung zu erkennen, und ruhig genug, dass jeder Alarm etwas bedeutet. Der Alarm nennt Symbol, Rate und welche Seite zahlt, sodass du sofort siehst, ob der Markt mit Longs oder mit Shorts überfüllt ist.</p>
+
+            <h2>Warum sie dich nicht zuschütten</h2>
+            <p>Ein naiver Alarm würde bei jeder Abfrage erneut klingeln, solange ein Symbol erhöht bleibt. Die Alarme von BitLogic sind so gebaut, dass das nicht passiert:</p>
+            <ul>
+                <li><strong>Sie melden sich, wenn sich etwas ändert, nicht weil es gleich bleibt.</strong> Ein Symbol, das einfach extrem bleibt, meldet sich nicht erneut. Es muss eine höhere Stufe erreichen, das Vorzeichen wechseln oder weiter steigen.</li>
+                <li><strong>Zwischen Alarmen gibt es eine Ruhephase.</strong> Nach einem Alarm wartet das Symbol Stunden, bevor es sich wieder melden kann, und nur, wenn die Rate deutlich gestiegen ist.</li>
+                <li><strong>Keine Lawine nach einem Neustart.</strong> Startet der Server neu, notiert der erste Durchlauf nur, wo jedes Symbol steht, ohne etwas zu senden.</li>
+            </ul>
+
+            <figure class="blog-shot">
+                <img src="../../blog/funding-rate-alerts-explained/images/02-alert-feeds.webp" alt="Alarm-Feeds in BitLogic: Funding Rates, Volumenspitzen, Kursanomalien und Open Interest" width="540" height="590" loading="lazy">
+                <figcaption>Der Funding-Rates-Feed in den Smart Alerts, neben den anderen Feeds.</figcaption>
+            </figure>
+
+            <p>Funding steht neben Liquidationen, Volumenspitzen, Kursanomalien und Open Interest, jeder mit eigenem Schwellenwert und jeder einzeln aktivierbar. Push-Benachrichtigungen sind kostenlos; die Zustellung per Telegram gehört zu BitLogic Pro (4,99 US$ im Monat oder 49,99 US$ im Jahr), mit 14 Tagen kostenlosem Test.</p>
+
+            <h2>Häufige Fragen</h2>
+            <h3 class="faq-q">Was ist eine normale Funding Rate?</h3>
+            <p>Etwa 0,01 % pro 8-Stunden-Intervall ist die übliche Basis, rund 11 % aufs Jahr gerechnet. Anhaltende Werte über 0,05 % zeigen, dass die Positionierung einseitig wird; ab 0,20 % ist der Markt stark überfüllt.</p>
+            <h3 class="faq-q">Heißt negatives Funding, dass der Kurs steigt?</h3>
+            <p>Nein. Es heißt, dass Shorts an Longs zahlen, die Mehrheit also short ist. Das erhöht das Risiko eines Short Squeezes, wenn der Kurs dreht, aber Funding kann einen ganzen Abwärtstrend lang negativ bleiben. Es misst Überfüllung, nicht Richtung.</p>
+            <h3 class="faq-q">Wer zahlt das Funding?</h3>
+            <p>Die überfüllte Seite. Bei positivem Funding zahlen Longs an Shorts, bei negativem Funding Shorts an Longs. Die Zahlung geht zwischen Tradern, nicht an die Börse.</p>
+            <h3 class="faq-q">Welcher Schwellenwert passt für die Alarme?</h3>
+            <p>Für die meisten Trader 0,05 % bis 0,10 %. Nimm 0,20 % oder mehr, wenn du nur echte Extreme willst, und 0,01 %, wenn du die Positionierung des ganzen Marktes sehen willst.</p>
+            <h3 class="faq-q">Kommen die Alarme bei geschlossener App?</h3>
+            <p>Ja. Sie kommen als Push-Benachrichtigung auch bei geschlossener App, mit Pro zusätzlich per Telegram.</p>
+            <h3 class="faq-q">Muss ich auf Binance handeln, um diese Alarme zu nutzen?</h3>
+            <p>Nein. Die Alarme lesen nur öffentliche Funding-Daten und brauchen kein Konto bei einer Börse. Willst du Futures handeln, prüfe, ob die Börse und ihre Derivate in deinem Land verfügbar sind.</p>
+
+            <h2>Fazit</h2>
+            <p>Die Funding Rate sagt dir, wie viel die Masse zahlt, um an ihrer Meinung festzuhalten. Schießen diese Kosten hoch, ist die Positionierung einseitig und der Markt fragil, egal in welche Richtung er am Ende ausbricht. Setze den Schwellenwert dort, wo Überfüllung für dich interessant wird, achte aufs Vorzeichen, um zu sehen, welche Seite gefangen ist, und nutze Funding als Kontext neben Kurs und Liquidationen, nicht als einzelnes Signal.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LADEN IM</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">JETZT BEI</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="../krypto-liquidationen-alarme/" class="ghost-btn">Liquidations-Alarme →</a>
+            </div>
+
+            <p class="post-disclaimer">Bildungsinhalt, keine Anlageberatung. Funding schneidet in beide Richtungen, und ein überfüllter Trade kann viel länger überfüllt bleiben, als eine Position durchhält. BitLogic führt keine Trades aus und fragt nicht nach API-Schlüsseln. Lieber auf Englisch? Lies <a href="../../blog/funding-rate-alerts-explained/" hreflang="en" lang="en">Funding rate alerts explained</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Weiterlesen</h3>
+                <div class="related-grid">
+                    <a href="../krypto-liquidationen-alarme/" class="related-card">
+                        <h4>Liquidations-Alarme</h4>
+                        <p>Was eine Liquidation ist, wie du Longs und Shorts liest und welcher Schwellenwert passt.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../binance-screener/" class="related-card">
+                        <h4>Binance-Screener</h4>
+                        <p>RSI-, EMA- und Volumen-Alarme für alle Spot- und Futures-Paare auf Binance.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../krypto-screener-kostenlos/" class="related-card">
+                        <h4>Kostenloser Krypto-Screener</h4>
+                        <p>Was ein Screener macht, wie BitLogic funktioniert und wann Browser oder App passt.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto-Screener mit Alarmen und Strategien ohne Code für iPhone, Android, Windows und das Web.</p>
+                    <p class="disclaimer">
+                        <strong>Hinweis:</strong> BitLogic ist ein Werkzeug für technische Analyse und ein Markt-Scanner. BitLogic ist mit keiner der auf dieser Website genannten Börsen verbunden, bietet keine Anlageberatung und führt keine Trades für dich aus. Recherchiere immer selbst, bevor du mit Kryptowährungen handelst.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Auf Deutsch</h4>
+                    <div class="footer-links">
+                        <a href="../../de/">Startseite</a>
+                        <a href="../../de/krypto-screener-kostenlos/">Kostenloser Krypto-Screener</a>
+                        <a href="../../de/tradingview-alternative-kostenlos/">Kostenlose TradingView-Alternative</a>
+                        <a href="../../de/krypto-backtesting-ohne-code/">Krypto-Backtesting ohne Code</a>
+                        <a href="../../de/binance-screener/">Binance-Screener</a>
+                        <a href="../../de/krypto-liquidationen-alarme/">Liquidations-Alarme</a>
+                        <a href="../../de/funding-rate-alarme/">Funding-Rate-Alarme</a>
+                        <a href="../../de/bybit-futures-screener/">Bybit-Futures-Screener</a>
+                        <a href="../../de/backtester/">BitLogic Backtester</a>
+                        <a href="../../de/was-ist-bitlogic/">Was ist BitLogic?</a>
+                        <a href="../../blog/krypto-screener-mit-alarmen/">Krypto-Screener mit Alarmen (MiCA-Börsen)</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Unternehmen und Rechtliches (auf Englisch)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Über BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Datenschutz</a>
+                        <a href="../../terms.html" hreflang="en">Nutzungsbedingungen</a>
+                        <a href="../../data-deletion.html" hreflang="en">Datenlöschung</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

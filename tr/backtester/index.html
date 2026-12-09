@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic Backtester: Kripto ve Hisse için Kodsuz Backtest</title>
+    <meta name="description" content="Windows&#x27;ta kripto ve hisse senetleri için kodsuz backtest: 60&#x27;tan fazla indikatör, komisyon, kayma, fonlama, walk-forward ve kâğıt üzerinde işlem. 3 backtest ücretsiz.">
+    <link rel="canonical" href="https://bitlogic.info/tr/backtester/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/backtester/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/backtester/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/backtester/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/backtester/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/backtester/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="BitLogic Backtester: Kripto ve Hisse için Kodsuz Backtest">
+    <meta property="og:description" content="Windows&#x27;ta kripto ve hisse senetleri için kodsuz backtest: 60&#x27;tan fazla indikatör, komisyon, kayma, fonlama, walk-forward ve kâğıt üzerinde işlem. 3 backtest ücretsiz.">
+    <meta property="og:url" content="https://bitlogic.info/tr/backtester/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic Backtester: Kripto ve Hisse için Kodsuz Backtest">
+    <meta name="twitter:description" content="Windows&#x27;ta kripto ve hisse senetleri için kodsuz backtest: 60&#x27;tan fazla indikatör, komisyon, kayma, fonlama, walk-forward ve kâğıt üzerinde işlem. 3 backtest ücretsiz.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "BitLogic Backtester",
+      "url": "https://bitlogic.info/backtester/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Windows",
+      "@id": "https://bitlogic.info/tr/backtester/#app",
+      "inLanguage": "tr",
+      "description": "Kripto paralar ve hisse senetleri için kodsuz backtest uygulaması; komisyon, kayma, fonlama, walk-forward optimizasyon ve kâğıt üzerinde işlem içerir.",
+      "image": "https://bitlogic.info/backtester/images/og-backtester.jpg",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Ücretsiz hesap",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Week pass",
+          "price": "3.50",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "4.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Annual",
+          "price": "49.99",
+          "priceCurrency": "USD"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "url": "https://bitlogic.info/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bitlogic.info/tr/backtester/",
+      "url": "https://bitlogic.info/tr/backtester/",
+      "name": "BitLogic Backtester: Kripto ve Hisse için Kodsuz Backtest",
+      "description": "Windows'ta kripto ve hisse senetleri için kodsuz backtest: 60'tan fazla indikatör, komisyon, kayma, fonlama, walk-forward ve kâğıt üzerinde işlem. 3 backtest ücretsiz.",
+      "inLanguage": "tr",
+      "about": {
+        "@id": "https://bitlogic.info/tr/backtester/#app"
+      },
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kripto paralar ve hisse senetleri için kodsuz bir backtest uygulamasıdır. 60'tan fazla indikatör ve formasyonla strateji kurar, komisyon ve kayma dahil yılların gerçek verisiyle test eder, walk-forward ile optimize eder ve canlı fiyatlarla kâğıt üzerinde işlem yaparsınız. Windows'ta (Microsoft Store) çalışır; Mac, iPhone, iPad ve Android yakında."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kod yazmadan backtest yapabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. İndikatörleri, formasyonları ve koşulları menülerden seçer ve VE / VEYA kurallarıyla birleştirirsiniz. Öğrenilecek bir kod veya script dili yoktur ve 16 hazır şablon size bir başlangıç noktası verir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hangi piyasaları test edebilirim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kripto spot ve vadeli işlemler ile ABD, Birleşik Krallık, Almanya ve Japonya dahil 8 ülkeden hisse senetleri; 1 dakikadan 1 haftaya zaman dilimlerinde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester ücretsiz mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ücretsiz başlayabilirsiniz: Ücretsiz bir BitLogic hesabı 3 backtest ve 1 optimizasyon içerir. Haftalık geçiş 7 gün boyunca tüm özellikler için 3,50 US$'dır (tek seferlik). Aylık (4,99 US$) ve yıllık (49,99 US$) planlar Backtester'ın tüm özelliklerini ve tarayıcı uygulaması için BitLogic Pro'yu içerir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Zaten BitLogic Pro ödüyorum. Backtester bende var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. BitLogic Backtester'a aynı BitLogic hesabıyla giriş yapın: Backtester, ücretli BitLogic Pro üyeliğine dahildir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mac, iPhone veya Android'de var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Henüz değil. Bugün Windows için Microsoft Store'da mevcuttur; Mac, iPhone, iPad ve Android sürümleri yakında geliyor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Uygulama Türkçe mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır, arayüz şimdilik İngilizcedir. Bu bölümdeki rehberler kullanımı Türkçe anlatır ve indikatörler standart adlarıyla (RSI, EMA, MACD) geçer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester gerçek işlem yapar mı veya tavsiye verir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Eğitim ve araştırma için bir analiz aracıdır. Gerçek işlem açmaz ve yatırım tavsiyesi vermez. Geçmiş sonuçlar gelecekteki getirileri garanti etmez."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BitLogic Backtester",
+          "item": "https://bitlogic.info/tr/backtester/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/backtester/" hreflang="en" lang="en">English</a>
+                            <a href="/es/backtester/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/backtester/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/backtester/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">BitLogic Backtester</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtester</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-09">9 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-09">9 Aralık 2026</time></span>
+            </div>
+
+            <h1>BitLogic Backtester: Kripto ve Hisse Senetleri için Kodsuz Backtest Yazılımı</h1>
+
+            <p><strong>Kısaca:</strong> BitLogic Backtester, kripto paralar ve hisse senetleri için kodsuz bir backtest uygulamasıdır. 60'tan fazla indikatör ve formasyonla bir strateji kurar, komisyon ve kayma dahil yılların gerçek piyasa verisiyle test eder, walk-forward testleriyle optimize eder ve canlı fiyatlarla kâğıt üzerinde işlem yaparsınız. Windows için Microsoft Store'da mevcuttur; Mac, iPhone, iPad ve Android sürümleri yakında geliyor. 3 backtest ve 1 optimizasyonla ücretsiz başlarsınız.</p>
+            <p class="post-disclaimer">Bilgiler 9 Aralık 2026'da Microsoft Store sayfasıyla kontrol edildi. Uygulamanın arayüzü İngilizcedir. BitLogic Backtester eğitim ve araştırma için bir analiz aracıdır: Gerçek işlem açmaz ve yatırım tavsiyesi vermez.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="#fiyatlar" class="ghost-btn">Planlar ve fiyatlar ↓</a>
+            </div>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/01-backtest-crypto-and-stocks.webp" alt="BitLogic Backtester kripto paralar ve hisse senetleri üzerinde bir stratejiyi test ediyor" width="1280" height="720" loading="lazy">
+                <figcaption>Her alım satım fikrini kripto ve hisse senetlerinde test edin.</figcaption>
+            </figure>
+
+
+            <h2>Bir bakışta BitLogic Backtester</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Nedir</td><td>Kripto ve hisse stratejileri için kodsuz bir backtester</td></tr>
+                        <tr><td>Kim yapıyor</td><td>BitLogic tarayıcı ve alarm uygulamasının arkasındaki ekip, BitLogic</td></tr>
+                        <tr><td>Platformlar</td><td>Windows (Microsoft Store). Mac, iPhone, iPad ve Android yakında</td></tr>
+                        <tr><td>Piyasalar</td><td>Kripto spot ve vadeli işlemler; 8 ülkeden hisse senetleri</td></tr>
+                        <tr><td>Zaman dilimleri</td><td>1 dakikadan 1 haftaya</td></tr>
+                        <tr><td>Strateji oluşturucu</td><td>60'tan fazla indikatör ve mum formasyonu, VE / VEYA kuralları, kesişimler ve üst zaman dilimi filtreleri; kod yok</td></tr>
+                        <tr><td>Çıkışlar</td><td>Yüzde, fiyat veya ATR ile zarar durdur ve kâr al, iz süren stoplar ve limit emirle girişler</td></tr>
+                        <tr><td>Gerçekçilik</td><td>Komisyon, kayma ve vadeli işlem fonlaması dahil</td></tr>
+                        <tr><td>Raporlar</td><td>Sermaye eğrisi, grafikte işlemler, kazanma oranı, profit factor, en büyük düşüş, Sharpe ve Sortino oranları, Monte Carlo ile risk</td></tr>
+                        <tr><td>Optimizasyon</td><td>Binlerce ayarı tarar; görülmemiş verilerde walk-forward testiyle</td></tr>
+                        <tr><td>Birden fazla piyasa</td><td>Bir strateji aynı anda 10 coin veya hisseye kadar</td></tr>
+                        <tr><td>Kâğıt üzerinde işlem</td><td>Stratejinizi canlı fiyatlar ve sanal parayla çalıştırır</td></tr>
+                        <tr><td>Şablonlar</td><td>Turtle Breakout, Golden Cross, Supertrend Follower, RSI Oversold Bounce ve Bollinger Breakout dahil 16 hazır strateji</td></tr>
+                        <tr><td>Fiyat</td><td>3 backtest ve 1 optimizasyonlu ücretsiz hesap. Haftalık geçiş 3,50 US$ (tek seferlik); aylık 4,99 US$ veya yıllık 49,99 US$ (BitLogic Pro dahil)</td></tr>
+                        <tr><td>Gerçek parayla işlem yapar mı?</td><td>Hayır. Bir analiz aracıdır ve gerçek işlem açmaz</td></tr>
+                        <tr><td>Destek</td><td>backtester_support@bitlogic.info (İngilizce)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>RSI, EMA, kırılımlar ve mumlarla kural kurun, kod yazmadan</h2>
+            <ul>
+                <li><strong>60'tan fazla indikatör ve formasyon:</strong> RSI, MACD, EMA ve SMA, Bollinger Bantları, ATR, SuperTrend, stokastik, ADX, VWAP, Ichimoku, OBV, CCI, MFI, mum formasyonları ve daha fazlası.</li>
+                <li><strong>Giriş ve çıkış kuralları</strong> VE / VEYA ile, yukarı veya aşağı kesişimler ve üst zaman dilimi filtreleriyle.</li>
+                <li><strong>Zarar durdur ve kâr al</strong> yüzde, fiyat veya ATR ile; iz süren stoplar ve limit emirle girişler.</li>
+                <li>Sıfırdan başlamamanız için <strong>16 hazır şablon</strong>.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/02-no-code-strategy-builder.webp" alt="BitLogic Backtester kodsuz strateji oluşturucu" width="1280" height="720" loading="lazy">
+                <figcaption>Kod yazmadan strateji kurun. Kurallar sade İngilizceyle gösterilir.</figcaption>
+            </figure>
+
+
+            <h2>Kripto ve hisse senetleri için gerçek veriler</h2>
+            <ul>
+                <li>Kripto spot ve vadeli işlemler.</li>
+                <li>ABD, Birleşik Krallık, Almanya ve Japonya dahil 8 ülkeden hisse senetleri, her piyasanın kendi para biriminde.</li>
+                <li>1 dakikadan 1 haftaya zaman dilimleri.</li>
+                <li>Gerçekçi sonuçlar için komisyon, kayma ve vadeli işlem fonlaması dahil.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/03-stocks-and-crypto-markets.webp" alt="BitLogic Backtester piyasa seçici: aynı uygulamada hisse senetleri ve kripto paralar" width="1280" height="720" loading="lazy">
+                <figcaption>Hisse ve kripto aynı uygulamada.</figcaption>
+            </figure>
+
+
+            <h2>Yalnızca kazancı değil, tüm tabloyu görün</h2>
+            <ul>
+                <li>Grafikte her işlemle birlikte al-tuta karşı sermaye eğrisi.</li>
+                <li>Kazanma oranı, profit factor, en büyük düşüş ve Sharpe ile Sortino oranları.</li>
+                <li>Aylık getiriler ve Monte Carlo ile risk analizi.</li>
+                <li>Basitçe elde tutmanın ne zaman daha iyi olacağını veya sonuca güvenmek için ne zaman çok az işlem olduğunu açıkça söyleyen bir değerlendirme.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/04-equity-curve-drawdown-report.webp" alt="BitLogic Backtester raporu: sermaye eğrisi, düşüş ve aylık getiriler" width="1280" height="720" loading="lazy">
+                <figcaption>Sermaye eğrisi, düşüş ve aylık getiriler aynı raporda.</figcaption>
+            </figure>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/05-honest-verdict-vs-buy-and-hold.webp" alt="BitLogic Backtester stratejiyi al-tutla karşılaştıran değerlendirme" width="1280" height="720" loading="lazy">
+                <figcaption>Her sonuç al-tutla karşılaştırılır; strateji daha kötü olduysa uygulama bunu açıkça söyler.</figcaption>
+            </figure>
+
+
+            <h2>Aşırı uydurmadan optimize edin</h2>
+            <p>Optimizasyon binlerce ayarı otomatik dener; walk-forward testi ise en iyilerin hiç görmedikleri verilerde de çalışıp çalışmadığını kontrol eder. Böylece yalnızca geçmişe uyan ayarlarla kalmazsınız.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/07-walk-forward-optimizer.webp" alt="BitLogic Backtester walk-forward optimizasyonu" width="1280" height="720" loading="lazy">
+                <figcaption>Sade dilde bir değerlendirmeyle walk-forward optimizasyon.</figcaption>
+            </figure>
+
+
+            <h2>Bir strateji, 10 piyasaya kadar</h2>
+            <p>Aynı stratejiyi tek bir hesapta aynı anda 10 coin veya hisseye kadar çalıştırın. Açık işlemleri sınırlayabilir ve sinyalleri sıralayabilirsiniz; böylece yalnızca şanslı bir grafikte değil, her yerde çalışan kuralları bulursunuz.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/06-test-on-10-markets.webp" alt="BitLogic Backtester bir stratejiyi aynı anda 10 piyasada test ediyor" width="1280" height="720" loading="lazy">
+                <figcaption>Bir strateji, aynı anda 10 piyasa.</figcaption>
+            </figure>
+
+
+            <h2>Canlı fiyatlarla kâğıt üzerinde işlem</h2>
+            <p>Stratejinizi gerçek zamanlı fiyatlar ve sanal parayla çalıştırın ve hiçbir karar vermeden önce risksiz nasıl işlem yaptığını izleyin. Backtest fikirleri saniyeler içinde eler; kâğıt üzerinde işlem, ayakta kalanları doğrular.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/08-paper-trading-live-prices.webp" alt="BitLogic Backtester canlı fiyatlarla kâğıt üzerinde işlem" width="1280" height="720" loading="lazy">
+                <figcaption>Canlı fiyatlar ve sanal parayla kâğıt üzerinde işlem.</figcaption>
+            </figure>
+
+
+            <h2>Komisyon, kayma, fonlama ve görülmemiş veriler neden önemli?</h2>
+            <p>Çoğu backtest gerçek işlemden daha iyi görünür, çünkü maliyetleri atlar veya parametreleri geçmişe uydurur. İşlem başına ortalama +%0,3 kazandıran bir strateji, girişte ve çıkışta %0,1 komisyon ödedikten sonra bunun yalnızca üçte birini korur; çok işlem yapan bir kripto stratejisi ise kayma ve perpetual fonlaması hesaba katıldığında kârdan zarara dönebilir.</p>
+            <p>BitLogic Backtester her sonuca komisyon, kayma ve vadeli işlem fonlamasını dahil eder, emirleri bir sonraki mumun açılışında gerçekleştirir ve optimize edilmiş ayarları hiç görmedikleri verilerle değerlendirir. Ayrıntılar <a href="../kodsuz-kripto-backtest/">kodsuz kripto backtest</a> rehberinde.</p>
+
+            <h2>BitLogic Backtester mı, TradingView Strategy Tester mı?</h2>
+            <p>TradingView en iyi grafik platformudur. BitLogic Backtester ise kuralları kod yazmadan test etmek için tasarlanmıştır.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>BitLogic Backtester</th><th>TradingView Strategy Tester</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Strateji kurmak</td><td>Menüler ve sade İngilizce kurallar, kod yok</td><td>Özel kurallar için Pine Script veya topluluk scriptleri</td></tr>
+                        <tr><td>Aynı anda birden fazla sembol</td><td>Bir strateji 10 coin veya hisseye kadar</td><td>Grafikteki sembolü test eder</td></tr>
+                        <tr><td>Komisyon ve kayma</td><td>Varsayılan olarak açık</td><td>Strateji özelliklerinde elle ayarlanır</td></tr>
+                        <tr><td>Vadeli işlem fonlaması</td><td>Dahil</td><td>Yerleşik değil</td></tr>
+                        <tr><td>Walk-forward optimizasyon</td><td>Yerleşik, sade dilde değerlendirmeyle</td><td>Yerleşik değil</td></tr>
+                        <tr><td>Kâğıt üzerinde işlem</td><td>Stratejinizi canlı fiyatlarla otomatik çalıştırır</td><td>Elle verilen emirler için kâğıt hesap</td></tr>
+                        <tr><td>Grafikler</td><td>Sonuç grafikleri</td><td>Birinci sınıf grafikler</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>TradingView, sahibinin ticari markasıdır ve yalnızca karşılaştırma için anılmıştır; karar vermeden önce güncel özelliklerini kontrol edin.</p>
+
+            <h2 id="fiyatlar">Planlar ve fiyatlar</h2>
+            <p>Bir BitLogic hesabıyla ücretsiz başlayın. Fiyatlar ABD doları cinsindendir; Microsoft Store fiyatı yerel para biriminizle gösterir.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Plan</th><th>Fiyat</th><th>Neler dahil</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Ücretsiz hesap</td><td>0 US$</td><td>3 backtest ve 1 optimizasyon</td></tr>
+                        <tr><td>Haftalık geçiş (Week pass)</td><td>3,50 US$, tek seferlik</td><td>Kâğıt üzerinde işlem dahil, 7 gün boyunca Backtester'ın tüm özellikleri</td></tr>
+                        <tr><td>Aylık (Monthly)</td><td>Aylık 4,99 US$</td><td>Backtester'ın tüm özellikleri, artı Windows, iPhone, iPad ve Android'deki tarayıcı uygulaması için BitLogic Pro</td></tr>
+                        <tr><td>Yıllık (Annual)</td><td>Yıllık 49,99 US$</td><td>Aylık planla aynı, yıllık ödeme</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Zaten BitLogic Pro için ödeme yapıyor musunuz? Aynı hesapla giriş yapın: Backtester dahildir.</p>
+
+            <h2>Fikirleri tarayıcıyla bulun, Backtester'la test edin</h2>
+            <p>BitLogic, aynı hesabı paylaşan iki uygulama yapar. <a href="../ucretsiz-kripto-tarayici/">BitLogic tarayıcı</a>, 11 borsada piyasaları canlı izler ve bir coin kurallarınızı sağladığında haber verir. BitLogic Backtester ise önce gelen soruyu cevaplar: Bu kurallar işe yarar mıydı?</p>
+            <p>Mantıklı bir akış: Bir fikri Backtester'da test edin, birden fazla piyasada ve walk-forward ile doğrulayın, kâğıt üzerinde işlem yapın ve ancak ondan sonra tarayıcıda canlı bir alarma dönüştürün.</p>
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">BitLogic Backtester nedir?</h3>
+            <p>Kripto paralar ve hisse senetleri için kodsuz bir backtest uygulamasıdır. 60'tan fazla indikatör ve formasyonla strateji kurar, komisyon ve kayma dahil yılların gerçek verisiyle test eder, walk-forward ile optimize eder ve canlı fiyatlarla kâğıt üzerinde işlem yaparsınız. Windows'ta (Microsoft Store) çalışır; Mac, iPhone, iPad ve Android yakında.</p>
+            <h3 class="faq-q">Kod yazmadan backtest yapabilir miyim?</h3>
+            <p>Evet. İndikatörleri, formasyonları ve koşulları menülerden seçer ve VE / VEYA kurallarıyla birleştirirsiniz. Öğrenilecek bir kod veya script dili yoktur ve 16 hazır şablon size bir başlangıç noktası verir.</p>
+            <h3 class="faq-q">Hangi piyasaları test edebilirim?</h3>
+            <p>Kripto spot ve vadeli işlemler ile ABD, Birleşik Krallık, Almanya ve Japonya dahil 8 ülkeden hisse senetleri; 1 dakikadan 1 haftaya zaman dilimlerinde.</p>
+            <h3 class="faq-q">BitLogic Backtester ücretsiz mi?</h3>
+            <p>Ücretsiz başlayabilirsiniz: Ücretsiz bir BitLogic hesabı 3 backtest ve 1 optimizasyon içerir. Haftalık geçiş 7 gün boyunca tüm özellikler için 3,50 US$'dır (tek seferlik). Aylık (4,99 US$) ve yıllık (49,99 US$) planlar Backtester'ın tüm özelliklerini ve tarayıcı uygulaması için BitLogic Pro'yu içerir.</p>
+            <h3 class="faq-q">Zaten BitLogic Pro ödüyorum. Backtester bende var mı?</h3>
+            <p>Evet. BitLogic Backtester'a aynı BitLogic hesabıyla giriş yapın: Backtester, ücretli BitLogic Pro üyeliğine dahildir.</p>
+            <h3 class="faq-q">Mac, iPhone veya Android'de var mı?</h3>
+            <p>Henüz değil. Bugün Windows için Microsoft Store'da mevcuttur; Mac, iPhone, iPad ve Android sürümleri yakında geliyor.</p>
+            <h3 class="faq-q">Uygulama Türkçe mi?</h3>
+            <p>Hayır, arayüz şimdilik İngilizcedir. Bu bölümdeki rehberler kullanımı Türkçe anlatır ve indikatörler standart adlarıyla (RSI, EMA, MACD) geçer.</p>
+            <h3 class="faq-q">BitLogic Backtester gerçek işlem yapar mı veya tavsiye verir mi?</h3>
+            <p>Hayır. Eğitim ve araştırma için bir analiz aracıdır. Gerçek işlem açmaz ve yatırım tavsiyesi vermez. Geçmiş sonuçlar gelecekteki getirileri garanti etmez.</p>
+
+            <h2>Windows için BitLogic Backtester'ı indirin</h2>
+            <p>Windows'ta ücretsiz: Ücretsiz bir BitLogic hesabıyla 3 backtest ve 1 optimizasyon. Mac, iPhone, iPad ve Android yakında.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../kodsuz-kripto-backtest/" class="ghost-btn">Kodsuz kripto backtest →</a>
+            </div>
+
+            <p class="post-disclaimer">BitLogic Backtester eğitim ve araştırma için bir analiz aracıdır. Gerçek işlem açmaz ve yatırım tavsiyesi vermez. Bir backtest, kuralların geçmiş verilerde nasıl davranacağını gösterir; geçmiş sonuçlar gelecekteki getirileri garanti etmez. İngilizce mi tercih edersiniz? <a href="../../backtester/" hreflang="en" lang="en">BitLogic Backtester</a> sayfasını ziyaret edin.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../kodsuz-kripto-backtest/" class="related-card">
+                        <h4>Kodsuz kripto backtest</h4>
+                        <p>Bir stratejiyi gerçek para riske atmadan önce geçmiş verilerle test edin.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../ucretsiz-kripto-tarayici/" class="related-card">
+                        <h4>Ücretsiz kripto tarayıcı</h4>
+                        <p>Tarayıcı ne yapar, BitLogic nasıl çalışır; web sürümü mü, uygulama mı?</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../bitlogic-nedir/" class="related-card">
+                        <h4>BitLogic nedir?</h4>
+                        <p>Uygulama hakkında temel bilgiler: platformlar, fiyatlar, borsalar, alarmlar ve sınırlar.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

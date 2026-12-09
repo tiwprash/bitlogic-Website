@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Kripto Likidasyon Alarmları: Nedir ve Nasıl Kullanılır? | BitLogic</title>
+    <meta name="description" content="Likidasyon nedir, likide edilen long ve short&#x27;lar nasıl okunur, hangi eşik seçilmeli ve Binance likidasyon alarmları telefona veya Telegram&#x27;a nasıl alınır?">
+    <link rel="canonical" href="https://bitlogic.info/tr/kripto-likidasyon-alarmlari/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-liquidaciones-cripto/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/krypto-liquidationen-alarme/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kripto-likidasyon-alarmlari/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Kripto Likidasyon Alarmları: Nedir ve Nasıl Kullanılır? | BitLogic">
+    <meta property="og:description" content="Likidasyon nedir, likide edilen long ve short&#x27;lar nasıl okunur, hangi eşik seçilmeli ve Binance likidasyon alarmları telefona veya Telegram&#x27;a nasıl alınır?">
+    <meta property="og:url" content="https://bitlogic.info/tr/kripto-likidasyon-alarmlari/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kripto Likidasyon Alarmları: Nedir ve Nasıl Kullanılır? | BitLogic">
+    <meta name="twitter:description" content="Likidasyon nedir, likide edilen long ve short&#x27;lar nasıl okunur, hangi eşik seçilmeli ve Binance likidasyon alarmları telefona veya Telegram&#x27;a nasıl alınır?">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Kripto Likidasyon Alarmları: Nedir, Nasıl Okunur ve Hangi Eşik Seçilmeli?",
+      "description": "Likidasyon nedir, likide edilen long ve short'lar nasıl okunur, hangi eşik seçilmeli ve Binance likidasyon alarmları telefona veya Telegram'a nasıl alınır?",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/kripto-likidasyon-alarmlari/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Likidasyon"
+        },
+        {
+          "@type": "Thing",
+          "name": "Sürekli vadeli kontratlar"
+        },
+        {
+          "@type": "Thing",
+          "name": "Kaldıraç"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Likidasyon için hangi eşik uygun?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100.000 US$ ile başlayın ve bir haftalık gerçek kullanımdan sonra ayarlayın. Gün içi trader'lar genellikle 10.000 ile 50.000 US$ arasında kalır; pozisyon trader'ları 500.000 US$ veya üzerini tercih eder. Telefonunuza ne sıklıkla bakmak istediğinize göre seçin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Long likidasyonu fiyatın düşeceği anlamına mı gelir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Piyasaya az önce zorunlu bir satışın girdiği, yani o anda aşağı yönlü baskı olduğu anlamına gelir. Bir sonraki hareketi tahmin etmez; satış seçilmiş değil zorunlu olduğu için sert likidasyon hareketleri sık sık kısmen geri döner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Alarmlar hangi borsayı kapsıyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BitLogic Liquidation Monitor, Binance'in herkese açık likidasyon akışını gerçek zamanlı okur. Bu verileri okumak için Binance hesabı gerekmez; orada işlem yapmak istiyorsanız borsanın bulunduğunuz yerde hizmet verip vermediğini kontrol edin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tek bir coin için alarm alabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Liquidation Monitor ayarlarında tüm piyasayı izlemek yerine belirli coinlere göre filtreleyebilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Uygulamanın açık olması gerekir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Alarmlar uygulama kapalıyken de anlık bildirim olarak gelir; Pro ile Telegram'a da gelir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Likidasyon alarmları ücretsiz mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Liquidation Monitor'ün anlık bildirimleri ücretsizdir. Telegram ile gönderim, 14 gün ücretsiz denenebilen BitLogic Pro'nun parçasıdır."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Likidasyon alarmları",
+          "item": "https://bitlogic.info/tr/kripto-likidasyon-alarmlari/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-liquidaciones-cripto/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/krypto-liquidationen-alarme/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/kripto-likidasyon-alarmlari/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Likidasyon alarmları</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Alarmlar</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-09">9 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-09">9 Aralık 2026</time></span>
+            </div>
+
+            <h1>Kripto Likidasyon Alarmları: Nedir, Nasıl Okunur ve Hangi Eşik Seçilmeli?</h1>
+
+            <p><strong>Kısaca:</strong> <strong>Likidasyon</strong>, teminat zararı artık karşılayamadığında kaldıraçlı bir pozisyonun zorla kapatılmasıdır. Bir <strong>long</strong> likide edildiğinde bu zorunlu bir satıştır; bir <strong>short</strong> likide edildiğinde zorunlu bir alımdır. <strong>Likidasyon alarmları</strong>, büyük likidasyonların ne zaman, hangi coinde ve hangi yönde olduğunu söyler; böylece sert bir hareketin piyasanın tercihi mi yoksa zorunlu mu olduğunu anlarsınız. BitLogic'in Liquidation Monitor'ü, Binance'in herkese açık likidasyon akışını gerçek zamanlı okur.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 9 Aralık 2026. Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir. Kaldıraç, alım satımda para kaybetmenin en hızlı yoludur.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="../../crypto-screener/#screener" class="ghost-btn">Web tarayıcıyı deneyin →</a>
+            </div>
+
+
+            <h2>Likidasyon nedir?</h2>
+            <p>Kaldıraç borç paradır. 10× long açtığınızda pozisyonun büyük kısmı sizin değildir ve borsa kendi payını kaybetmenize izin vermez. Fiyat aleyhinize, teminatınızın zararı karşılayamayacağı kadar hareket ederse borsa pozisyonu sizin yerinize kapatır. Bu zorunlu kapanış likidasyondur.</p>
+            <p>Örneğin Binance'te likidasyon son işlem fiyatıyla değil, işaret fiyatıyla (mark price) tetiklenir ve sistem sigorta fonuna başvurmadan önce pozisyonu piyasa emirleriyle küçültmeye çalışır (ayrıntılar <a href="https://www.binance.com/en/support/faq/liquidation-protocols-of-binance-futures-360033525271" target="_blank" rel="noopener">Binance likidasyon belgelerinde</a>, İngilizce). Bundan iki önemli sonuç çıkar:</p>
+            <ul>
+                <li><strong>Likidasyon bir piyasa emri gibi davranır.</strong> Beklemeden, emir defterinde hangi fiyat varsa onu alır. Büyüklük artı aceleyle kayma oluşur.</li>
+                <li><strong>Likidasyonlar kümelenir.</strong> Kaldıraçlı trader'ların seviyeleri genellikle birbirine yakındır; bir likidasyon fiyatı bir sonraki kümeye iter. Bu bir likidasyon şelalesidir ve grafikteki uzun fitilleri o çizer.</li>
+            </ul>
+
+            <h2>Likide edilen long ve short'lar: yönü okumak</h2>
+            <p>Her alarmın bir yönü vardır ve en çok yanlış anlaşılan kısım budur:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Alarm diyor ki</th><th>Ne oldu</th><th>Piyasadaki baskı</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>LONG likide edildi</td><td>Kaldıraçlı bir alıcı zorla satıldı</td><td>Satış baskısı</td></tr>
+                        <tr><td>SHORT likide edildi</td><td>Kaldıraçlı bir satıcı zorla geri alındı</td><td>Alış baskısı</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Ekranın likide edilen long'larla dolması, fiyatın alıcıları dışarı atacak kadar düştüğü anlamına gelir; bu zorunlu satış dalgası fiyatı daha da aşağı iter. Ekranın likide edilen short'larla dolması ise yukarı yönlü bir <em>short squeeze</em>'in yakıtıdır.</p>
+            <p>İlginç olan şu: Bir şelale zorunlu akıştır, inanç değildir. O şelaledeki kimse o fiyattan satmayı seçmedi. Zorunlu emirler bittiğinde hareketi yaratan baskı da ortadan kalkar; bu yüzden birçok likidasyon fitili kısmen geri döner. Birçoğu, hepsi değil.</p>
+
+            <h2>BitLogic Liquidation Monitor neyi izler?</h2>
+            <p>Binance'in yayınladığı canlı zorunlu emir akışını okur: tahmin değil, borsanın kendi verisi. Her olayın bir fiyatı ve miktarı vardır; çarpımı likide edilen pozisyonun dolar değerini verir. Bu değer eşiğinizi aşarsa sembol, yön ve büyüklükle bir alarm alırsınız. Bunu zorunlu baskının iyi bir göstergesi olarak görün, piyasadaki tüm likidasyonların denetlenmiş bir kaydı olarak değil.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/01-liquidation-monitor-settings.webp" alt="BitLogic Liquidation Monitor ayarları: 10.000 dolar eşik, coin filtresi ve zaman dilimi" width="540" height="725" loading="lazy">
+                <figcaption>Liquidation Monitor ayarları: eşik, coinler, zaman dilimi ve borsa. Uygulamanın arayüzü İngilizcedir.</figcaption>
+            </figure>
+
+            <p>Tüm piyasayı veya yalnızca belirli coinleri izleyebilir, alarmları anlık bildirim, Telegram ya da ikisi birden olarak alabilirsiniz.</p>
+
+            <h2>Gürültü olmayan bir eşik seçmek</h2>
+            <p>Bu ayar, alarmların işe yarar mı yoksa çekilmez mi olacağını belirler.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Eşik</th><th>Ne görürsünüz</th><th>Kimin için</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 US$ ve üzeri</td><td>Neredeyse her likidasyon</td><td>Hiç kimse: açık bir yangın hortumu</td></tr>
+                        <tr><td>10.000 US$</td><td>Büyük coinlerde ve altcoinlerde sürekli akış</td><td>Aktif gün içi trader'lar</td></tr>
+                        <tr><td>50.000 US$</td><td>Önemli tekil pozisyonlar</td><td>Swing trader'lar</td></tr>
+                        <tr><td>100.000 US$</td><td>Yalnızca dikkat çekici olaylar</td><td>Çoğu kişi</td></tr>
+                        <tr><td>500.000 US$</td><td>Büyük oyuncuların likidasyonu</td><td>Pozisyon trader'ları</td></tr>
+                        <tr><td>1.000.000 US$</td><td>Piyasayı hareket ettiren olaylar</td><td>Sakin bir telefon isteyenler</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Pratik bir kural: Yüksekten başlayın ve yavaşça düşürün. 100.000 US$ ayarlayın, bir hafta kullanın ve yalnızca gerçekten daha fazlasını görmek istediyseniz düşürün. 1 US$'dan başlamak size alarmları okumadan kaydırmayı öğretir; tam da istemediğiniz şey.</p>
+            <ul>
+                <li><strong>Eşiği coine göre ayarlayın.</strong> 50.000 US$'lık bir likidasyon BTC'de sıradandır, küçük bir altcoinde dikkat çekicidir. Altcoin işlem yapıyorsanız, coin filtresiyle düşük bir eşik, tüm piyasa için yüksek bir eşikten daha iyi çalışır.</li>
+                <li><strong>Volatilite ölçüyü değiştirir.</strong> Geçen ay nadir olan şey, sert bir haftada sürekli olabilir. Sayıyı ara sıra gözden geçirin.</li>
+            </ul>
+
+            <h2>Gerçek bir alarmı okumak</h2>
+            <p>Bir alarm geliyor: <strong>BTCUSDT · LONG · 2.450.000 US$</strong>. Bu, 2,45 milyon dolarlık kaldıraçlı bir long pozisyonun zorla kapatıldığı, emir defterinin kabul ettiği fiyattan satıldığı anlamına gelir. Çıkmaya karar veren bir trader değildi: Pozisyonu borsa kapattı. Sorulacak faydalı sorular:</p>
+            <ul>
+                <li><strong>Tek başına mı, yoksa iki dakikadaki beşincisi mi?</strong> Tek büyük likidasyon bir olaydır; art arda beş tanesi bir şelaledir ve şelaleler kendini besler.</li>
+                <li><strong>Hangi yön baskın?</strong> Art arda LONG'lar zorunlu satış, art arda SHORT'lar zorunlu alımdır. Karışık yönler genellikle yalnızca volatiliteye işaret eder.</li>
+                <li><strong>O coin için ne kadar büyük?</strong> 2,45 milyon US$ BTC'de önemli ama olağandır. Aynı tutar orta büyüklükte bir altcoinde günün gerçek likiditesinin büyük bir kısmı olabilir.</li>
+            </ul>
+            <p>Monitör her olayı saatlik toplam olarak değil, tek tek gösterir; böylece sırayı ve tempoyu görürsünüz: Bir şelaleyi, stopu patlayan tek bir balinadan ayıran şey tam olarak budur.</p>
+
+            <h2>Ne işe yarar (ve ne işe yaramaz)?</h2>
+            <p>Likidasyon verisi bağlamdır, tek başına bir sinyal değildir. Üç dürüst kullanım:</p>
+            <ol>
+                <li><strong>Zaten gördüğünüz bir hareketi açıklamak.</strong> Fiyat %3 düştü ve nedenini bilmiyorsunuz. Bir grup likide edilen long, bunun bir haber değil zorunlu satış olduğunu söyler; bu farklı şekilde işlem görür.</li>
+                <li><strong>Tükenmeyi fark etmek.</strong> Şelaleler söner. Likidasyonlar seyrekleştiğinde ve fiyat yeni dipler yapmayı bıraktığında zorunlu akış bitiyordur. Bu arz hakkında bir bilgidir, alım sinyali değil.</li>
+                <li><strong>Kendi riskinizi ölçmek.</strong> Elinizdeki bir coinde tekrar tekrar büyük likidasyonlar görüyorsanız, piyasa o pozisyonda ne kadar kaldıraç olduğunu söylüyordur. Kendi kaldıracınızı gözden geçirmek için iyi bir neden.</li>
+            </ol>
+            <p>Bu alarmların yapmadığı şey, fiyatın nereye gideceğini söylemektir. Hikâyenin diğer yarısı fonlama oranlarıdır: Fonlama kaldıracın nasıl biriktiğini, likidasyonlar nasıl temizlendiğini gösterir (bkz. <a href="../fonlama-orani-alarmlari/">fonlama oranı alarmları</a>).</p>
+
+            <h2>Boğulmadan alarm almak</h2>
+            <ul>
+                <li><strong>Kademeli eşikler.</strong> Bir büyüklüğe abone olursunuz; 12.000 US$'lık bir likidasyon, 500.000 US$'lık olaylar isteyen birine asla ulaşmaz.</li>
+                <li><strong>Tekrar yok.</strong> Her alarmın sabit bir kimliği vardır; aynı olay iki kez gelmez.</li>
+                <li><strong>Gerçekten okuduğunuz bir kanal.</strong> Anlık bildirimler telefondaki her şeyle yarışır. Pro ile alarmlar Telegram'a da gelir; böylece bilgisayarda da görürsünüz.</li>
+            </ul>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/02-telegram.webp" alt="Anında alım satım alarmları için BitLogic Telegram entegrasyonu" width="540" height="1200" loading="lazy">
+                <figcaption>Telegram ile gönderim bir BitLogic Pro özelliğidir.</figcaption>
+            </figure>
+
+            <p>Telegram ile gönderim BitLogic Pro'nun parçasıdır (aylık 4,99 US$ veya yıllık 49,99 US$) ve 14 günlük ücretsiz deneme içerir.</p>
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">Likidasyon için hangi eşik uygun?</h3>
+            <p>100.000 US$ ile başlayın ve bir haftalık gerçek kullanımdan sonra ayarlayın. Gün içi trader'lar genellikle 10.000 ile 50.000 US$ arasında kalır; pozisyon trader'ları 500.000 US$ veya üzerini tercih eder. Telefonunuza ne sıklıkla bakmak istediğinize göre seçin.</p>
+            <h3 class="faq-q">Long likidasyonu fiyatın düşeceği anlamına mı gelir?</h3>
+            <p>Piyasaya az önce zorunlu bir satışın girdiği, yani o anda aşağı yönlü baskı olduğu anlamına gelir. Bir sonraki hareketi tahmin etmez; satış seçilmiş değil zorunlu olduğu için sert likidasyon hareketleri sık sık kısmen geri döner.</p>
+            <h3 class="faq-q">Alarmlar hangi borsayı kapsıyor?</h3>
+            <p>BitLogic Liquidation Monitor, Binance'in herkese açık likidasyon akışını gerçek zamanlı okur. Bu verileri okumak için Binance hesabı gerekmez; orada işlem yapmak istiyorsanız borsanın bulunduğunuz yerde hizmet verip vermediğini kontrol edin.</p>
+            <h3 class="faq-q">Tek bir coin için alarm alabilir miyim?</h3>
+            <p>Evet. Liquidation Monitor ayarlarında tüm piyasayı izlemek yerine belirli coinlere göre filtreleyebilirsiniz.</p>
+            <h3 class="faq-q">Uygulamanın açık olması gerekir mi?</h3>
+            <p>Hayır. Alarmlar uygulama kapalıyken de anlık bildirim olarak gelir; Pro ile Telegram'a da gelir.</p>
+            <h3 class="faq-q">Likidasyon alarmları ücretsiz mi?</h3>
+            <p>Liquidation Monitor'ün anlık bildirimleri ücretsizdir. Telegram ile gönderim, 14 gün ücretsiz denenebilen BitLogic Pro'nun parçasıdır.</p>
+
+            <h2>Sonuç</h2>
+            <p>Likidasyon alarmları grafiğin cevaplayamadığı bir soruyu cevaplar: Bu hareket seçildi mi, yoksa zorunlu muydu? Eşiği her alarmı değerli kılacak kadar yüksek tutun, büyüklüğün yanında yöne de bakın ve şelaleleri tahmin olarak değil, baskı hakkında bilgi olarak değerlendirin.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="../fonlama-orani-alarmlari/" class="ghost-btn">Fonlama oranı alarmları →</a>
+            </div>
+
+            <p class="post-disclaimer">Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir. Kaldıraç, alım satımda para kaybetmenin en hızlı yoludur. BitLogic işlem açmaz ve API anahtarı istemez. İngilizce mi tercih edersiniz? <a href="../../blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">Crypto liquidation alerts explained</a> yazısını okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../fonlama-orani-alarmlari/" class="related-card">
+                        <h4>Fonlama oranı alarmları</h4>
+                        <p>Kim öder, hangi değer aşırıdır ve fonlama gerçek parada ne tutar?</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../binance-tarayici/" class="related-card">
+                        <h4>Binance tarayıcı</h4>
+                        <p>Binance spot ve vadeli işlemlerde RSI, EMA ve hacim alarmları.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../ucretsiz-tradingview-alternatifi/" class="related-card">
+                        <h4>Ücretsiz TradingView alternatifi</h4>
+                        <p>Pine Script olmadan, tüm borsada kendi kurallarınıza alarm.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Binance-Screener: Kostenlose RSI-, EMA- und Volumen-Alarme | BitLogic</title>
+    <meta name="description" content="Scanne alle Spot- und Futures-Paare auf Binance mit deinen Regeln für RSI, EMA und Volumen und bekomme Alarme aufs Handy oder per Telegram. Kostenlos und ohne Code.">
+    <link rel="canonical" href="https://bitlogic.info/de/binance-screener/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/binance-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-binance/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/binance-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/binance-tarayici/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/binance-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Binance-Screener: Kostenlose RSI-, EMA- und Volumen-Alarme | BitLogic">
+    <meta property="og:description" content="Scanne alle Spot- und Futures-Paare auf Binance mit deinen Regeln für RSI, EMA und Volumen und bekomme Alarme aufs Handy oder per Telegram. Kostenlos und ohne Code.">
+    <meta property="og:url" content="https://bitlogic.info/de/binance-screener/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Binance-Screener: Kostenlose RSI-, EMA- und Volumen-Alarme | BitLogic">
+    <meta name="twitter:description" content="Scanne alle Spot- und Futures-Paare auf Binance mit deinen Regeln für RSI, EMA und Volumen und bekomme Alarme aufs Handy oder per Telegram. Kostenlos und ohne Code.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Binance-Screener: Spot und Futures mit RSI- und Volumen-Alarmen scannen",
+      "description": "Scanne alle Spot- und Futures-Paare auf Binance mit deinen Regeln für RSI, EMA und Volumen und bekomme Alarme aufs Handy oder per Telegram. Kostenlos und ohne Code.",
+      "inLanguage": "de",
+      "image": [
+        "https://bitlogic.info/og-image.jpg",
+        "https://bitlogic.info/blog/binance-crypto-screener/images/02-binance-results.webp"
+      ],
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/de/binance-screener/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-Team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "Binance"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Crypto Alert Screener",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Android, iOS, Windows, Web"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "So scannst du Binance mit BitLogic",
+      "inLanguage": "de",
+      "description": "Prüfe alle Spot- oder Perpetual-Paare von Binance mit deiner eigenen Regel und mach daraus einen Alarm.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Binance und Markt wählen",
+          "text": "Wähle Binance, dann Spot oder Futures, und setze ein Mindestvolumen."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Regel bauen oder laden",
+          "text": "Kombiniere Indikatoren wie EMA, RSI und Volumen mit UND / ODER."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Scannen",
+          "text": "Führe die Strategie aus und sieh dir die passenden Paare mit Einstieg, Ziel und Stop an."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Alarm daraus machen",
+          "text": "Schalte die Live-Überwachung ein, um den Scan im Hintergrund zu wiederholen und benachrichtigt zu werden."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hat Binance einen Screener?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Binance hat Marktlisten und Kursalarme, aber keinen Screener, der alle Paare mit deiner eigenen technischen Regel prüft. BitLogic ergänzt das: Es scannt bis zu 400 Spot- oder Perpetual-Paare von Binance pro Durchlauf."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie richte ich RSI-Alarme für Binance ein?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Baue in BitLogic eine Regel wie „RSI(14) unter 30 auf der 1-Stunden-Kerze“, wähle Binance und schalte die Live-Überwachung ein. BitLogic prüft alle Paare automatisch erneut und meldet sich, sobald eines die Regel erfüllt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich Binance-Alarme per Telegram bekommen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. BitLogic Pro schickt jeden Treffer der Live-Überwachung an Telegram. Du verbindest dich mit einem Tippen und drückst im Bot auf Start."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Darf ich Binance in Deutschland nutzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das hängt von deinem Wohnsitz und dem jeweiligen Dienst ab und kann sich mit der Regulierung ändern. BitLogic liest nur öffentliche Marktdaten und prüft nicht, ob du ein Konto eröffnen darfst. Prüfe das auf der offiziellen Website von Binance und im MiCA-Register der ESMA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Braucht BitLogic meinen Binance-API-Schlüssel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. BitLogic liest die öffentlichen Marktdaten von Binance und führt nie Trades aus."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist die App auf Deutsch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die App-Oberfläche ist derzeit auf Englisch. Die Indikatoren haben Standardnamen (RSI, EMA, MACD, Bollinger), deshalb baust du Regeln genauso."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://bitlogic.info/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Binance-Screener",
+          "item": "https://bitlogic.info/de/binance-screener/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../de/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../de/krypto-screener-kostenlos/">Screener</a>
+                    <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
+                    <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
+                    <a href="../../de/#ratgeber">Ratgeber</a>
+                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/binance-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-binance/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/binance-screener/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+                            <a href="/tr/binance-tarayici/" hreflang="tr" lang="tr">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Kostenlos laden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone und iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brotkrümelnavigation" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Startseite</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Binance-Screener</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Börsen-Ratgeber</span>
+                <span>Vom <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-Team</a></span>
+                <span>Veröffentlicht am <time datetime="2026-12-09">9. Dezember 2026</time></span>
+                <span>Aktualisiert am <time datetime="2026-12-09">9. Dezember 2026</time></span>
+            </div>
+
+            <h1>Binance-Screener: Spot und Futures mit RSI- und Volumen-Alarmen scannen</h1>
+
+            <p><strong>Kurz gesagt:</strong> Die Alarme in der Binance-App reagieren auf den Kurs eines einzelnen Coins. Sie sagen dir nicht, welches der Hunderte Paare auf Binance gerade einen RSI von 30 erreicht, einen gleitenden Durchschnitt gekreuzt oder sein Volumen verdoppelt hat. Ein <strong>Binance-Screener</strong> schon. In einem Test vom 26. September 2026 prüfte BitLogic 400 Binance-Perpetual-Kontrakte mit einer Trendregel in 121 Sekunden und fand 53 Treffer, jeder mit Einstieg, Ziel und Stop.</p>
+            <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 9. Dezember 2026. Testergebnisse vom 26. September 2026. BitLogic ist ein Analysewerkzeug: Es führt keine Trades aus und fragt nicht nach API-Schlüsseln. Nichts auf dieser Seite ist Anlageberatung.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
+            </div>
+
+            <p>BitLogic ist ein Krypto-Screener ohne Code mit Alarmen für iPhone, Android und Windows, dazu gibt es einen kostenlosen Web-Screener. Er prüft alle Paare einer Börse mit den Regeln, die du baust, und schickt dir Treffer als Push-Benachrichtigung, mit Pro auch per Telegram.</p>
+
+            <h2>Vorab: Darfst du Binance dort nutzen, wo du lebst?</h2>
+            <div class="post-callout"><strong>Wichtig:</strong> Die öffentlichen Marktdaten von Binance zu scannen ist etwas anderes, als auf Binance zu handeln. Welche Binance-Dienste, vor allem Futures, du nutzen darfst, hängt von deinem Land ab und ändert sich mit der Regulierung. In der EU brauchen Krypto-Anbieter eine Zulassung nach MiCA; ob ein Anbieter zugelassen ist, siehst du im <a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica" target="_blank" rel="noopener">Register der nach MiCA zugelassenen Anbieter</a> der ESMA. Prüfe vor einer Kontoeröffnung oder Einzahlung auf der offiziellen Website von Binance, ob und über welche Gesellschaft der Dienst in deinem Land angeboten wird.</div>
+
+            <h2>Warum Binance scannen?</h2>
+            <p>Auch wer kein Binance-Konto hat, schaut auf Binance. Ein großer Teil des Altcoin-Volumens wird dort gehandelt, viele Bewegungen zeigen sich also zuerst hier. Was den Werkzeugen von Binance fehlt, ist eine Möglichkeit, der ganzen Börse eine Frage zu stellen:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Frage</th><th>Kursalarm in Binance</th><th>Regel in BitLogic</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>„Sag Bescheid, wenn BTC X erreicht“</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>„Welche Paare haben auf 1 Stunde einen RSI unter 30?“</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>„Welche Paare haben den 200er-EMA mit hohem Volumen gekreuzt?“</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>„Schick es mir per Telegram“</td><td>✗</td><td>✓ (Pro)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2 id="so-scannst-du">So scannst du Binance mit BitLogic</h2>
+            <h3>Schritt 1: Binance wählen, dann Spot oder Futures</h3>
+            <p>Futures scannt die USDⓈ-M-Perpetual-Kontrakte, Spot den Kassamarkt. Setze ein Mindestvolumen: Binance listet Hunderte Paare, und dieser Test nutzte 10 Millionen US$ Tagesvolumen, um nur liquide Paare zu behalten. Die Screenshots zeigen die App, deren Oberfläche auf Englisch ist.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/binance-crypto-screener/images/01-binance-setup.webp" alt="Strategie-Baukasten von BitLogic mit Binance Futures und einem Mindestvolumen von 10 Millionen pro Tag" width="540" height="1205" loading="lazy">
+                <figcaption>Binance Futures mit einem Mindestvolumen von 10 Millionen US$ pro Tag.</figcaption>
+            </figure>
+
+            <h3>Schritt 2: Regel bauen oder laden</h3>
+            <p>Ein Paar erscheint nur, wenn alle Bedingungen erfüllt sind. Die Testregel staffelt drei gleitende Durchschnitte und verlangt überdurchschnittliches Volumen:</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Regel-Baukasten: EMA 9 über EMA 21, EMA 21 über EMA 200 und Volumen über seinem 20-Kerzen-Durchschnitt" width="540" height="1205" loading="lazy">
+                <figcaption>Eine Regel mit drei Bedingungen: Ein Paar erscheint nur, wenn alle erfüllt sind.</figcaption>
+            </figure>
+
+            <h3>Schritt 3: Scannen</h3>
+
+            <figure class="blog-shot">
+                <img src="../../blog/binance-crypto-screener/images/02-binance-results.webp" alt="Scan-Ergebnisse von BitLogic auf Binance: 53 Treffer in 121 Sekunden, darunter LINKUSDT und TAOUSDT" width="540" height="1205" loading="lazy">
+                <figcaption>53 Treffer unter 400 Perpetuals in 121 Sekunden.</figcaption>
+            </figure>
+
+            <h3>Schritt 4: Aus der Regel einen Alarm machen</h3>
+            <p>Die Live-Überwachung wiederholt die Strategie im Hintergrund (alle 5, 15 oder 30 Minuten, jede Stunde, alle 4 Stunden oder einmal am Tag) und meldet sich, sobald ein neues Paar auftaucht, auch bei geschlossener App. Du kannst bis zu fünf Strategien gleichzeitig überwachen. Mit Pro kommen die Alarme auch per Telegram: „Connect Telegram“ tippen, im Bot auf Start drücken, fertig.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/06-telegram.webp" alt="Telegram-Verknüpfung in den Einstellungen von BitLogic mit der Schaltfläche Connect Telegram" width="540" height="1200" loading="lazy">
+                <figcaption>Die Zustellung per Telegram ist eine Pro-Funktion.</figcaption>
+            </figure>
+
+
+            <h2>Der Test: 400 Binance-Paare, 26. September 2026</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Einstellung</th><th>Wert</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Markt</td><td>Binance USDⓈ-M Perpetuals, 1-Stunden-Kerzen</td></tr>
+                        <tr><td>Regel</td><td>EMA 9 > EMA 21 > EMA 200, Volumen über seinem 20-Kerzen-Durchschnitt</td></tr>
+                        <tr><td>Filter</td><td>10 Millionen US$ Tagesvolumen</td></tr>
+                        <tr><td>Paare</td><td>400</td></tr>
+                        <tr><td>Dauer</td><td>121 Sekunden</td></tr>
+                        <tr><td>Ergebnis</td><td>53 Treffer, darunter LINK und TAO</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>53 von 400 sind etwa 13 %. An einem Tag mit starkem Trend fängt eine Trendregel viel ein. Sind es mehr Treffer, als du ansehen willst, verschärfe die Regel: höheres Mindestvolumen oder ein zusätzlicher RSI-Bereich.</p>
+            <p>Das sind Scan-Ergebnisse, keine Empfehlungen. Ein Treffer heißt nur, dass das Paar die Regel in diesem Moment erfüllt hat.</p>
+
+            <h2>Regeln für RSI-, EMA- und Volumen-Alarme auf Binance</h2>
+            <p>Die Regeln stehen auf Englisch, weil sie so in der App erscheinen. Es sind Lernbeispiele, keine Handels-Setups.</p>
+            <h3>1. Der klassische RSI-Alarm, auf allen Paaren</h3>
+            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
+    Is Less Than 30</code></pre>
+            <p>Eine einzige Bedingung, und sie deckt die ganze Börse ab. Es ist der meistgewünschte Binance-Alarm, und die Binance-App kann ihn nicht.</p>
+            <h3>2. Überverkauft, aber nur im Aufwärtstrend</h3>
+            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
+    Is Less Than 35
+AND Close [4h]
+    Is Greater Than EMA(200) [4h]</code></pre>
+            <p>Reine Überverkauft-Signale feuern im Abwärtstrend ständig. Der 4-Stunden-Trendfilter entfernt die meisten davon. Nutze den Multi-Timeframe-Modus, um 1- und 4-Stunden-Kerzen zu mischen.</p>
+            <h3>3. Ausbruch mit Volumen</h3>
+            <pre class="rule-block"><code>IF  Close [1h, Last Closed]
+    Crosses Above
+    Bollinger upper (20, 2)
+AND Volume [1h] Is Greater Than
+    Volume SMA(20) x 2</code></pre>
+            <p>Ein Schluss außerhalb des Bands zählt erst, wenn das Volumen ihn bestätigt. Zwei verschiedene Setups in einem Alarm? Füge eine zweite Long-Regel hinzu: BitLogic prüft jede Regel einzeln und meldet sich, wenn eine davon zutrifft.</p>
+
+            <h2>Binance-Zeiteinheiten in BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Markt</th><th>Zeiteinheiten</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Spot und Futures</td><td>1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1d, 3d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Binance hat die größte Auswahl aller Börsen, die BitLogic scannt, einschließlich 8-Stunden- und 3-Tages-Kerzen.</p>
+
+            <h2>Liquidations-Alarme von Binance</h2>
+            <p>Binance ist auch die Quelle des Liquidations-Feeds in BitLogic, der dich warnt, wenn große gehebelte Positionen zwangsweise geschlossen werden. Kombiniere ihn mit Funding-Rate-Alarmen, um zu sehen, wann Longs oder Shorts zu einseitig sind. Beide Feeds sind kostenlos; mehr dazu in <a href="../krypto-liquidationen-alarme/">Liquidations-Alarme erklärt</a>.</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Binance kostenlos scannen</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LADEN IM</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">JETZT BEI</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">BEZIEHEN VON</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Vor dem Handeln: die Regel mit historischen Daten testen</h2>
+            <p>Der Screener sagt dir, welche Binance-Paare heute deine Regel erfüllen. Er sagt dir nicht, ob die Regel in den letzten Jahren funktioniert hat. Teste sie vorher mit historischen Daten, inklusive Gebühren und Slippage. Mehr im Ratgeber <a href="../krypto-backtesting-ohne-code/">Krypto-Backtesting ohne Code</a>.</p>
+
+            <h2>Häufige Fragen</h2>
+            <h3 class="faq-q">Hat Binance einen Screener?</h3>
+            <p>Binance hat Marktlisten und Kursalarme, aber keinen Screener, der alle Paare mit deiner eigenen technischen Regel prüft. BitLogic ergänzt das: Es scannt bis zu 400 Spot- oder Perpetual-Paare von Binance pro Durchlauf.</p>
+            <h3 class="faq-q">Wie richte ich RSI-Alarme für Binance ein?</h3>
+            <p>Baue in BitLogic eine Regel wie „RSI(14) unter 30 auf der 1-Stunden-Kerze“, wähle Binance und schalte die Live-Überwachung ein. BitLogic prüft alle Paare automatisch erneut und meldet sich, sobald eines die Regel erfüllt.</p>
+            <h3 class="faq-q">Kann ich Binance-Alarme per Telegram bekommen?</h3>
+            <p>Ja. BitLogic Pro schickt jeden Treffer der Live-Überwachung an Telegram. Du verbindest dich mit einem Tippen und drückst im Bot auf Start.</p>
+            <h3 class="faq-q">Darf ich Binance in Deutschland nutzen?</h3>
+            <p>Das hängt von deinem Wohnsitz und dem jeweiligen Dienst ab und kann sich mit der Regulierung ändern. BitLogic liest nur öffentliche Marktdaten und prüft nicht, ob du ein Konto eröffnen darfst. Prüfe das auf der offiziellen Website von Binance und im MiCA-Register der ESMA.</p>
+            <h3 class="faq-q">Braucht BitLogic meinen Binance-API-Schlüssel?</h3>
+            <p>Nein. BitLogic liest die öffentlichen Marktdaten von Binance und führt nie Trades aus.</p>
+            <h3 class="faq-q">Ist die App auf Deutsch?</h3>
+            <p>Die App-Oberfläche ist derzeit auf Englisch. Die Indikatoren haben Standardnamen (RSI, EMA, MACD, Bollinger), deshalb baust du Regeln genauso.</p>
+
+            <h2>Fazit</h2>
+            <p>Binance hat die meisten Paare und das meiste Volumen, und genau deshalb kannst du es nicht von Hand beobachten. Ein Screener prüft jedes Paar mit deiner Regel, und die Live-Überwachung prüft weiter, während du etwas anderes machst. Aber kläre zuerst, ob Binance für dich überhaupt verfügbar ist.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
+                </a>
+                <a href="../krypto-liquidationen-alarme/" class="ghost-btn">Liquidations-Alarme erklärt →</a>
+            </div>
+
+            <p class="post-disclaimer">Nichts auf dieser Seite ist Anlageberatung. Derivate sind gehebelt und hochriskant, und die Verfügbarkeit von Börsen ändert sich: Prüfe die Bedingungen von Binance für dein Land. BitLogic ist nicht mit Binance verbunden. Lieber auf Englisch? Lies den Ratgeber <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance crypto screener</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Weiterlesen</h3>
+                <div class="related-grid">
+                    <a href="../krypto-liquidationen-alarme/" class="related-card">
+                        <h4>Liquidations-Alarme</h4>
+                        <p>Was eine Liquidation ist, wie du Longs und Shorts liest und welcher Schwellenwert passt.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../tradingview-alternative-kostenlos/" class="related-card">
+                        <h4>Kostenlose TradingView-Alternative</h4>
+                        <p>Alarme auf deine eigenen Regeln für die ganze Börse, ohne Pine Script.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../krypto-screener-kostenlos/" class="related-card">
+                        <h4>Kostenloser Krypto-Screener</h4>
+                        <p>Was ein Screener macht, wie BitLogic funktioniert und wann Browser oder App passt.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto-Screener mit Alarmen und Strategien ohne Code für iPhone, Android, Windows und das Web.</p>
+                    <p class="disclaimer">
+                        <strong>Hinweis:</strong> BitLogic ist ein Werkzeug für technische Analyse und ein Markt-Scanner. BitLogic ist mit keiner der auf dieser Website genannten Börsen verbunden, bietet keine Anlageberatung und führt keine Trades für dich aus. Recherchiere immer selbst, bevor du mit Kryptowährungen handelst.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Auf Deutsch</h4>
+                    <div class="footer-links">
+                        <a href="../../de/">Startseite</a>
+                        <a href="../../de/krypto-screener-kostenlos/">Kostenloser Krypto-Screener</a>
+                        <a href="../../de/tradingview-alternative-kostenlos/">Kostenlose TradingView-Alternative</a>
+                        <a href="../../de/krypto-backtesting-ohne-code/">Krypto-Backtesting ohne Code</a>
+                        <a href="../../de/binance-screener/">Binance-Screener</a>
+                        <a href="../../de/krypto-liquidationen-alarme/">Liquidations-Alarme</a>
+                        <a href="../../de/funding-rate-alarme/">Funding-Rate-Alarme</a>
+                        <a href="../../de/bybit-futures-screener/">Bybit-Futures-Screener</a>
+                        <a href="../../de/backtester/">BitLogic Backtester</a>
+                        <a href="../../de/was-ist-bitlogic/">Was ist BitLogic?</a>
+                        <a href="../../blog/krypto-screener-mit-alarmen/">Krypto-Screener mit Alarmen (MiCA-Börsen)</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Unternehmen und Rechtliches (auf Englisch)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Über BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Datenschutz</a>
+                        <a href="../../terms.html" hreflang="en">Nutzungsbedingungen</a>
+                        <a href="../../data-deletion.html" hreflang="en">Datenlöschung</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

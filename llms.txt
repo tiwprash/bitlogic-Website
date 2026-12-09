@@ -109,12 +109,24 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Kostenlose TradingView-Alternative für Krypto-Alarme](https://bitlogic.info/de/tradingview-alternative-kostenlos/): Alarm-Limits von TradingView, Dashboard oder Regeln, Alarme auf eigene Regeln über die ganze Börse
 - [Krypto-Backtesting ohne Code](https://bitlogic.info/de/krypto-backtesting-ohne-code/): Strategien mit Gebühren, Slippage und Funding testen, Überoptimierung, Walk-Forward und Papierhandel mit BitLogic Backtester
 - [Krypto-Screener mit Alarmen (MiCA-Börsen)](https://bitlogic.info/blog/krypto-screener-mit-alarmen/): Setups auf Kraken, Bitstamp und OKX finden
+- [Binance-Screener](https://bitlogic.info/de/binance-screener/): Spot und Futures auf Binance mit RSI-, EMA- und Volumen-Alarmen scannen; echter Test mit 400 Perpetuals
+- [Liquidations-Alarme](https://bitlogic.info/de/krypto-liquidationen-alarme/): was eine Liquidation ist, liquidierte Longs und Shorts lesen, Schwellenwerte und Alarme aus dem Liquidations-Feed von Binance
+- [Funding-Rate-Alarme](https://bitlogic.info/de/funding-rate-alarme/): was die Funding Rate ist, wer zahlt, welcher Wert extrem ist, was sie in echtem Geld kostet und wie die Alarme funktionieren
+- [Bybit-Futures-Screener](https://bitlogic.info/de/bybit-futures-screener/): Pumps, Ausbrüche und Trends auf allen Bybit-Perpetuals finden; zwei echte Tests mit 400 Kontrakten
+- [BitLogic Backtester](https://bitlogic.info/de/backtester/): die Backtesting-App ohne Code für Krypto und Aktien unter Windows: Funktionen, Gebühren, Slippage und Funding, Walk-Forward, Paper Trading und Preise (3 Backtests gratis)
+- [Was ist BitLogic?](https://bitlogic.info/de/was-ist-bitlogic/): die wichtigsten Fakten zur App (Plattformen, Preise, 11 Börsen, Indikatoren, Alarme, Grenzen) auf Deutsch
 
 ## Türkçe (Turkish)
 - [BitLogic Türkçe](https://bitlogic.info/tr/): tarayıcı, alarmlar, borsalar, Backtester ve tüm Türkçe rehberlerle Türkçe ana sayfa
 - [Ücretsiz kripto tarayıcı ve gerçek zamanlı alarmlar](https://bitlogic.info/tr/ucretsiz-kripto-tarayici/): kripto tarayıcı ne yapar, BitLogic nasıl çalışır, web sürümü mü uygulama mı, borsalar ve fiyat
 - [Kripto alarmları için ücretsiz TradingView alternatifi](https://bitlogic.info/tr/ucretsiz-tradingview-alternatifi/): TradingView alarm limitleri, gösterge paneli mi kurallar mı, tüm borsada kendi kurallarınıza alarm
 - [Binance tarayıcı](https://bitlogic.info/tr/binance-tarayici/): Binance spot ve vadeli piyasalarını RSI, EMA ve hacim alarmlarıyla tarama; 400 perpetual kontratla gerçek test
+- [Kodsuz kripto backtest](https://bitlogic.info/tr/kodsuz-kripto-backtest/): RSI, EMA, MACD ve kırılımlarla backtest; komisyon, kayma ve fonlama, aşırı optimizasyon, walk-forward ve BitLogic Backtester ile kâğıt üzerinde işlem
+- [Kripto likidasyon alarmları](https://bitlogic.info/tr/kripto-likidasyon-alarmlari/): likidasyon nedir, likide edilen long ve short'lar nasıl okunur, eşik seçimi ve Binance likidasyon akışından alarmlar
+- [Fonlama oranı alarmları](https://bitlogic.info/tr/fonlama-orani-alarmlari/): fonlama oranı nedir, kim öder, hangi değer aşırıdır, gerçek parada ne tutar ve alarmlar nasıl çalışır
+- [Bybit vadeli işlem tarayıcı](https://bitlogic.info/tr/bybit-vadeli-tarayici/): tüm Bybit perpetual'larında pump, kırılım ve trendleri bulma; 400 kontratla iki gerçek test
+- [BitLogic Backtester](https://bitlogic.info/tr/backtester/): Windows'ta kripto ve hisse için kodsuz backtest uygulaması: özellikler, komisyon, kayma ve fonlama, walk-forward, kâğıt üzerinde işlem ve fiyatlar (3 backtest ücretsiz)
+- [BitLogic nedir?](https://bitlogic.info/tr/bitlogic-nedir/): uygulama hakkında temel bilgiler (platformlar, fiyatlar, 11 borsa, indikatörler, alarmlar, sınırlar) Türkçe
 
 ## Optional
 - [About](https://bitlogic.info/about.html)

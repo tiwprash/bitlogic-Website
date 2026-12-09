@@ -47,13 +47,13 @@ BITLOGIC_BACKTESTING.push('backtesting-criptomonedas-sin-codigo', 'profit-factor
 
 // German (/de/) and Turkish (/tr/) pages, same idea.
 BITLOGIC_COMPARISON.push('tradingview-alternative-kostenlos', 'ucretsiz-tradingview-alternatifi');
-BITLOGIC_EXCHANGE.push('binance-tarayici');
-BITLOGIC_BACKTESTING.push('krypto-backtesting-ohne-code');
+BITLOGIC_EXCHANGE.push('binance-tarayici', 'binance-screener', 'bybit-vadeli-tarayici');
+BITLOGIC_BACKTESTING.push('krypto-backtesting-ohne-code', 'kodsuz-kripto-backtest');
 
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
     if (path === '/' || /^\/(?:es|de|tr)\/$/.test(path)) return 'homepage';
-    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic)|de\/krypto-screener-kostenlos|tr\/ucretsiz-kripto-tarayici)\//.test(path)) return 'product_page';
+    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic)|de\/(?:krypto-screener-kostenlos|backtester|was-ist-bitlogic)|tr\/(?:ucretsiz-kripto-tarayici|backtester|bitlogic-nedir))\//.test(path)) return 'product_page';
     var m = path.match(/^\/(?:blog|es|de|tr)\/([^\/]+)\//);
     if (!m) return 'other';
     var slug = m[1];
