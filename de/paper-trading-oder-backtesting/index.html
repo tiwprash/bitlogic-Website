@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Paper Trading vs. Backtesting: Was es ist und wann du was nutzt | BitLogic</title>
+    <meta name="description" content="Was Paper Trading ist, wie es sich vom Backtesting unterscheidet, wie lange du es machen solltest und woran du erkennst, ob eine Aktien- oder Krypto-Strategie bereit für echtes Geld ist.">
+    <link rel="canonical" href="https://bitlogic.info/de/paper-trading-oder-backtesting/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/paper-trading-o-backtesting/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/paper-trading-oder-backtesting/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/paper-trading-mi-backtest-mi/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Paper Trading vs. Backtesting: Was es ist und wann du was nutzt | BitLogic">
+    <meta property="og:description" content="Was Paper Trading ist, wie es sich vom Backtesting unterscheidet, wie lange du es machen solltest und woran du erkennst, ob eine Aktien- oder Krypto-Strategie bereit für echtes Geld ist.">
+    <meta property="og:url" content="https://bitlogic.info/de/paper-trading-oder-backtesting/">
+    <meta property="og:image" content="https://bitlogic.info/blog/paper-trading-vs-backtesting/og-paper-trading-vs-backtesting.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Paper Trading vs. Backtesting: Was es ist und wann du was nutzt | BitLogic">
+    <meta name="twitter:description" content="Was Paper Trading ist, wie es sich vom Backtesting unterscheidet, wie lange du es machen solltest und woran du erkennst, ob eine Aktien- oder Krypto-Strategie bereit für echtes Geld ist.">
+    <meta name="twitter:image" content="https://bitlogic.info/blog/paper-trading-vs-backtesting/og-paper-trading-vs-backtesting.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Paper Trading vs. Backtesting: Was Paper Trading ist, wann du es machst und wie du es bei Aktien und Krypto nutzt",
+      "description": "Was Paper Trading ist, wie es sich vom Backtesting unterscheidet, wie lange du es machen solltest und woran du erkennst, ob eine Aktien- oder Krypto-Strategie bereit für echtes Geld ist.",
+      "inLanguage": "de",
+      "image": [
+        "https://bitlogic.info/blog/paper-trading-vs-backtesting/og-paper-trading-vs-backtesting.jpg",
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/paper-trading-live-prices.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/de/paper-trading-oder-backtesting/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-Team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Paper Trading"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Backtester",
+          "url": "https://bitlogic.info/backtester/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist Paper Trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simulierter Handel auf echten Marktkursen mit virtuellem Geld. Deine Strategie beobachtet den Markt, entscheidet, wann sie kaufen und verkaufen würde, und hält das Ergebnis fest, ohne echte Orders zu senden oder Geld zu riskieren. Auch Forward Testing oder Demo-Handel genannt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen Paper Trading und Backtesting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backtesting lässt eine Strategie auf historischen Daten laufen und testet so Jahre an Trades in Sekunden. Paper Trading lässt sie auf Live-Kursen laufen, während sie entstehen: langsamer, aber es testet die Strategie mit Daten, die es beim Erstellen noch nicht gab. Backtesting siebt Ideen aus; Paper Trading bestätigt die Überlebenden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was mache ich zuerst, Backtest oder Paper Trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Den Backtest. Er zeigt in Minuten, ob eine Idee über Jahre mit Bullen-, Bären- und Seitwärtsmärkten funktionierte. Mach Paper Trading nur mit Strategien, die ihn bestehen, denn Paper Trading dauert Wochen oder Monate in Echtzeit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie lange sollte ich Paper Trading machen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bis du mindestens 20 bis 30 geschlossene Trades und mindestens zwei Wochen an Ergebnissen hast, idealerweise mit mehr als einer Marktphase. Schnelle Strategien schaffen das in Wochen; Tagesstrategien können Monate brauchen, daher lohnt es sich, viele Symbole gleichzeitig zu nutzen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Brauche ich ein Börsenkonto oder einen API-Schlüssel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nicht bei BitLogic Backtester. Er nutzt öffentliche Live-Kurse und sendet nie echte Orders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich Paper Trading mit gehebelten Krypto-Futures machen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. BitLogic Backtester macht Paper Trading mit gehebelten Futures, einschließlich Funding-Zahlungen und Liquidation, alles mit virtuellem Geld."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum sind meine Papierergebnisse schlechter als der Backtest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meist wegen Überoptimierung, Slippage, Gebühren oder veränderter Marktbedingungen. Vergleiche die Papiersitzung mit einem Backtest derselben Kerzen, um zu sehen, ob sich die Ausführungen wie im Test verhielten."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://bitlogic.info/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Paper Trading vs. Backtesting",
+          "item": "https://bitlogic.info/de/paper-trading-oder-backtesting/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../de/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../de/krypto-screener-kostenlos/">Screener</a>
+                    <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
+                    <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
+                    <a href="../../de/#ratgeber">Ratgeber</a>
+                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">English</a>
+                            <a href="/es/paper-trading-o-backtesting/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/paper-trading-oder-backtesting/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+                            <a href="/tr/paper-trading-mi-backtest-mi/" hreflang="tr" lang="tr">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Kostenlos laden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone und iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brotkrümelnavigation" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Startseite</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Paper Trading vs. Backtesting</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting-Ratgeber</span>
+                <span>Vom <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-Team</a></span>
+                <span>Veröffentlicht am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+                <span>Aktualisiert am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+            </div>
+
+            <h1>Paper Trading vs. Backtesting: Was Paper Trading ist, wann du es machst und wie du es bei Aktien und Krypto nutzt</h1>
+
+            <p><strong>Kurz gesagt:</strong> <strong>Backtesting</strong> lässt eine Strategie auf historischen Daten laufen, um zu sehen, wie sie funktioniert hätte; <strong>Paper Trading</strong> lässt dieselbe Strategie auf Live-Kursen mit virtuellem Geld laufen, um zu sehen, wie sie jetzt funktioniert. Mach beides, in dieser Reihenfolge: Der Backtest siebt Ideen in Minuten aus, und das Paper Trading bestätigt die Überlebenden über mindestens zwei Wochen und 20 bis 30 geschlossene Trades, bevor du echtes Geld riskierst. Das funktioniert bei Aktien wie Apple oder NVIDIA genauso wie bei Krypto wie Bitcoin oder Ethereum.</p>
+            <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Die Screenshots zeigen eine echte Paper-Trading-Sitzung in BitLogic Backtester vom November 2026. Bildungsinhalt, keine Anlageberatung. Paper Trading nutzt virtuelles Geld; simulierte Ergebnisse garantieren keine künftigen Renditen.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../krypto-backtesting-ohne-code/" class="ghost-btn">Backtesting ohne Code →</a>
+            </div>
+
+            <h2>Das Wichtigste</h2>
+            <ul>
+                <li><strong>Paper Trading</strong> = eine Strategie auf Live-Kursen mit virtuellem Geld laufen lassen. Nichts wird wirklich gekauft oder verkauft. Auch <em>Forward Testing</em> oder Demo-Handel genannt.</li>
+                <li><strong>Backtesting</strong> = sie auf historischen Daten laufen lassen. Jahre an Trades in Sekunden.</li>
+                <li><strong>Erst der Backtest, dann Paper Trading.</strong> Paper Trading ist der einzige Test mit Daten, die es beim Erstellen der Strategie noch nicht gab.</li>
+                <li><strong>Wie lange:</strong> mindestens 2 Wochen und 20 bis 30 geschlossene Trades; länger bei langsamen Strategien auf Tageskerzen.</li>
+                <li><strong>Realistisch bleiben:</strong> Gebühren, Slippage und Funding (bei Krypto-Futures), mit Ausführung nach dem Signal, nicht im Signal.</li>
+            </ul>
+
+            <h2>Paper Trading vs. Backtesting: der Unterschied</h2>
+            <p>Backtesting schaut zurück, Paper Trading schaut nach vorn. Der Backtest geht Jahre an Kursen in Sekunden durch; Paper Trading läuft in Echtzeit auf neuen Kursen. Das eine dient dazu, Ideen auszusortieren, das andere, die wenigen verbleibenden zu bestätigen.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>Backtesting</th><th>Paper Trading</th><th>Echter Handel</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Daten</td><td>Historisch</td><td>Live, neu</td><td>Live</td></tr>
+                        <tr><td>Geld</td><td>Keins</td><td>Virtuell</td><td>Echt</td></tr>
+                        <tr><td>Tempo</td><td>Jahre in Sekunden</td><td>Echtzeit</td><td>Echtzeit</td></tr>
+                        <tr><td>Erkennt Überoptimierung?</td><td>Nur mit Walk-Forward</td><td>Ja: Daten, die die Strategie nie gesehen hat</td><td>Ja, aber teuer</td></tr>
+                        <tr><td>Echte Ausführungen und Verzögerungen?</td><td>Geschätzt</td><td>Fast echt</td><td>Echt</td></tr>
+                        <tr><td>Testet deine Emotionen?</td><td>Nein</td><td>Teilweise</td><td>Ja</td></tr>
+                        <tr><td>Wofür</td><td>Ideen aussieben</td><td>Die Überlebenden bestätigen</td><td>Geprüfte Strategien, anfangs mit kleiner Größe</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Was kommt zuerst?</h2>
+            <p><strong>Der Backtest.</strong> In Minuten sagt er dir, ob eine Idee in Bullen-, Bären- und Seitwärtsmärkten funktionierte, mit Jahrzehnten an Tageskerzen bei Aktien oder seit Handelsbeginn eines Coins. Paper Trading einer ungeprüften Idee bräuchte Monate, um dir dasselbe zu zeigen. Nutze den Backtest, um die 9 Ideen auszusortieren, die nicht funktionieren, und mach Paper Trading mit der einen, die es tut.</p>
+            <p>Braucht man beides? Ja. Nur ein Backtest kann zeigen, wie sich die Strategie im Bärenmarkt 2022 oder im Crash im März 2020 verhielt; Paper Trading sieht nur die Wochen, in denen du es laufen lässt. Und nur Paper Trading testet die Strategie mit Daten, die es beim Entwurf noch nicht gab, mit Ausführungen in Echtzeit und dem Slippage, den du wirklich hättest. Eine Strategie, die beides besteht, idealerweise mit einem <a href="../walk-forward-test/">Walk-Forward-Test</a> dazwischen, hat sich einen kleinen echten Test verdient.</p>
+
+            <h2>Was Paper Trading aufdeckt, das der Backtest verstecken kann</h2>
+            <ul>
+                <li><strong>Überoptimierung:</strong> Einstellungen, die zur Vergangenheit passten, funktionieren mit neuen Daten nicht mehr.</li>
+                <li><strong>Look-ahead-Fehler:</strong> Signale, die scheinbar zum perfekten Preis kamen, kommen in Echtzeit später.</li>
+                <li><strong>Slippage:</strong> der Unterschied zwischen Signalpreis und dem Preis, den du wirklich bekämst, vor allem bei kleinen Coins und Aktien.</li>
+                <li><strong>Gebühren, die den Vorteil auffressen</strong>, bei Strategien mit vielen Trades, und das <a href="../funding-rate-alarme/">Funding</a> bei Perpetual Futures.</li>
+                <li><strong>Praktische Probleme:</strong> wie viele Signale gleichzeitig kommen, wie lange Trades dauern, wie oft gehandelt wird.</li>
+                <li><strong>Ob du sie durchhältst:</strong> eine Serie von 10 Verlusten in Echtzeit zu sehen, selbst mit virtuellem Geld, sagt viel.</li>
+            </ul>
+            <p>Das sind dieselben Ursachen, aus denen <a href="../warum-backtest-live-verliert/">ein Backtest gewinnt und der Live-Handel verliert</a>; im Paper Trading entdeckst du sie kostenlos.</p>
+            <p>Was Paper Trading <strong>nicht</strong> zeigen kann: das emotionale Gewicht echten Geldes (Verluste fühlen sich etwa doppelt so schwer an), Teilausführungen und den Markteinfluss großer Orders, oder Ausfälle der Börse oder des Brokers. Fang deshalb nach einer guten Papierphase mit kleiner Größe echt an und erhöhe sie nur, wenn die echten Ergebnisse nah an denen auf Papier bleiben.</p>
+
+            <h2>Wie lange Paper Trading?</h2>
+            <p>Bis du genug geschlossene Trades für ein Urteil hast: mindestens 20 bis 30 und mindestens zwei Wochen, idealerweise über mehr als eine Marktphase (ein Trend und eine Spanne).</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Tempo der Strategie</th><th>Typische Trades pro Symbol</th><th>Empfohlener Zeitraum</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kerzen von 5 bis 30 Minuten</td><td>Mehrere pro Woche</td><td>2 bis 4 Wochen</td></tr>
+                        <tr><td>Kerzen von 1 bis 4 Stunden</td><td>Einige pro Monat</td><td>1 bis 3 Monate oder viele Symbole</td></tr>
+                        <tr><td>Tageskerzen</td><td>Einige pro Jahr</td><td>3 Monate oder mehr mit einer Liste von 20 bis 200 Symbolen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Aktien werden nur zu Börsenzeiten gehandelt, an rund 250 Tagen im Jahr; eine Aktienstrategie sammelt Trades also langsamer als dieselbe Strategie bei Krypto, das rund um die Uhr läuft. Paper Trading auf vielen Symbolen gleichzeitig vervielfacht die Trades, genau wie der Test auf vielen Märkten im Backtest (mehr dazu in <a href="../wie-viele-daten-trades-backtesting/">wie viele Daten und Trades du brauchst</a>).</p>
+
+            <h2>Paper Trading Schritt für Schritt</h2>
+            <p>So funktioniert es in BitLogic Backtester, der Backtesting und Paper Trading in derselben App vereint:</p>
+            <ol>
+                <li><strong>Erst der Backtest.</strong> Baue die Strategie ohne Code und teste sie mit Jahren an Daten (siehe <a href="../krypto-backtesting-ohne-code/">Backtesting ohne Code</a>).</li>
+                <li><strong>Tippe auf Paper trade und wähle den Markt:</strong> Krypto Spot oder Futures mit Live-Kursen oder Aktien aus 8 Ländern. Du kannst ein Symbol wählen, deine eigene Liste oder eine fertige Liste wie die 50, 100 oder 200 Coins mit dem meisten 24-Stunden-Volumen oder die Aktien eines Index.</li>
+                <li><strong>Lege das virtuelle Konto fest:</strong> das virtuelle Startkapital und wie viele Trades gleichzeitig offen sein dürfen; jeder bekommt einen gleichen Anteil des Kontos.</li>
+                <li><strong>Lass sie laufen.</strong> Die Regeln werden zum Schluss jeder Kerze geprüft. Orders werden beim nächsten echten Handel (Krypto) oder in der nächsten 1-Minuten-Kerze (Aktien) ausgeführt, und Stops und Ziele lösen mit Live-Kursen aus. Gebühren, Slippage und Funding sind enthalten. Schließt du die App, holt die Sitzung beim nächsten Öffnen auf: Sie wendet die Stops, Ziele und Liquidationen an, die eingetreten wären, und führt verpasste Einstiege nicht verspätet aus.</li>
+                <li><strong>Sammle genug Trades:</strong> mindestens zwei Wochen und 20 bis 30 geschlossene Trades.</li>
+                <li><strong>Prüfe die Ergebnisse</strong> und die Liste „Before going live“ (unten). Du kannst jeden Trade oder das ganze Protokoll als CSV herunterladen.</li>
+            </ol>
+            <p>Du brauchst kein Konto bei einer Börse und keinen API-Schlüssel, und es wird nie eine echte Order gesendet. Kostenlose Aktienkurse können je nach Börse bis zu 15 Minuten verzögert sein; die Sitzung macht dieselben Trades zu denselben Preisen, nur später als der Live-Markt. Du kannst bis zu 10 Paper-Trading-Sitzungen gleichzeitig haben.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/paper-trading-live-prices.webp" alt="Paper-Trading-Ansicht von BitLogic Backtester, die die 200 Coins mit dem meisten Volumen auf 30-Minuten-Kerzen beobachtet: 23 Trades, Trefferquote 39 %, Profit Factor 1,50, maximaler Drawdown −17,5 %, durchschnittlicher Slippage 0,065 %" width="1280" height="720" loading="lazy">
+                <figcaption>Eine echte Paper-Trading-Sitzung, die die 200 Coins mit dem meisten Volumen auf 30-Minuten-Kerzen beobachtet, mit bis zu 3 offenen Trades. Nach 23 Trades: 39 % Trefferquote, Profit Factor 1,50, maximaler Drawdown −17,5 % und durchschnittlich 0,065 % Slippage. Gebühren (1,23 US$) und Funding (0,03 US$) sind eingerechnet. Die App ist auf Englisch.</figcaption>
+            </figure>
+
+            <p>Beachte die 39 % Trefferquote bei einem Profit Factor von 1,50: Eine niedrige Trefferquote kann profitabel sein, wenn die Gewinne größer sind als die Verluste (siehe <a href="../profit-factor-sharpe-drawdown/">was eine gute Trefferquote ist</a>). Und 23 Trades liegen kaum über dem Minimum, die Sitzung sollte also weiterlaufen.</p>
+
+            <h2>Wann ist eine Strategie bereit für echtes Geld?</h2>
+            <p>BitLogic Backtester prüft jede Paper-Trading-Sitzung auf die häufigsten Gründe, warum echter Handel enttäuscht, und zeigt eine Karte „Before going live“:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Prüfung</th><th>Erfüllt, wenn</th><th>Warum es zählt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Genug Trades</td><td>20 oder mehr geschlossene Trades</td><td>Mit weniger ist es vor allem Glück</td></tr>
+                        <tr><td>Genug Zeit</td><td>14 Tage oder mehr</td><td>Deckt mehr als eine Marktphase ab</td></tr>
+                        <tr><td>Profitabel nach Gebühren</td><td>Gesamtgewinn über 0 und Profit Factor über 1</td><td>Die Grundprüfung</td></tr>
+                        <tr><td>Drawdown</td><td>Schlimmster Rückgang von 25 % oder weniger</td><td>Echtes Geld wiegt doppelt</td></tr>
+                        <tr><td>Ausführung nah am Signal</td><td>Durchschnittlicher Slippage von 0,10 % oder weniger</td><td>Viel Slippage zerstört kleine Vorteile</td></tr>
+                        <tr><td>Gebühren gegenüber dem Vorteil</td><td>Gebühren höchstens 30 % des Gewinns der Gewinner-Trades</td><td>Sonst löscht eine kleine Kostenänderung ihn aus</td></tr>
+                        <tr><td>Stimmt mit dem Backtest überein</td><td>Papier und ein Backtest derselben Kerzen stimmen überein</td><td>Bestätigt, dass sich die Ausführungen wie im Test verhalten</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Ist alles erfüllt, meldet die App, dass die Strategie bereit ist, echten Handel in Betracht zu ziehen, und empfiehlt trotzdem, klein anzufangen.</p>
+
+            <h2>Möglichkeiten für Paper Trading</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Möglichkeit</th><th>Was sie bietet</th><th>Grenzen</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Demo eines Brokers</td><td>Kostenlose virtuelle Konten für manuellen Handel, zum Beispiel TradingView Paper Trading, thinkorswim paperMoney oder die Testkonten von Interactive Brokers</td><td>Jeden Trade machst du selbst; keine automatische Strategie und oft nur ein Markt gleichzeitig</td></tr>
+                        <tr><td>Demo einer Börse</td><td>Manche Krypto-Börsen bieten Demokonten oder ein Futures-Testnet</td><td>Nur Krypto, manuell oder per API, getrennt von deinen Backtests</td></tr>
+                        <tr><td>Selbst programmieren</td><td>Volle Kontrolle mit Python und der API einer Börse oder eines Brokers</td><td>Erfordert Programmieren, Datenquellen und einen Rechner, der den ganzen Tag läuft</td></tr>
+                        <tr><td>BitLogic Backtester</td><td>Backtest und automatisches Paper Trading derselben Strategie ohne Code, bei Aktien oder Krypto, bis zu 200 Coins gleichzeitig</td><td>Vorerst nur Windows; Mac, iPhone, iPad und Android folgen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><strong>Ist es kostenlos?</strong> Viele Broker und Börsen bieten kostenlose Demokonten für manuellen Handel. Schwer zu finden ist automatisches Paper Trading deiner eigenen Strategie auf vielen Symbolen, mit Gebühren, Slippage und Funding. In BitLogic Backtester ist Paper Trading in allen bezahlten Plänen enthalten: Der Wochenpass (3,50 US$, einmalig) schaltet es für 7 Tage frei, und die Monats- (4,99 US$) und Jahrespläne (49,99 US$) enthalten auch BitLogic Pro. Jedes Konto kann die App vorher mit 3 Backtests und 1 Optimierung kostenlos testen.</p>
+
+            <h2>Häufige Fehler</h2>
+            <ul>
+                <li>Den Backtest überspringen und monatelang Paper Trading mit einer ungeprüften Idee machen.</li>
+                <li>Zu früh aufhören, nach ein paar guten (oder schlechten) Trades.</li>
+                <li>Eine unrealistische virtuelle Größe nutzen: Handle auf Papier mit dem Betrag, den du wirklich einsetzen würdest.</li>
+                <li>Die Regeln mitten in der Sitzung ändern und das kombinierte Ergebnis beurteilen.</li>
+                <li>Kosten ignorieren: Ein Papierergebnis ohne Gebühren täuscht genauso wie ein Backtest ohne Gebühren.</li>
+                <li>Direkt nach dem Paper Trading mit voller Größe live gehen.</li>
+            </ul>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../walk-forward-test/" class="ghost-btn">Walk-Forward-Test →</a>
+            </div>
+
+
+            <h2>Häufige Fragen</h2>
+            <h3 class="faq-q">Was ist Paper Trading?</h3>
+            <p>Simulierter Handel auf echten Marktkursen mit virtuellem Geld. Deine Strategie beobachtet den Markt, entscheidet, wann sie kaufen und verkaufen würde, und hält das Ergebnis fest, ohne echte Orders zu senden oder Geld zu riskieren. Auch Forward Testing oder Demo-Handel genannt.</p>
+            <h3 class="faq-q">Was ist der Unterschied zwischen Paper Trading und Backtesting?</h3>
+            <p>Backtesting lässt eine Strategie auf historischen Daten laufen und testet so Jahre an Trades in Sekunden. Paper Trading lässt sie auf Live-Kursen laufen, während sie entstehen: langsamer, aber es testet die Strategie mit Daten, die es beim Erstellen noch nicht gab. Backtesting siebt Ideen aus; Paper Trading bestätigt die Überlebenden.</p>
+            <h3 class="faq-q">Was mache ich zuerst, Backtest oder Paper Trading?</h3>
+            <p>Den Backtest. Er zeigt in Minuten, ob eine Idee über Jahre mit Bullen-, Bären- und Seitwärtsmärkten funktionierte. Mach Paper Trading nur mit Strategien, die ihn bestehen, denn Paper Trading dauert Wochen oder Monate in Echtzeit.</p>
+            <h3 class="faq-q">Wie lange sollte ich Paper Trading machen?</h3>
+            <p>Bis du mindestens 20 bis 30 geschlossene Trades und mindestens zwei Wochen an Ergebnissen hast, idealerweise mit mehr als einer Marktphase. Schnelle Strategien schaffen das in Wochen; Tagesstrategien können Monate brauchen, daher lohnt es sich, viele Symbole gleichzeitig zu nutzen.</p>
+            <h3 class="faq-q">Brauche ich ein Börsenkonto oder einen API-Schlüssel?</h3>
+            <p>Nicht bei BitLogic Backtester. Er nutzt öffentliche Live-Kurse und sendet nie echte Orders.</p>
+            <h3 class="faq-q">Kann ich Paper Trading mit gehebelten Krypto-Futures machen?</h3>
+            <p>Ja. BitLogic Backtester macht Paper Trading mit gehebelten Futures, einschließlich Funding-Zahlungen und Liquidation, alles mit virtuellem Geld.</p>
+            <h3 class="faq-q">Warum sind meine Papierergebnisse schlechter als der Backtest?</h3>
+            <p>Meist wegen Überoptimierung, Slippage, Gebühren oder veränderter Marktbedingungen. Vergleiche die Papiersitzung mit einem Backtest derselben Kerzen, um zu sehen, ob sich die Ausführungen wie im Test verhielten.</p>
+
+            <h2>Fazit</h2>
+            <p>Backtesting und Paper Trading sind zwei Hälften desselben Tests. Mach den Backtest, um zu sehen, wie sich die Strategie über Jahre an Historie verhielt, mach Paper Trading, um zu sehen, ob sie mit Kursen funktioniert, die sie nie gesehen hat, und handle sie erst danach echt, mit kleiner Größe. Wer einen der beiden Schritte auslässt, sorgt dafür, dass gut aussehende Strategien echtes Geld verlieren.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../warum-backtest-live-verliert/" class="ghost-btn">Warum scheitert es live? →</a>
+            </div>
+
+            <p class="post-disclaimer">Nichts auf dieser Seite ist Anlageberatung. Paper Trading nutzt virtuelles Geld und führt keine echten Trades aus. Vergangene und simulierte Ergebnisse garantieren keine künftigen Renditen. Lieber auf Englisch? Lies <a href="../../blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">paper trading vs backtesting</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Weiterlesen</h3>
+                <div class="related-grid">
+                    <a href="../warum-backtest-live-verliert/" class="related-card">
+                        <h4>Warum ein Backtest live scheitert</h4>
+                        <p>Überoptimierung, Look-ahead, Survivorship und Kosten: die sechs Ursachen und ihre Lösungen.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../walk-forward-test/" class="related-card">
+                        <h4>Walk-Forward-Test</h4>
+                        <p>Optimieren ohne Überanpassung: Strategien auf ungesehenen Daten prüfen.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../wie-viele-daten-trades-backtesting/" class="related-card">
+                        <h4>Wie viele Daten und Trades</h4>
+                        <p>Wie viel Historie und wie viele Trades ein Backtest braucht, um etwas auszusagen.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto-Screener mit Alarmen und Strategien ohne Code für iPhone, Android, Windows und das Web.</p>
+                    <p class="disclaimer">
+                        <strong>Hinweis:</strong> BitLogic ist ein Werkzeug für technische Analyse und ein Markt-Scanner. BitLogic ist mit keiner der auf dieser Website genannten Börsen verbunden, bietet keine Anlageberatung und führt keine Trades für dich aus. Recherchiere immer selbst, bevor du mit Kryptowährungen handelst.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Auf Deutsch</h4>
+                    <div class="footer-links">
+                        <a href="../../de/">Startseite</a>
+                        <a href="../../de/krypto-screener-kostenlos/">Kostenloser Krypto-Screener</a>
+                        <a href="../../de/tradingview-alternative-kostenlos/">Kostenlose TradingView-Alternative</a>
+                        <a href="../../de/krypto-backtesting-ohne-code/">Krypto-Backtesting ohne Code</a>
+                        <a href="../../de/binance-screener/">Binance-Screener</a>
+                        <a href="../../de/krypto-liquidationen-alarme/">Liquidations-Alarme</a>
+                        <a href="../../de/funding-rate-alarme/">Funding-Rate-Alarme</a>
+                        <a href="../../de/bybit-futures-screener/">Bybit-Futures-Screener</a>
+                        <a href="../../de/kraken-screener/">Kraken-Screener</a>
+                        <a href="../../de/okx-screener/">OKX-Screener</a>
+                        <a href="../../de/kucoin-screener/">KuCoin-Screener</a>
+                        <a href="../../de/backtester/">BitLogic Backtester</a>
+                        <a href="../../de/was-ist-backtesting/">Was ist Backtesting?</a>
+                        <a href="../../de/profit-factor-sharpe-drawdown/">Profit Factor, Sharpe und Drawdown</a>
+                        <a href="../../de/walk-forward-test/">Walk-Forward-Test</a>
+                        <a href="../../de/warum-backtest-live-verliert/">Warum ein Backtest live scheitert</a>
+                        <a href="../../de/wie-viele-daten-trades-backtesting/">Wie viele Daten und Trades</a>
+                        <a href="../../de/paper-trading-oder-backtesting/">Paper Trading oder Backtesting</a>
+                        <a href="../../de/was-ist-bitlogic/">Was ist BitLogic?</a>
+                        <a href="../../blog/krypto-screener-mit-alarmen/">Krypto-Screener mit Alarmen (MiCA-Börsen)</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Unternehmen und Rechtliches (auf Englisch)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Über BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Datenschutz</a>
+                        <a href="../../terms.html" hreflang="en">Nutzungsbedingungen</a>
+                        <a href="../../data-deletion.html" hreflang="en">Datenlöschung</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

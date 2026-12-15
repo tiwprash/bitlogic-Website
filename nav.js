@@ -49,7 +49,9 @@ BITLOGIC_BACKTESTING.push('backtesting-criptomonedas-sin-codigo', 'profit-factor
 BITLOGIC_COMPARISON.push('tradingview-alternative-kostenlos', 'ucretsiz-tradingview-alternatifi');
 BITLOGIC_EXCHANGE.push('binance-tarayici', 'binance-screener', 'bybit-vadeli-tarayici', 'kraken-screener', 'okx-screener', 'kucoin-screener', 'kraken-tarayici', 'okx-tarayici', 'kucoin-tarayici');
 BITLOGIC_BACKTESTING.push('krypto-backtesting-ohne-code', 'kodsuz-kripto-backtest', 'was-ist-backtesting', 'walk-forward-test',
-    'backtest-nedir', 'walk-forward-testi');
+    'backtest-nedir', 'walk-forward-testi', 'warum-backtest-live-verliert', 'wie-viele-daten-trades-backtesting',
+    'paper-trading-oder-backtesting', 'backtest-neden-gercekte-kaybeder', 'backtest-icin-kac-islem-gerekir',
+    'paper-trading-mi-backtest-mi');
 
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');

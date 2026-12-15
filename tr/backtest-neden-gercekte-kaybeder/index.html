@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Backtestte Kazanan Strateji Neden Gerçekte Kaybeder? | BitLogic</title>
+    <meta name="description" content="Bir stratejinin backtestte kazanıp gerçekte kaybetmesinin altı nedeni: aşırı optimizasyon, ileriyi görme, repainting, hayatta kalma yanlılığı, maliyetler ve az işlem.">
+    <link rel="canonical" href="https://bitlogic.info/tr/backtest-neden-gercekte-kaybeder/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/why-backtest-wins-but-loses-live/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/por-que-backtest-falla-en-real/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/warum-backtest-live-verliert/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/backtest-neden-gercekte-kaybeder/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/why-backtest-wins-but-loses-live/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Backtestte Kazanan Strateji Neden Gerçekte Kaybeder? | BitLogic">
+    <meta property="og:description" content="Bir stratejinin backtestte kazanıp gerçekte kaybetmesinin altı nedeni: aşırı optimizasyon, ileriyi görme, repainting, hayatta kalma yanlılığı, maliyetler ve az işlem.">
+    <meta property="og:url" content="https://bitlogic.info/tr/backtest-neden-gercekte-kaybeder/">
+    <meta property="og:image" content="https://bitlogic.info/blog/why-backtest-wins-but-loses-live/og-backtest-vs-live.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Backtestte Kazanan Strateji Neden Gerçekte Kaybeder? | BitLogic">
+    <meta name="twitter:description" content="Bir stratejinin backtestte kazanıp gerçekte kaybetmesinin altı nedeni: aşırı optimizasyon, ileriyi görme, repainting, hayatta kalma yanlılığı, maliyetler ve az işlem.">
+    <meta name="twitter:image" content="https://bitlogic.info/blog/why-backtest-wins-but-loses-live/og-backtest-vs-live.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Stratejim Neden Backtestte Kazanıyor ama Gerçekte Kaybediyor? Aşırı Optimizasyon, Yanlılıklar ve Maliyetler",
+      "description": "Bir stratejinin backtestte kazanıp gerçekte kaybetmesinin altı nedeni: aşırı optimizasyon, ileriyi görme, repainting, hayatta kalma yanlılığı, maliyetler ve az işlem.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/blog/why-backtest-wins-but-loses-live/og-backtest-vs-live.jpg",
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/backtest-neden-gercekte-kaybeder/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Aşırı optimizasyon"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtest"
+        },
+        {
+          "@type": "Thing",
+          "name": "Hayatta kalma yanlılığı"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Backtester",
+          "url": "https://bitlogic.info/backtester/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Stratejim neden backtestte kazanıp gerçekte kaybediyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yaygın nedenler aşırı optimizasyon, ileriyi görme yanlılığı veya repainting, hayatta kalma yanlılığı, eksik maliyetler (komisyon, kayma, vergi, fonlama), çok az işlem ve değişen piyasa koşullarıdır. Gerçekçi maliyetler, sonraki mumda gerçekleşme, birçok piyasa, walk-forward testleri ve kâğıt üzerinde işlemle düzeltilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Alım satımda aşırı optimizasyon nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bir stratejinin kurallarını ve parametrelerini geçmiş verilere o kadar sıkı uydurmaktır ki gerçek bir örüntü yerine rastgele gürültüyü yakalar. Backtestte mükemmel görünür, yeni verilerde başarısız olur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "İleriyi görme yanlılığı (look-ahead bias) nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backtestin, işlem anında bilinmeyen verileri kullanmasıdır; örneğin bir mumun açılışında o mumun kendi kapanışına göre girmek veya henüz kapanmamış bir günlük mumu kullanmak."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hayatta kalma yanlılığı nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yalnızca bugüne kadar hayatta kalan varlıkları test edip 2008'deki Lehman Brothers veya 2022'deki LUNA gibi batan ya da piyasadan çekilenleri yok saymaktır. Stratejiyi olduğundan daha iyi gösterir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gerçek sonuçların backtestten kötü olması normal mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. İyi yapılmış bir backtest bile genellikle gerçek işlemden biraz daha iyidir. Canlıda daha düşük getiri ve daha derin düşüşler bekleyin ve pozisyon büyüklüğünüzü buna göre ayarlayın. Pratik bir kural: backtestteki en büyük düşüşün 1,5-2 katına kadar gerçek düşüş bekleyin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Optimizasyon her zaman aşırı optimizasyona yol açar mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Sorun, örneklem içindeki en iyi sonuca güvendiğinizde ortaya çıkar. Ayarları hiç görmedikleri verilerle değerlendiren walk-forward optimizasyon, güvenli optimizasyon yoludur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester'da ileriyi görme yanlılığı var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bunu önlemek için tasarlanmıştır: Kurallar kapanmış mumları kullanır, emirler bir sonraki mumun açılışında gerçekleşir, üst zaman dilimleri yalnızca kapanmış mumları kullanır ve bir mum hem stopa hem hedefe dokunursa önce stopun gerçekleştiği varsayılır."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Backtest ve gerçek işlem",
+          "item": "https://bitlogic.info/tr/backtest-neden-gercekte-kaybeder/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/why-backtest-wins-but-loses-live/" hreflang="en" lang="en">English</a>
+                            <a href="/es/por-que-backtest-falla-en-real/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/warum-backtest-live-verliert/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/backtest-neden-gercekte-kaybeder/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Backtest ve gerçek işlem</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtest rehberi</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+            </div>
+
+            <h1>Stratejim Neden Backtestte Kazanıyor ama Gerçekte Kaybediyor? Aşırı Optimizasyon, Yanlılıklar ve Maliyetler</h1>
+
+            <p><strong>Kısaca:</strong> Bir backtest kazanıp gerçek işlem kaybettiğinde, backtest ya gerçek piyasanın bilmenize izin vermediği bir şeyi biliyordu ya da gerçek piyasanın sizden aldığı bir şeyi yok sayıyordu. Altı yaygın neden şunlardır: <strong>aşırı optimizasyon</strong>, <strong>ileriyi görme yanlılığı</strong> (look-ahead), <strong>geçmişi yeniden çizen indikatörler</strong> (repainting), <strong>hayatta kalma yanlılığı</strong>, <strong>eksik maliyetler</strong> (komisyon, kayma, vergi, fonlama) ve <strong>çok az işlem</strong>. Piyasa koşullarının değişmesi de gerçek bir avantajı bitirebilir. Her nedenin bir çözümü vardır ve Apple ya da NVIDIA için de, Bitcoin ya da Ethereum için de aynı şekilde geçerlidir.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Ekran görüntüleri, Kasım 2026'da BitLogic Backtester'da yapılmış gerçek testlerdir. Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir. Geçmiş sonuçlar gelecekteki getirileri garanti etmez.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Backtester neler sunar →</a>
+            </div>
+
+            <h2>Özet</h2>
+            <ul>
+                <li>Backtestler neredeyse her zaman <strong>gerçek işlemden daha iyi görünür</strong>. Aradaki fark bilinen altı nedenden gelir.</li>
+                <li>En büyüğü <strong>aşırı optimizasyondur</strong>. Walk-forward testleriyle, başka piyasalarla ve ayarlarda küçük değişikliklerle fark edilir.</li>
+                <li><strong>İleriyi görme yanlılığı</strong>, kurallar yalnızca kapanmış mumları kullanırsa ve emirler bir sonraki mumun açılışında gerçekleşirse ortadan kalkar.</li>
+                <li><strong>Hayatta kalma yanlılığı:</strong> Yalnızca bugün iyi giden hisse ve coinleri test etmek, batan veya piyasadan çekilenleri yok sayar.</li>
+                <li><strong>Maliyetler:</strong> girişte ve çıkışta komisyon, her gerçekleşmede kayma, geçerli olduğu yerde vergi ve sürekli vadeli işlemlerde fonlama.</li>
+            </ul>
+
+            <h2>Altı neden bir bakışta</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Neden</th><th>Ne olur</th><th>Tipik belirti</th><th>Çözüm</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Aşırı optimizasyon</td><td>Kurallar geçmişin gürültüsüne uydurulur</td><td>Mükemmel backtest, yeni verilerle zayıf sonuç</td><td>Walk-forward, daha az kural, daha çok piyasa</td></tr>
+                        <tr><td>İleriyi görme yanlılığı</td><td>Backtest gelecekten veri kullanır</td><td>Kusursuz fiyattan girişler, gerçek dışı kazanma oranları</td><td>Sinyal kapanışta, gerçekleşme sonraki açılışta</td></tr>
+                        <tr><td>Repainting</td><td>İndikatör geçmişini yeniden yazar</td><td>Grafikte görünen ama canlıda hiç çıkmamış sinyaller</td><td>Yalnızca kapanmış mumların değerlerini kullanmak</td></tr>
+                        <tr><td>Hayatta kalma yanlılığı</td><td>Yalnızca hayatta kalanlar test edilir</td><td>Strateji bugün seçilen tüm hisse veya coinlerde "işe yarar"</td><td>Sembolleri önceden belirlenmiş bir kuralla seçmek</td></tr>
+                        <tr><td>Yok sayılan maliyetler</td><td>Komisyon, kayma veya fonlama eksik</td><td>Çok aktif bir strateji kârdan zarara döner</td><td>Tüm maliyetleri dahil etmek</td></tr>
+                        <tr><td>Çok az işlem</td><td>Sonuç şanstır</td><td>20-30 işlemden az</td><td>Daha çok veri ve daha çok piyasa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Hisse ve kripto: fark nerede ortaya çıkar?</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Neden</th><th>Hisse senetleri</th><th>Kripto</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>İleriyi görme</td><td>Seans kapandıktan sonra açıklanan bilanço ve haberler; bölünme ve temettüye göre düzeltilmiş fiyatlar</td><td>Hiç kapanmayan bir piyasada kapanmamış mumlar; üst zaman dilimlerinin açık mumları</td></tr>
+                        <tr><td>Hayatta kalma</td><td>Yalnızca S&amp;P 500 veya NASDAQ-100'ün bugünkü üyelerini test etmek; Lehman Brothers (2008) gibi iflaslar</td><td>LUNA ve FTT (2022) gibi çöken veya listeden çıkarılan coinler</td></tr>
+                        <tr><td>Maliyetler</td><td>Spread, komisyon, İngiltere'deki stamp duty gibi vergiler, açığa satışta ödünç maliyeti</td><td>Borsa komisyonları, küçük coinlerde kayma, vadeli işlemlerde fonlama</td></tr>
+                        <tr><td>Boşluklar</td><td>Gece ve hafta sonu oluşan, stopu atlayan boşluklar</td><td>Daha az boşluk (7/24 piyasa), ama sert fitiller ve likidasyon zincirleri</td></tr>
+                        <tr><td>Kaldıraç</td><td>Teminat tamamlama çağrıları</td><td>Sürekli vadeli işlemlerde, çoğu zaman yüksek kaldıraçla likidasyon</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Aşırı optimizasyon nedir ve nasıl fark edilir?</h2>
+            <p>Aşırı optimizasyon (<em>curve fitting</em>), bir stratejiyi geçmiş verilere o kadar sıkı uydurmaktır ki gerçek bir örüntü yerine gürültüyü öğrenir. Sonuçlar, stratejinin görmediği verilerde dağıldığında anlaşılır: daha sonraki bir dönem, başka piyasalar veya biraz kaydırılmış bir ayar.</p>
+            <p><strong>Kripto örneği:</strong> Bir RSI stratejisini 2'den 50'ye tüm uzunluklarla ve 10'dan 40'a tüm eşiklerle test ediyorsunuz. Bir kombinasyon, RSI(13) 23'ün altında, Ethereum'da %400 kazandırdı. Bu, binden fazla testin en iyisi; yani büyük olasılıkla şanstır: RSI(12) veya RSI(14) çok daha az kazandırırdı ve gelecek yıl RSI(13)'ün bunu tekrarlaması zordur.</p>
+            <p><strong>Hisse örneği:</strong> Tesla'da 50 hareketli ortalama kesişim çiftini test edin; biri tesadüfen parlak görünecektir. 23/61 kesişimi kazanıyor ama 20/60 ve 25/65 kaybediyorsa, bir avantaj değil gürültü bulmuşsunuzdur.</p>
+            <h3>Aşırı optimizasyonun yedi işareti</h3>
+            <ul>
+                <li><strong>Kırılgan ayarlar:</strong> Bir parametreyi bir iki adım kaydırmak kârı zarara çevirir. Gerçek bir avantajın geniş bir iyi ayarlar "platosu" olur.</li>
+                <li><strong>Çok fazla kural:</strong> Her ek koşul gürültüye uyum için daha fazla serbestlik verir.</li>
+                <li><strong>Az işlem:</strong> Neredeyse her kural seti 15 işleme uydurulabilir.</li>
+                <li><strong>Tek bir piyasa:</strong> Apple'da çalışıyor ama Microsoft'ta değil; BTC'de çalışıyor ama ETH, SOL veya BNB'de değil.</li>
+                <li><strong>Tek bir dönem:</strong> 2021'de mükemmel, 2022-2024 arasında yatay veya negatif.</li>
+                <li><strong>Örneklem içi, örneklem dışından çok daha iyi:</strong> Eğitim dönemindeki kazanan ayarlar sonraki dönemde çok daha kötü sonuç verir.</li>
+                <li><strong>Gerçek olamayacak kadar pürüzsüz:</strong> Oynak bir varlıkta, çok küçük düşüşlerle neredeyse kusursuz bir sermaye eğrisi.</li>
+            </ul>
+            <h3>Nasıl önlenir?</h3>
+            <ul>
+                <li><strong>Walk-forward optimizasyon:</strong> Ayarları bir dönemde seçer, görmedikleri sonraki dönemde test eder ve tekrarlarsınız. Bunu <a href="../walk-forward-testi/">walk-forward testi</a> rehberinde anlatıyoruz.</li>
+                <li><strong>Birçok piyasada test:</strong> BitLogic Backtester aynı kuralları aynı anda 10'a kadar hisse veya coine uygular.</li>
+                <li><strong>Basit tutmak:</strong> Mantıklı bir gerekçesi olan iki üç koşul, tesadüfen uyan on koşuldan değerlidir.</li>
+                <li><strong>Tek bir en iyi sonuç yerine istikrarlı ayarları tercih etmek.</strong></li>
+                <li>Gerçek paradan önce <strong>kâğıt üzerinde işlem</strong> yapmak.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="BitLogic Backtester&#x27;da walk-forward optimizasyon: önceki verilerle seçilen ayarlar görülmemiş verilerde 4 turun 3&#x27;ünde para kazandı" width="1280" height="720" loading="lazy">
+                <figcaption>BitLogic Backtester'da walk-forward optimizasyon. Her eğitim döneminde seçilen ayarlar sonraki dönemde test edilir. Uydurulmuş sonuçların ortalaması %125,9, görülmemiş olanlarınki %21,2. Dürüst rakam ikincisidir.</figcaption>
+            </figure>
+
+            <p>Farka dikkat edin: <strong>örneklem içinde %125,9, örneklem dışında %21,2</strong>. Böyle bir fark normaldir. Basit bir optimizasyon yalnızca ilk rakamı gösterir ve aşırı optimizasyonu sizden saklardı.</p>
+
+            <h2>İleriyi görme yanlılığı ve repainting</h2>
+            <p><strong>İleriyi görme yanlılığı</strong> (look-ahead bias), backtest işlem anında mevcut olmayan bilgileri kullandığında ortaya çıkar. <strong>Repainting</strong>, bir indikatörün yeni mumlar geldikçe geçmiş değerlerini veya sinyallerini değiştirmesidir. İkisi de geçmiş sinyalleri kusursuz gösterirken canlıda sinyaller geç gelir veya hiç gelmez.</p>
+            <h3>Sık görülen ileriyi görme hataları</h3>
+            <ul>
+                <li><strong>Aynı mumda gerçekleşme:</strong> Sinyal bir mumun kapanışını kullanır, ama işlem o mumun açılışında veya en düşüğünde gerçekleşir. Gerçekte kapanış ancak mum bitince bilinir.</li>
+                <li><strong>Kapanmamış üst zaman dilimi mumları:</strong> 1 saatlik bir strateji, günlük trendi henüz kapanmamış bugünkü mumla kontrol eder. Kriptoda buna düşmek kolaydır; çünkü günlük mum her zaman "canlıdır".</li>
+                <li><strong>Mum içinde iyimser sıra:</strong> Mum hem stopa hem hedefe dokundu ve backtest önce hedefe ulaşıldığını varsayar.</li>
+                <li><strong>Çeyreklik bilançolar (hisseler):</strong> Bir kural, seans kapandıktan sonra açıklanmasına rağmen bilançoya açıklama günü tepki verir.</li>
+            </ul>
+            <p>Zikzak ve dönüş noktası indikatörleri, bazı pivotlar ve fraktallar ve henüz kapanmamış mevcut mumdan okunan her sinyal geçmişi yeniden çizebilir.</p>
+            <h3>BitLogic Backtester bunu nasıl önler?</h3>
+            <ul>
+                <li>Kurallar mum kapanışında kontrol edilir, emirler <strong>bir sonraki mumun açılışında</strong> gerçekleşir.</li>
+                <li>Çoklu zaman dilimi kuralları yalnızca kapanmış üst zaman dilimi mumlarını kullanır.</li>
+                <li>Bir mum hem stopa hem hedefe dokunursa <strong>önce stopun gerçekleştiği</strong> varsayılır.</li>
+                <li>Boşluklar açılışta gerçekleşir: Bir hisse stopunuzun altında açılırsa, stop fiyatınızı değil açılış fiyatını alırsınız.</li>
+            </ul>
+
+            <h2>Hayatta kalma yanlılığı</h2>
+            <p>Yalnızca bugüne kadar hayatta kalmış varlıkları test etmektir. Hisselerde, bir endeksin yalnızca bugünkü üyelerini test edip batan veya endeksten çıkan şirketleri yok saymak demektir. Kriptoda, Mayıs 2022'deki LUNA veya FTX'in çöküşünden sonraki FTT gibi çöken ya da listeden çıkarılan coinleri dışarıda bırakmaktır. Bu, neredeyse her alım stratejisini olduğundan daha iyi gösterir.</p>
+            <ul>
+                <li><strong>Sembolleri testin başında belirlenmiş bir kuralla seçin</strong> (örneğin "Ocak 2021'de en yüksek hacimli 10 coin"), bugünün liderleriyle değil.</li>
+                <li><strong>Hâlâ verisi olan kaybedenleri de ekleyin:</strong> %90 veya daha fazla düşüp işlem görmeye devam eden hisse ve coinler.</li>
+                <li><strong>Bugünün kazananları üzerindeki sonuçlara şüpheyle yaklaşın</strong>, özellikle yalnızca alım yapan stratejilerde.</li>
+            </ul>
+            <p>Çoğu backtester gibi BitLogic Backtester da işlem görmeye devam eden piyasaların geçmişini indirir; bu yüzden tamamen listeden çıkarılmış bir hisse veya coin test edilemez. Yukarıdaki adımlar bu yanlılığı sınırlamanın pratik yoludur.</p>
+
+            <h2>Komisyon, kayma ve fonlama</h2>
+            <p>Komisyonu girişte ve çıkışta hesaplayın, her piyasa emrinde aleyhinize kayma uygulayın, varsa vergileri ekleyin ve sürekli vadeli işlemlerde pozisyon açık kaldığı sürece her dönemsel ödemede fonlamayı ekleyin veya çıkarın. BitLogic Backtester üçünü de içerir: varsayılan olarak taraf başına %0,1 komisyon ve %0,05 kayma kullanır; bunları aracı kurumunuza veya borsanıza göre değiştirebilirsiniz. Vadeli işlemler de borsanın gerçek fonlama geçmişini kullanır.</p>
+            <p>Tam bir işlem komisyonu iki kez öder. Taraf başına %0,1 ile her işlem kaymadan önce %0,2'ye mal olur. İşlem başına ortalama +%0,3 kazanan bir strateji kârının yalnızca üçte birini tutar; işlem başına +%0,15 ile para kaybeder.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Piyasa</th><th>Hesaba katılacak tipik maliyet</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>ABD hisseleri</td><td>Çoğu zaman komisyonsuz, ama spread ve satışlarda küçük düzenleyici ücretler ödersiniz</td></tr>
+                        <tr><td>İngiltere hisseleri</td><td>Aracı kurum komisyonu artı çoğu alımda %0,5 stamp duty</td></tr>
+                        <tr><td>Diğer hisseler</td><td>Aracı kurum komisyonu (çoğu zaman emir başına sabit bir tutar) artı yerel vergi ve ücretler</td></tr>
+                        <tr><td>Kripto spot</td><td>Büyük borsalarda taraf başına yaklaşık %0,1; indirimlerle veya maker emirleriyle daha az</td></tr>
+                        <tr><td>Kripto vadeli</td><td>Taraf başına yaklaşık %0,02 maker / %0,05 taker, artı fonlama</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Kendi aracı kurumunuzun veya borsanızın komisyon sayfasını kontrol edin; ücretler hesap seviyesine ve ülkeye göre değişir. Sabit bir komisyon küçük pozisyonlarda daha ağır basar: 1.000 US$'lık bir işlemde 5 US$, her yönde %0,5 demektir.</p>
+            <ul>
+                <li><strong>Kayma:</strong> Stratejinin beklediği fiyat ile aldığınız fiyat arasındaki farktır. Küçük coin ve hisselerde, hızlı mumlarda, piyasa açılışında ve haberlerde daha büyüktür. Likit piyasalarda gerçekleşme başına en az %0,05, diğerlerinde daha fazlasını hesaba katın.</li>
+                <li><strong>Fonlama:</strong> Sürekli vadeli işlemler, genellikle 8 saatte bir, fonlama alır veya öder. Fonlama pozitifken uzun pozisyonlar kısa pozisyonlara öder. Bir boğa piyasasında haftalarca tutulan bir uzun pozisyon yalnızca fonlamadan birkaç yüzde puanı kaybedebilir.</li>
+                <li><strong>Kaldıraç ve likidasyon:</strong> 10× bir uzun pozisyon, fiyat sonradan toparlansa bile, aleyhinize yaklaşık %10'luk bir hareketle likide olur. BitLogic Backtester likidasyonu izole teminatla modeller; bu yüzden optimizasyon basitçe en yüksek kaldıracı öneremez. Ayrıntılar <a href="../kripto-likidasyon-alarmlari/">likidasyon</a> rehberinde.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-equity-curve-trades.webp" alt="BitLogic Backtester grafik sekmesi: al-tuta karşı sermaye eğrisi, düşüş ve aylık getiri tablosu, komisyon ve kayma sonrası" width="1280" height="720" loading="lazy">
+                <figcaption>BitLogic Backtester'daki tüm sonuçlar komisyon ve kayma sonrasıdır: al-tuta karşı sermaye eğrisi, düşüş ve aydan aya getiriler.</figcaption>
+            </figure>
+
+
+            <h2>Backtesti gerçek işleme yaklaştırmak: 7 adım</h2>
+            <ol>
+                <li><strong>Kapanmış mumları ve bir sonraki mumda gerçekleşmeyi kullanın</strong>; üst zaman dilimleri için de.</li>
+                <li><strong>Tüm maliyetleri dahil edin:</strong> giriş ve çıkış komisyonları, kayma, vergiler ve fonlama.</li>
+                <li><strong>Kuralları basit tutun:</strong> mantıklı iki üç koşul ve geniş bir iyi ayarlar aralığı.</li>
+                <li><strong>Yeterli işlem toplayın:</strong> mümkünse 100 veya fazlası (bkz. <a href="../backtest-icin-kac-islem-gerekir/">ne kadar veri ve işlem gerekir</a>).</li>
+                <li><strong>Önceden seçilmiş birçok piyasada test edin</strong>, bugünün kazananlarında değil.</li>
+                <li><strong>Walk-forward optimizasyon kullanın</strong> ve stratejiyi yalnızca örneklem dışı sonuçlarla değerlendirin.</li>
+                <li><strong>Gerçek paradan önce kâğıt üzerinde işlem yapın</strong> ve gerçekleşmeleri, komisyonları ve kaymayı backtestle karşılaştırın (bkz. <a href="../paper-trading-mi-backtest-mi/">paper trading mi, backtest mi</a>).</li>
+            </ol>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/paper-trading-live-prices.webp" alt="BitLogic Backtester kâğıt üzerinde işlem ekranı: canlı fiyatlar ve sanal parayla çalışan bir strateji; kâr/zarar, kazanma oranı, komisyon ve kayma" width="1280" height="720" loading="lazy">
+                <figcaption>BitLogic Backtester'ın kâğıt üzerinde işlem özelliği stratejinizi canlı fiyatlar ve sanal parayla çalıştırır, gerçekte ödeyeceğiniz komisyon ve kaymayı kaydeder.</figcaption>
+            </figure>
+
+            <p>BitLogic Backtester Windows içindir; kripto spot ve vadeli ile 8 ülkeden hisseleri kod yazmadan kapsar. İlk 3 backtest ve 1 optimizasyon ücretsizdir; uygulama İngilizcedir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../profit-factor-sharpe-drawdown/" class="ghost-btn">Profit factor, Sharpe ve düşüş →</a>
+            </div>
+
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">Stratejim neden backtestte kazanıp gerçekte kaybediyor?</h3>
+            <p>Yaygın nedenler aşırı optimizasyon, ileriyi görme yanlılığı veya repainting, hayatta kalma yanlılığı, eksik maliyetler (komisyon, kayma, vergi, fonlama), çok az işlem ve değişen piyasa koşullarıdır. Gerçekçi maliyetler, sonraki mumda gerçekleşme, birçok piyasa, walk-forward testleri ve kâğıt üzerinde işlemle düzeltilir.</p>
+            <h3 class="faq-q">Alım satımda aşırı optimizasyon nedir?</h3>
+            <p>Bir stratejinin kurallarını ve parametrelerini geçmiş verilere o kadar sıkı uydurmaktır ki gerçek bir örüntü yerine rastgele gürültüyü yakalar. Backtestte mükemmel görünür, yeni verilerde başarısız olur.</p>
+            <h3 class="faq-q">İleriyi görme yanlılığı (look-ahead bias) nedir?</h3>
+            <p>Backtestin, işlem anında bilinmeyen verileri kullanmasıdır; örneğin bir mumun açılışında o mumun kendi kapanışına göre girmek veya henüz kapanmamış bir günlük mumu kullanmak.</p>
+            <h3 class="faq-q">Hayatta kalma yanlılığı nedir?</h3>
+            <p>Yalnızca bugüne kadar hayatta kalan varlıkları test edip 2008'deki Lehman Brothers veya 2022'deki LUNA gibi batan ya da piyasadan çekilenleri yok saymaktır. Stratejiyi olduğundan daha iyi gösterir.</p>
+            <h3 class="faq-q">Gerçek sonuçların backtestten kötü olması normal mi?</h3>
+            <p>Evet. İyi yapılmış bir backtest bile genellikle gerçek işlemden biraz daha iyidir. Canlıda daha düşük getiri ve daha derin düşüşler bekleyin ve pozisyon büyüklüğünüzü buna göre ayarlayın. Pratik bir kural: backtestteki en büyük düşüşün 1,5-2 katına kadar gerçek düşüş bekleyin.</p>
+            <h3 class="faq-q">Optimizasyon her zaman aşırı optimizasyona yol açar mı?</h3>
+            <p>Hayır. Sorun, örneklem içindeki en iyi sonuca güvendiğinizde ortaya çıkar. Ayarları hiç görmedikleri verilerle değerlendiren walk-forward optimizasyon, güvenli optimizasyon yoludur.</p>
+            <h3 class="faq-q">BitLogic Backtester'da ileriyi görme yanlılığı var mı?</h3>
+            <p>Bunu önlemek için tasarlanmıştır: Kurallar kapanmış mumları kullanır, emirler bir sonraki mumun açılışında gerçekleşir, üst zaman dilimleri yalnızca kapanmış mumları kullanır ve bir mum hem stopa hem hedefe dokunursa önce stopun gerçekleştiği varsayılır.</p>
+
+            <h2>Sonuç</h2>
+            <p>Bir backtest, varsayımları kadar dürüsttür. Kapanmış mumları ve sonraki mumda gerçekleşmeyi kullanın, tüm maliyetleri dahil edin, önceden seçilmiş birçok piyasada test edin, yeterli işlem toplayın, ayarları hiç görmedikleri verilerle değerlendirin ve gerçek işlemden önce kâğıt üzerinde işlem yapın. Yine de gerçek sonuçların backtestten biraz kötü olmasını bekleyin.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../walk-forward-testi/" class="ghost-btn">Walk-forward testi →</a>
+            </div>
+
+            <p class="post-disclaimer">Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir. BitLogic Backtester bir analiz aracıdır: Gerçek işlem açmaz. Geçmiş sonuçlar gelecekteki getirileri garanti etmez. Komisyonlar tipik örneklerdir; kendi aracı kurumunuzunkileri veya borsanızınkileri kontrol edin. İngilizce mi tercih edersiniz? <a href="../../blog/why-backtest-wins-but-loses-live/" hreflang="en" lang="en">Why a backtest wins but loses live</a> yazısını okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../walk-forward-testi/" class="related-card">
+                        <h4>Walk-forward testi</h4>
+                        <p>Aşırı uydurmadan optimizasyon: stratejileri görülmemiş verilerle kontrol etme.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>Profit factor, Sharpe ve düşüş</h4>
+                        <p>Bir backtestte hangi değerler iyidir ve ne kadar düşüş kabul edilebilir.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../kodsuz-kripto-backtest/" class="related-card">
+                        <h4>Kodsuz kripto backtest</h4>
+                        <p>Bir stratejiyi gerçek para riske atmadan önce geçmiş verilerle test edin.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/kraken-tarayici/">Kraken tarayıcı</a>
+                        <a href="../../tr/okx-tarayici/">OKX tarayıcı</a>
+                        <a href="../../tr/kucoin-tarayici/">KuCoin tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/backtest-nedir/">Backtest nedir?</a>
+                        <a href="../../tr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe ve düşüş</a>
+                        <a href="../../tr/walk-forward-testi/">Walk-forward testi</a>
+                        <a href="../../tr/backtest-neden-gercekte-kaybeder/">Backtest neden gerçekte kaybeder</a>
+                        <a href="../../tr/backtest-icin-kac-islem-gerekir/">Ne kadar veri ve işlem gerekir</a>
+                        <a href="../../tr/paper-trading-mi-backtest-mi/">Paper trading mi, backtest mi</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

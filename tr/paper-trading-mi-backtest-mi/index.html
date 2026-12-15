@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Paper Trading mi, Backtest mi? Kâğıt Üzerinde İşlem Rehberi | BitLogic</title>
+    <meta name="description" content="Paper trading (kâğıt üzerinde işlem) nedir, backtestten farkı ne, ne kadar sürmeli ve bir hisse veya kripto stratejisinin gerçek paraya hazır olduğu nasıl anlaşılır.">
+    <link rel="canonical" href="https://bitlogic.info/tr/paper-trading-mi-backtest-mi/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/paper-trading-o-backtesting/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/paper-trading-oder-backtesting/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/paper-trading-mi-backtest-mi/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Paper Trading mi, Backtest mi? Kâğıt Üzerinde İşlem Rehberi | BitLogic">
+    <meta property="og:description" content="Paper trading (kâğıt üzerinde işlem) nedir, backtestten farkı ne, ne kadar sürmeli ve bir hisse veya kripto stratejisinin gerçek paraya hazır olduğu nasıl anlaşılır.">
+    <meta property="og:url" content="https://bitlogic.info/tr/paper-trading-mi-backtest-mi/">
+    <meta property="og:image" content="https://bitlogic.info/blog/paper-trading-vs-backtesting/og-paper-trading-vs-backtesting.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Paper Trading mi, Backtest mi? Kâğıt Üzerinde İşlem Rehberi | BitLogic">
+    <meta name="twitter:description" content="Paper trading (kâğıt üzerinde işlem) nedir, backtestten farkı ne, ne kadar sürmeli ve bir hisse veya kripto stratejisinin gerçek paraya hazır olduğu nasıl anlaşılır.">
+    <meta name="twitter:image" content="https://bitlogic.info/blog/paper-trading-vs-backtesting/og-paper-trading-vs-backtesting.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Paper Trading mi, Backtest mi? Kâğıt Üzerinde İşlem Nedir, Ne Zaman Yapılır ve Hisse ile Kriptoda Nasıl Kullanılır?",
+      "description": "Paper trading (kâğıt üzerinde işlem) nedir, backtestten farkı ne, ne kadar sürmeli ve bir hisse veya kripto stratejisinin gerçek paraya hazır olduğu nasıl anlaşılır.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/blog/paper-trading-vs-backtesting/og-paper-trading-vs-backtesting.jpg",
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/paper-trading-live-prices.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/paper-trading-mi-backtest-mi/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Paper trading"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtest"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Backtester",
+          "url": "https://bitlogic.info/backtester/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Paper trading (kâğıt üzerinde işlem) nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gerçek piyasa fiyatlarında sanal parayla yapılan simüle edilmiş işlemdir. Stratejiniz piyasayı izler, ne zaman alıp satacağına karar verir ve sonucu kaydeder; gerçek emir göndermez ve para riske atmaz. Forward testing veya demo işlem de denir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kâğıt üzerinde işlem ile backtest arasındaki fark nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backtest bir stratejiyi geçmiş verilerde çalıştırır; böylece yıllarca işlemi saniyeler içinde test eder. Kâğıt üzerinde işlem ise onu canlı fiyatlarda, oluştukça çalıştırır: daha yavaştır ama stratejiyi oluşturduğunuzda var olmayan verilerle test eder. Backtest fikirleri eler; kâğıt üzerinde işlem ayakta kalanları doğrular."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Önce hangisini yapmalıyım, backtest mi kâğıt üzerinde işlem mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backtesti. Bir fikrin yıllarca süren boğa, ayı ve yatay piyasalarda işe yarayıp yaramadığını dakikalar içinde gösterir. Yalnızca onu geçen stratejilerle kâğıt üzerinde işlem yapın; çünkü kâğıt üzerinde işlem gerçek zamanlı haftalar veya aylar sürer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ne kadar süre kâğıt üzerinde işlem yapmalıyım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En az 20-30 kapanmış işleminiz ve en az iki haftalık sonucunuz olana kadar; ideal olarak birden fazla piyasa türüyle. Hızlı stratejiler buna haftalar içinde ulaşır; günlük stratejiler aylar sürebilir, bu yüzden aynı anda birçok sembol kullanmak faydalıdır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Borsa hesabına veya API anahtarına ihtiyacım var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BitLogic Backtester'da hayır. Herkese açık canlı fiyatları kullanır ve hiçbir zaman gerçek emir göndermez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kaldıraçlı kripto vadeli işlemlerde kâğıt üzerinde işlem yapabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. BitLogic Backtester, fonlama ödemeleri ve likidasyon dahil kaldıraçlı vadeli işlemlerde kâğıt üzerinde işlem yapar; hepsi sanal parayla."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kâğıt sonuçlarım neden backtestten kötü?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Genellikle aşırı optimizasyon, kayma, komisyonlar veya değişen piyasa koşulları yüzünden. Gerçekleşmelerin testteki gibi davranıp davranmadığını görmek için kâğıt oturumunu aynı mumlardaki bir backtestle karşılaştırın."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Paper trading ve backtest",
+          "item": "https://bitlogic.info/tr/paper-trading-mi-backtest-mi/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">English</a>
+                            <a href="/es/paper-trading-o-backtesting/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/paper-trading-oder-backtesting/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/paper-trading-mi-backtest-mi/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Paper trading ve backtest</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtest rehberi</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+            </div>
+
+            <h1>Paper Trading mi, Backtest mi? Kâğıt Üzerinde İşlem Nedir, Ne Zaman Yapılır ve Hisse ile Kriptoda Nasıl Kullanılır?</h1>
+
+            <p><strong>Kısaca:</strong> <strong>Backtest</strong>, bir stratejiyi geçmiş verilerde çalıştırarak nasıl sonuç vereceğini görmektir; <strong>paper trading</strong> (kâğıt üzerinde işlem) ise aynı stratejiyi canlı fiyatlarda sanal parayla çalıştırarak şu anda nasıl sonuç verdiğini görmektir. İkisini de bu sırayla yapın: Backtest fikirleri dakikalar içinde eler; kâğıt üzerinde işlem ise gerçek para riske atmadan önce ayakta kalanları en az iki hafta ve 20-30 kapanmış işlem boyunca doğrular. Apple veya NVIDIA gibi hisselerde de Bitcoin veya Ethereum gibi kriptolarda da aynı şekilde çalışır.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Ekran görüntüleri, Kasım 2026'da BitLogic Backtester'da yapılmış gerçek bir kâğıt üzerinde işlem oturumunu gösterir. Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir. Kâğıt üzerinde işlem sanal para kullanır; simüle edilmiş sonuçlar gelecekteki getirileri garanti etmez.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Backtester neler sunar →</a>
+            </div>
+
+            <h2>Özet</h2>
+            <ul>
+                <li><strong>Paper trading</strong> = bir stratejiyi canlı fiyatlarda sanal parayla çalıştırmak. Gerçekte hiçbir şey alınıp satılmaz. <em>Forward testing</em> veya demo işlem de denir.</li>
+                <li><strong>Backtest</strong> = onu geçmiş verilerde çalıştırmak. Yıllarca işlem, saniyeler içinde.</li>
+                <li><strong>Önce backtest, sonra kâğıt üzerinde işlem.</strong> Kâğıt üzerinde işlem, stratejiyi oluşturduğunuzda henüz var olmayan verilerle yapılan tek testtir.</li>
+                <li><strong>Ne kadar süre:</strong> en az 2 hafta ve 20-30 kapanmış işlem; günlük mumlu yavaş stratejilerde daha uzun.</li>
+                <li><strong>Gerçekçi olsun:</strong> komisyon, kayma ve fonlama (kripto vadeli işlemlerde), gerçekleşme sinyalde değil sinyalden sonra.</li>
+            </ul>
+
+            <h2>Paper trading ve backtest: fark nedir?</h2>
+            <p>Backtest geriye, kâğıt üzerinde işlem ileriye bakar. Backtest yıllarca fiyatı saniyeler içinde tarar; kâğıt üzerinde işlem yeni fiyatlarda gerçek zamanlı çalışır. Biri fikirleri elemeye, diğeri kalan birkaç fikri doğrulamaya yarar.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>Backtest</th><th>Paper trading</th><th>Gerçek işlem</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Veri</td><td>Geçmiş</td><td>Canlı, yeni</td><td>Canlı</td></tr>
+                        <tr><td>Para</td><td>Yok</td><td>Sanal</td><td>Gerçek</td></tr>
+                        <tr><td>Hız</td><td>Yıllar saniyeler içinde</td><td>Gerçek zamanlı</td><td>Gerçek zamanlı</td></tr>
+                        <tr><td>Aşırı optimizasyonu yakalar mı?</td><td>Yalnızca walk-forward ile</td><td>Evet: stratejinin hiç görmediği veriler</td><td>Evet, ama pahalıya</td></tr>
+                        <tr><td>Gerçek gerçekleşmeler ve gecikmeler?</td><td>Tahmini</td><td>Neredeyse gerçek</td><td>Gerçek</td></tr>
+                        <tr><td>Duygularınızı sınar mı?</td><td>Hayır</td><td>Kısmen</td><td>Evet</td></tr>
+                        <tr><td>Ne için</td><td>Fikirleri elemek</td><td>Ayakta kalanları doğrulamak</td><td>Kanıtlanmış stratejiler, başta küçük büyüklükle</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Önce hangisi?</h2>
+            <p><strong>Backtest.</strong> Bir fikrin boğa, ayı ve yatay piyasalarda işe yarayıp yaramadığını, hisselerde onlarca yıllık günlük mumla veya bir coinin işlem görmeye başladığı günden beri, dakikalar içinde söyler. Test edilmemiş bir fikirle kâğıt üzerinde işlem yapmak aynı şeyi öğrenmek için aylar sürer. İşe yaramayan 9 fikri backtestle eleyin, işe yarayan tek fikirle kâğıt üzerinde işlem yapın.</p>
+            <p>İkisi de gerekli mi? Evet. Stratejinin 2022 ayı piyasasında veya Mart 2020 çöküşünde nasıl davrandığını yalnızca backtest gösterebilir; kâğıt üzerinde işlem yalnızca çalıştırdığınız haftaları görür. Stratejiyi tasarladığınızda var olmayan verilerle, gerçek zamanlı gerçekleşmeler ve gerçekte yaşayacağınız kaymayla test eden ise yalnızca kâğıt üzerinde işlemdir. İkisini de geçen, ideal olarak arada bir <a href="../walk-forward-testi/">walk-forward testi</a> yapılmış bir strateji, küçük bir gerçek testi hak etmiştir.</p>
+
+            <h2>Kâğıt üzerinde işlem, backtestin gizleyebileceği neyi ortaya çıkarır?</h2>
+            <ul>
+                <li><strong>Aşırı optimizasyon:</strong> Geçmişe uyan ayarlar yeni verilerle çalışmayı bırakır.</li>
+                <li><strong>İleriyi görme hataları:</strong> Kusursuz fiyattan geliyormuş gibi görünen sinyaller gerçek zamanlı olarak daha geç gelir.</li>
+                <li><strong>Kayma:</strong> Sinyal fiyatı ile gerçekte alacağınız fiyat arasındaki fark; özellikle küçük coin ve hisselerde.</li>
+                <li>Çok işlem yapan stratejilerde <strong>avantajı yiyen komisyonlar</strong> ve sürekli vadeli işlemlerde <a href="../fonlama-orani-alarmlari/">fonlama</a>.</li>
+                <li><strong>Pratik sorunlar:</strong> aynı anda kaç sinyal geldiği, işlemlerin ne kadar sürdüğü, ne sıklıkla işlem yapıldığı.</li>
+                <li><strong>Sürdürüp sürdüremeyeceğiniz:</strong> Sanal parayla bile olsa gerçek zamanlı 10 kayıplık bir seri görmek çok şey söyler.</li>
+            </ul>
+            <p>Bunlar, <a href="../backtest-neden-gercekte-kaybeder/">backtest kazanıp gerçek işlemin kaybetmesinin</a> nedenleriyle aynıdır; kâğıt üzerinde işlem, onları ücretsiz yakaladığınız yerdir.</p>
+            <p>Kâğıt üzerinde işlemin gösteremeyecekleri: gerçek paranın duygusal ağırlığı (kayıplar yaklaşık iki kat ağır hissedilir), kısmi gerçekleşmeler ve büyük emirlerin piyasa etkisi, borsa veya aracı kurum kesintileri. Bu yüzden iyi bir kâğıt döneminden sonra gerçek işleme küçük büyüklükle başlayın ve yalnızca gerçek sonuçlar kâğıttakilere yakın kalırsa büyütün.</p>
+
+            <h2>Kâğıt üzerinde işlem ne kadar sürmeli?</h2>
+            <p>Değerlendirme yapacak kadar kapanmış işleminiz olana kadar: en az 20-30 işlem ve en az iki hafta, ideal olarak birden fazla piyasa türünden geçerek (bir trend ve bir aralık).</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Strateji hızı</th><th>Sembol başına tipik işlem</th><th>Önerilen süre</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>5-30 dakikalık mumlar</td><td>Haftada birkaç</td><td>2-4 hafta</td></tr>
+                        <tr><td>1-4 saatlik mumlar</td><td>Ayda birkaç</td><td>1-3 ay veya birçok sembol</td></tr>
+                        <tr><td>Günlük mumlar</td><td>Yılda birkaç</td><td>20-200 sembollük bir listeyle 3 ay veya daha fazla</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Hisseler yalnızca seans saatlerinde, yılda yaklaşık 250 gün işlem görür; bu yüzden bir hisse stratejisi, 7/24 çalışan kriptodaki aynı stratejiden daha yavaş işlem toplar. Aynı anda birçok sembolde kâğıt üzerinde işlem yapmak, backtestte birçok piyasada test etmek gibi işlem sayısını katlar (ayrıntılar <a href="../backtest-icin-kac-islem-gerekir/">ne kadar veri ve işlem gerekir</a> rehberinde).</p>
+
+            <h2>Adım adım kâğıt üzerinde işlem</h2>
+            <p>Backtest ile kâğıt üzerinde işlemi aynı uygulamada sunan BitLogic Backtester'da şöyle çalışır:</p>
+            <ol>
+                <li><strong>Önce backtest.</strong> Stratejiyi kod yazmadan kurun ve yıllarca veriyle test edin (bkz. <a href="../kodsuz-kripto-backtest/">kodsuz backtest</a>).</li>
+                <li><strong>Paper trade'e basın ve piyasayı seçin:</strong> canlı fiyatlarla kripto spot veya vadeli ya da 8 ülkeden hisseler. Tek bir sembol, kendi listeniz veya 24 saatlik hacme göre ilk 50, 100 ya da 200 coin veya bir endeksin hisseleri gibi hazır bir liste seçebilirsiniz.</li>
+                <li><strong>Sanal hesabı belirleyin:</strong> başlangıçtaki sanal para ve aynı anda kaç işlemin açık olabileceği; her biri hesabın eşit bir payını alır.</li>
+                <li><strong>Çalışmaya bırakın.</strong> Kurallar her mumun kapanışında kontrol edilir. Emirler bir sonraki gerçek işlemde (kripto) veya bir sonraki 1 dakikalık mumda (hisseler) gerçekleşir; stoplar ve hedefler canlı fiyatlarla tetiklenir. Komisyon, kayma ve fonlama dahildir. Uygulamayı kapatırsanız oturum yeniden açıldığında yetişir: Gerçekleşmiş olacak stopları, hedefleri ve likidasyonları uygular, kaçırılan girişleri ise geç gerçekleştirmez.</li>
+                <li><strong>Yeterli işlem toplayın:</strong> en az iki hafta ve 20-30 kapanmış işlem.</li>
+                <li><strong>Sonuçları</strong> ve aşağıdaki "Before going live" listesini inceleyin. Her işlemi veya tüm kaydı CSV olarak indirebilirsiniz.</li>
+            </ol>
+            <p>Herhangi bir borsada hesaba veya API anahtarına ihtiyacınız yoktur ve hiçbir zaman gerçek bir emir gönderilmez. Ücretsiz hisse fiyatları borsaya göre 15 dakikaya kadar gecikmeli olabilir; oturum aynı işlemleri aynı fiyatlardan, yalnızca canlı piyasadan daha geç yapar. Aynı anda 10'a kadar kâğıt üzerinde işlem oturumunuz olabilir.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/paper-trading-live-prices.webp" alt="BitLogic Backtester kâğıt üzerinde işlem paneli: 30 dakikalık mumlarda en yüksek hacimli 200 coini izliyor; 23 işlem, %39 kazanma oranı, 1,50 profit factor, −%17,5 en büyük düşüş, ortalama %0,065 kayma" width="1280" height="720" loading="lazy">
+                <figcaption>En yüksek hacimli 200 coini 30 dakikalık mumlarda izleyen, aynı anda en fazla 3 açık işlemli gerçek bir kâğıt üzerinde işlem oturumu. 23 işlemden sonra: %39 kazanma oranı, 1,50 profit factor, −%17,5 en büyük düşüş ve ortalama %0,065 kayma. Komisyon (1,23 US$) ve fonlama (0,03 US$) dahildir. Uygulama İngilizcedir.</figcaption>
+            </figure>
+
+            <p>1,50 profit factor ile %39 kazanma oranına dikkat edin: Kazançlar kayıplardan büyükse düşük bir kazanma oranı kârlı olabilir (bkz. <a href="../profit-factor-sharpe-drawdown/">iyi bir kazanma oranı nedir</a>). Ve 23 işlem asgari sınırı ancak geçiyor; yani oturum çalışmaya devam etmeli.</p>
+
+            <h2>Bir strateji gerçek paraya ne zaman hazırdır?</h2>
+            <p>BitLogic Backtester her kâğıt üzerinde işlem oturumunu, gerçek işlemin hayal kırıklığı yaratmasının en yaygın nedenlerine karşı kontrol eder ve bir "Before going live" kartı gösterir:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Kontrol</th><th>Şu durumda karşılanır</th><th>Neden önemli</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Yeterli işlem</td><td>20 veya daha fazla kapanmış işlem</td><td>Daha azıyla çoğunlukla şanstır</td></tr>
+                        <tr><td>Yeterli süre</td><td>14 gün veya daha fazla</td><td>Birden fazla piyasa türünü kapsar</td></tr>
+                        <tr><td>Komisyonlardan sonra kârlı</td><td>Toplam kâr 0'ın, profit factor 1'in üzerinde</td><td>Temel test</td></tr>
+                        <tr><td>Düşüş</td><td>En kötü düşüş %25 veya daha az</td><td>Gerçek para iki kat ağır gelir</td></tr>
+                        <tr><td>Sinyale yakın gerçekleşme</td><td>Ortalama kayma %0,10 veya daha az</td><td>Yüksek kayma küçük avantajları yok eder</td></tr>
+                        <tr><td>Avantaja göre komisyonlar</td><td>Komisyonlar kazanan işlemlerin kârının en fazla %30'u</td><td>Aksi hâlde maliyetlerdeki küçük bir değişiklik avantajı siler</td></tr>
+                        <tr><td>Backtestle uyuşma</td><td>Kâğıt sonuç ile aynı mumlardaki backtest uyuşuyor</td><td>Gerçekleşmelerin testteki gibi davrandığını doğrular</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Hepsi karşılandığında uygulama, stratejinin gerçek işlem için değerlendirilmeye hazır olduğunu belirtir ve yine de küçük başlamanızı önerir.</p>
+
+            <h2>Kâğıt üzerinde işlem seçenekleri</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Seçenek</th><th>Ne sunar</th><th>Sınırlar</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Aracı kurum demosu</td><td>Elle işlem için ücretsiz sanal hesaplar; örneğin TradingView Paper Trading, thinkorswim paperMoney veya Interactive Brokers deneme hesapları</td><td>Her işlemi siz yaparsınız; otomatik strateji yok ve çoğu zaman aynı anda tek piyasa</td></tr>
+                        <tr><td>Borsa demosu</td><td>Bazı kripto borsaları demo hesaplar veya vadeli işlem testnet'i sunar</td><td>Yalnızca kripto, elle veya API ile, backtestlerinizden ayrı</td></tr>
+                        <tr><td>Kendiniz programlamak</td><td>Python ve bir borsanın veya aracı kurumun API'siyle tam kontrol</td><td>Programlama, veri kaynakları ve gün boyu açık bir bilgisayar gerektirir</td></tr>
+                        <tr><td>BitLogic Backtester</td><td>Aynı stratejinin kodsuz backtesti ve otomatik kâğıt üzerinde işlemi; hisse veya kriptoda, aynı anda 200 coine kadar</td><td>Şimdilik yalnızca Windows; Mac, iPhone, iPad ve Android yakında</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><strong>Ücretsiz mi?</strong> Birçok aracı kurum ve borsa elle işlem için ücretsiz demo hesaplar sunar. Bulması zor olan, kendi stratejinizin birçok sembolde, komisyon, kayma ve fonlamayla otomatik olarak kâğıt üzerinde işlem görmesidir. BitLogic Backtester'da kâğıt üzerinde işlem tüm ücretli planlara dahildir: Haftalık geçiş (3,50 US$, tek seferlik) bunu 7 günlüğüne açar; aylık (4,99 US$) ve yıllık (49,99 US$) planlar BitLogic Pro'yu da içerir. Her hesap uygulamayı önce 3 backtest ve 1 optimizasyonla ücretsiz deneyebilir.</p>
+
+            <h2>Sık yapılan hatalar</h2>
+            <ul>
+                <li>Backtesti atlayıp test edilmemiş bir fikirle aylarca kâğıt üzerinde işlem yapmak.</li>
+                <li>Birkaç iyi (veya kötü) işlemden sonra çok erken durmak.</li>
+                <li>Gerçekçi olmayan bir sanal büyüklük kullanmak: Kâğıt üzerinde, gerçekte kullanacağınız tutarla işlem yapın.</li>
+                <li>Oturumun ortasında kuralları değiştirip birleşik sonucu değerlendirmek.</li>
+                <li>Maliyetleri yok saymak: Komisyonsuz bir kâğıt sonucu, komisyonsuz bir backtest kadar yanıltıcıdır.</li>
+                <li>Kâğıt üzerinde işlemden hemen sonra tam büyüklükle gerçek işleme geçmek.</li>
+            </ul>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../walk-forward-testi/" class="ghost-btn">Walk-forward testi →</a>
+            </div>
+
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">Paper trading (kâğıt üzerinde işlem) nedir?</h3>
+            <p>Gerçek piyasa fiyatlarında sanal parayla yapılan simüle edilmiş işlemdir. Stratejiniz piyasayı izler, ne zaman alıp satacağına karar verir ve sonucu kaydeder; gerçek emir göndermez ve para riske atmaz. Forward testing veya demo işlem de denir.</p>
+            <h3 class="faq-q">Kâğıt üzerinde işlem ile backtest arasındaki fark nedir?</h3>
+            <p>Backtest bir stratejiyi geçmiş verilerde çalıştırır; böylece yıllarca işlemi saniyeler içinde test eder. Kâğıt üzerinde işlem ise onu canlı fiyatlarda, oluştukça çalıştırır: daha yavaştır ama stratejiyi oluşturduğunuzda var olmayan verilerle test eder. Backtest fikirleri eler; kâğıt üzerinde işlem ayakta kalanları doğrular.</p>
+            <h3 class="faq-q">Önce hangisini yapmalıyım, backtest mi kâğıt üzerinde işlem mi?</h3>
+            <p>Backtesti. Bir fikrin yıllarca süren boğa, ayı ve yatay piyasalarda işe yarayıp yaramadığını dakikalar içinde gösterir. Yalnızca onu geçen stratejilerle kâğıt üzerinde işlem yapın; çünkü kâğıt üzerinde işlem gerçek zamanlı haftalar veya aylar sürer.</p>
+            <h3 class="faq-q">Ne kadar süre kâğıt üzerinde işlem yapmalıyım?</h3>
+            <p>En az 20-30 kapanmış işleminiz ve en az iki haftalık sonucunuz olana kadar; ideal olarak birden fazla piyasa türüyle. Hızlı stratejiler buna haftalar içinde ulaşır; günlük stratejiler aylar sürebilir, bu yüzden aynı anda birçok sembol kullanmak faydalıdır.</p>
+            <h3 class="faq-q">Borsa hesabına veya API anahtarına ihtiyacım var mı?</h3>
+            <p>BitLogic Backtester'da hayır. Herkese açık canlı fiyatları kullanır ve hiçbir zaman gerçek emir göndermez.</p>
+            <h3 class="faq-q">Kaldıraçlı kripto vadeli işlemlerde kâğıt üzerinde işlem yapabilir miyim?</h3>
+            <p>Evet. BitLogic Backtester, fonlama ödemeleri ve likidasyon dahil kaldıraçlı vadeli işlemlerde kâğıt üzerinde işlem yapar; hepsi sanal parayla.</p>
+            <h3 class="faq-q">Kâğıt sonuçlarım neden backtestten kötü?</h3>
+            <p>Genellikle aşırı optimizasyon, kayma, komisyonlar veya değişen piyasa koşulları yüzünden. Gerçekleşmelerin testteki gibi davranıp davranmadığını görmek için kâğıt oturumunu aynı mumlardaki bir backtestle karşılaştırın.</p>
+
+            <h2>Sonuç</h2>
+            <p>Backtest ve kâğıt üzerinde işlem aynı testin iki yarısıdır. Stratejinin yıllarca geçmişte nasıl davrandığını görmek için backtest yapın, hiç görmediği fiyatlarla çalışmaya devam edip etmediğini görmek için kâğıt üzerinde işlem yapın ve ancak ondan sonra küçük büyüklükle gerçek işlem yapın. İki adımdan birini atlamak, iyi görünen stratejilerin gerçek para kaybetmesinin yoludur.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../backtest-neden-gercekte-kaybeder/" class="ghost-btn">Neden gerçekte kaybeder? →</a>
+            </div>
+
+            <p class="post-disclaimer">Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir. Kâğıt üzerinde işlem sanal para kullanır ve gerçek işlem açmaz. Geçmiş ve simüle edilmiş sonuçlar gelecekteki getirileri garanti etmez. İngilizce mi tercih edersiniz? <a href="../../blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">Paper trading vs backtesting</a> yazısını okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../backtest-neden-gercekte-kaybeder/" class="related-card">
+                        <h4>Backtest neden gerçekte kaybeder</h4>
+                        <p>Aşırı optimizasyon, ileriyi görme, hayatta kalma yanlılığı ve maliyetler: altı neden ve çözümleri.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../walk-forward-testi/" class="related-card">
+                        <h4>Walk-forward testi</h4>
+                        <p>Aşırı uydurmadan optimizasyon: stratejileri görülmemiş verilerle kontrol etme.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../backtest-icin-kac-islem-gerekir/" class="related-card">
+                        <h4>Ne kadar veri ve işlem gerekir</h4>
+                        <p>Bir backtestin anlam taşıması için ne kadar geçmiş ve kaç işlem gerekir.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/kraken-tarayici/">Kraken tarayıcı</a>
+                        <a href="../../tr/okx-tarayici/">OKX tarayıcı</a>
+                        <a href="../../tr/kucoin-tarayici/">KuCoin tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/backtest-nedir/">Backtest nedir?</a>
+                        <a href="../../tr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe ve düşüş</a>
+                        <a href="../../tr/walk-forward-testi/">Walk-forward testi</a>
+                        <a href="../../tr/backtest-neden-gercekte-kaybeder/">Backtest neden gerçekte kaybeder</a>
+                        <a href="../../tr/backtest-icin-kac-islem-gerekir/">Ne kadar veri ve işlem gerekir</a>
+                        <a href="../../tr/paper-trading-mi-backtest-mi/">Paper trading mi, backtest mi</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
