@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Krypto-Strategie-Optimierer: Optimieren ohne Überanpassung | BitLogic</title>
+    <meta name="description" content="Was ein Optimierer für Krypto-Strategien macht, warum das beste historische Ergebnis täuscht, welche Parameter du testest und wie du Einstellungen per Walk-Forward prüfst, ohne Code.">
+    <link rel="canonical" href="https://bitlogic.info/de/krypto-strategie-optimierer/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/crypto-strategy-optimizer-walk-forward-testing/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/optimizador-estrategias-cripto/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/krypto-strategie-optimierer/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kripto-strateji-optimizasyonu/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/crypto-strategy-optimizer-walk-forward-testing/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Krypto-Strategie-Optimierer: Optimieren ohne Überanpassung | BitLogic">
+    <meta property="og:description" content="Was ein Optimierer für Krypto-Strategien macht, warum das beste historische Ergebnis täuscht, welche Parameter du testest und wie du Einstellungen per Walk-Forward prüfst, ohne Code.">
+    <meta property="og:url" content="https://bitlogic.info/de/krypto-strategie-optimierer/">
+    <meta property="og:image" content="https://bitlogic.info/blog/crypto-strategy-optimizer-walk-forward-testing/og-crypto-strategy-optimizer.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Krypto-Strategie-Optimierer: Optimieren ohne Überanpassung | BitLogic">
+    <meta name="twitter:description" content="Was ein Optimierer für Krypto-Strategien macht, warum das beste historische Ergebnis täuscht, welche Parameter du testest und wie du Einstellungen per Walk-Forward prüfst, ohne Code.">
+    <meta name="twitter:image" content="https://bitlogic.info/blog/crypto-strategy-optimizer-walk-forward-testing/og-crypto-strategy-optimizer.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Krypto-Strategie-Optimierer: So optimierst du ohne Überanpassung",
+      "description": "Was ein Optimierer für Krypto-Strategien macht, warum das beste historische Ergebnis täuscht, welche Parameter du testest und wie du Einstellungen per Walk-Forward prüfst, ohne Code.",
+      "inLanguage": "de",
+      "image": [
+        "https://bitlogic.info/blog/crypto-strategy-optimizer-walk-forward-testing/og-crypto-strategy-optimizer.jpg",
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/de/krypto-strategie-optimierer/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-Team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Strategieoptimierung"
+        },
+        {
+          "@type": "Thing",
+          "name": "Überanpassung"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Backtester",
+          "url": "https://bitlogic.info/backtester/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist ein Optimierer für Krypto-Strategien?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Werkzeug, das viele Kombinationen der Einstellungen einer Strategie, etwa RSI-Länge, EMA-Längen oder Stop-Abstand, mit historischen Daten testet und die Ergebnisse sortiert. Gute Optimierer prüfen die gewählten Einstellungen auch mit ungesehenen Daten, um Überanpassung zu verringern."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist Überanpassung beim Trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Überanpassung (Overfitting oder Curve Fitting) heißt, eine Strategie so stark an vergangene Daten anzupassen, dass sie Rauschen statt eines echten Vorteils abbildet. Im Backtest sieht sie großartig aus, live enttäuscht sie meist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie optimiere ich eine Strategie ohne Überanpassung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Optimiere nur zwei oder drei sinnvolle Einstellungen, halte die Kosten realistisch und fest, verlange genug Trades, setze eine Drawdown-Grenze, teste auf mehreren Coins und beurteile die Einstellungen mit Out-of-Sample-Daten per Walk-Forward-Test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen Optimieren und einem Walk-Forward-Test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Optimierung findet die Einstellungen, die in einem Zeitraum am besten funktionierten. Der Walk-Forward-Test wiederholt diese Suche in Runden und testet die Gewinner jeder Runde im folgenden, ungesehenen Zeitraum, um zu sehen, ob die Wahl hält."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie viele Parameter sollte ich optimieren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meist zwei oder drei gleichzeitig. Jeder zusätzliche Parameter vervielfacht die Kombinationen und macht es leichter, eine glückliche Passung zu finden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist das beste Backtest-Ergebnis die beste Einstellung zum Handeln?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nicht unbedingt. Das beste Ergebnis ist durch Glück aufgebläht. Bevorzuge Einstellungen in einem stabilen Bereich, in dem auch benachbarte Werte funktionieren, und die auf ungesehenen Daten gehalten haben."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich eine Krypto-Strategie ohne Programmieren optimieren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. In BitLogic Backtester markierst du die Einstellungen, die du testen willst, gibst ihnen einen Bereich und tippst auf Optimize, mit eingebautem Walk-Forward-Test. Deine erste Optimierung ist kostenlos."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://bitlogic.info/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Strategie-Optimierer",
+          "item": "https://bitlogic.info/de/krypto-strategie-optimierer/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../de/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../de/krypto-screener-kostenlos/">Screener</a>
+                    <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
+                    <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
+                    <a href="../../de/#ratgeber">Ratgeber</a>
+                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/crypto-strategy-optimizer-walk-forward-testing/" hreflang="en" lang="en">English</a>
+                            <a href="/es/optimizador-estrategias-cripto/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/krypto-strategie-optimierer/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+                            <a href="/tr/kripto-strateji-optimizasyonu/" hreflang="tr" lang="tr">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Kostenlos laden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone und iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brotkrümelnavigation" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Startseite</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Strategie-Optimierer</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting-Ratgeber</span>
+                <span>Vom <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-Team</a></span>
+                <span>Veröffentlicht am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+                <span>Aktualisiert am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+            </div>
+
+            <h1>Krypto-Strategie-Optimierer: So optimierst du ohne Überanpassung</h1>
+
+            <p><strong>Kurz gesagt:</strong> Ein <strong>Optimierer für Krypto-Strategien</strong> testet viele Varianten der Einstellungen einer Strategie, etwa die RSI-Länge oder den Stop-Loss-Abstand, und sortiert sie nach Ergebnis. Die Gefahr: Du behältst die Variante, die rein zufällig am besten zur Vergangenheit passte. So optimierst du ohne Überanpassung: wenige Parameter durchsuchen, realistische Gebühren und Slippage einrechnen, eine Drawdown-Grenze setzen und die Einstellungen nur mit Daten beurteilen, die sie nicht gesehen haben, per Walk-Forward-Test. BitLogic Backtester macht Walk-Forward-Optimierung ohne Programmieren.</p>
+            <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Bildungsinhalt, keine Anlageberatung. Optimierte Ergebnisse beschreiben die Vergangenheit und garantieren keine künftigen Renditen.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Den Optimierer ansehen →</a>
+            </div>
+
+
+            <h2>Die wichtigsten Punkte</h2>
+            <ul>
+                <li>Die Optimierung sucht die besten Einstellungen; der Walk-Forward-Test prüft, ob deine Art, sie zu wählen, mit nie gesehenen Daten funktioniert.</li>
+                <li>Das beste historische Ergebnis ist aufgebläht. Je mehr Kombinationen du testest, desto mehr Glück steckt darin.</li>
+                <li>Optimiere zwei oder drei sinnvolle Parameter, nicht zehn, und optimiere niemals die Kosten.</li>
+                <li>Beurteile die Ergebnisse nach Beständigkeit über Märkte, Drawdown, Zahl der Trades, Profit Factor und Out-of-Sample-Rendite.</li>
+            </ul>
+
+            <h2>Was es heißt, eine Strategie zu optimieren</h2>
+            <p>Fast jede Strategie hat Zahlen: eine RSI-Länge, eine Überverkauft-Schwelle, zwei Längen gleitender Durchschnitte, einen Stop-Abstand. Optimieren heißt, viele Kombinationen dieser Zahlen zu testen und die Ergebnisse zu vergleichen. Von Hand sind das Stunden wiederholter Backtests. Ein Optimierer erledigt das selbst, entweder indem er alle Kombinationen eines Rasters testet oder mit einer klügeren Suche, die erst breit stichprobt und dann um die besten Bereiche verfeinert.</p>
+            <p>Richtig genutzt zeigt dir die Optimierung, welche Einstellungen zu einem Markt passen und, genauso nützlich, wie empfindlich die Strategie auf sie reagiert. Falsch genutzt ist sie der schnellste Weg, dich selbst zu täuschen.</p>
+
+            <h2>Die Gefahr, nach dem besten historischen Ergebnis zu optimieren</h2>
+            <p>Stell dir vor, du testest 1.000 Kombinationen und behältst die mit der höchsten Rendite. Dieser Gewinner wurde gewählt, weil er am besten zur Vergangenheit passte, und ein Teil dieser Passung ist Rauschen: ein paar glückliche Trades, die zufällig zusammenkamen. Sein Ergebnis ist aufgebläht, und die Verzerrung wächst mit jeder getesteten Kombination.</p>
+            <p>Das ist <strong>Überanpassung</strong> (Overfitting oder Curve Fitting) und der häufigste Grund, warum <a href="../warum-backtest-live-verliert/">ein Backtest gewinnt, aber live verliert</a>. Warnzeichen sind eine scharfe Spitze (eine exakte Einstellung funktioniert, ihre Nachbarn nicht), sehr wenige Trades und ein Ergebnis, das nur bei einem Coin hält.</p>
+
+            <h2>In-Sample und Out-of-Sample</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>In-Sample</th><th>Out-of-Sample</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Auch genannt</td><td>Trainingsdaten</td><td>Testdaten oder ungesehene Daten</td></tr>
+                        <tr><td>Wofür</td><td>Einstellungen suchen</td><td>Die gewählten Einstellungen beurteilen</td></tr>
+                        <tr><td>Ergebnisse sind</td><td>Optimistisch, so gewollt</td><td>Eine ehrliche Schätzung</td></tr>
+                        <tr><td>Typischer Anteil</td><td>70 bis 80 % der Daten</td><td>20 bis 30 % der Daten</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Die Regel ist einfach: Sobald du deine Strategie wegen dessen änderst, was du in den Testdaten gesehen hast, werden diese Daten ebenfalls zu Trainingsdaten. Jeder Blick nimmt ihnen etwas Ehrlichkeit.</p>
+
+            <h2>Was der Walk-Forward-Test hinzufügt</h2>
+            <p>Eine einzelne Aufteilung in Training und Test ergibt einen einzigen Test. Walk-Forward wiederholt ihn in Runden: im Trainingsfenster optimieren, die Gewinner-Einstellungen im folgenden Fenster testen, beide Fenster weiterschieben und von vorn beginnen. Die Testfenster zusammen zeigen, wie deine Methode zur Wahl von Einstellungen über die Zeit funktioniert hätte. Die ganze Methode, mit rollierenden oder verankerten Fenstern und wie viele Runden du nutzt, steht im Ratgeber zum <a href="../walk-forward-test/">Walk-Forward-Test</a>.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="Ergebnis einer Walk-Forward-Optimierung in BitLogic Backtester: Die Einstellungen gewannen in 3 von 4 Runden auf ungesehenen Daten, im Schnitt +21,2 % pro Testzeitraum gegenüber +125,9 % im Training" width="1280" height="720" loading="lazy">
+                <figcaption>Eine echte Walk-Forward-Optimierung: Die mit früheren Daten gewählten Einstellungen verdienten auf späteren, ungesehenen Daten in 3 von 4 Runden Geld, im Schnitt +21,2 % pro Testzeitraum. In den Trainingszeiträumen, in denen sie gewählt wurden, kamen dieselben Einstellungen auf durchschnittlich +125,9 %. Die App ist auf Englisch.</figcaption>
+            </figure>
+
+            <p><strong>So haben wir getestet:</strong> Das ist eine echte Walk-Forward-Optimierung in BitLogic Backtester für Windows vom November 2026. Wir optimierten die beiden Donchian-Kanallängen der Vorlage Turtle Breakout auf BTCUSDT, Tageskerzen, November 2019 bis November 2026, in 4 Runden mit 70 % Training und 30 % Test, mit Gebühren und Slippage. Wir haben die Regeln nach Sicht der Testergebnisse nicht geändert. Achte auf den Abstand zwischen +125,9 % im Training und +21,2 % auf ungesehenen Daten: Dieser Abstand ist normal, und genau ihn versteckt eine gewöhnliche Optimierung.</p>
+
+            <h2>Parameter, die sich zu testen lohnen</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Parameter</th><th>Sinnvoller Bereich</th><th>Warum es zählt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>RSI-Länge</td><td>7 bis 21</td><td>Kürzer ist schneller und verrauschter; länger ist glatter und langsamer</td></tr>
+                        <tr><td>RSI-Schwellen</td><td>20 bis 40 (überverkauft), 60 bis 80 (überkauft)</td><td>Legt fest, wie extrem eine Bewegung sein muss, bevor du handelst</td></tr>
+                        <tr><td>EMA-Längen</td><td>Schnell 10 bis 50, langsam 50 bis 200</td><td>Legt fest, was in deiner Zeiteinheit als Trend zählt</td></tr>
+                        <tr><td>Stop-Loss-Abstand</td><td>1 bis 4 × ATR oder 1 bis 10 %</td><td>Wägt ab zwischen vom Rauschen ausgestoppt werden und Verlustgröße</td></tr>
+                        <tr><td>Take-Profit-Regeln</td><td>1,5 bis 4 × Risiko oder ein Trailing-Stop</td><td>Entscheidet, ob du kleine Gewinne sicherst oder Trends laufen lässt</td></tr>
+                        <tr><td>Zeiteinheit</td><td>1 Stunde, 4 Stunden, 1 Tag</td><td>Dieselben Regeln verhalten sich mit anderen Kerzen ganz anders</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Optimiere zwei oder drei gleichzeitig. Zur Wahl von Stop und Ziel siehe <a href="../stop-loss-take-profit-indikatoren/">Stop-Loss und Take-Profit richtig setzen</a>.</p>
+
+            <h2>Parameter, die du nicht überoptimieren solltest</h2>
+            <ul>
+                <li><strong>Die Kosten.</strong> Lass den Optimierer niemals Gebühren oder Slippage wählen. Setze einmal realistische Werte und fass sie nicht mehr an.</li>
+                <li><strong>Exakte Schwellen.</strong> Funktioniert RSI 29 und RSI 31 scheitert, gibt es keinen Vorteil, nur Rauschen. Bevorzuge Einstellungen, deren Nachbarn ebenfalls funktionieren.</li>
+                <li><strong>Viele Filter.</strong> Jede zusätzliche Bedingung entfernt ein paar schlechte Trades der Vergangenheit und macht die Strategie zerbrechlicher.</li>
+                <li><strong>Hebel und Positionsgröße.</strong> Sie zu optimieren wählt nur die riskanteste Option, die zufällig überlebt hat. Lege sie nach deinen Risikogrenzen fest.</li>
+                <li><strong>Der Testzeitraum.</strong> Start oder Ende zu verschieben, bis das Ergebnis gut aussieht, ist auch Optimieren.</li>
+            </ul>
+
+            <h2>So beurteilst du die Ergebnisse einer Optimierung</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Prüfung</th><th>So sieht ein gutes Ergebnis aus</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Beständigkeit über Märkte</td><td>Die gewählten Einstellungen funktionieren auch bei anderen Coins, nicht nur bei einem</td></tr>
+                        <tr><td>Drawdown</td><td>Ein maximaler Rückgang, den du aushalten würdest; setze eine Grenze, damit der Optimierer keine waghalsigen Einstellungen wählt</td></tr>
+                        <tr><td>Zahl der Trades</td><td>Genug in jedem Testfenster; 100 oder mehr insgesamt ist ein gutes Ziel</td></tr>
+                        <tr><td>Profit Factor</td><td>Über 1,3 nach Kosten, ohne von wenigen riesigen Trades abzuhängen</td></tr>
+                        <tr><td>Ungesehene Daten</td><td>Die meisten Testzeiträume im Gewinn und einigermaßen stabile Einstellungen über die Runden</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Mehr dazu in <a href="../profit-factor-sharpe-drawdown/">Profit Factor, Sharpe und Drawdown</a> und in <a href="../wie-viele-daten-trades-backtesting/">wie viele Daten und Trades du brauchst</a>.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="Test on many in BitLogic Backtester: Dieselben Regeln auf 10 Coins verdienten bei 9 von 10 Geld, mit 334 Trades" width="1280" height="720" loading="lazy">
+                <figcaption>Beständigkeitsprüfung: Dieselben Regeln auf 10 Coins verdienten bei 9 von 10 Geld, mit 334 Trades. Auf mehreren Coins gleichzeitig zu optimieren macht es schwerer, die gewählten Einstellungen zu überanpassen.</figcaption>
+            </figure>
+
+
+            <h2>So optimiert BitLogic Backtester</h2>
+            <ol>
+                <li>Öffne eine Strategie mit einstellbaren Zahlen oder beginne mit einer der 16 Vorlagen.</li>
+                <li>Tippe auf <strong>Optimize</strong> und markiere die Einstellungen, die du testen willst, jeweils mit Bereich und Schrittweite; zum Beispiel EMA-Länge von 10 bis 50 in Fünferschritten.</li>
+                <li>Wähle die Suche: „Test every combination“ für das ganze Raster oder „Smart search“, die breit stichprobt und dann um das Beste verfeinert.</li>
+                <li>Lege Runden und Aufteilung des Walk-Forward fest, zum Beispiel 4 Runden mit 70 % Training und 30 % Test. Die App warnt, wenn die Testfenster für genug Trades zu kurz sind.</li>
+                <li>Füge Leitplanken hinzu: weitere Symbole, damit die Einstellungen auf mehreren Coins gleichzeitig funktionieren müssen, und eine Drawdown-Grenze.</li>
+                <li>Lies den Realitätscheck. Die App berichtet, wie die Einstellungen auf ungesehenen Daten abschnitten, ob sie über die Runden stabil blieben und ob das Halten des Coins besser gewesen wäre. Mach danach einen normalen Backtest mit den gewählten Einstellungen und schau dir den Tab Monte Carlo an.</li>
+            </ol>
+            <p>Deine erste Optimierung ist mit einem BitLogic-Konto kostenlos. Danach schaltet der Wochenpass (3,50 US$, einmalig) alle Funktionen des Backtesters für 7 Tage frei, und die Monats- (4,99 US$) und Jahrespläne (49,99 US$) enthalten auch BitLogic Pro. Siehe <a href="../backtester/#preise">Pläne und Preise</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Den Optimierer ansehen →</a>
+            </div>
+
+
+            <h2>Nach dem Optimieren: Paper Trading und Alarme</h2>
+            <p>Einstellungen, die den Walk-Forward-Test überstehen, verdienen es, zuerst mit Live-Kursen und virtuellem Geld verfolgt zu werden (siehe <a href="../paper-trading-oder-backtesting/">Paper Trading oder Backtesting</a>). Willst du das Setup in Echtzeit beobachten, kann der <a href="../krypto-screener-kostenlos/">kostenlose Krypto-Screener</a> von BitLogic auf 11 Börsen danach suchen.</p>
+
+            <h2>Häufige Fragen</h2>
+            <h3 class="faq-q">Was ist ein Optimierer für Krypto-Strategien?</h3>
+            <p>Ein Werkzeug, das viele Kombinationen der Einstellungen einer Strategie, etwa RSI-Länge, EMA-Längen oder Stop-Abstand, mit historischen Daten testet und die Ergebnisse sortiert. Gute Optimierer prüfen die gewählten Einstellungen auch mit ungesehenen Daten, um Überanpassung zu verringern.</p>
+            <h3 class="faq-q">Was ist Überanpassung beim Trading?</h3>
+            <p>Überanpassung (Overfitting oder Curve Fitting) heißt, eine Strategie so stark an vergangene Daten anzupassen, dass sie Rauschen statt eines echten Vorteils abbildet. Im Backtest sieht sie großartig aus, live enttäuscht sie meist.</p>
+            <h3 class="faq-q">Wie optimiere ich eine Strategie ohne Überanpassung?</h3>
+            <p>Optimiere nur zwei oder drei sinnvolle Einstellungen, halte die Kosten realistisch und fest, verlange genug Trades, setze eine Drawdown-Grenze, teste auf mehreren Coins und beurteile die Einstellungen mit Out-of-Sample-Daten per Walk-Forward-Test.</p>
+            <h3 class="faq-q">Was ist der Unterschied zwischen Optimieren und einem Walk-Forward-Test?</h3>
+            <p>Die Optimierung findet die Einstellungen, die in einem Zeitraum am besten funktionierten. Der Walk-Forward-Test wiederholt diese Suche in Runden und testet die Gewinner jeder Runde im folgenden, ungesehenen Zeitraum, um zu sehen, ob die Wahl hält.</p>
+            <h3 class="faq-q">Wie viele Parameter sollte ich optimieren?</h3>
+            <p>Meist zwei oder drei gleichzeitig. Jeder zusätzliche Parameter vervielfacht die Kombinationen und macht es leichter, eine glückliche Passung zu finden.</p>
+            <h3 class="faq-q">Ist das beste Backtest-Ergebnis die beste Einstellung zum Handeln?</h3>
+            <p>Nicht unbedingt. Das beste Ergebnis ist durch Glück aufgebläht. Bevorzuge Einstellungen in einem stabilen Bereich, in dem auch benachbarte Werte funktionieren, und die auf ungesehenen Daten gehalten haben.</p>
+            <h3 class="faq-q">Kann ich eine Krypto-Strategie ohne Programmieren optimieren?</h3>
+            <p>Ja. In BitLogic Backtester markierst du die Einstellungen, die du testen willst, gibst ihnen einen Bereich und tippst auf Optimize, mit eingebautem Walk-Forward-Test. Deine erste Optimierung ist kostenlos.</p>
+
+            <h2>Fazit</h2>
+            <p>Optimieren ist nützlich, wenn es dir zeigt, wie robust eine Strategie ist, und schädlich, wenn es nur die glücklichste Vergangenheit findet. Durchsuche wenige Parameter, halte die Kosten echt, begrenze den Drawdown, verlange genug Trades, teste auf mehreren Coins und vertraue nur dem, was auf ungesehenen Daten hält. Danach kommt Paper Trading.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../backtester/#preise" class="ghost-btn">Pläne und Preise ansehen →</a>
+            </div>
+
+            <p class="post-disclaimer">Nichts auf dieser Seite ist Anlageberatung. BitLogic Backtester ist ein Analysewerkzeug: Es führt keine echten Trades aus. Vergangene Ergebnisse garantieren keine künftigen Renditen. Lieber auf Englisch? Lies den <a href="../../blog/crypto-strategy-optimizer-walk-forward-testing/" hreflang="en" lang="en">crypto strategy optimizer</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Weiterlesen</h3>
+                <div class="related-grid">
+                    <a href="../walk-forward-test/" class="related-card">
+                        <h4>Walk-Forward-Test</h4>
+                        <p>Optimieren ohne Überanpassung: Strategien auf ungesehenen Daten prüfen.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../warum-backtest-live-verliert/" class="related-card">
+                        <h4>Warum ein Backtest live scheitert</h4>
+                        <p>Überoptimierung, Look-ahead, Survivorship und Kosten: die sechs Ursachen und ihre Lösungen.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../backtester/" class="related-card">
+                        <h4>BitLogic Backtester</h4>
+                        <p>Die Backtesting-App ohne Code für Krypto und Aktien: Funktionen, Pläne und Preise.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto-Screener mit Alarmen und Strategien ohne Code für iPhone, Android, Windows und das Web.</p>
+                    <p class="disclaimer">
+                        <strong>Hinweis:</strong> BitLogic ist ein Werkzeug für technische Analyse und ein Markt-Scanner. BitLogic ist mit keiner der auf dieser Website genannten Börsen verbunden, bietet keine Anlageberatung und führt keine Trades für dich aus. Recherchiere immer selbst, bevor du mit Kryptowährungen handelst.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Auf Deutsch</h4>
+                    <div class="footer-links">
+                        <a href="../../de/">Startseite</a>
+                        <a href="../../de/krypto-screener-kostenlos/">Kostenloser Krypto-Screener</a>
+                        <a href="../../de/tradingview-alternative-kostenlos/">Kostenlose TradingView-Alternative</a>
+                        <a href="../../de/krypto-backtesting-ohne-code/">Krypto-Backtesting ohne Code</a>
+                        <a href="../../de/binance-screener/">Binance-Screener</a>
+                        <a href="../../de/krypto-liquidationen-alarme/">Liquidations-Alarme</a>
+                        <a href="../../de/funding-rate-alarme/">Funding-Rate-Alarme</a>
+                        <a href="../../de/bybit-futures-screener/">Bybit-Futures-Screener</a>
+                        <a href="../../de/kraken-screener/">Kraken-Screener</a>
+                        <a href="../../de/okx-screener/">OKX-Screener</a>
+                        <a href="../../de/kucoin-screener/">KuCoin-Screener</a>
+                        <a href="../../de/backtester/">BitLogic Backtester</a>
+                        <a href="../../de/was-ist-backtesting/">Was ist Backtesting?</a>
+                        <a href="../../de/profit-factor-sharpe-drawdown/">Profit Factor, Sharpe und Drawdown</a>
+                        <a href="../../de/walk-forward-test/">Walk-Forward-Test</a>
+                        <a href="../../de/warum-backtest-live-verliert/">Warum ein Backtest live scheitert</a>
+                        <a href="../../de/wie-viele-daten-trades-backtesting/">Wie viele Daten und Trades</a>
+                        <a href="../../de/paper-trading-oder-backtesting/">Paper Trading oder Backtesting</a>
+                        <a href="../../de/stop-loss-take-profit-indikatoren/">Stop-Loss und Take-Profit</a>
+                        <a href="../../de/krypto-strategie-optimierer/">Strategie-Optimierer</a>
+                        <a href="../../de/tradingview-strategy-tester-alternative/">Strategy-Tester-Alternative</a>
+                        <a href="../../de/was-ist-bitlogic/">Was ist BitLogic?</a>
+                        <a href="../../blog/krypto-screener-mit-alarmen/">Krypto-Screener mit Alarmen (MiCA-Börsen)</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Unternehmen und Rechtliches (auf Englisch)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Über BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Datenschutz</a>
+                        <a href="../../terms.html" hreflang="en">Nutzungsbedingungen</a>
+                        <a href="../../data-deletion.html" hreflang="en">Datenlöschung</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

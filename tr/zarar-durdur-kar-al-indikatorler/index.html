@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Zarar Durdur ve Kâr Al Nasıl Konur, Hangi İndikatörler? | BitLogic</title>
+    <meta name="description" content="Hisse ve kriptoda zarar durdur ve kâr al nasıl konur (ATR, swing, risk/getiri, iz süren stop), pozisyon büyüklüğü nasıl hesaplanır ve hangi indikatörler birleştirilir.">
+    <link rel="canonical" href="https://bitlogic.info/tr/zarar-durdur-kar-al-indikatorler/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/stop-loss-take-profit-best-indicators/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/stop-loss-take-profit-indicadores/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/stop-loss-take-profit-indikatoren/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/zarar-durdur-kar-al-indikatorler/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/stop-loss-take-profit-best-indicators/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Zarar Durdur ve Kâr Al Nasıl Konur, Hangi İndikatörler? | BitLogic">
+    <meta property="og:description" content="Hisse ve kriptoda zarar durdur ve kâr al nasıl konur (ATR, swing, risk/getiri, iz süren stop), pozisyon büyüklüğü nasıl hesaplanır ve hangi indikatörler birleştirilir.">
+    <meta property="og:url" content="https://bitlogic.info/tr/zarar-durdur-kar-al-indikatorler/">
+    <meta property="og:image" content="https://bitlogic.info/blog/stop-loss-take-profit-best-indicators/og-stop-loss-take-profit.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Zarar Durdur ve Kâr Al Nasıl Konur, Hangi İndikatörler? | BitLogic">
+    <meta name="twitter:description" content="Hisse ve kriptoda zarar durdur ve kâr al nasıl konur (ATR, swing, risk/getiri, iz süren stop), pozisyon büyüklüğü nasıl hesaplanır ve hangi indikatörler birleştirilir.">
+    <meta name="twitter:image" content="https://bitlogic.info/blog/stop-loss-take-profit-best-indicators/og-stop-loss-take-profit.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Zarar Durdur ve Kâr Al Nasıl Konur, Hisse ve Kriptoda Hangi İndikatörler En İyi Çalışır?",
+      "description": "Hisse ve kriptoda zarar durdur ve kâr al nasıl konur (ATR, swing, risk/getiri, iz süren stop), pozisyon büyüklüğü nasıl hesaplanır ve hangi indikatörler birleştirilir.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/blog/stop-loss-take-profit-best-indicators/og-stop-loss-take-profit.jpg",
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/no-code-backtest-strategy-builder.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/zarar-durdur-kar-al-indikatorler/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Zarar durdur"
+        },
+        {
+          "@type": "Thing",
+          "name": "Kâr al"
+        },
+        {
+          "@type": "Thing",
+          "name": "Average True Range"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Backtester",
+          "url": "https://bitlogic.info/backtester/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Zarar durdur nasıl konur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rastgele bir yüzdeye değil, fikrinizin yanlış olduğunun kanıtlandığı yere koyun: yakın bir dip veya tepenin ötesine ya da girişten ATR'nin bir katı (çoğu zaman 1,5-3 ATR) uzağa. Ardından pozisyon büyüklüğünü, stopun tetiklenmesi hesabın küçük ve sabit bir payına (genellikle %0,5-2) mal olacak şekilde hesaplayın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kâr al nasıl konur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Swing ve ortalamaya dönüş stratejilerinde stop mesafesinin bir katını kullanın (örneğin 1,5R-3R). Az sayıda büyük kazanana dayanan trend stratejilerinde sabit hedef olmadan, iz süren stopla test edin. İki sürümü bir backtestte karşılaştırın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Zarar durdur yüzde kaç olmalı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evrensel bir yüzde yoktur. %3'lük bir stop büyük ve sakin bir hisse için geniştir, Bitcoin için normal gürültüdür. Onu oynaklığa (ATR) veya bir swing seviyesine dayandırın ve büyüklüğü hesabın %0,5-2'sini kaybedecek şekilde ayarlayın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ATR zarar durdur nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Girişten ortalama gerçek aralığın bir katı uzağa konan stoptur, örneğin 2 × ATR(14). ATR bir piyasanın normalde ne kadar hareket ettiğini ölçtüğü için stop oynak coinlerde daha geniş, sakin hisselerde daha dardır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "İyi bir risk/getiri oranı nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Genellikle 1:1,5 ile 1:3 arası. Oran yükseldikçe başa baş için gereken kazanma oranı düşer: 1:2 maliyetler öncesinde yaklaşık %33 isabetle, 1:3 ise %25 ile başa baş kalır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hangi indikatörler en iyi çalışır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hiçbiri her yerde en iyi değildir. Sağlam kombinasyonlar bir trend indikatörünü (200 periyotluk ortalama veya SuperTrend gibi), bir giriş indikatörünü (RSI, stokastik veya bir kırılım gibi) ve bir risk indikatörünü (ATR) birleştirir. Farklı aileler kullanın ve birçok piyasada doğrulayın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kaç indikatör kullanmalıyım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Genellikle farklı ailelerden iki ya da üç. Daha fazla koşul daha az işlem ve daha fazla aşırı optimizasyon riski demektir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Zarar durdur ve kâr al",
+          "item": "https://bitlogic.info/tr/zarar-durdur-kar-al-indikatorler/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/stop-loss-take-profit-best-indicators/" hreflang="en" lang="en">English</a>
+                            <a href="/es/stop-loss-take-profit-indicadores/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/stop-loss-take-profit-indikatoren/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/zarar-durdur-kar-al-indikatorler/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Zarar durdur ve kâr al</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtest rehberi</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+            </div>
+
+            <h1>Zarar Durdur ve Kâr Al Nasıl Konur, Hisse ve Kriptoda Hangi İndikatörler En İyi Çalışır?</h1>
+
+            <p><strong>Kısaca:</strong> <strong>Zarar durdur</strong> (stop-loss) emrini, fikrinizin yanlış olduğunu gösteren fiyata koyun (yakın bir dip veya tepenin ötesine ya da girişten 1,5-3 ATR uzağa) ve pozisyon büyüklüğünü, stopun tetiklenmesi hesabın %0,5-2'sine mal olacak şekilde hesaplayın. <strong>Kâr al</strong> (take-profit) seviyesini swing işlemlerde stop mesafesinin 1,5-3 katına koyun ya da trend stratejilerinde sabit hedef olmadan iz süren stop (trailing stop) kullanın. <strong>İndikatörlerde</strong> farklı ailelerden birini trend, birini giriş, birini de risk için birleştirin. Ardından birçok hisse veya coinde birkaç sürümün backtestini yapın.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Örnek stratejiler açıklama ve test amaçlıdır, öneri değildir. Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir. Geçmiş sonuçlar gelecekteki getirileri garanti etmez.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Backtester neler sunar →</a>
+            </div>
+
+            <h2>Özet</h2>
+            <ul>
+                <li><strong>Zarar durdur:</strong> fikrin başarısız olduğu yerde (bir swing dibi veya tepesi ya da 1,5-3 ATR), kaybı hesabın %0,5-2'siyle sınırlayan bir pozisyon büyüklüğüyle.</li>
+                <li><strong>Kâr al:</strong> swing işlemlerde 1,5R-3R hedefler; trend takibinde çoğu zaman sabit hedef olmadan, iz süren stopla daha iyi çalışır.</li>
+                <li><strong>Oynaklığa dayalı stoplar (ATR)</strong> hem sakin hisselere hem oynak kriptoya uyar; sabit yüzdeler uymaz.</li>
+                <li><strong>Hisseler boşlukla açılır, kripto fitil yapar:</strong> Gerçekçi bir backtest, atlanmış bir stopu stop fiyatından değil açılıştan gerçekleştirir.</li>
+                <li><strong>Hepsinden iyi tek bir indikatör yoktur.</strong> Birini trend, birini giriş, birini risk için birleştirin.</li>
+            </ul>
+
+            <h2>Zarar durdur ve kâr al için 5 ana yöntem</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Yöntem</th><th>Nasıl çalışır</th><th>Artıları</th><th>Eksileri</th><th>En uygun olduğu</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Sabit yüzde</td><td>Stop girişin %3 altında, hedef %6 üstünde</td><td>Basit</td><td>Oynaklığı yok sayar: kripto için çok dar, sakin hisseler için çok geniş</td><td>İlk hızlı testler</td></tr>
+                        <tr><td>ATR katı</td><td>Stop girişten 2 × ATR(14) uzakta</td><td>Her piyasanın oynaklığına uyum sağlar</td><td>Oynak dönemlerde stop daha geniş, pozisyon daha küçük olur</td><td>Çoğu strateji, hisse ve kripto</td></tr>
+                        <tr><td>Swing seviyesi</td><td>Stop son dibin (uzun) veya tepenin (kısa) hemen ötesinde</td><td>Fikrin başarısız olduğu yerdedir</td><td>Mesafe işlemden işleme çok değişir</td><td>Kırılımlar, geri çekilmeler, fiyat hareketi</td></tr>
+                        <tr><td>İndikatör seviyesi</td><td>Stop bir hareketli ortalamada, SuperTrend'de veya bir Bollinger bandında</td><td>Trend mantığını izler</td><td>Girişten uzak kalabilir</td><td>Trend takibi</td></tr>
+                        <tr><td>Risk/getiri</td><td>Hedef = stop mesafesinin 2 katı (2R)</td><td>Kazanç/kayıp oranını sabit tutar</td><td>Büyük kazananları sınırlar</td><td>Swing ve ortalamaya dönüş</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>BitLogic Backtester, zarar durdur ve kâr al için beş yöntemin hepsini, ayrıca iz süren stopu ve hedef koymama seçeneğini destekler. Hepsi <strong>Risk &amp; Profit Exits</strong> panelindeki menülerden seçilir.</p>
+
+            <h2>ATR stopları neden hem hissede hem kriptoda işe yarar?</h2>
+            <p>ATR (Average True Range, ortalama gerçek aralık), bir piyasanın her mumda normalde ne kadar hareket ettiğini ölçer. 2 × ATR'lik bir stop her yerde aynı kuraldır ama çok farklı mesafeler verir. Tipik günlük değerler (piyasaya göre değişir):</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Piyasa</th><th>Tipik günlük ATR</th><th>2 × ATR stop</th><th>Sabit %3 stop</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Büyük ölçekli hisse</td><td>Yaklaşık %1-2</td><td>Yaklaşık %2-4</td><td>Uygun veya biraz geniş</td></tr>
+                        <tr><td>Bitcoin</td><td>Yaklaşık %3-5</td><td>Yaklaşık %6-10</td><td>Normal günlük gürültünün içinde</td></tr>
+                        <tr><td>Küçük altcoin</td><td>Çoğu zaman %6-10 veya fazlası</td><td>%12-20 veya fazlası</td><td>Neredeyse rastgele tetiklenir</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Bu yüzden Apple ve Solana'da sabit yüzdeyle test edilen bir strateji çoğu zaman ikisinden birinde başarısız olur. ATR stopu ve riske dayalı büyüklükle aynı kurallar ikisinde de aynı riski taşır.</p>
+
+            <h2>Adım adım zarar durdur nasıl konur?</h2>
+            <ol>
+                <li><strong>Fikrin nerede yanlış olduğuna karar verin.</strong> 20 günlük zirvenin üzerindeki bir kırılımda fikir, fiyat aralığın derinlerine geri dönerse başarısız olur; örneğin 10 günlük dibin altına veya girişin 2 ATR altına.</li>
+                <li><strong>Oynaklığa dayalı mesafeleri tercih edin.</strong> %2'lik bir stop Bitcoin'de gürültüdür, bir elektrik şirketi hissesinde geniştir. ATR kendiliğinden ayarlanır.</li>
+                <li><strong>Büyüklüğü stoptan hesaplayın.</strong> Böylece her stop, mesafesi ne olursa olsun hesabın aynı payına (örneğin %1) mal olur. BitLogic Backtester bunu "risk % of the account" olarak sunar.</li>
+                <li><strong>Stopların atlanabileceğini unutmayın.</strong> Hisseler gece ve bilançolardan sonra boşlukla açılır; kripto seviyeleri saniyeler içinde delebilir. BitLogic Backtester atlanmış bir stopu açılış fiyatından gerçekleştirir.</li>
+                <li><strong>Bir aralık test edin.</strong> 1,5, 2, 2,5 ve 3 ATR'yi deneyin. Yalnızca bir değer işe yarıyorsa büyük olasılıkla şanstır.</li>
+            </ol>
+            <h3>Stoptan pozisyon büyüklüğü: bir örnek</h3>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Büyüklük = para olarak risk ÷ stop mesafesi</p>
+            <p>10.000 US$'lık bir hesap ve işlem başına %1 riskle 100 US$ riske atarsınız. %4'lük stoplu bir hissede pozisyon 100 US$ ÷ %4 = <strong>2.500 US$</strong> olur. %8'lik stoplu Bitcoin'de 100 US$ ÷ %8 = <strong>1.250 US$</strong> olur. Stop tetiklenirse iki işlem de maliyetler ve boşluklar öncesinde aynı 100 US$'ı kaybeder.</p>
+
+            <h2>Adım adım kâr al nasıl konur?</h2>
+            <ol>
+                <li><strong>Hedefi strateji türüne göre ayarlayın.</strong> Ortalamaya dönüş (aşırı satımda alıp toparlanmada satmak) yakın hedeflerle çalışır; trend takibi büyük kazananlar için alan ister.</li>
+                <li><strong>Swing işlemlerde</strong> 2R ile başlayın ve 1,5R ve 3R ile karşılaştırın.</li>
+                <li><strong>Trend takibinde</strong> hedefsiz ve iz süren stopla ya da bir hareketli ortalamanın altında kapanış gibi bir çıkış sinyaliyle test edin. Kazananları sınırlamak bir trend sisteminin profit factor'ını mahvedebilir.</li>
+                <li><strong>Bunun gerektirdiği kazanma oranını kontrol edin.</strong> 2R ile maliyetler öncesinde başa baş için yaklaşık %33 isabet gerekir; 3R ile %25. Bkz. <a href="../profit-factor-sharpe-drawdown/">iyi bir kazanma oranı ve profit factor nedir</a>.</li>
+            </ol>
+            <h3>İz süren stoplar</h3>
+            <p>İz süren stop, girişten bu yana görülen en iyi fiyatın altında sabit bir mesafeyle (% veya ATR katı) fiyatı izler ve asla geri gitmez. Kârları kilitler ve kazananların koşmasına izin verir. Çok dar olursa normal geri çekilmeler sizi dışarı atar; çok geniş olursa kazancın büyük kısmını geri verirsiniz. Doğru bir backtestte iz süren stop yalnızca önceki mumlarla hareket eder (bkz. <a href="../backtest-neden-gercekte-kaybeder/">ileriyi görme yanlılığı</a>).</p>
+            <h3>Örnek: ATR stoplu ve dinamik çıkışlı kırılım</h3>
+            <ul>
+                <li><strong>Giriş:</strong> 20 günlük Donchian kanalının üst bandının üzerinde kapanış.</li>
+                <li><strong>Zarar durdur:</strong> girişin 2 × ATR(14) altı.</li>
+                <li><strong>Çıkış:</strong> 10 günlük Donchian kanalının alt bandının altında kapanış veya %10'luk iz süren stop.</li>
+                <li><strong>Büyüklük:</strong> işlem başına hesabın %1'i risk.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/no-code-backtest-strategy-builder.webp" alt="BitLogic Backtester strateji oluşturucuda Turtle Breakout kuralları: kapanış 20 periyotluk Donchian üst bandını aşınca al, 10 periyotluk alt bandın altında kapat" width="1280" height="720" loading="lazy">
+                <figcaption>BitLogic Backtester'da Turtle Breakout şablonu. Kurallar sade İngilizceyle gösterilir; stoplar, hedefler ve iz süren stoplar Risk &amp; Profit Exits panelinde ayarlanır.</figcaption>
+            </figure>
+
+
+            <h2>Hangi indikatörler veya kombinasyonlar en iyi çalışır?</h2>
+            <p>Hiçbir indikatör her piyasada en iyi değildir. En dayanıklı kombinasyonlar üç görevi paylaştırır: bir <strong>trend filtresi</strong> (200 periyotluk ortalama, SuperTrend veya ADX gibi), bir <strong>giriş tetikleyicisi</strong> (RSI, stokastik, MACD ya da Donchian veya Bollinger kırılımı gibi) ve bir <strong>risk ölçüsü</strong> (stoplar ve büyüklük için ATR). Farklı ailelerden indikatörler kullanın, kuralı iki üç koşulla sınırlayın ve birçok piyasada backtestle doğrulayın.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Aile</th><th>Örnekler</th><th>Cevapladığı soru</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Trend</td><td>EMA/SMA, SuperTrend, Ichimoku, Parabolic SAR, ADX, Aroon</td><td>Piyasa nereye ve ne güçle gidiyor?</td></tr>
+                        <tr><td>Momentum</td><td>RSI, stokastik, stokastik RSI, MACD, CCI, Williams %R, MFI</td><td>Hareket aşırı mı uzadı, yoksa hızlanıyor mu?</td></tr>
+                        <tr><td>Oynaklık</td><td>ATR, Bollinger bantları, Keltner ve Donchian kanalları, squeeze</td><td>Normalde ne kadar hareket eder? Kırılım mı yapıyor?</td></tr>
+                        <tr><td>Hacim</td><td>OBV, Chaikin Money Flow, birikim/dağıtım, Force Index</td><td>Para giriyor mu, çıkıyor mu?</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>RSI, stokastik ve Williams %R benzer şeyleri ölçer. Üçünü birden şart koşmak bilgi eklemeden koşul (ve aşırı optimizasyon riski) ekler.</p>
+            <h3>Test edilecek popüler kombinasyonlar</h3>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Strateji</th><th>Kurallar</th><th>Genellikle uyduğu</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Trend + geri çekilme</td><td>Fiyat 200 EMA'nın üzerinde ve RSI(14) 40'ın altına inip toparlanıyor; ATR stop</td><td>Yükseliş trendindeki büyük hisse ve coinler</td></tr>
+                        <tr><td>Turtle tarzı kırılım</td><td>20 günlük zirvenin üzerinde kapanış; 10 günlük dibin altında çıkış; ATR stop</td><td>Trenddeki kripto, güçlü trendli hisseler</td></tr>
+                        <tr><td>Ortalama kesişimi</td><td>EMA 20, EMA 50'yi yukarı keser; yatay piyasalardan kaçınmak için ADX 20'nin üzerinde</td><td>Günlük ve 4 saatlik grafikler</td></tr>
+                        <tr><td>Ortalamaya dönüş</td><td>Fiyat 200 SMA'nın üzerindeyken alt Bollinger bandının altında kapanış; orta bantta çıkış</td><td>Büyük hisseler ve endeksler</td></tr>
+                        <tr><td>SuperTrend</td><td>SuperTrend yukarı dönünce giriş, aşağı dönünce çıkış</td><td>Oynak coinlerdeki trendler</td></tr>
+                        <tr><td>RSI(2) geri çekilmesi</td><td>Fiyat 200 SMA'nın üzerinde ve RSI(2) 10'un altında; RSI(2) 70'i aşınca çıkış</td><td>Borsa endeksleri ve büyük hisseler</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>BitLogic Backtester'da 16 şablon (aralarında Turtle Breakout, Golden Cross, EMA 20/50 Trend, Supertrend Follower, RSI(2) Pullback, Bollinger Band Bounce ve MACD Momentum) ve 60'tan fazla indikatör ve mum formasyonu vardır. Bazı stratejileri İngilizce olarak ayrıntılı anlatıyoruz: <a href="../../blog/prebuilt-supertrend-flip-rsi-crypto-screener/" hreflang="en" lang="en">SuperTrend + RSI</a> ve <a href="../../blog/prebuilt-bollinger-band-squeeze-breakout-screener/" hreflang="en" lang="en">Bollinger squeeze</a>.</p>
+
+            <h2>Hisse ve kripto: neler değişir?</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Konu</th><th>Hisseler</th><th>Kripto</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Davranış</td><td>Büyük şirketler kısa vadede çoğu zaman ortalamaya döner</td><td>Uzun, güçlü trendler ve büyük dalgalanmalar</td></tr>
+                        <tr><td>Stratejiler</td><td>Geri çekilme ve ortalamaya dönüş sistemleri yaygındır</td><td>Geniş ATR stoplu trend ve kırılım sistemleri</td></tr>
+                        <tr><td>Stop riski</td><td>Stopu atlayan gece ve bilanço boşlukları</td><td>Seviyeleri delen fitiller, 7/24, vadeli işlemlerde likidasyon</td></tr>
+                        <tr><td>Ek maliyetler</td><td>Komisyon, spread, İngiltere'deki stamp duty gibi vergiler</td><td>Borsa komisyonları ve vadeli işlemlerde fonlama</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>İkisinde de işlem yapıyorsanız ikisini de test edin: BitLogic Backtester kripto spot ve vadeli ile 8 ülkeden hisseleri kapsar.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-stocks-symbol-picker.webp" alt="BitLogic Backtester hisse seçici: Apple, Microsoft, NVIDIA ve Tesla ile herhangi bir şirket veya sembol araması" width="1280" height="720" loading="lazy">
+                <figcaption>Crypto ve Stocks arasında geçiş yapın ve herhangi bir şirketi veya sembolü arayın. Aynı indikatörler, stoplar ve hedefler ikisinde de çalışır.</figcaption>
+            </figure>
+
+
+            <h2>Size uygun indikatörleri nasıl bulursunuz?</h2>
+            <ol>
+                <li>Arkasında mantıklı bir gerekçe olan bir şablonla başlayın.</li>
+                <li>Her seferinde tek bir şeyi değiştirin ve her değişiklikten sonra backtest yapın.</li>
+                <li>10 coin veya hissede kontrol etmek için <strong>Test on many</strong> kullanın (bkz. <a href="../backtest-icin-kac-islem-gerekir/">kaç işlem gerekir</a>).</li>
+                <li>İndikatör uzunluklarını aşırı uydurmadan ayarlamak için walk-forward optimizasyon kullanın (bkz. <a href="../walk-forward-testi/">walk-forward testi</a>).</li>
+                <li>Sonuçla canlı fiyatlarda <a href="../paper-trading-mi-backtest-mi/">kâğıt üzerinde işlem</a> yapın.</li>
+            </ol>
+            <p>Bir kombinasyon testleri geçtiğinde <a href="../ucretsiz-kripto-tarayici/">BitLogic</a> uygulaması, kripto piyasasında ortaya çıktığında Android, iPhone veya Windows'ta size haber verir. Aynı hesap iki uygulamada da geçerlidir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../profit-factor-sharpe-drawdown/" class="ghost-btn">Profit factor, Sharpe ve düşüş →</a>
+            </div>
+
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">Zarar durdur nasıl konur?</h3>
+            <p>Rastgele bir yüzdeye değil, fikrinizin yanlış olduğunun kanıtlandığı yere koyun: yakın bir dip veya tepenin ötesine ya da girişten ATR'nin bir katı (çoğu zaman 1,5-3 ATR) uzağa. Ardından pozisyon büyüklüğünü, stopun tetiklenmesi hesabın küçük ve sabit bir payına (genellikle %0,5-2) mal olacak şekilde hesaplayın.</p>
+            <h3 class="faq-q">Kâr al nasıl konur?</h3>
+            <p>Swing ve ortalamaya dönüş stratejilerinde stop mesafesinin bir katını kullanın (örneğin 1,5R-3R). Az sayıda büyük kazanana dayanan trend stratejilerinde sabit hedef olmadan, iz süren stopla test edin. İki sürümü bir backtestte karşılaştırın.</p>
+            <h3 class="faq-q">Zarar durdur yüzde kaç olmalı?</h3>
+            <p>Evrensel bir yüzde yoktur. %3'lük bir stop büyük ve sakin bir hisse için geniştir, Bitcoin için normal gürültüdür. Onu oynaklığa (ATR) veya bir swing seviyesine dayandırın ve büyüklüğü hesabın %0,5-2'sini kaybedecek şekilde ayarlayın.</p>
+            <h3 class="faq-q">ATR zarar durdur nedir?</h3>
+            <p>Girişten ortalama gerçek aralığın bir katı uzağa konan stoptur, örneğin 2 × ATR(14). ATR bir piyasanın normalde ne kadar hareket ettiğini ölçtüğü için stop oynak coinlerde daha geniş, sakin hisselerde daha dardır.</p>
+            <h3 class="faq-q">İyi bir risk/getiri oranı nedir?</h3>
+            <p>Genellikle 1:1,5 ile 1:3 arası. Oran yükseldikçe başa baş için gereken kazanma oranı düşer: 1:2 maliyetler öncesinde yaklaşık %33 isabetle, 1:3 ise %25 ile başa baş kalır.</p>
+            <h3 class="faq-q">Hangi indikatörler en iyi çalışır?</h3>
+            <p>Hiçbiri her yerde en iyi değildir. Sağlam kombinasyonlar bir trend indikatörünü (200 periyotluk ortalama veya SuperTrend gibi), bir giriş indikatörünü (RSI, stokastik veya bir kırılım gibi) ve bir risk indikatörünü (ATR) birleştirir. Farklı aileler kullanın ve birçok piyasada doğrulayın.</p>
+            <h3 class="faq-q">Kaç indikatör kullanmalıyım?</h3>
+            <p>Genellikle farklı ailelerden iki ya da üç. Daha fazla koşul daha az işlem ve daha fazla aşırı optimizasyon riski demektir.</p>
+
+            <h2>Sonuç</h2>
+            <p>Stopu fikrin başarısız olduğu yere koyun, sabit yüzde yerine ATR ile ölçün ve büyüklüğü stoptan hesaplayın ki her kayıp aynı tutara mal olsun. Swing işlemlerde 1,5R-3R hedef, trendlerde iz süren stop kullanın. Farklı ailelerden iki üç indikatör seçin ve her kararı güvenmeden önce birçok hisse veya coinde test edin.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../kodsuz-kripto-backtest/" class="ghost-btn">Kodsuz kripto backtest →</a>
+            </div>
+
+            <p class="post-disclaimer">Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir. Örnek stratejiler açıklama ve test amaçlıdır, öneri değildir. BitLogic Backtester bir analiz aracıdır: Gerçek işlem açmaz. Geçmiş sonuçlar gelecekteki getirileri garanti etmez. İngilizce mi tercih edersiniz? <a href="../../blog/stop-loss-take-profit-best-indicators/" hreflang="en" lang="en">How to set stop-loss and take-profit</a> yazısını okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>Profit factor, Sharpe ve düşüş</h4>
+                        <p>Bir backtestte hangi değerler iyidir ve ne kadar düşüş kabul edilebilir.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../backtest-icin-kac-islem-gerekir/" class="related-card">
+                        <h4>Ne kadar veri ve işlem gerekir</h4>
+                        <p>Bir backtestin anlam taşıması için ne kadar geçmiş ve kaç işlem gerekir.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../backtest-neden-gercekte-kaybeder/" class="related-card">
+                        <h4>Backtest neden gerçekte kaybeder</h4>
+                        <p>Aşırı optimizasyon, ileriyi görme, hayatta kalma yanlılığı ve maliyetler: altı neden ve çözümleri.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/kraken-tarayici/">Kraken tarayıcı</a>
+                        <a href="../../tr/okx-tarayici/">OKX tarayıcı</a>
+                        <a href="../../tr/kucoin-tarayici/">KuCoin tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/backtest-nedir/">Backtest nedir?</a>
+                        <a href="../../tr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe ve düşüş</a>
+                        <a href="../../tr/walk-forward-testi/">Walk-forward testi</a>
+                        <a href="../../tr/backtest-neden-gercekte-kaybeder/">Backtest neden gerçekte kaybeder</a>
+                        <a href="../../tr/backtest-icin-kac-islem-gerekir/">Ne kadar veri ve işlem gerekir</a>
+                        <a href="../../tr/paper-trading-mi-backtest-mi/">Paper trading mi, backtest mi</a>
+                        <a href="../../tr/zarar-durdur-kar-al-indikatorler/">Zarar durdur ve kâr al</a>
+                        <a href="../../tr/kripto-strateji-optimizasyonu/">Strateji optimizasyonu</a>
+                        <a href="../../tr/tradingview-strategy-tester-alternatifi/">Strategy Tester alternatifi</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

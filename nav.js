@@ -51,7 +51,9 @@ BITLOGIC_EXCHANGE.push('binance-tarayici', 'binance-screener', 'bybit-vadeli-tar
 BITLOGIC_BACKTESTING.push('krypto-backtesting-ohne-code', 'kodsuz-kripto-backtest', 'was-ist-backtesting', 'walk-forward-test',
     'backtest-nedir', 'walk-forward-testi', 'warum-backtest-live-verliert', 'wie-viele-daten-trades-backtesting',
     'paper-trading-oder-backtesting', 'backtest-neden-gercekte-kaybeder', 'backtest-icin-kac-islem-gerekir',
-    'paper-trading-mi-backtest-mi');
+    'paper-trading-mi-backtest-mi', 'stop-loss-take-profit-indikatoren', 'krypto-strategie-optimierer',
+    'zarar-durdur-kar-al-indikatorler', 'kripto-strateji-optimizasyonu');
+BITLOGIC_COMPARISON.push('tradingview-strategy-tester-alternatifi');
 
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');

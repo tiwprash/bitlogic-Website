@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Kodsuz TradingView Strategy Tester Alternatifi | BitLogic</title>
+    <meta name="description" content="TradingView Strategy Tester ne zaman uygun, Pine Script gerektirmeyen; fonlama, çoklu coin testi ve walk-forward sunan bir backtest aracı ne zaman daha iyi. Özellik karşılaştırması.">
+    <link rel="canonical" href="https://bitlogic.info/tr/tradingview-strategy-tester-alternatifi/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/tradingview-strategy-tester-alternative/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alternativa-strategy-tester-tradingview/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/tradingview-strategy-tester-alternative/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/tradingview-strategy-tester-alternatifi/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/tradingview-strategy-tester-alternative/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Kodsuz TradingView Strategy Tester Alternatifi | BitLogic">
+    <meta property="og:description" content="TradingView Strategy Tester ne zaman uygun, Pine Script gerektirmeyen; fonlama, çoklu coin testi ve walk-forward sunan bir backtest aracı ne zaman daha iyi. Özellik karşılaştırması.">
+    <meta property="og:url" content="https://bitlogic.info/tr/tradingview-strategy-tester-alternatifi/">
+    <meta property="og:image" content="https://bitlogic.info/blog/tradingview-strategy-tester-alternative/og-tradingview-strategy-tester-alternative.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kodsuz TradingView Strategy Tester Alternatifi | BitLogic">
+    <meta name="twitter:description" content="TradingView Strategy Tester ne zaman uygun, Pine Script gerektirmeyen; fonlama, çoklu coin testi ve walk-forward sunan bir backtest aracı ne zaman daha iyi. Özellik karşılaştırması.">
+    <meta name="twitter:image" content="https://bitlogic.info/blog/tradingview-strategy-tester-alternative/og-tradingview-strategy-tester-alternative.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "TradingView Strategy Tester Alternatifi: Kod Yazmadan Kripto Backtesti",
+      "description": "TradingView Strategy Tester ne zaman uygun, Pine Script gerektirmeyen; fonlama, çoklu coin testi ve walk-forward sunan bir backtest aracı ne zaman daha iyi. Özellik karşılaştırması.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/blog/tradingview-strategy-tester-alternative/og-tradingview-strategy-tester-alternative.jpg",
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/tradingview-strategy-tester-alternatifi/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "TradingView"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtest"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Backtester",
+          "url": "https://bitlogic.info/backtester/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "TradingView Strategy Tester'a en iyi alternatif hangisi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "İhtiyacınıza bağlıdır. Komisyon, kayma, fonlama, birden fazla piyasada test ve walk-forward optimizasyonla kodsuz kripto backtesti için Windows'taki BitLogic Backtester bunun için yapılmıştır. Kod yazanlar çoğu zaman Python kütüphanelerini veya QuantConnect'i kullanır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TradingView'de Pine Script olmadan backtest yapabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yerleşik ve topluluk strateji betiklerini çalıştırabilir ve parametrelerini kod yazmadan değiştirebilirsiniz. Kendi mantığınızı kurmak için genellikle Pine Script gerekir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester ücretsiz mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ücretsiz başlayabilirsiniz: Ücretsiz bir BitLogic hesabı 3 backtest ve 1 optimizasyon içerir. Haftalık geçiş 3,50 US$'dır (tek seferlik); aylık (4,99 US$) ve yıllık (49,99 US$) planlar tarayıcı uygulaması için BitLogic Pro'yu içerir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester vadeli işlem fonlamasını hesaba katıyor mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Vadeli işlem backtestleri komisyon ve kaymanın yanı sıra fonlama ödemelerini de içerir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pine Script stratejimi içe aktarabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. BitLogic Backtester stratejileri betiklerden değil menülerden kurar. İndikatöre dayalı Pine stratejilerinin çoğu, 60'tan fazla indikatörü ve VE/VEYA kurallarıyla yeniden kurulabilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester'da TradingView gibi grafikler var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Sonuç grafiklerini (sermaye eğrisi, düşüş, aylık getiriler ve grafikte işlemler) gösterir, ama tam bir grafik platformu değildir. Bunun için TradingView daha iyidir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TradingView ve BitLogic'i birlikte kullanabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Birçok trader grafiklerini TradingView'de çizer, kuralları BitLogic Backtester'da test eder ve canlı alarmlar için BitLogic tarayıcıyı kullanır. Birbirlerini dışlamazlar."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Strategy Tester alternatifi",
+          "item": "https://bitlogic.info/tr/tradingview-strategy-tester-alternatifi/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/tradingview-strategy-tester-alternative/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alternativa-strategy-tester-tradingview/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/tradingview-strategy-tester-alternative/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/tradingview-strategy-tester-alternatifi/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Strategy Tester alternatifi</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Karşılaştırma</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+            </div>
+
+            <h1>TradingView Strategy Tester Alternatifi: Kod Yazmadan Kripto Backtesti</h1>
+
+            <p><strong>Kısaca:</strong> <strong>TradingView Strategy Tester</strong>, önünüzdeki grafikte Pine Script ile yazılmış bir stratejiyi test etmek için mükemmeldir. Trader'lar, kuralları <strong>Pine Script olmadan</strong> kurmak, bir stratejiyi <strong>aynı anda birçok coinde</strong> test etmek, vadeli işlemlerin <strong>fonlamasını</strong> hesaba katmak veya optimize edilmiş ayarları bir <strong>walk-forward testiyle</strong> kontrol etmek istediklerinde bir <strong>alternatif</strong> arar. BitLogic Backtester, tam olarak bunun için yapılmış, Windows için kodsuz bir kripto backtest uygulamasıdır. Birçok trader ikisini birlikte kullanır.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. TradingView, sahibinin markasıdır; BitLogic'in TradingView ile bir bağlantısı yoktur. Karşılaştırma Aralık 2026 itibarıyla herkese açık bilgilere dayanır: Özellikler ve planlar değişir, karar vermeden önce TradingView'in güncel belgelerine bakın. Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Backtester neler sunar →</a>
+            </div>
+
+            <h2>Özet</h2>
+            <ul>
+                <li>TradingView Strategy Tester, grafik üzerinde çalışan ve <strong>Pine Script</strong> yazan veya yeniden kullanan trader'lar için çok iyidir.</li>
+                <li><strong>Kodsuz kurallar</strong>, <strong>birden fazla piyasada test</strong>, <strong>fonlama maliyetleri</strong> ve yerleşik bir <strong>walk-forward testi</strong> istiyorsanız bir alternatif mantıklıdır.</li>
+                <li>BitLogic Backtester bunları ve canlı fiyatlarla kâğıt üzerinde işlemi sunar; 3 backtest ve 1 optimizasyonla ücretsiz başlar.</li>
+                <li>Hangi araç olursa olsun süreç aynıdır: gerçekçi maliyetler, yeterli işlem, görülmemiş veriler ve ardından kâğıt üzerinde işlem.</li>
+            </ul>
+
+            <h2>TradingView Strategy Tester ne zaman işe yarar?</h2>
+            <p>TradingView haklı nedenlerle en popüler grafik platformudur. Strategy Tester, bir strateji betiğini grafiğin sembolü ve zaman diliminde çalıştırır; işlemleri grafikte, bir performans özetini ve işlem listesini gösterir. Şu durumlarda iyi bir seçimdir:</p>
+            <ul>
+                <li>Zaten Pine Script yazıyorsanız veya yerleşik ve topluluk strateji betikleri size yetiyorsa.</li>
+                <li>İşlemleri çizimleriniz ve indikatörlerinizle tam bir grafikte görmek istiyorsanız.</li>
+                <li>Her seferinde tek bir sembol test ediyor ve fikirleri çoğunlukla grafiğe bakarak değerlendiriyorsanız.</li>
+                <li>Zaten bir TradingView planı ödüyor ve onu her gün kullanıyorsanız.</li>
+            </ul>
+
+            <h2>Ne zaman alternatif aranır?</h2>
+            <ul>
+                <li><strong>"Pine Script öğrenmek istemiyorum."</strong> Bir topluluk betiğinin parametrelerini değiştirmek kolaydır; kendi mantığınızı sıfırdan yazmak ise programlama işidir.</li>
+                <li><strong>"Başka coinlerde de çalışıyor mu?"</strong> Bir grafikte harika görünen strateji sonrakinde başarısız olabilir ve on coini tek tek test etmek zahmetlidir.</li>
+                <li><strong>"Peki ya fonlama?"</strong> Sürekli vadeli işlemlerde <a href="../fonlama-orani-alarmlari/">fonlama</a> küçük bir avantajı zarara çevirebilir. Komisyon ve kayma strateji özelliklerinde ayarlanabilir, ama fonlama varsayılan olarak modellenmez.</li>
+                <li><strong>"Bu ayarlar aşırı optimize mi?"</strong> Özet iyi görünene kadar parametreleri oynatmak aşırı optimizasyondur. Olağan kontrol, Strategy Tester'ın ana akışı olmayan bir <a href="../walk-forward-testi/">walk-forward testidir</a>.</li>
+            </ul>
+
+            <h2>Kripto strateji testi için BitLogic Backtester ve TradingView</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Özellik</th><th>BitLogic Backtester</th><th>TradingView</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kodsuz görsel kurallar</td><td>Evet: menüler ve sade İngilizce kurallar</td><td>Özel testler için genellikle Pine Script gerekir</td></tr>
+                        <tr><td>Kripto spot ve vadeli</td><td>Evet</td><td>Sembole ve borsaya bağlı</td></tr>
+                        <tr><td>Komisyon, kayma ve fonlama</td><td>Evet: üçü de dahil</td><td>Ayarlara göre komisyon ve kayma; fonlama yerleşik değil</td></tr>
+                        <tr><td>Walk-forward testi</td><td>Evet, sade dilde bir değerlendirmeyle</td><td>Ana akış değil</td></tr>
+                        <tr><td>Kâğıt üzerinde işlem</td><td>Evet: stratejinizi canlı fiyatlarla otomatik çalıştırır</td><td>Evet: elle emirler için kâğıt üzerinde işlem hesabı</td></tr>
+                        <tr><td>Birden fazla piyasada test</td><td>Evet: bir strateji 10 piyasaya kadar</td><td>Akışa bağlı; test aracı grafiğin sembolünde çalışır</td></tr>
+                        <tr><td>Grafikler</td><td>Sonuç grafikleri</td><td>Birinci sınıf grafikler</td></tr>
+                        <tr><td>Platformlar</td><td>Windows; Mac, iPhone, iPad ve Android yakında</td><td>Web, masaüstü ve mobil</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="BitLogic Backtester Test on many: Turtle Breakout 10 kripto parada, 10&#x27;un 9&#x27;unda para kazandı ve 10&#x27;un 7&#x27;sinde tutmayı geçti; toplam 334 işlem" width="1280" height="720" loading="lazy">
+                <figcaption>BitLogic Backtester'da Test on many: bir strateji aynı anda 10 coinde. Burada Turtle Breakout 10'un 9'unda para kazandı ve 10'un 7'sinde al-tutu geçti, 334 işlemle. Uygulama İngilizcedir.</figcaption>
+            </figure>
+
+            <p><strong>Nasıl test ettik:</strong> BitLogic ekran görüntüleri, Kasım 2026'da Windows için BitLogic Backtester'da yapılmış gerçek çalıştırmalardır: 10 kripto parada Turtle Breakout şablonu (günlük mumlar, Kasım 2019 - Kasım 2026, komisyon ve kayma dahil) ve aynı stratejinin BTCUSDT'de 4 turlu walk-forward optimizasyonu. TradingView'e karşı bir performans testi yapmadık; çünkü sonuç araca değil, betiğe ve ayarlara bağlı olurdu. Tablo getirileri değil, özellikleri karşılaştırır.</p>
+
+            <h2>Hangi araç hangi trader'a uyar?</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Trader</th><th>İhtiyacı</th><th>Daha uygun</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Pine Script yazıyor</td><td>Tam bir grafikte kendi betikleri</td><td>TradingView</td></tr>
+                        <tr><td>Kod yazmıyor</td><td>Menülerden kurallar, kodsuz</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Vadeli işlem yapıyor</td><td>Her testte fonlama dahil</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Birçok coin test ediyor</td><td>Birkaç coinde kontrol edilmiş bir strateji</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Grafik üzerinde çalışıyor</td><td>Çizim araçları ve topluluk fikirleri</td><td>TradingView</td></tr>
+                        <tr><td>Optimize ediyor</td><td>Görülmemiş verilerle kontrol edilmiş ayarlar</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Alarm arıyor</td><td>Bir formasyon oluştuğunda canlı bildirim</td><td><a href="../ucretsiz-kripto-tarayici/">BitLogic tarayıcı</a> veya TradingView alarmları</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Biri ya da diğeri değil. Yaygın bir akış: fikirleri TradingView grafiklerinde bulmak, kuralları bir backtest aracında derinlemesine test etmek ve canlı alarmları bir tarayıcıdan almak. TradingView'e bakmanızın ana nedeni alarmlarsa <a href="../ucretsiz-tradingview-alternatifi/">kripto alarmları için ücretsiz TradingView alternatifi</a> yazısını okuyun.</p>
+
+            <h2>Bir stratejiyi gerçekte kullanmadan önce nasıl test edersiniz?</h2>
+            <ol>
+                <li><strong>Kesin kurallar yazın:</strong> giriş, çıkış, stop, hedef ve büyüklük; hiçbir şey yoruma kalmasın (bkz. <a href="../zarar-durdur-kar-al-indikatorler/">zarar durdur ve kâr al nasıl konur</a>).</li>
+                <li><strong>Backtesti gerçek maliyetlerle</strong> ve birkaç yıllık veriyle yapın: komisyon, kayma ve vadeli işlemlerde fonlama.</li>
+                <li><strong>Getiriden önce riski okuyun:</strong> en büyük düşüş, profit factor, işlem sayısı ve al-tutla karşılaştırma. Bkz. <a href="../profit-factor-sharpe-drawdown/">hangi rakamlar iyidir</a>.</li>
+                <li><strong>Birkaç coinde test edin</strong>; avantajın genel mi yoksa bir grafiğin tesadüfü mü olduğunu görün.</li>
+                <li><strong>Walk-forward ile optimize edin</strong>; böylece seçilen ayarlar hiç görmedikleri verilerle değerlendirilir.</li>
+                <li>Gerçek paradan önce canlı fiyatlarla <strong>kâğıt üzerinde işlem yapın</strong>. Bkz. <a href="../paper-trading-mi-backtest-mi/">paper trading mi, backtest mi</a>.</li>
+            </ol>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="BitLogic Backtester&#x27;da walk-forward optimizasyon: önceki verilerle seçilen ayarlar görülmemiş verilerde 4 turun 3&#x27;ünde para kazandı, ortalama %21,2" width="1280" height="720" loading="lazy">
+                <figcaption>BitLogic Backtester'da walk-forward optimizasyon: Önceki verilerle seçilen ayarlar, daha sonraki görülmemiş verilerde 4 turun 3'ünde para kazandı; seçildikleri dönemlerdeki %125,9'a karşı test dönemi başına ortalama %21,2.</figcaption>
+            </figure>
+
+            <div class="post-callout"><strong>Risk uyarısı:</strong> Backtestler, optimizasyonlar ve kâğıt üzerinde işlem geçmiş veya simüle edilmiş veriler kullanır. Kuralların iyi davranıp davranmadığını gösterebilirler, ama gelecekte kâr garanti etmezler. Kripto oynaktır, kaldıraç kayıpları katlar ve gerçek gerçekleşmeler simülasyondan farklıdır. Ne BitLogic Backtester ne de TradingView Strategy Tester yatırım tavsiyesidir. Yalnızca kaybetmeyi göze alabileceğiniz parayla işlem yapın.</div>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../kodsuz-kripto-backtest/" class="ghost-btn">Kodsuz kripto backtest →</a>
+            </div>
+
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">TradingView Strategy Tester'a en iyi alternatif hangisi?</h3>
+            <p>İhtiyacınıza bağlıdır. Komisyon, kayma, fonlama, birden fazla piyasada test ve walk-forward optimizasyonla kodsuz kripto backtesti için Windows'taki BitLogic Backtester bunun için yapılmıştır. Kod yazanlar çoğu zaman Python kütüphanelerini veya QuantConnect'i kullanır.</p>
+            <h3 class="faq-q">TradingView'de Pine Script olmadan backtest yapabilir miyim?</h3>
+            <p>Yerleşik ve topluluk strateji betiklerini çalıştırabilir ve parametrelerini kod yazmadan değiştirebilirsiniz. Kendi mantığınızı kurmak için genellikle Pine Script gerekir.</p>
+            <h3 class="faq-q">BitLogic Backtester ücretsiz mi?</h3>
+            <p>Ücretsiz başlayabilirsiniz: Ücretsiz bir BitLogic hesabı 3 backtest ve 1 optimizasyon içerir. Haftalık geçiş 3,50 US$'dır (tek seferlik); aylık (4,99 US$) ve yıllık (49,99 US$) planlar tarayıcı uygulaması için BitLogic Pro'yu içerir.</p>
+            <h3 class="faq-q">BitLogic Backtester vadeli işlem fonlamasını hesaba katıyor mu?</h3>
+            <p>Evet. Vadeli işlem backtestleri komisyon ve kaymanın yanı sıra fonlama ödemelerini de içerir.</p>
+            <h3 class="faq-q">Pine Script stratejimi içe aktarabilir miyim?</h3>
+            <p>Hayır. BitLogic Backtester stratejileri betiklerden değil menülerden kurar. İndikatöre dayalı Pine stratejilerinin çoğu, 60'tan fazla indikatörü ve VE/VEYA kurallarıyla yeniden kurulabilir.</p>
+            <h3 class="faq-q">BitLogic Backtester'da TradingView gibi grafikler var mı?</h3>
+            <p>Hayır. Sonuç grafiklerini (sermaye eğrisi, düşüş, aylık getiriler ve grafikte işlemler) gösterir, ama tam bir grafik platformu değildir. Bunun için TradingView daha iyidir.</p>
+            <h3 class="faq-q">TradingView ve BitLogic'i birlikte kullanabilir miyim?</h3>
+            <p>Evet. Birçok trader grafiklerini TradingView'de çizer, kuralları BitLogic Backtester'da test eder ve canlı alarmlar için BitLogic tarayıcıyı kullanır. Birbirlerini dışlamazlar.</p>
+
+            <h2>Sonuç</h2>
+            <p>Grafiklerini seviyor ve Pine Script yazıyorsanız TradingView'de kalın. Kuralları kod yazmadan, birçok coinde, fonlama dahil ve görülmemiş verilerle kontrol edilmiş ayarlarla test etmek istediğinizde kodsuz bir kripto backtest aracı ekleyin. En iyi araç, işlem yapmadan önce sizi dürüstçe test etmeye zorlayandır.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../ucretsiz-tradingview-alternatifi/" class="ghost-btn">Alarmlar için TradingView alternatifi →</a>
+            </div>
+
+            <p class="post-disclaimer">Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir. BitLogic Backtester bir analiz aracıdır: Gerçek işlem açmaz. Geçmiş sonuçlar gelecekteki getirileri garanti etmez. TradingView, sahibinin markasıdır; BitLogic'in TradingView ile bir bağlantısı yoktur. İngilizce mi tercih edersiniz? <a href="../../blog/tradingview-strategy-tester-alternative/" hreflang="en" lang="en">TradingView strategy tester alternative</a> yazısını okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../ucretsiz-tradingview-alternatifi/" class="related-card">
+                        <h4>Ücretsiz TradingView alternatifi</h4>
+                        <p>Pine Script olmadan, tüm borsada kendi kurallarınıza alarm.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../kodsuz-kripto-backtest/" class="related-card">
+                        <h4>Kodsuz kripto backtest</h4>
+                        <p>Bir stratejiyi gerçek para riske atmadan önce geçmiş verilerle test edin.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../walk-forward-testi/" class="related-card">
+                        <h4>Walk-forward testi</h4>
+                        <p>Aşırı uydurmadan optimizasyon: stratejileri görülmemiş verilerle kontrol etme.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/kraken-tarayici/">Kraken tarayıcı</a>
+                        <a href="../../tr/okx-tarayici/">OKX tarayıcı</a>
+                        <a href="../../tr/kucoin-tarayici/">KuCoin tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/backtest-nedir/">Backtest nedir?</a>
+                        <a href="../../tr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe ve düşüş</a>
+                        <a href="../../tr/walk-forward-testi/">Walk-forward testi</a>
+                        <a href="../../tr/backtest-neden-gercekte-kaybeder/">Backtest neden gerçekte kaybeder</a>
+                        <a href="../../tr/backtest-icin-kac-islem-gerekir/">Ne kadar veri ve işlem gerekir</a>
+                        <a href="../../tr/paper-trading-mi-backtest-mi/">Paper trading mi, backtest mi</a>
+                        <a href="../../tr/zarar-durdur-kar-al-indikatorler/">Zarar durdur ve kâr al</a>
+                        <a href="../../tr/kripto-strateji-optimizasyonu/">Strateji optimizasyonu</a>
+                        <a href="../../tr/tradingview-strategy-tester-alternatifi/">Strategy Tester alternatifi</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
