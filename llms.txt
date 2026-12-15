@@ -118,6 +118,9 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Kraken-Screener](https://bitlogic.info/de/kraken-screener/): alle Kraken-Paare mit RSI-, EMA- und Volumenregeln prüfen, auch Euro-Paare; echter Test mit 400 Paaren
 - [OKX-Screener](https://bitlogic.info/de/okx-screener/): Spot und Perpetual Swaps auf OKX mit eigenen Alarmen scannen; echter Test mit 400 Kontrakten
 - [KuCoin-Screener](https://bitlogic.info/de/kucoin-screener/): Altcoin-Ausbrüche unter über 800 KuCoin-Paaren finden; echter Test mit 400 Paaren
+- [Was ist Backtesting?](https://bitlogic.info/de/was-ist-backtesting/): was Backtesting ist, Unterschiede zwischen Aktien und Krypto und ein Backtest ohne Code in 6 Schritten, mit echtem Beispiel auf Bitcoin und NVIDIA
+- [Profit Factor, Sharpe und Drawdown](https://bitlogic.info/de/profit-factor-sharpe-drawdown/): Richtwerte für Trefferquote, Profit Factor, Sharpe Ratio und vertretbaren Drawdown bei Aktien und Krypto
+- [Walk-Forward-Test](https://bitlogic.info/de/walk-forward-test/): Walk-Forward- und Out-of-Sample-Tests erklärt, mit echter Optimierung (+21,2 % auf ungesehenen Daten gegenüber +125,9 % im Training)
 
 ## Türkçe (Turkish)
 - [BitLogic Türkçe](https://bitlogic.info/tr/): tarayıcı, alarmlar, borsalar, Backtester ve tüm Türkçe rehberlerle Türkçe ana sayfa
@@ -133,6 +136,9 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Kraken tarayıcı](https://bitlogic.info/tr/kraken-tarayici/): tüm Kraken çiftlerini RSI, EMA ve hacim kurallarıyla kontrol etme; 400 çiftle gerçek test
 - [OKX tarayıcı](https://bitlogic.info/tr/okx-tarayici/): OKX'te spot ve perpetual swap'ları kişisel alarmlarla tarama; 400 kontratla gerçek test
 - [KuCoin tarayıcı](https://bitlogic.info/tr/kucoin-tarayici/): 800'den fazla KuCoin çifti arasında altcoin kırılımlarını bulma; 400 çiftle gerçek test
+- [Backtest nedir?](https://bitlogic.info/tr/backtest-nedir/): backtest nedir, hisse ve kriptoda farklar ve kod yazmadan 6 adımda backtest; Bitcoin ve NVIDIA üzerinde gerçek örnek
+- [Profit factor, Sharpe ve düşüş](https://bitlogic.info/tr/profit-factor-sharpe-drawdown/): hisse ve kriptoda kazanma oranı, profit factor, Sharpe oranı ve kabul edilebilir düşüş için referans değerler
+- [Walk-forward testi](https://bitlogic.info/tr/walk-forward-testi/): walk-forward ve örneklem dışı test, gerçek bir optimizasyonla (görülmemiş verilerde %21,2, eğitimde %125,9)
 
 ## Optional
 - [About](https://bitlogic.info/about.html)

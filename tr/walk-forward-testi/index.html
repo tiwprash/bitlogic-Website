@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Walk-Forward ve Örneklem Dışı Test: Gerçek Örnekli Rehber | BitLogic</title>
+    <meta name="description" content="Walk-forward ve örneklem dışı test nedir, veriler nasıl bölünür, sonuç nasıl okunur ve hisse ile kriptoda kod yazmadan nasıl yapılır.">
+    <link rel="canonical" href="https://bitlogic.info/tr/walk-forward-testi/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/walk-forward-out-of-sample-testing/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/walk-forward-fuera-de-muestra/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/walk-forward-test/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/walk-forward-testi/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/walk-forward-out-of-sample-testing/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Walk-Forward ve Örneklem Dışı Test: Gerçek Örnekli Rehber | BitLogic">
+    <meta property="og:description" content="Walk-forward ve örneklem dışı test nedir, veriler nasıl bölünür, sonuç nasıl okunur ve hisse ile kriptoda kod yazmadan nasıl yapılır.">
+    <meta property="og:url" content="https://bitlogic.info/tr/walk-forward-testi/">
+    <meta property="og:image" content="https://bitlogic.info/blog/walk-forward-out-of-sample-testing/og-walk-forward-testing.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Walk-Forward ve Örneklem Dışı Test: Gerçek Örnekli Rehber | BitLogic">
+    <meta name="twitter:description" content="Walk-forward ve örneklem dışı test nedir, veriler nasıl bölünür, sonuç nasıl okunur ve hisse ile kriptoda kod yazmadan nasıl yapılır.">
+    <meta name="twitter:image" content="https://bitlogic.info/blog/walk-forward-out-of-sample-testing/og-walk-forward-testing.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Walk-Forward ve Örneklem Dışı Test: Aşırı Uydurmadan Optimizasyon, Gerçek Bir Örnekle",
+      "description": "Walk-forward ve örneklem dışı test nedir, veriler nasıl bölünür, sonuç nasıl okunur ve hisse ile kriptoda kod yazmadan nasıl yapılır.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/blog/walk-forward-out-of-sample-testing/og-walk-forward-testing.jpg",
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/walk-forward-testi/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Walk-forward analizi"
+        },
+        {
+          "@type": "Thing",
+          "name": "Örneklem dışı test"
+        },
+        {
+          "@type": "Thing",
+          "name": "Aşırı optimizasyon"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Backtester",
+          "url": "https://bitlogic.info/backtester/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Walk-forward testi nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bir stratejiyi bir eğitim penceresinde optimize etmek, seçilen ayarları hemen ardından gelen pencerede test etmek ve sonra iki pencereyi de ileri kaydırıp tekrarlamaktır. Test pencerelerinin birleşik sonuçları, stratejinin ve optimizasyon yönteminizin gerçekte nasıl sonuç vereceğini gösterir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Örneklem dışı test nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bir stratejiyi verilerin bir kısmıyla (örneklem içi) kurmak veya ayarlamak ve hiç görmediği daha sonraki bir kısımla (örneklem dışı) değerlendirmektir. Yalnızca örneklem dışı sonuç dürüst bir tahmindir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Walk-forward ile örneklem dışı test aynı şey mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Walk-forward, art arda birkaç pencerede tekrarlanan bir örneklem dışı testtir; tek bir bölmeden daha fazla bağımsız kontrol sağlar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Eğitim ve test arasında hangi oran uygun?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Her turda genellikle %70-80 eğitim ve %20-30 test kullanılır. Her test döneminde değerlendirme yapacak kadar işlem olduğundan emin olun."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kaç walk-forward turu kullanmalıyım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Genellikle 3 ile 6 arası. Daha fazla tur daha fazla kontrol ama daha kısa dönemler demektir; her test döneminde yine yeterli işlem olmalıdır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Testten sonra hangi ayarları kullanmalıyım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Genellikle en son turda seçilenleri; çünkü piyasanın en güncel davranışına dayanırlar. BitLogic Backtester bunları tek tıkla önerir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Walk-forward stratejinin çalışacağını garanti eder mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır, ama tek bir optimize edilmiş backtestten çok daha dürüsttür. Canlı fiyatlarla kâğıt üzerinde işlemle tamamlayın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hisse stratejileriyle walk-forward yapabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. BitLogic Backtester'da hisse ve kripto için aynı şekilde çalışır. Hisselerin gün içi geçmişi daha kısadır; uzun walk-forward testleri için 1 saatlik veya günlük mumlar kullanın."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Walk-forward testi",
+          "item": "https://bitlogic.info/tr/walk-forward-testi/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">English</a>
+                            <a href="/es/walk-forward-fuera-de-muestra/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/walk-forward-test/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/walk-forward-testi/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Walk-forward testi</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtest rehberi</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+            </div>
+
+            <h1>Walk-Forward ve Örneklem Dışı Test: Aşırı Uydurmadan Optimizasyon, Gerçek Bir Örnekle</h1>
+
+            <p><strong>Kısaca:</strong> <strong>Örneklem dışı test</strong> (out-of-sample), bir stratejiyi verilerin bir kısmıyla ayarlayıp hiç görmediği daha sonraki bir kısımda test etmektir. <strong>Walk-forward testi</strong> bunu turlar hâlinde tekrarlar: Bir eğitim penceresinde optimize eder, hemen ardından gelen pencerede test eder ve iki pencereyi de ileri kaydırırsınız. Strateji yalnızca test pencerelerine göre değerlendirilir. Apple üzerinde de Bitcoin üzerinde de aşırı optimizasyona karşı en pratik savunma budur.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Örnek, Kasım 2026'da BitLogic Backtester'da yapılmış gerçek bir optimizasyondur. Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir. Geçmiş sonuçlar gelecekteki getirileri garanti etmez.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Backtester neler sunar →</a>
+            </div>
+
+            <h2>Özet</h2>
+            <ul>
+                <li><strong>Örneklem içi</strong> (in-sample) veriler stratejiyi kurmak veya ayarlamak içindir; <strong>örneklem dışı</strong> veriler dürüst bir test için ayrılır.</li>
+                <li><strong>Walk-forward</strong> bu ayrımı art arda gelen turlarda tekrarlar.</li>
+                <li>Bir backtestin gerçekte başarısız olmasının ana nedeni olan aşırı optimizasyona karşı en iyi pratik savunmadır (İngilizce: <a href="../../blog/why-backtest-wins-but-loses-live/" hreflang="en" lang="en">why a backtest wins but loses live</a>).</li>
+                <li><strong>Yalnızca test dönemlerini değerlendirin.</strong> Eğitim dönemlerinden çok daha kötü olacaklardır ve bu fark normaldir.</li>
+                <li>Hisse ve kriptoda yöntem aynıdır, ama hisselerin işlem günü ve gün içi geçmişi daha azdır.</li>
+            </ul>
+
+            <h2>Neden gerekli?</h2>
+            <p>Bir stratejinin 1.000 sürümünü test edip en iyisini seçerseniz, o kazanan geçmişe en iyi uyduğu için, kısmen de şans eseri seçilmiştir. Sonucu şişmiştir. Tek adil test, seçimde rol oynamamış verilerle yapılan testtir. Geçen yılın sınav cevaplarını ezberleyen bir öğrenci gibi: Gerçek sınav yeni bir sınavdır.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>Örneklem içi (eğitim)</th><th>Örneklem dışı (test)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Ne için kullanılır</td><td>Kuralları kurmak ve optimize etmek</td><td>Sonucu değerlendirmek</td></tr>
+                        <tr><td>Sonuçlar</td><td>Tasarım gereği iyimser</td><td>Dürüst bir tahmin</td></tr>
+                        <tr><td>Verilerin payı</td><td>%70-80</td><td>%20-30</td></tr>
+                        <tr><td>Sonradan kural değiştirmek?</td><td>Evet</td><td>Hayır: Onlarla ayar yaparsanız eğitim verisine dönüşürler</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Walk-forward testi nasıl çalışır?</h2>
+            <p>7 yıllık günlük mumlarla (Kasım 2019 – Kasım 2026) bir örnek: Yaklaşık 15 ay eğitim ve 6 ay testten oluşan, kabaca 70/30 oranında, art arda 4 tur:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Tur</th><th>Eğitim (optimize et)</th><th>Test (görülmemiş)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Kas 2019 – Şub 2021</td><td>Şub 2021 – Ağu 2021</td></tr>
+                        <tr><td>2</td><td>Ağu 2021 – Kas 2022</td><td>Kas 2022 – May 2023</td></tr>
+                        <tr><td>3</td><td>May 2023 – Ağu 2024</td><td>Ağu 2024 – Şub 2025</td></tr>
+                        <tr><td>4</td><td>Şub 2025 – May 2026</td><td>May 2026 – Kas 2026</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>En yeni verilerle seçilen, 4. turu kazanan ayarlar bugün kullanmak için en uygun olanlardır.</p>
+            <h3>Kayan mı, sabit başlangıçlı mı?</h3>
+            <ul>
+                <li><strong>Kayan (rolling):</strong> Eğitim penceresi uzunluğunu korur ve her turda ileri kayar. Piyasa değiştiğinde daha hızlı uyum sağlar; kriptonun hızlı döngülerinde kullanışlıdır.</li>
+                <li><strong>Sabit başlangıçlı (anchored):</strong> Eğitim penceresi her zaman verinin başından başlar ve her turda büyür. Daha fazla geçmiş kullanır; onlarca yıllık verisi olan günlük hisse stratejilerine uygundur.</li>
+            </ul>
+
+            <h2>BitLogic Backtester'da gerçek bir örnek</h2>
+            <p>Turtle Breakout stratejisinin iki Donchian kanal uzunluğunu Bitcoin üzerinde (günlük mumlar, 2019-2026) 4 walk-forward turuyla optimize ettik.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="BitLogic Backtester walk-forward optimizasyon sonucu: gerçeklik testini geçti, görülmemiş verilerde ortalama %21,2, 4 test döneminin 3&#x27;ünde kazanç" width="1280" height="720" loading="lazy">
+                <figcaption>Sonuç: "Passed the reality check". Önceki verilerle seçilen ayarlar, görülmemiş verilerle 4 turun 3'ünde para kazandı; test dönemi başına ortalama %21,2. Eğitim dönemlerinde aynı ayarlar ortalama %125,9 yaptı. Uygulama İngilizcedir.</figcaption>
+            </figure>
+
+            <p>Nasıl okunur:</p>
+            <ul>
+                <li><strong>Test sonucu (%21,2) dürüst rakamdır.</strong> Eğitim sonucu (%125,9) seçim yüzünden şişmiştir.</li>
+                <li><strong>4 test döneminin 3'ünde kazandı:</strong> Bu istikrarlıdır, tek bir şanslı tur değil.</li>
+                <li><strong>En iyi ayarlar turlar arasında "oldukça istikrarlı"ydı:</strong> Avantaj tek bir kesin değere bağlı değil.</li>
+                <li><strong>1. tur testte "çöktü", 2. tur "dayandı":</strong> Uygulama her turu gösterir; nerede zorlandığını görürsünüz.</li>
+                <li><strong>Al-tut, 4 dönemin 2'sinde seçilen ayarları geçti</strong> ve uygulama bunu da söyler. Al-tutu geçmek, kârlı olmaktan farklı bir sorudur.</li>
+            </ul>
+
+            <h2>Kod yazmadan walk-forward optimizasyon nasıl yapılır?</h2>
+            <ol>
+                <li>Ayarlanabilir sayıları olan bir strateji açın (RSI uzunluğu, hareketli ortalama periyodu, % cinsinden bir stop veya hedef).</li>
+                <li><strong>Optimize</strong>'a basın ve test edilecek sayıları her biri için bir aralıkla işaretleyin (örneğin EMA 10'dan 50'ye 5'er adımla).</li>
+                <li>Aramayı seçin: <strong>Test every combination</strong> (en kapsamlısı) veya <strong>Smart search</strong> (önce geniş arar, sonra en iyinin yakınında inceltir).</li>
+                <li>Turları ve oranı belirleyin, örneğin %70 eğitim ve %30 testle 4 tur. Test dönemleri yeterli işlem için çok kısaysa uygulama uyarır.</li>
+                <li>İsterseniz ayarların aynı anda birkaç hisse veya coinde çalışması gereksin diye başka semboller ve en riskli ayarların seçilmesini önlemek için bir düşüş sınırı ekleyin.</li>
+                <li>Gerçeklik testiyle (<em>reality check</em>) değerlendirin, ardından seçilen ayarlarla normal bir backtest yapın ve Monte Carlo sekmesine bakın.</li>
+            </ol>
+
+            <h2>Hisse ve kriptoda walk-forward</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Konu</th><th>Hisse senetleri</th><th>Kripto</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>İşlem günleri</td><td>Yılda yaklaşık 250; tur başına daha az mum</td><td>Yılda 365, 7/24</td></tr>
+                        <tr><td>Geçmiş</td><td>Onlarca yıllık günlük mum; gün içi kısa (1h yaklaşık 2 yıl, 5m yaklaşık 60 gün)</td><td>Coin işlem görmeye başladığından beri, bol gün içi geçmişle</td></tr>
+                        <tr><td>En iyi mumlar</td><td>Çok turlu testler için günlük veya 1 saatlik</td><td>15 dakikadan günlüğe</td></tr>
+                        <tr><td>Yeterli işlem toplamak</td><td>Benzer hisselerden oluşan bir sepet üzerinde optimize edin</td><td>Birkaç büyük coin üzerinde optimize edin</td></tr>
+                        <tr><td>Dahil edilmesi gereken dönemler</td><td>2008, 2020 veya 2022 gibi bir ayı piyasası</td><td>2018 veya 2022 gibi çöküşler</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Her test penceresi yeterli işlem gerektirdiğinden, az işlem yapan hisse stratejileri aynı anda birkaç sembol üzerinde optimize etmekten çok kazanır (İngilizce: <a href="../../blog/how-much-data-and-trades-for-backtesting/" hreflang="en" lang="en">ne kadar veri ve işlem gerekir</a>).</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="BitLogic Backtester çoklu piyasa testi: Turtle Breakout 10 sembolün 9&#x27;unda 334 işlemle para kazandı" width="1280" height="720" loading="lazy">
+                <figcaption>Aynı kuralları 10 sembolde test etmek tur başına çok daha fazla işlem sağlar. Bir coin listesiyle de hisse listesiyle de çalışır.</figcaption>
+            </figure>
+
+
+            <h2>İyi bir walk-forward sonucu neye benzer?</h2>
+            <ul>
+                <li>Test dönemlerinin çoğu komisyon ve kaymadan sonra kârlıdır.</li>
+                <li>Örneklem dışı getiri, örneklem içi getirinin makul bir bölümüdür; sıfıra yakın veya negatif değildir.</li>
+                <li>Kazanan ayarlar turdan tura birbirine benzer.</li>
+                <li>Her test döneminde bir şey ifade edecek kadar işlem vardır.</li>
+                <li>Tek bir sembolde değil, birkaçında çalışır.</li>
+            </ul>
+            <h3>Uyarı işaretleri</h3>
+            <ul>
+                <li>Mükemmel eğitim sonuçları ve zarar eden test sonuçları: klasik aşırı optimizasyon.</li>
+                <li>En iyi ayarlar turlar arasında çok zıplar (örneğin EMA 12, sonra 47, sonra 18).</li>
+                <li>Yalnızca bir test dönemi para kazandı.</li>
+            </ul>
+            <h3>Sık yapılan hatalar</h3>
+            <ul>
+                <li><strong>Kopya çekmek:</strong> Örneklem dışı sonucu gördükten sonra kuralları değiştirip aynı verilerle yeniden test etmek. Her bakış test verisini eğitim verisine çevirir.</li>
+                <li><strong>Az veriyle çok tur:</strong> 3 işlemli bir test dönemi hiçbir şey kanıtlamaz.</li>
+                <li><strong>Her şeyi optimize etmek:</strong> On değil, iki ya da üç parametre tarayın.</li>
+                <li><strong>Optimizasyonda maliyetleri unutmak:</strong> Komisyonların sonradan yok ettiği çok aktif ayarları öne çıkarır.</li>
+            </ul>
+
+            <h2>Walk-forward'dan sonra: kâğıt üzerinde işlem</h2>
+            <p>Walk-forward geçmişi kullanır. Son örneklem dışı test gelecektir: stratejiyi canlı fiyatlar ve sanal parayla çalıştırmak. BitLogic Backtester, hisse ve kripto için kâğıt üzerinde işlem içerir (İngilizce: <a href="../../blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">paper trading vs backtesting</a>).</p>
+            <p>BitLogic Backtester Windows içindir, hisse ve kriptoyla kod yazmadan çalışır ve ilk optimizasyonunuz ücretsizdir. Uygulama İngilizcedir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../profit-factor-sharpe-drawdown/" class="ghost-btn">Profit factor, Sharpe ve düşüş →</a>
+            </div>
+
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">Walk-forward testi nedir?</h3>
+            <p>Bir stratejiyi bir eğitim penceresinde optimize etmek, seçilen ayarları hemen ardından gelen pencerede test etmek ve sonra iki pencereyi de ileri kaydırıp tekrarlamaktır. Test pencerelerinin birleşik sonuçları, stratejinin ve optimizasyon yönteminizin gerçekte nasıl sonuç vereceğini gösterir.</p>
+            <h3 class="faq-q">Örneklem dışı test nedir?</h3>
+            <p>Bir stratejiyi verilerin bir kısmıyla (örneklem içi) kurmak veya ayarlamak ve hiç görmediği daha sonraki bir kısımla (örneklem dışı) değerlendirmektir. Yalnızca örneklem dışı sonuç dürüst bir tahmindir.</p>
+            <h3 class="faq-q">Walk-forward ile örneklem dışı test aynı şey mi?</h3>
+            <p>Walk-forward, art arda birkaç pencerede tekrarlanan bir örneklem dışı testtir; tek bir bölmeden daha fazla bağımsız kontrol sağlar.</p>
+            <h3 class="faq-q">Eğitim ve test arasında hangi oran uygun?</h3>
+            <p>Her turda genellikle %70-80 eğitim ve %20-30 test kullanılır. Her test döneminde değerlendirme yapacak kadar işlem olduğundan emin olun.</p>
+            <h3 class="faq-q">Kaç walk-forward turu kullanmalıyım?</h3>
+            <p>Genellikle 3 ile 6 arası. Daha fazla tur daha fazla kontrol ama daha kısa dönemler demektir; her test döneminde yine yeterli işlem olmalıdır.</p>
+            <h3 class="faq-q">Testten sonra hangi ayarları kullanmalıyım?</h3>
+            <p>Genellikle en son turda seçilenleri; çünkü piyasanın en güncel davranışına dayanırlar. BitLogic Backtester bunları tek tıkla önerir.</p>
+            <h3 class="faq-q">Walk-forward stratejinin çalışacağını garanti eder mi?</h3>
+            <p>Hayır, ama tek bir optimize edilmiş backtestten çok daha dürüsttür. Canlı fiyatlarla kâğıt üzerinde işlemle tamamlayın.</p>
+            <h3 class="faq-q">Hisse stratejileriyle walk-forward yapabilir miyim?</h3>
+            <p>Evet. BitLogic Backtester'da hisse ve kripto için aynı şekilde çalışır. Hisselerin gün içi geçmişi daha kısadır; uzun walk-forward testleri için 1 saatlik veya günlük mumlar kullanın.</p>
+
+            <h2>Sonuç</h2>
+            <p>Optimize edilmiş bir backtest, ayarların geçmişe ne kadar iyi uyduğunu söyler. Walk-forward testi ise ayar seçme yönteminizin henüz var olmayan verilerde ne kadar iyi çalıştığını söyler. Aramayı küçük tutun, her test penceresinde yeterli işlem olsun, yalnızca görülmemiş dönemleri değerlendirin ve ayakta kalanlarla kâğıt üzerinde işlem yapın.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../backtest-nedir/" class="ghost-btn">Backtest nedir? →</a>
+            </div>
+
+            <p class="post-disclaimer">Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir. BitLogic Backtester bir analiz aracıdır: Gerçek işlem açmaz. Geçmiş sonuçlar gelecekteki getirileri garanti etmez. İngilizce mi tercih edersiniz? <a href="../../blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">Walk-forward and out-of-sample testing explained</a> yazısını okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>Profit factor, Sharpe ve düşüş</h4>
+                        <p>Bir backtestte hangi değerler iyidir ve ne kadar düşüş kabul edilebilir.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../backtest-nedir/" class="related-card">
+                        <h4>Backtest nedir?</h4>
+                        <p>Stratejileri hisse ve kriptoda geçmiş verilerle, kod yazmadan test etme.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../kodsuz-kripto-backtest/" class="related-card">
+                        <h4>Kodsuz kripto backtest</h4>
+                        <p>Bir stratejiyi gerçek para riske atmadan önce geçmiş verilerle test edin.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/kraken-tarayici/">Kraken tarayıcı</a>
+                        <a href="../../tr/okx-tarayici/">OKX tarayıcı</a>
+                        <a href="../../tr/kucoin-tarayici/">KuCoin tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/backtest-nedir/">Backtest nedir?</a>
+                        <a href="../../tr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe ve düşüş</a>
+                        <a href="../../tr/walk-forward-testi/">Walk-forward testi</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

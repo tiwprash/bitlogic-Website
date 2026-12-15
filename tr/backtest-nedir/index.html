@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Backtest Nedir? Kod Yazmadan Strateji Testi | BitLogic</title>
+    <meta name="description" content="Backtest nedir, hisse ve kriptoda neler değişir ve bir strateji kod yazmadan 6 adımda nasıl test edilir; Bitcoin ve NVIDIA üzerinde gerçek örnekle.">
+    <link rel="canonical" href="https://bitlogic.info/tr/backtest-nedir/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/what-is-backtesting-without-coding/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/que-es-backtesting/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/was-ist-backtesting/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/backtest-nedir/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/what-is-backtesting-without-coding/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Backtest Nedir? Kod Yazmadan Strateji Testi | BitLogic">
+    <meta property="og:description" content="Backtest nedir, hisse ve kriptoda neler değişir ve bir strateji kod yazmadan 6 adımda nasıl test edilir; Bitcoin ve NVIDIA üzerinde gerçek örnekle.">
+    <meta property="og:url" content="https://bitlogic.info/tr/backtest-nedir/">
+    <meta property="og:image" content="https://bitlogic.info/blog/what-is-backtesting-without-coding/images/og-backtesting-without-coding.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Backtest Nedir? Kod Yazmadan Strateji Testi | BitLogic">
+    <meta name="twitter:description" content="Backtest nedir, hisse ve kriptoda neler değişir ve bir strateji kod yazmadan 6 adımda nasıl test edilir; Bitcoin ve NVIDIA üzerinde gerçek örnekle.">
+    <meta name="twitter:image" content="https://bitlogic.info/blog/what-is-backtesting-without-coding/images/og-backtesting-without-coding.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Backtest Nedir? Hisse ve Kripto Stratejilerini Kod Yazmadan Test Etme",
+      "description": "Backtest nedir, hisse ve kriptoda neler değişir ve bir strateji kod yazmadan 6 adımda nasıl test edilir; Bitcoin ve NVIDIA üzerinde gerçek örnekle.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/og-backtesting-without-coding.jpg",
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/backtest-nedir/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Backtest"
+        },
+        {
+          "@type": "Thing",
+          "name": "Algoritmik alım satım"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Backtester",
+          "url": "https://bitlogic.info/backtester/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Backtest nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bir alım satım stratejisinin kurallarını birebir geçmiş fiyatlara uygulayıp gerçek para riske atmadan önce nasıl sonuç vereceğini görmektir. Hisse senetleri ve kripto paralar için aynı şekilde çalışır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Backtest için kod bilmem gerekir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. BitLogic Backtester gibi kodsuz bir backtester, giriş ve çıkış kurallarını indikatör menülerinden kurmanızı sağlar; Python, Pine Script veya MQL gerekmez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hisse ve kripto backtesti arasında ne fark var?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yöntem aynıdır, ama hisseler yalnızca borsa saatlerinde işlem görür (yılda yaklaşık 250 gün), boşlukla açılabilir ve onlarca yıllık geçmişe sahiptir; kripto 7/24 işlem görür, daha oynaktır ve yalnızca işlem görmeye başladığından beri geçmişi vardır. Maliyetler de farklıdır: hisselerde komisyon ve spread, kriptoda borsa komisyonları ve fonlama."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Backtest ile kâğıt üzerinde işlem arasındaki fark nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backtest geçmiş verileri kullanır ve yıllarca işlemi saniyeler içinde test eder. Kâğıt üzerinde işlem ise stratejiyi canlı fiyatlar ve sanal parayla gerçek zamanlı çalıştırır. Önce backtest yapılır, sonra onu geçen stratejilerle kâğıt üzerinde işlem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ücretsiz backtest araçları var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet: Backtrader veya vectorbt gibi Python kütüphaneleri, MetaTrader 5, TradingView'in sınırlı ücretsiz planı, QuantConnect'in ücretsiz planı ve 3 backtest ile 1 optimizasyonu ücretsiz sunan BitLogic Backtester."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "İyi bir backtest kâr garantisi verir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Bir backtest, kuralların geçmişte nasıl davranacağını gösterir. Daha fazla güven için yeterli işlem olduğundan, birkaç piyasada çalıştığından, walk-forward testini geçtiğinden ve kâğıt üzerinde işlemde de çalışmaya devam ettiğinden emin olun."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Backtest nedir",
+          "item": "https://bitlogic.info/tr/backtest-nedir/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/what-is-backtesting-without-coding/" hreflang="en" lang="en">English</a>
+                            <a href="/es/que-es-backtesting/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/was-ist-backtesting/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/backtest-nedir/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Backtest nedir</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtest rehberi</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+            </div>
+
+            <h1>Backtest Nedir? Hisse ve Kripto Stratejilerini Kod Yazmadan Test Etme</h1>
+
+            <p><strong>Kısaca:</strong> <strong>Backtest</strong>, bir alım satım stratejisinin kurallarını birebir geçmiş fiyatlara uygulayıp gerçek para riske atmadan önce nasıl sonuç vereceğini görmektir. Bunun için kod yazmanız gerekmez: Kodsuz bir backtester ile "RSI(14) 30'un üzerine çıkınca al" gibi kuralları menülerden kurarsınız. Yöntem hisse senetleri ve kripto için aynıdır; değişen, piyasa saatleri, maliyetler ve ne kadar geçmiş veri olduğudur. Güvenilir bir backtest komisyon ve kaymayı içerir, al-tutla karşılaştırılır ve şansı dışlayacak kadar işlem içerir.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Örnekler, Kasım 2026'da BitLogic Backtester'da yapılmış gerçek backtestlerdir. Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir. Geçmiş sonuçlar gelecekteki getirileri garanti etmez.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Backtester neler sunar →</a>
+            </div>
+
+
+            <h2>Backtest nedir?</h2>
+            <p>Hisse, kripto ya da ikisinde birden işlem yapın, backtest bir stratejiyi geçmiş piyasa verileriyle denemektir. Bunu bir alım satım fikri için uçuş simülatörü gibi düşünün: "Fiyat 20 günlük zirveyi kırınca al" kuralının yatay piyasalarda para kaybettirdiğini gerçek piyasada değil, birkaç yıllık veriyle saniyeler içinde ve hiçbir risk almadan öğrenirsiniz.</p>
+            <p>Her backtestin aynı dört parçası vardır:</p>
+            <ul>
+                <li><strong>Piyasa ve veri:</strong> sembol (örneğin AAPL, NVDA veya BTCUSDT), mum büyüklüğü (1 dakikadan 1 haftaya) ve test dönemi.</li>
+                <li><strong>Giriş kuralları:</strong> bir işlem açmanın tam koşulları, örneğin "kapanış 200 günlük EMA'nın üzerinde ve RSI(14) 30'un altında".</li>
+                <li><strong>Çıkış kuralları:</strong> ne zaman kapatılacağı: ters bir sinyal, zarar durdur, kâr al veya iz süren stop.</li>
+                <li><strong>Maliyet ve büyüklük:</strong> aracı kurum veya borsa komisyonu, kayma, pozisyon büyüklüğü ve kripto vadeli işlemlerde fonlama.</li>
+            </ul>
+            <h3>Ne işe yarar?</h3>
+            <ul>
+                <li><strong>Kötü fikirleri bedavaya elemek.</strong> Çoğu fikir, varlığı basitçe tutmaktan daha iyi sonuç vermez. Backtest bunu aylarca zarar ettikten sonra değil, saniyeler içinde söyler.</li>
+                <li><strong>Acıyı önceden bilmek.</strong> %300 kazandıran bir strateji yol boyunca %55 düşmüş olabilir. En kötü düşüşü bilmek, buna gerçekten dayanıp dayanamayacağınızı gösterir.</li>
+                <li><strong>Kuralları nesnel hâle getirmek.</strong> Kuralları birebir yazmak "görünce anlarım" belirsizliğini ortadan kaldırır.</li>
+                <li><strong>Karşılaştırmak ve geliştirmek.</strong> Bir fikrin iki sürümünü yan yana test eder veya hareketli ortalamanın uzunluğu gibi bir parametreyi ayarlarsınız.</li>
+            </ul>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Yöntem</th><th>Ne kullanır</th><th>Hız</th><th>Ne için</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Backtest</td><td>Geçmiş veriler</td><td>Yıllarca veri için saniyeler</td><td>Fikirleri elemek ve riski ölçmek</td></tr>
+                        <tr><td>Kâğıt üzerinde işlem (ileriye dönük test)</td><td>Canlı fiyatlar, sanal para</td><td>Gerçek zamanlı</td><td>Stratejinin yeni verilerle çalıştığını doğrulamak</td></tr>
+                        <tr><td>Gerçek işlem</td><td>Canlı fiyatlar, gerçek para</td><td>Gerçek zamanlı</td><td>Ancak önceki iki adımdan sonra</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Hisse ve kripto backtestinde neler değişir?</h2>
+            <p>Yöntem aynıdır: kurallar, veri, maliyet, rapor. Piyasalar aynı değildir ve iyi bir backtest farkları hesaba katar.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>Hisse senetleri</th><th>Kripto</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>İşlem saatleri</td><td>Yalnızca borsa saatleri; fiyat boşlukla açılabilir</td><td>Haftanın 7 günü, 24 saat</td></tr>
+                        <tr><td>Yılda günlük mum</td><td>Yaklaşık 250</td><td>365</td></tr>
+                        <tr><td>Dahil edilecek maliyetler</td><td>Aracı kurum komisyonu, spread ve kayma</td><td>Maker/taker komisyonları ve kayma, vadeli işlemlerde ayrıca fonlama</td></tr>
+                        <tr><td>Fiyat geçmişi</td><td>Büyük şirketlerde çoğu zaman onlarca yıl</td><td>Yalnızca coin işlem görmeye başladığından beri</td></tr>
+                        <tr><td>Tipik oynaklık</td><td>Daha düşük; trendler yıllarca sürebilir</td><td>Daha yüksek; %50'yi aşan düşüşler yaygındır</td></tr>
+                        <tr><td>Al-tut karşılaştırması</td><td>Hisseyi tutmak (NVIDIA gibi kazananlarda çok güçlü)</td><td>Coini tutmak (boğa piyasalarında çok güçlü)</td></tr>
+                        <tr><td>Hayatta kalma yanlılığı</td><td>Batan veya borsadan çıkan şirketleri unutmak kolaydır</td><td>Ortadan kaybolan coinleri unutmak kolaydır</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Pratikte: Hisselerde, günlük bir strateji daha seyrek işlem yaptığı için işlem biriktirecek kadar yıl kullanın ve hisseyi tutmakla dürüstçe karşılaştırın. Kriptoda derin düşüşler bekleyin ve komisyonları doğru modelleyin; çünkü stratejiler genellikle daha sık işlem yapar. Aşağıdaki gibi aynı kuralları iki piyasada da test etmek, bir fikrin hangisinde işe yaradığını hızla gösterir.</p>
+
+            <h2>Kod yazmadan adım adım backtest</h2>
+            <p>Kodsuz bir backtester ile piyasayı seçer, giriş ve çıkış kurallarını indikatör menülerinden kurar, Run'a basar ve raporu okursunuz. BitLogic Backtester'da bu yaklaşık iki dakika sürer; Python, Pine Script veya MQL gerekmez. Klasik bir trend takip stratejisi olan <strong>Turtle Breakout</strong> ile süreç şöyle işler: önce Bitcoin'de, sonra NVIDIA hissesinde.</p>
+            <h3>Adım 1: Piyasa, zaman dilimi ve dönem</h3>
+            <p>BitLogic Backtester'ı açın ve yeni bir strateji oluşturun ya da 16 şablondan birini seçin (Turtle Breakout, Golden Cross, Supertrend Follower ve diğerleri). Stocks veya Crypto'yu seçin, şirket adını, sembolü ya da coini yazın ve mum büyüklüğünü seçin. İlk test için boğa, ayı ve yatay piyasaları kapsayacak şekilde günlük mumlar (1D) ve 5 yıl gibi uzun bir dönem kullanın.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/no-code-backtest-strategy-builder.webp" alt="BitLogic Backtester kodsuz strateji oluşturucu: solda piyasa, sembol, mum ve dönem, sağda kurallar" width="1280" height="720" loading="lazy">
+                <figcaption>Kodsuz oluşturucu. Solda: piyasa, sembol, mum ve dönem. Sağda: sade İngilizceyle kurallar. Uygulama İngilizcedir.</figcaption>
+            </figure>
+
+            <h3>Adım 2: Giriş kuralı</h3>
+            <p><strong>Buy rules</strong> bölümünde Add'e basın ve koşulu menülerden kurun. Turtle Breakout için kural şudur:</p>
+            <pre class="rule-block"><code>BUY WHEN Close [this candle]
+    Is Greater Than
+    Donchian Upper (20)
+    [1 candle ago]</code></pre>
+            <p>Kısacası: Fiyat son 20 günün zirvesini aşınca al. İstediğiniz kadar koşulu AND ve OR ile birleştirebilir, 60'tan fazla indikatör ve mum formasyonu arasından seçebilir ve zaman dilimlerini karıştırabilirsiniz (örneğin yalnızca günlük trend yukarıyken 4 saatlikte giriş).</p>
+            <h3>Adım 3: Çıkış kuralı ve risk</h3>
+            <p><strong>Close long when</strong> bölümüne çıkışı ekleyin:</p>
+            <pre class="rule-block"><code>CLOSE WHEN Close [this candle]
+    Is Less Than
+    Donchian Lower (10)
+    [1 candle ago]</code></pre>
+            <p>İsterseniz Risk &amp; Profit Exits panelinde yüzde, fiyat veya ATR ile bir zarar durdur, kâr al ya da iz süren stop ekleyin (İngilizce: <a href="../../blog/stop-loss-take-profit-best-indicators/" hreflang="en" lang="en">zarar durdur ve kâr al nasıl belirlenir</a>). Uygulama stratejinizi en üstte sade İngilizceyle tekrarlar; böylece istediğinizi söyleyip söylemediğini kontrol edersiniz.</p>
+            <h3>Adım 4: Gerçekçi maliyetler</h3>
+            <p>Aracı kurumunuzun veya borsanızın komisyonunu ve kaymayı belirleyin. Yeni başlayanların en çok atladığı adım budur ve "inanılmaz" stratejilerin gerçekte başarısız olmasının büyük bir nedenidir: Çok işlem yapan bir strateji, komisyonlar hesaba katıldığında kârdan zarara dönebilir. Kripto vadeli işlemlerde BitLogic Backtester fonlamayı da hesaba katar.</p>
+            <h3>Adım 5: Backtesti çalıştırın ve raporu okuyun</h3>
+            <p><strong>Run Backtest</strong>'e basın. Rapor sade dilde bir değerlendirmeyle başlar; ardından stratejinizin al-tuta karşı durumu, sermaye eğrisi ve temel rakamlar gelir.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp" alt="BTCUSDT üzerinde Turtle Breakout sonuçları, Kasım 2019 – Kasım 2026 günlük mumlar: al-tutun %704,1&#x27;ine karşı %805,5, %54 düşüş ve 35 işlem" width="1280" height="720" loading="lazy">
+                <figcaption>BTCUSDT üzerinde Turtle Breakout, günlük, Kasım 2019 – Kasım 2026. Al-tutu geçti (%805,5'e karşı %704,1), ancak %54 düşüş ve yalnızca 35 işlemle. Uygulama bunu "Promising, with caveats" olarak işaretler ve hâlâ şans olabileceği uyarısını yapar.</figcaption>
+            </figure>
+
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Metrik</th><th>Size ne söyler</th><th>Kabaca ölçüt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Al-tuta karşı getiri</td><td>İşlem yapmanın basitçe tutmayı geçip geçmediği</td><td>Geçmiyorsa uğraşmaya değmez</td></tr>
+                        <tr><td>En büyük düşüş</td><td>Bir zirveden yaşanan en kötü düşüş</td><td>Gerçek parayla buna dayanabilir misiniz?</td></tr>
+                        <tr><td>Profit factor</td><td>Brüt kâr ÷ brüt zarar</td><td>1,3'ün üzeri makul; 1,75'in üzeri güçlü</td></tr>
+                        <tr><td>Kazanma oranı</td><td>Kazandıran işlemlerin yüzdesi</td><td>Trend stratejileri çoğu zaman %50'nin altında isabet eder ve yine de kazandırır</td></tr>
+                        <tr><td>Sharpe oranı</td><td>Oynaklık birimi başına getiri</td><td>1'in üzeri iyidir</td></tr>
+                        <tr><td>İşlem sayısı</td><td>Sonucun şans olup olmadığı</td><td>20'nin altı çok az; 100 veya fazlası çok daha iyi</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Ayrıntılar <a href="../profit-factor-sharpe-drawdown/">iyi bir profit factor, Sharpe ve düşüş nedir?</a> rehberinde ve İngilizce olarak <a href="../../blog/how-much-data-and-trades-for-backtesting/" hreflang="en" lang="en">kaç işlem gerektiği</a> yazısında. Charts sekmesi al-tuta karşı sermaye eğrisini, düşüş grafiğini ve aylık getiri tablosunu ekler; Monte Carlo sekmesi işlemleri yeniden sıralayarak kötü bir serinin ne kadar kötü olabileceğini gösterir.</p>
+            <h3>Adım 6: Şans olmadığından emin olun ve doğrulayın</h3>
+            <ul>
+                <li><strong>Birçok piyasada test edin.</strong> "Test on many", aynı kuralları aynı anda 10'a kadar hisse veya coinde çalıştırır. Gerçek bir avantaj genellikle birkaçında çalışır.</li>
+                <li><strong>Al-tutla karşılaştırın.</strong> Bitcoin'i tutmayı geçen aynı kurallar NVIDIA'da %481 kazandırdı, ama hisseyi tutmaya (%2.954) açıkça yenildi. BitLogic Backtester bunu açıkça söyler. Kriptoda işe yarayan bir strateji hisselerde yaramayabilir, tersi de geçerlidir.</li>
+                <li><strong>Walk-forward ile optimize edin.</strong> Optimizasyon binlerce ayarı tarar, sonra en iyilerini hiç görmedikleri verilerde kontrol eder (bkz. <a href="../walk-forward-testi/">walk-forward testi</a>).</li>
+                <li><strong>Gerçek paradan önce canlı fiyatlarla kâğıt üzerinde işlem yapın</strong> (İngilizce: <a href="../../blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">kâğıt üzerinde işlem mi, backtest mi</a>).</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/nvidia-backtest-vs-buy-and-hold.webp" alt="NVIDIA üzerinde Turtle Breakout için BitLogic Backtester değerlendirmesi: strateji para kazandı ama al-tuttan çok daha az" width="1280" height="720" loading="lazy">
+                <figcaption>Aynı strateji NVIDIA'da para kazandı, ama al-tuttan çok daha az: değerlendirme "Underperformed buy &amp; hold". Bu kontrol, hiçbir şey yapmamaktan daha kötü bir stratejiyle işlem yapmanızı önler.</figcaption>
+            </figure>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="BitLogic Backtester Test on many: Turtle Breakout 10 coinde, 10&#x27;un 9&#x27;unda para kazandı ve 10&#x27;un 7&#x27;sinde al-tutu geçti, 334 işlemle" width="1280" height="720" loading="lazy">
+                <figcaption>Test on many: Turtle Breakout 10 coinde, 10'un 9'unda para kazandı ve 10'un 7'sinde al-tutu geçti, 334 işlemle. Tek bir iyi grafikten çok daha iyi bir işaret.</figcaption>
+            </figure>
+
+
+            <h2>Hangi backtest aracı, hangileri ücretsiz?</h2>
+            <p>Bu, kod yazıp yazmadığınıza bağlıdır. Kod yazanlar ücretsiz Python kütüphaneleri (Backtrader, vectorbt) veya QuantConnect ile rahat eder. MetaTrader 5 forex'e uygundur. TradingView, grafik üzerinde çalışan ve Pine Script yazan trader'lara uygundur. Hisse ve kriptoyu <strong>kod yazmadan</strong>, maliyetler, şans testleri ve walk-forward dahil test etmek istiyorsanız, BitLogic Backtester tam olarak bunun için yapılmıştır.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Araç</th><th>Kod gerekir mi?</th><th>Piyasalar</th><th>Ücretsiz seçenek</th><th>Kimler için ideal</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>BitLogic Backtester</td><td>Hayır</td><td>8 ülkeden hisseler, kripto spot ve vadeli</td><td>3 backtest + 1 optimizasyon ücretsiz</td><td>Gerçekçi sonuçlar ve net değerlendirmeler isteyen kodsuz trader'lar</td></tr>
+                        <tr><td>TradingView Strategy Tester</td><td>Özel stratejiler için Pine Script</td><td>Çoğu piyasa</td><td>Sınırlı ücretsiz plan</td><td>Pine Script bilen grafik trader'ları</td></tr>
+                        <tr><td>MetaTrader 5 Strategy Tester</td><td>Özel stratejiler için MQL5</td><td>Çoğunlukla forex ve CFD, bir aracı kurum üzerinden</td><td>Platformla ücretsiz</td><td>Expert Advisor kullanan forex trader'ları</td></tr>
+                        <tr><td>QuantConnect</td><td>Evet (Python veya C#)</td><td>Hisse, vadeli, forex, kripto</td><td>Ücretsiz plan</td><td>Sistematik stratejiler yazan programcılar</td></tr>
+                        <tr><td>Backtrader / vectorbt</td><td>Evet (Python)</td><td>Sağladığınız veriler</td><td>Ücretsiz, açık kaynak</td><td>Tam kontrol isteyen geliştiriciler</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Diğer araçların özellikleri ve planları değişir; güncel ayrıntılar için kendi sitelerine bakın. BitLogic bunların hiçbiriyle bağlantılı değildir.</p>
+            <h3>Bir backtester'da nelere bakmalı?</h3>
+            <ul>
+                <li><strong>Gerçekçi maliyetler:</strong> komisyon, kayma ve kripto vadeli işlemlerde fonlama.</li>
+                <li><strong>İleriyi görme yanlılığı olmaması:</strong> Sinyaller yalnızca zaten kapanmış mumları kullanmalıdır (İngilizce: <a href="../../blog/why-backtest-wins-but-loses-live/" hreflang="en" lang="en">backtest neden gerçekte başarısız olur</a>).</li>
+                <li><strong>Al-tut karşılaştırması:</strong> Boğa piyasasında sıfırı geçmek kolaydır; tutmayı geçmek gerçek sınavdır.</li>
+                <li><strong>Örneklem ve şans uyarıları:</strong> çok az işlem olduğunda bir uyarı, ayrıca Monte Carlo analizi.</li>
+                <li><strong>Örneklem dışı doğrulama:</strong> aşırı uydurmaya karşı walk-forward optimizasyon.</li>
+                <li><strong>Birden fazla piyasada test</strong> ve <strong>hisse ile kripto tek yerde</strong>, veri arayıp temizlemek zorunda kalmamanız için geçmiş veriler dahil.</li>
+            </ul>
+            <p>Öğrenmek için ücretsiz araçlar yeterlidir, ancak Python kütüphaneleri kod yazmanızı, temiz veri bulmanızı ve maliyetleri kendiniz modellemenizi gerektirir. BitLogic Backtester'ın ücretsiz başlangıcı (3 backtest ve 1 optimizasyon) gerçek fikirleri tam motorla denemenizi sağlar; ardından haftalık geçiş (3,50 US$, tek seferlik) her şeyi 7 günlüğüne açar, aylık (4,99 US$) ve yıllık (49,99 US$) planlar ise BitLogic Pro'yu da içerir. Bkz. <a href="../backtester/#fiyatlar">planlar ve fiyatlar</a>.</p>
+
+            <h2>Sık yapılan hatalar</h2>
+            <ul>
+                <li><strong>Aşırı optimizasyon:</strong> geçmiş kusursuz görünene kadar parametreleri ayarlamak.</li>
+                <li><strong>Maliyetleri yok saymak:</strong> çok işlem yapan stratejiler en çok etkilenir.</li>
+                <li><strong>Çok az işlem:</strong> 10 işlem neredeyse hiçbir şey söylemez. 100 veya fazlasını hedefleyin ya da birkaç piyasada test edin.</li>
+                <li><strong>Yalnızca boğa piyasasında test:</strong> bir ayı piyasası ve yatay bir dönem de ekleyin.</li>
+                <li><strong>Hayatta kalma yanlılığı:</strong> yalnızca hâlâ var olan ve iyi giden hisse ve coinleri test etmek.</li>
+                <li><strong>Piyasa saatlerini unutmak:</strong> hisselerde gün içi stratejiler yalnızca seans içinde işlem yapar ve gece oluşan boşluklar bir stopu atlayabilir.</li>
+                <li><strong>Al-tutla karşılaştırmamak:</strong> bir strateji para kazandırıp yine de tutmaktan kötü olabilir.</li>
+            </ul>
+            <p>Test edecek fikirler için <a href="../ucretsiz-kripto-tarayici/">ücretsiz kripto tarayıcı</a> rehberine bakın: Aynı BitLogic hesabı iki uygulamada da geçerlidir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../kodsuz-kripto-backtest/" class="ghost-btn">Kodsuz kripto backtest →</a>
+            </div>
+
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">Backtest nedir?</h3>
+            <p>Bir alım satım stratejisinin kurallarını birebir geçmiş fiyatlara uygulayıp gerçek para riske atmadan önce nasıl sonuç vereceğini görmektir. Hisse senetleri ve kripto paralar için aynı şekilde çalışır.</p>
+            <h3 class="faq-q">Backtest için kod bilmem gerekir mi?</h3>
+            <p>Hayır. BitLogic Backtester gibi kodsuz bir backtester, giriş ve çıkış kurallarını indikatör menülerinden kurmanızı sağlar; Python, Pine Script veya MQL gerekmez.</p>
+            <h3 class="faq-q">Hisse ve kripto backtesti arasında ne fark var?</h3>
+            <p>Yöntem aynıdır, ama hisseler yalnızca borsa saatlerinde işlem görür (yılda yaklaşık 250 gün), boşlukla açılabilir ve onlarca yıllık geçmişe sahiptir; kripto 7/24 işlem görür, daha oynaktır ve yalnızca işlem görmeye başladığından beri geçmişi vardır. Maliyetler de farklıdır: hisselerde komisyon ve spread, kriptoda borsa komisyonları ve fonlama.</p>
+            <h3 class="faq-q">Backtest ile kâğıt üzerinde işlem arasındaki fark nedir?</h3>
+            <p>Backtest geçmiş verileri kullanır ve yıllarca işlemi saniyeler içinde test eder. Kâğıt üzerinde işlem ise stratejiyi canlı fiyatlar ve sanal parayla gerçek zamanlı çalıştırır. Önce backtest yapılır, sonra onu geçen stratejilerle kâğıt üzerinde işlem.</p>
+            <h3 class="faq-q">Ücretsiz backtest araçları var mı?</h3>
+            <p>Evet: Backtrader veya vectorbt gibi Python kütüphaneleri, MetaTrader 5, TradingView'in sınırlı ücretsiz planı, QuantConnect'in ücretsiz planı ve 3 backtest ile 1 optimizasyonu ücretsiz sunan BitLogic Backtester.</p>
+            <h3 class="faq-q">İyi bir backtest kâr garantisi verir mi?</h3>
+            <p>Hayır. Bir backtest, kuralların geçmişte nasıl davranacağını gösterir. Daha fazla güven için yeterli işlem olduğundan, birkaç piyasada çalıştığından, walk-forward testini geçtiğinden ve kâğıt üzerinde işlemde de çalışmaya devam ettiğinden emin olun.</p>
+
+            <h2>Sonuç</h2>
+            <p>Backtest, bir alım satım fikrini birebir kurallara dönüştürür ve para riske atmadan önce, hisse ya da kriptoda, yıllar boyunca nasıl davranacağını gösterir. Maliyetleri dahil edin, al-tutla karşılaştırın, yeterli işlem toplayın, görülmemiş verilerle doğrulayın ve gerçek işlemden önce kâğıt üzerinde işlem yapın.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Backtester neler sunar →</a>
+            </div>
+
+            <p class="post-disclaimer">Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir. BitLogic Backtester bir analiz aracıdır: Gerçek işlem açmaz. Geçmiş sonuçlar gelecekteki getirileri garanti etmez. İngilizce mi tercih edersiniz? <a href="../../blog/what-is-backtesting-without-coding/" hreflang="en" lang="en">What is backtesting</a> yazısını okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../backtester/" class="related-card">
+                        <h4>BitLogic Backtester</h4>
+                        <p>Kripto ve hisse için kodsuz backtest uygulaması: özellikler, planlar ve fiyatlar.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>Profit factor, Sharpe ve düşüş</h4>
+                        <p>Bir backtestte hangi değerler iyidir ve ne kadar düşüş kabul edilebilir.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../walk-forward-testi/" class="related-card">
+                        <h4>Walk-forward testi</h4>
+                        <p>Aşırı uydurmadan optimizasyon: stratejileri görülmemiş verilerle kontrol etme.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/kraken-tarayici/">Kraken tarayıcı</a>
+                        <a href="../../tr/okx-tarayici/">OKX tarayıcı</a>
+                        <a href="../../tr/kucoin-tarayici/">KuCoin tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/backtest-nedir/">Backtest nedir?</a>
+                        <a href="../../tr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe ve düşüş</a>
+                        <a href="../../tr/walk-forward-testi/">Walk-forward testi</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Was ist Backtesting? Strategien ohne Programmieren testen | BitLogic</title>
+    <meta name="description" content="Was Backtesting ist, was sich bei Aktien und Krypto unterscheidet und wie du eine Strategie in 6 Schritten ohne Programmieren testest, mit echtem Beispiel auf Bitcoin und NVIDIA.">
+    <link rel="canonical" href="https://bitlogic.info/de/was-ist-backtesting/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/what-is-backtesting-without-coding/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/que-es-backtesting/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/was-ist-backtesting/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/backtest-nedir/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/what-is-backtesting-without-coding/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Was ist Backtesting? Strategien ohne Programmieren testen | BitLogic">
+    <meta property="og:description" content="Was Backtesting ist, was sich bei Aktien und Krypto unterscheidet und wie du eine Strategie in 6 Schritten ohne Programmieren testest, mit echtem Beispiel auf Bitcoin und NVIDIA.">
+    <meta property="og:url" content="https://bitlogic.info/de/was-ist-backtesting/">
+    <meta property="og:image" content="https://bitlogic.info/blog/what-is-backtesting-without-coding/images/og-backtesting-without-coding.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Was ist Backtesting? Strategien ohne Programmieren testen | BitLogic">
+    <meta name="twitter:description" content="Was Backtesting ist, was sich bei Aktien und Krypto unterscheidet und wie du eine Strategie in 6 Schritten ohne Programmieren testest, mit echtem Beispiel auf Bitcoin und NVIDIA.">
+    <meta name="twitter:image" content="https://bitlogic.info/blog/what-is-backtesting-without-coding/images/og-backtesting-without-coding.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Was ist Backtesting? So testest du Aktien- und Krypto-Strategien ohne Programmieren",
+      "description": "Was Backtesting ist, was sich bei Aktien und Krypto unterscheidet und wie du eine Strategie in 6 Schritten ohne Programmieren testest, mit echtem Beispiel auf Bitcoin und NVIDIA.",
+      "inLanguage": "de",
+      "image": [
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/og-backtesting-without-coding.jpg",
+        "https://bitlogic.info/blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/de/was-ist-backtesting/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-Team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        },
+        {
+          "@type": "Thing",
+          "name": "Algorithmischer Handel"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "BitLogic Backtester",
+          "url": "https://bitlogic.info/backtester/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Windows"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist Backtesting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backtesting heißt, die genauen Regeln einer Trading-Strategie auf historische Kurse anzuwenden, um zu sehen, wie sie funktioniert hätte, bevor du echtes Geld riskierst. Es funktioniert für Aktien und Kryptowährungen gleich."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss ich programmieren können, um zu backtesten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Mit einem Backtester ohne Code wie BitLogic Backtester baust du Ein- und Ausstiegsregeln aus Indikator-Menüs, ohne Python, Pine Script oder MQL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist beim Backtesting von Aktien anders als bei Krypto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Methode ist gleich, aber Aktien handeln nur zu Börsenzeiten (etwa 250 Tage im Jahr), können mit Kurslücken eröffnen und haben Jahrzehnte an Historie; Krypto handelt rund um die Uhr, ist volatiler und hat Historie erst seit Handelsbeginn. Auch die Kosten unterscheiden sich: Gebühr und Spread bei Aktien, Börsengebühren und Funding bei Krypto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen Backtesting und Paper Trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backtesting nutzt historische Daten und prüft Jahre an Trades in Sekunden. Paper Trading führt die Strategie mit Live-Kursen und virtuellem Geld in Echtzeit aus. Zuerst kommt der Backtest, dann Paper Trading mit den Strategien, die ihn bestehen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gibt es kostenlose Backtesting-Tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja: Python-Bibliotheken wie Backtrader oder vectorbt, MetaTrader 5, der kostenlose Plan von TradingView (mit Grenzen), der kostenlose Plan von QuantConnect und BitLogic Backtester mit 3 Backtests und 1 Optimierung gratis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Garantiert ein guter Backtest Gewinne?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Ein Backtest zeigt, wie sich Regeln in der Vergangenheit verhalten hätten. Mehr Vertrauen gibt es, wenn genug Trades da sind, die Strategie auf mehreren Märkten funktioniert, einen Walk-Forward-Test besteht und im Paper Trading weiter funktioniert."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://bitlogic.info/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Was ist Backtesting?",
+          "item": "https://bitlogic.info/de/was-ist-backtesting/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../de/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../de/krypto-screener-kostenlos/">Screener</a>
+                    <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
+                    <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
+                    <a href="../../de/#ratgeber">Ratgeber</a>
+                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/what-is-backtesting-without-coding/" hreflang="en" lang="en">English</a>
+                            <a href="/es/que-es-backtesting/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/was-ist-backtesting/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+                            <a href="/tr/backtest-nedir/" hreflang="tr" lang="tr">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Kostenlos laden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone und iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brotkrümelnavigation" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Startseite</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Was ist Backtesting?</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting-Ratgeber</span>
+                <span>Vom <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-Team</a></span>
+                <span>Veröffentlicht am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+                <span>Aktualisiert am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+            </div>
+
+            <h1>Was ist Backtesting? So testest du Aktien- und Krypto-Strategien ohne Programmieren</h1>
+
+            <p><strong>Kurz gesagt:</strong> Beim <strong>Backtesting</strong> wendest du die genauen Regeln einer Trading-Strategie auf historische Kurse an und siehst, wie sie funktioniert hätte, bevor du echtes Geld riskierst. Programmieren musst du dafür nicht: Mit einem Backtester ohne Code baust du Regeln wie „kaufen, wenn der RSI(14) über 30 kreuzt“ aus Menüs. Die Methode ist für Aktien und Krypto dieselbe; anders sind die Handelszeiten, die Kosten und wie viel Historie es gibt. Ein verlässlicher Backtest rechnet Gebühren und Slippage ein, vergleicht sich mit Kaufen und Halten und hat genug Trades, um Glück auszuschließen.</p>
+            <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Die Beispiele sind echte Backtests in BitLogic Backtester vom November 2026. Bildungsinhalt, keine Anlageberatung. Vergangene Ergebnisse garantieren keine künftigen Renditen.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Was der Backtester kann →</a>
+            </div>
+
+
+            <h2>Was ist Backtesting?</h2>
+            <p>Backtesting heißt, eine Trading-Strategie mit vergangenen Marktdaten zu prüfen, egal ob du Aktien, Krypto oder beides handelst. Stell es dir als Flugsimulator für eine Trading-Idee vor: Statt am echten Markt herauszufinden, dass „kaufen, wenn der Kurs das 20-Tage-Hoch bricht“ in Seitwärtsmärkten Geld verliert, erfährst du es in Sekunden, mit mehreren Jahren Daten und ohne Risiko.</p>
+            <p>Jeder Backtest hat dieselben vier Teile:</p>
+            <ul>
+                <li><strong>Markt und Daten:</strong> das Symbol (zum Beispiel AAPL, NVDA oder BTCUSDT), die Kerzengröße (1 Minute bis 1 Woche) und der Testzeitraum.</li>
+                <li><strong>Einstiegsregeln:</strong> die genauen Bedingungen für einen Trade, zum Beispiel „Schluss über dem 200-Tage-EMA und RSI(14) unter 30“.</li>
+                <li><strong>Ausstiegsregeln:</strong> wann geschlossen wird: ein Gegensignal, ein Stop-Loss, ein Take-Profit oder ein Trailing Stop.</li>
+                <li><strong>Kosten und Größe:</strong> Gebühren des Brokers oder der Börse, Slippage, Positionsgröße und bei Krypto-Futures das Funding.</li>
+            </ul>
+            <h3>Wofür es gut ist</h3>
+            <ul>
+                <li><strong>Schlechte Ideen kostenlos aussortieren.</strong> Die meisten Ideen schlagen einfaches Halten nicht. Ein Backtest sagt dir das in Sekunden, nicht nach Monaten mit Verlusten.</li>
+                <li><strong>Den Schmerz vorher kennen.</strong> Eine Strategie mit +300 % kann unterwegs 55 % verloren haben. Der schlimmste Drawdown zeigt dir, ob du sie wirklich durchhalten würdest.</li>
+                <li><strong>Regeln objektiv machen.</strong> Genaue Regeln ersetzen das „ich erkenne es, wenn ich es sehe“.</li>
+                <li><strong>Vergleichen und verbessern.</strong> Du testest zwei Versionen einer Idee nebeneinander oder passt einen Parameter an, etwa die Länge eines gleitenden Durchschnitts.</li>
+            </ul>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Methode</th><th>Was sie nutzt</th><th>Tempo</th><th>Wofür</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Backtesting</td><td>Historische Daten</td><td>Sekunden für Jahre an Daten</td><td>Ideen filtern und Risiko messen</td></tr>
+                        <tr><td>Paper Trading (Forward-Test)</td><td>Live-Kurse, virtuelles Geld</td><td>Echtzeit</td><td>Prüfen, ob die Strategie mit neuen Daten funktioniert</td></tr>
+                        <tr><td>Echtes Trading</td><td>Live-Kurse, echtes Geld</td><td>Echtzeit</td><td>Erst nach den beiden Schritten davor</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Backtesting bei Aktien und bei Krypto: was sich ändert</h2>
+            <p>Die Methode ist identisch: Regeln, Daten, Kosten, Bericht. Die Märkte sind es nicht, und ein guter Backtest berücksichtigt die Unterschiede.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>Aktien</th><th>Krypto</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Handelszeiten</td><td>Nur während der Börsenzeiten; der Kurs kann mit Lücken eröffnen</td><td>Rund um die Uhr, 7 Tage die Woche</td></tr>
+                        <tr><td>Tageskerzen pro Jahr</td><td>Etwa 250</td><td>365</td></tr>
+                        <tr><td>Kosten, die hineingehören</td><td>Brokergebühr, Spread und Slippage</td><td>Maker-/Taker-Gebühren und Slippage, bei Futures zusätzlich Funding</td></tr>
+                        <tr><td>Kurshistorie</td><td>Bei großen Unternehmen oft Jahrzehnte</td><td>Erst seit Handelsbeginn des Coins</td></tr>
+                        <tr><td>Typische Volatilität</td><td>Geringer; Trends können Jahre dauern</td><td>Höher; Einbrüche über 50 % sind häufig</td></tr>
+                        <tr><td>Vergleich mit Kaufen und Halten</td><td>Die Aktie halten (sehr stark bei Gewinnern wie NVIDIA)</td><td>Den Coin halten (sehr stark in Bullenmärkten)</td></tr>
+                        <tr><td>Survivorship Bias</td><td>Leicht vergisst man Firmen, die pleitegingen oder von der Börse verschwanden</td><td>Leicht vergisst man Coins, die verschwunden sind</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>In der Praxis: Bei Aktien brauchst du genug Jahre, um Trades zu sammeln, weil eine Tagesstrategie seltener handelt, und einen ehrlichen Vergleich mit dem Halten der Aktie. Bei Krypto solltest du tiefe Drawdowns erwarten und die Gebühren genau abbilden, weil Strategien dort meist häufiger handeln. Dieselben Regeln auf beiden Märkten zu testen, wie unten, zeigt schnell, wo eine Idee taugt.</p>
+
+            <h2>So machst du einen Backtest ohne Programmieren, Schritt für Schritt</h2>
+            <p>Mit einem Backtester ohne Code wählst du den Markt, baust Ein- und Ausstiegsregeln aus Indikator-Menüs, drückst auf Run und liest den Bericht. In BitLogic Backtester dauert das etwa zwei Minuten, ohne Python, Pine Script oder MQL. So läuft es mit einer klassischen Trendfolge-Strategie, <strong>Turtle Breakout</strong>, zuerst auf Bitcoin und dann auf der NVIDIA-Aktie.</p>
+            <h3>Schritt 1: Markt, Zeiteinheit und Zeitraum</h3>
+            <p>Öffne BitLogic Backtester und leg eine neue Strategie an oder wähle eine der 16 Vorlagen (Turtle Breakout, Golden Cross, Supertrend Follower und andere). Wähle Stocks oder Crypto, gib den Firmennamen, das Tickersymbol oder den Coin ein und wähle die Kerzengröße. Für einen ersten Test nimmst du Tageskerzen (1D) und einen langen Zeitraum wie 5 Jahre, damit Bullen-, Bären- und Seitwärtsmärkte dabei sind.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/no-code-backtest-strategy-builder.webp" alt="Strategie-Baukasten ohne Code in BitLogic Backtester mit Markt, Symbol, Kerze und Zeitraum links und den Regeln rechts" width="1280" height="720" loading="lazy">
+                <figcaption>Der Baukasten ohne Code. Links: Markt, Symbol, Kerze und Zeitraum. Rechts: die Regeln in einfachem Englisch. Die App ist auf Englisch.</figcaption>
+            </figure>
+
+            <h3>Schritt 2: die Einstiegsregel</h3>
+            <p>Unter <strong>Buy rules</strong> tippst du auf Add und baust die Bedingung aus den Menüs. Für Turtle Breakout lautet die Regel:</p>
+            <pre class="rule-block"><code>BUY WHEN Close [this candle]
+    Is Greater Than
+    Donchian Upper (20)
+    [1 candle ago]</code></pre>
+            <p>In Worten: kaufen, wenn der Kurs sein Hoch der letzten 20 Tage übersteigt. Du kannst beliebig viele Bedingungen mit AND und OR verbinden, aus über 60 Indikatoren und Kerzenmustern wählen und Zeiteinheiten mischen (etwa auf 4 Stunden einsteigen, nur wenn der Tagestrend steigt).</p>
+            <h3>Schritt 3: Ausstiegsregel und Risiko</h3>
+            <p>Unter <strong>Close long when</strong> fügst du den Ausstieg hinzu:</p>
+            <pre class="rule-block"><code>CLOSE WHEN Close [this candle]
+    Is Less Than
+    Donchian Lower (10)
+    [1 candle ago]</code></pre>
+            <p>Wenn du willst, ergänzt du im Bereich Risk &amp; Profit Exits einen Stop-Loss, einen Take-Profit oder einen Trailing Stop, nach Prozent, Preis oder ATR (auf Englisch: <a href="../../blog/stop-loss-take-profit-best-indicators/" hreflang="en" lang="en">Stop-Loss und Take-Profit setzen</a>). Die App wiederholt deine Strategie oben in einfachem Englisch, damit du prüfen kannst, ob sie sagt, was du meinst.</p>
+            <h3>Schritt 4: realistische Kosten</h3>
+            <p>Lege Gebühren und Slippage deines Brokers oder deiner Börse fest. Diesen Schritt überspringen Anfänger am häufigsten, und er ist ein Hauptgrund, warum „unglaubliche“ Strategien live scheitern: Eine Strategie mit vielen Trades kann vom Gewinn in den Verlust kippen, sobald die Gebühren mitzählen. Bei Krypto-Futures rechnet BitLogic Backtester auch das Funding ein.</p>
+            <h3>Schritt 5: Backtest starten und den Bericht lesen</h3>
+            <p>Tippe auf <strong>Run Backtest</strong>. Der Bericht beginnt mit einem Urteil in einfacher Sprache, dann deine Strategie gegen Kaufen und Halten, die Kapitalkurve und die wichtigsten Zahlen.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp" alt="Ergebnisse von Turtle Breakout auf BTCUSDT, Tageskerzen von November 2019 bis November 2026: +805,5 % gegenüber +704,1 % für Kaufen und Halten, mit 54 % Drawdown und 35 Trades" width="1280" height="720" loading="lazy">
+                <figcaption>Turtle Breakout auf BTCUSDT, täglich, November 2019 bis November 2026. Die Strategie schlug Kaufen und Halten (+805,5 % gegenüber +704,1 %), aber mit 54 % Drawdown und nur 35 Trades. Die App stuft sie als „Promising, with caveats“ ein und warnt, dass es noch Glück sein könnte.</figcaption>
+            </figure>
+
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Kennzahl</th><th>Was sie dir sagt</th><th>Grobe Orientierung</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Rendite gegenüber Kaufen und Halten</td><td>Ob das Trading einfaches Halten geschlagen hat</td><td>Wenn nicht, lohnt sich der Aufwand nicht</td></tr>
+                        <tr><td>Maximaler Drawdown</td><td>Der schlimmste Rückgang von einem Hoch</td><td>Würdest du das mit echtem Geld aushalten?</td></tr>
+                        <tr><td>Profit Factor</td><td>Bruttogewinn ÷ Bruttoverlust</td><td>Über 1,3 ist ordentlich; über 1,75 stark</td></tr>
+                        <tr><td>Trefferquote</td><td>Anteil der Gewinn-Trades</td><td>Trendstrategien treffen oft unter 50 % und verdienen trotzdem</td></tr>
+                        <tr><td>Sharpe Ratio</td><td>Rendite pro Einheit Schwankung</td><td>Über 1 ist gut</td></tr>
+                        <tr><td>Anzahl der Trades</td><td>Ob das Ergebnis Glück sein könnte</td><td>Unter 20 ist sehr wenig; 100 oder mehr ist viel besser</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Mehr dazu in <a href="../profit-factor-sharpe-drawdown/">Was ist ein guter Profit Factor, Sharpe und Drawdown?</a> und, auf Englisch, <a href="../../blog/how-much-data-and-trades-for-backtesting/" hreflang="en" lang="en">wie viele Trades du brauchst</a>. Der Tab Charts zeigt die Kapitalkurve gegen Kaufen und Halten, den Drawdown-Chart und eine Tabelle der Monatsrenditen; der Tab Monte Carlo mischt die Trades neu und zeigt, wie schlimm eine Pechsträhne werden könnte.</p>
+            <h3>Schritt 6: Glück ausschließen und validieren</h3>
+            <ul>
+                <li><strong>Auf vielen Märkten testen.</strong> „Test on many“ führt dieselben Regeln auf bis zu 10 Aktien oder Coins gleichzeitig aus. Ein echter Vorteil funktioniert meist auf mehreren.</li>
+                <li><strong>Mit Kaufen und Halten vergleichen.</strong> Dieselben Regeln, die das Halten von Bitcoin schlugen, brachten auf NVIDIA +481 %, verloren aber klar gegen das Halten der Aktie (+2.954 %). BitLogic Backtester sagt das ohne Umschweife. Was bei Krypto funktioniert, muss bei Aktien nicht funktionieren, und umgekehrt.</li>
+                <li><strong>Mit Walk-Forward optimieren.</strong> Der Optimierer durchsucht Tausende Einstellungen und prüft die besten dann auf Daten, die sie nie gesehen haben (siehe <a href="../walk-forward-test/">Walk-Forward-Test</a>).</li>
+                <li><strong>Paper Trading mit Live-Kursen</strong>, bevor du echtes Geld einsetzt (auf Englisch: <a href="../../blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">Paper Trading oder Backtesting</a>).</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/nvidia-backtest-vs-buy-and-hold.webp" alt="Urteil von BitLogic Backtester für Turtle Breakout auf NVIDIA: Die Strategie verdiente Geld, aber deutlich weniger als Kaufen und Halten" width="1280" height="720" loading="lazy">
+                <figcaption>Dieselbe Strategie auf NVIDIA verdiente Geld, aber viel weniger als Kaufen und Halten: Das Urteil lautet „Underperformed buy &amp; hold“. Dieser Vergleich bewahrt dich davor, eine Strategie zu handeln, die schlechter ist als Nichtstun.</figcaption>
+            </figure>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="Test on many in BitLogic Backtester: Turtle Breakout auf 10 Coins verdiente auf 9 von 10 Geld und schlug das Halten auf 7 von 10, mit 334 Trades" width="1280" height="720" loading="lazy">
+                <figcaption>Test on many: Turtle Breakout auf 10 Coins verdiente auf 9 von 10 Geld und schlug das Halten auf 7 von 10, mit 334 Trades. Ein viel besseres Zeichen als ein einzelner guter Chart.</figcaption>
+            </figure>
+
+
+            <h2>Welches Backtesting-Tool, und welche sind kostenlos?</h2>
+            <p>Das hängt davon ab, ob du programmierst. Wer programmiert, kommt mit kostenlosen Python-Bibliotheken (Backtrader, vectorbt) oder QuantConnect gut zurecht. MetaTrader 5 passt zu Forex. TradingView passt zu Tradern, die am Chart arbeiten und Pine Script schreiben. Willst du Aktien und Krypto <strong>ohne Programmieren</strong> testen, mit Kosten, Glückstests und Walk-Forward eingebaut, ist BitLogic Backtester genau dafür gemacht.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Tool</th><th>Programmieren nötig?</th><th>Märkte</th><th>Kostenlose Option</th><th>Ideal für</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>BitLogic Backtester</td><td>Nein</td><td>Aktien aus 8 Ländern, Krypto Spot und Futures</td><td>3 Backtests + 1 Optimierung gratis</td><td>Trader ohne Code, die realistische Ergebnisse und klare Urteile wollen</td></tr>
+                        <tr><td>Strategy Tester von TradingView</td><td>Pine Script für eigene Strategien</td><td>Die meisten Märkte</td><td>Kostenloser Plan, mit Grenzen</td><td>Chart-Trader, die Pine Script beherrschen</td></tr>
+                        <tr><td>Strategy Tester von MetaTrader 5</td><td>MQL5 für eigene Strategien</td><td>Vor allem Forex und CFDs, über einen Broker</td><td>Mit der Plattform kostenlos</td><td>Forex-Trader mit Expert Advisors</td></tr>
+                        <tr><td>QuantConnect</td><td>Ja (Python oder C#)</td><td>Aktien, Futures, Forex, Krypto</td><td>Kostenloser Plan</td><td>Programmierer mit systematischen Strategien</td></tr>
+                        <tr><td>Backtrader / vectorbt</td><td>Ja (Python)</td><td>Die Daten, die du mitbringst</td><td>Kostenlos, Open Source</td><td>Entwickler, die volle Kontrolle wollen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Funktionen und Pläne anderer Tools ändern sich; prüfe deren Websites für aktuelle Details. BitLogic ist mit keinem davon verbunden.</p>
+            <h3>Worauf du bei einem Backtester achten solltest</h3>
+            <ul>
+                <li><strong>Realistische Kosten:</strong> Gebühren, Slippage und bei Krypto-Futures Funding.</li>
+                <li><strong>Kein Look-ahead Bias:</strong> Signale dürfen nur Kerzen nutzen, die schon geschlossen waren (auf Englisch: <a href="../../blog/why-backtest-wins-but-loses-live/" hreflang="en" lang="en">warum ein Backtest live scheitert</a>).</li>
+                <li><strong>Vergleich mit Kaufen und Halten:</strong> Null zu schlagen ist im Bullenmarkt leicht; das Halten zu schlagen ist der echte Test.</li>
+                <li><strong>Warnungen zu Stichprobe und Glück:</strong> ein Hinweis bei zu wenigen Trades, dazu Monte-Carlo-Analyse.</li>
+                <li><strong>Out-of-Sample-Validierung:</strong> Walk-Forward-Optimierung gegen Überanpassung.</li>
+                <li><strong>Tests auf mehreren Märkten</strong> und <strong>Aktien und Krypto an einem Ort</strong>, mit eingebauter Historie, damit du keine Daten suchen und bereinigen musst.</li>
+            </ul>
+            <p>Zum Lernen reichen kostenlose Tools, aber Python-Bibliotheken verlangen, dass du programmierst, saubere Daten besorgst und Kosten selbst abbildest. Mit dem kostenlosen Start von BitLogic Backtester (3 Backtests und 1 Optimierung) testest du echte Ideen mit der vollen Engine; danach schaltet der Wochenpass (3,50 US$, einmalig) alles für 7 Tage frei, und Monats- (4,99 US$) und Jahresplan (49,99 US$) enthalten auch BitLogic Pro. Siehe <a href="../backtester/#preise">Pläne und Preise</a>.</p>
+
+            <h2>Häufige Fehler</h2>
+            <ul>
+                <li><strong>Überoptimieren:</strong> Parameter so lange anpassen, bis die Vergangenheit perfekt aussieht.</li>
+                <li><strong>Kosten ignorieren:</strong> Strategien mit vielen Trades trifft es am härtesten.</li>
+                <li><strong>Zu wenige Trades:</strong> 10 Trades sagen fast nichts. Ziel sind 100 oder mehr, oder teste auf mehreren Märkten.</li>
+                <li><strong>Nur einen Bullenmarkt testen:</strong> Nimm einen Bärenmarkt und eine Seitwärtsphase dazu.</li>
+                <li><strong>Survivorship Bias:</strong> nur Aktien und Coins testen, die es noch gibt und die gut gelaufen sind.</li>
+                <li><strong>Handelszeiten vergessen:</strong> Intraday-Strategien auf Aktien handeln nur während der Sitzung, und Kurslücken über Nacht können einen Stop überspringen.</li>
+                <li><strong>Kein Vergleich mit Kaufen und Halten:</strong> Eine Strategie kann Geld verdienen und trotzdem schlechter sein als Halten.</li>
+            </ul>
+            <p>Ideen zum Testen findest du im Ratgeber zum <a href="../krypto-screener-kostenlos/">kostenlosen Krypto-Screener</a>: Ein BitLogic-Konto gilt für beide Apps.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../krypto-backtesting-ohne-code/" class="ghost-btn">Krypto-Backtesting ohne Code →</a>
+            </div>
+
+
+            <h2>Häufige Fragen</h2>
+            <h3 class="faq-q">Was ist Backtesting?</h3>
+            <p>Backtesting heißt, die genauen Regeln einer Trading-Strategie auf historische Kurse anzuwenden, um zu sehen, wie sie funktioniert hätte, bevor du echtes Geld riskierst. Es funktioniert für Aktien und Kryptowährungen gleich.</p>
+            <h3 class="faq-q">Muss ich programmieren können, um zu backtesten?</h3>
+            <p>Nein. Mit einem Backtester ohne Code wie BitLogic Backtester baust du Ein- und Ausstiegsregeln aus Indikator-Menüs, ohne Python, Pine Script oder MQL.</p>
+            <h3 class="faq-q">Was ist beim Backtesting von Aktien anders als bei Krypto?</h3>
+            <p>Die Methode ist gleich, aber Aktien handeln nur zu Börsenzeiten (etwa 250 Tage im Jahr), können mit Kurslücken eröffnen und haben Jahrzehnte an Historie; Krypto handelt rund um die Uhr, ist volatiler und hat Historie erst seit Handelsbeginn. Auch die Kosten unterscheiden sich: Gebühr und Spread bei Aktien, Börsengebühren und Funding bei Krypto.</p>
+            <h3 class="faq-q">Was ist der Unterschied zwischen Backtesting und Paper Trading?</h3>
+            <p>Backtesting nutzt historische Daten und prüft Jahre an Trades in Sekunden. Paper Trading führt die Strategie mit Live-Kursen und virtuellem Geld in Echtzeit aus. Zuerst kommt der Backtest, dann Paper Trading mit den Strategien, die ihn bestehen.</p>
+            <h3 class="faq-q">Gibt es kostenlose Backtesting-Tools?</h3>
+            <p>Ja: Python-Bibliotheken wie Backtrader oder vectorbt, MetaTrader 5, der kostenlose Plan von TradingView (mit Grenzen), der kostenlose Plan von QuantConnect und BitLogic Backtester mit 3 Backtests und 1 Optimierung gratis.</p>
+            <h3 class="faq-q">Garantiert ein guter Backtest Gewinne?</h3>
+            <p>Nein. Ein Backtest zeigt, wie sich Regeln in der Vergangenheit verhalten hätten. Mehr Vertrauen gibt es, wenn genug Trades da sind, die Strategie auf mehreren Märkten funktioniert, einen Walk-Forward-Test besteht und im Paper Trading weiter funktioniert.</p>
+
+            <h2>Fazit</h2>
+            <p>Backtesting macht aus einer Trading-Idee genaue Regeln und zeigt dir, wie sie sich über Jahre verhalten hätten, bei Aktien oder Krypto, bevor du Geld riskierst. Rechne die Kosten ein, vergleiche mit Kaufen und Halten, sammle genug Trades, validiere mit ungesehenen Daten und mach Paper Trading, bevor du echt handelst.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">Was der Backtester kann →</a>
+            </div>
+
+            <p class="post-disclaimer">Nichts auf dieser Seite ist Anlageberatung. BitLogic Backtester ist ein Analysewerkzeug: Es führt keine echten Trades aus. Vergangene Ergebnisse garantieren keine künftigen Renditen. Lieber auf Englisch? Lies <a href="../../blog/what-is-backtesting-without-coding/" hreflang="en" lang="en">what is backtesting</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Weiterlesen</h3>
+                <div class="related-grid">
+                    <a href="../backtester/" class="related-card">
+                        <h4>BitLogic Backtester</h4>
+                        <p>Die Backtesting-App ohne Code für Krypto und Aktien: Funktionen, Pläne und Preise.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>Profit Factor, Sharpe und Drawdown</h4>
+                        <p>Welche Werte in einem Backtest gut sind und wie viel Drawdown vertretbar ist.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../walk-forward-test/" class="related-card">
+                        <h4>Walk-Forward-Test</h4>
+                        <p>Optimieren ohne Überanpassung: Strategien auf ungesehenen Daten prüfen.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto-Screener mit Alarmen und Strategien ohne Code für iPhone, Android, Windows und das Web.</p>
+                    <p class="disclaimer">
+                        <strong>Hinweis:</strong> BitLogic ist ein Werkzeug für technische Analyse und ein Markt-Scanner. BitLogic ist mit keiner der auf dieser Website genannten Börsen verbunden, bietet keine Anlageberatung und führt keine Trades für dich aus. Recherchiere immer selbst, bevor du mit Kryptowährungen handelst.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Auf Deutsch</h4>
+                    <div class="footer-links">
+                        <a href="../../de/">Startseite</a>
+                        <a href="../../de/krypto-screener-kostenlos/">Kostenloser Krypto-Screener</a>
+                        <a href="../../de/tradingview-alternative-kostenlos/">Kostenlose TradingView-Alternative</a>
+                        <a href="../../de/krypto-backtesting-ohne-code/">Krypto-Backtesting ohne Code</a>
+                        <a href="../../de/binance-screener/">Binance-Screener</a>
+                        <a href="../../de/krypto-liquidationen-alarme/">Liquidations-Alarme</a>
+                        <a href="../../de/funding-rate-alarme/">Funding-Rate-Alarme</a>
+                        <a href="../../de/bybit-futures-screener/">Bybit-Futures-Screener</a>
+                        <a href="../../de/kraken-screener/">Kraken-Screener</a>
+                        <a href="../../de/okx-screener/">OKX-Screener</a>
+                        <a href="../../de/kucoin-screener/">KuCoin-Screener</a>
+                        <a href="../../de/backtester/">BitLogic Backtester</a>
+                        <a href="../../de/was-ist-backtesting/">Was ist Backtesting?</a>
+                        <a href="../../de/profit-factor-sharpe-drawdown/">Profit Factor, Sharpe und Drawdown</a>
+                        <a href="../../de/walk-forward-test/">Walk-Forward-Test</a>
+                        <a href="../../de/was-ist-bitlogic/">Was ist BitLogic?</a>
+                        <a href="../../blog/krypto-screener-mit-alarmen/">Krypto-Screener mit Alarmen (MiCA-Börsen)</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Unternehmen und Rechtliches (auf Englisch)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Über BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Datenschutz</a>
+                        <a href="../../terms.html" hreflang="en">Nutzungsbedingungen</a>
+                        <a href="../../data-deletion.html" hreflang="en">Datenlöschung</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
