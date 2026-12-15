@@ -115,6 +115,9 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Bybit-Futures-Screener](https://bitlogic.info/de/bybit-futures-screener/): Pumps, Ausbrüche und Trends auf allen Bybit-Perpetuals finden; zwei echte Tests mit 400 Kontrakten
 - [BitLogic Backtester](https://bitlogic.info/de/backtester/): die Backtesting-App ohne Code für Krypto und Aktien unter Windows: Funktionen, Gebühren, Slippage und Funding, Walk-Forward, Paper Trading und Preise (3 Backtests gratis)
 - [Was ist BitLogic?](https://bitlogic.info/de/was-ist-bitlogic/): die wichtigsten Fakten zur App (Plattformen, Preise, 11 Börsen, Indikatoren, Alarme, Grenzen) auf Deutsch
+- [Kraken-Screener](https://bitlogic.info/de/kraken-screener/): alle Kraken-Paare mit RSI-, EMA- und Volumenregeln prüfen, auch Euro-Paare; echter Test mit 400 Paaren
+- [OKX-Screener](https://bitlogic.info/de/okx-screener/): Spot und Perpetual Swaps auf OKX mit eigenen Alarmen scannen; echter Test mit 400 Kontrakten
+- [KuCoin-Screener](https://bitlogic.info/de/kucoin-screener/): Altcoin-Ausbrüche unter über 800 KuCoin-Paaren finden; echter Test mit 400 Paaren
 
 ## Türkçe (Turkish)
 - [BitLogic Türkçe](https://bitlogic.info/tr/): tarayıcı, alarmlar, borsalar, Backtester ve tüm Türkçe rehberlerle Türkçe ana sayfa
@@ -127,6 +130,9 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Bybit vadeli işlem tarayıcı](https://bitlogic.info/tr/bybit-vadeli-tarayici/): tüm Bybit perpetual'larında pump, kırılım ve trendleri bulma; 400 kontratla iki gerçek test
 - [BitLogic Backtester](https://bitlogic.info/tr/backtester/): Windows'ta kripto ve hisse için kodsuz backtest uygulaması: özellikler, komisyon, kayma ve fonlama, walk-forward, kâğıt üzerinde işlem ve fiyatlar (3 backtest ücretsiz)
 - [BitLogic nedir?](https://bitlogic.info/tr/bitlogic-nedir/): uygulama hakkında temel bilgiler (platformlar, fiyatlar, 11 borsa, indikatörler, alarmlar, sınırlar) Türkçe
+- [Kraken tarayıcı](https://bitlogic.info/tr/kraken-tarayici/): tüm Kraken çiftlerini RSI, EMA ve hacim kurallarıyla kontrol etme; 400 çiftle gerçek test
+- [OKX tarayıcı](https://bitlogic.info/tr/okx-tarayici/): OKX'te spot ve perpetual swap'ları kişisel alarmlarla tarama; 400 kontratla gerçek test
+- [KuCoin tarayıcı](https://bitlogic.info/tr/kucoin-tarayici/): 800'den fazla KuCoin çifti arasında altcoin kırılımlarını bulma; 400 çiftle gerçek test
 
 ## Optional
 - [About](https://bitlogic.info/about.html)

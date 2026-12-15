@@ -47,7 +47,7 @@ BITLOGIC_BACKTESTING.push('backtesting-criptomonedas-sin-codigo', 'profit-factor
 
 // German (/de/) and Turkish (/tr/) pages, same idea.
 BITLOGIC_COMPARISON.push('tradingview-alternative-kostenlos', 'ucretsiz-tradingview-alternatifi');
-BITLOGIC_EXCHANGE.push('binance-tarayici', 'binance-screener', 'bybit-vadeli-tarayici');
+BITLOGIC_EXCHANGE.push('binance-tarayici', 'binance-screener', 'bybit-vadeli-tarayici', 'kraken-screener', 'okx-screener', 'kucoin-screener', 'kraken-tarayici', 'okx-tarayici', 'kucoin-tarayici');
 BITLOGIC_BACKTESTING.push('krypto-backtesting-ohne-code', 'kodsuz-kripto-backtest');
 
 function bitlogicPageType(path) {

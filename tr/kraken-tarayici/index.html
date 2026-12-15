@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Kraken Tarayıcı: RSI, EMA ve Hacim Alarmları | BitLogic</title>
+    <meta name="description" content="Kraken Pro&#x27;da teknik tarayıcı yok. Kraken&#x27;in en çok işlem gören 400 çiftini kendi kurallarınızla tarayın ve API anahtarı olmadan alarm alın. Gerçek test dahil.">
+    <link rel="canonical" href="https://bitlogic.info/tr/kraken-tarayici/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/kraken-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-kraken/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/kraken-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kraken-tarayici/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/kraken-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Kraken Tarayıcı: RSI, EMA ve Hacim Alarmları | BitLogic">
+    <meta property="og:description" content="Kraken Pro&#x27;da teknik tarayıcı yok. Kraken&#x27;in en çok işlem gören 400 çiftini kendi kurallarınızla tarayın ve API anahtarı olmadan alarm alın. Gerçek test dahil.">
+    <meta property="og:url" content="https://bitlogic.info/tr/kraken-tarayici/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kraken Tarayıcı: RSI, EMA ve Hacim Alarmları | BitLogic">
+    <meta name="twitter:description" content="Kraken Pro&#x27;da teknik tarayıcı yok. Kraken&#x27;in en çok işlem gören 400 çiftini kendi kurallarınızla tarayın ve API anahtarı olmadan alarm alın. Gerçek test dahil.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Kraken Tarayıcı: Tüm Kraken Çiftlerinde Sinyal Nasıl Taranır?",
+      "description": "Kraken Pro'da teknik tarayıcı yok. Kraken'in en çok işlem gören 400 çiftini kendi kurallarınızla tarayın ve API anahtarı olmadan alarm alın. Gerçek test dahil.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg",
+        "https://bitlogic.info/blog/kraken-crypto-screener/images/05-kraken-results.webp"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/kraken-tarayici/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "Kraken"
+        },
+        {
+          "@type": "Thing",
+          "name": "Kripto tarayıcı"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kraken Pro'da tarayıcı var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Kraken Pro fiyat, volatilite ve izleme listesi alarmları sunar, ancak çiftleri teknik indikatörlere göre filtreleyen bir tarayıcı sunmaz. BitLogic bunu ekler ve 400'e kadar Kraken çiftini kurduğunuz kurallarla kontrol eder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kraken için RSI alarmı alabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet, BitLogic ile. 1 saatlik mumlarda RSI(14) 30'un altında gibi bir kural kurun, canlı izlemeyi açın; herhangi bir Kraken çifti eşleştiğinde BitLogic size haber verir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Kraken API anahtarımı istiyor mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. BitLogic yalnızca Kraken'in herkese açık piyasa verilerini okur ve asla işlem açmaz; oluşturulacak ya da korunacak bir anahtar yoktur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kraken'i bulunduğum yerden kullanabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bu, yargı bölgenize ve ürüne bağlıdır. Kraken birçok ülkede düzenlemeye tabi veya kayıtlıdır. Hesap açmadan önce Kraken'in lisans sayfasını kontrol edin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic ne kadar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tarama, kural oluşturucu, canlı izleme ve anlık bildirim alarmları ücretsizdir. Misafirler 24 saatte 3 tarama yapabilir; ücretsiz bir hesap sınırı kaldırır. Pro; Telegram, reklamsız uygulama ve öncelikli destek ekler: aylık 4,99 US$ veya yıllık 49,99 US$, 14 gün ücretsiz deneme. Mağazalar fiyatı kendi para biriminizle gösterir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kraken tarayıcı",
+          "item": "https://bitlogic.info/tr/kraken-tarayici/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/kraken-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-kraken/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/kraken-screener/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/kraken-tarayici/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Kraken tarayıcı</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Borsa rehberi</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+            </div>
+
+            <h1>Kraken Tarayıcı: Tüm Kraken Çiftlerinde Sinyal Nasıl Taranır?</h1>
+
+            <p><strong>Kısaca:</strong> Kraken Pro'da fiyat, volatilite ve izleme listesi alarmları var, ancak teknik bir tarayıcı yok. Hangi çiftlerinde şu an RSI'ın 30'un altında olduğunu ya da yeni bir EMA kesişimi oluştuğunu size söyleyemez. BitLogic gibi bir <strong>Kraken tarayıcı</strong>, Kraken'in en çok işlem gören 400 çiftini sizin kurduğunuz kurallarla kontrol eder ve biri uyduğunda haber verir. 26 Eylül 2026 tarihli bir testte, minimum hacim filtresiyle 104 saniyede 8 eşleşme buldu.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Özellikler ve test sonuçları 26 Eylül 2026'da kontrol edildi. BitLogic bir analiz aracıdır: İşlem açmaz ve API anahtarı istemez. Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
+                </a>
+                <a href="#indir" class="ghost-btn">BitLogic'i indirin ↓</a>
+            </div>
+
+            <p>BitLogic; iPhone, Android ve Windows için alarmlı, kodsuz bir kripto tarayıcıdır ve ücretsiz bir web sürümü de vardır. Bir borsadaki tüm çiftleri sizin kurduğunuz kurallarla kontrol eder ve eşleşmeleri anlık bildirim olarak, Pro ile de Telegram üzerinden gönderir.</p>
+
+            <h2>Kraken Pro'da tarayıcı var mı?</h2>
+            <p>Teknik bir tarayıcı yok. Alarmları fiyata dayanır:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Kraken Pro alarmı</th><th>Neyi izler</th><th>Sınırı</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Fiyat alarmları</td><td>Bir piyasanın belirlediğiniz fiyata ulaşması</td><td>Aynı anda tek seviye ve tek piyasa</td></tr>
+                        <tr><td>Volatilite alarmları</td><td>Favori olarak işaretlenen piyasalardaki büyük hareketler</td><td>Yalnızca favoriler; indikatör mantığı yok</td></tr>
+                        <tr><td>İzleme listesi alarmları</td><td>Listenizdeki 24 saatlik büyük fiyat değişimleri</td><td>Yalnızca fiyat hareketi</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Hiçbiri "1 saatlikte RSI 30'un altında", "EMA 9, EMA 21'i yukarı kesti" veya "hacim 20 mumluk ortalamasının iki katı" gibi bir koşulu ifade edemez ve hiçbiri listenizde olmayan çiftlere bakmaz. Tarayıcının işi tam olarak budur: Formasyonu bir kez tanımlarsınız, o da tüm çiftleri kontrol eder (kaynak, İngilizce: Kraken yardım sayfaları, <a href="https://support.kraken.com/articles/price-alerts" target="_blank" rel="noopener">fiyat alarmları</a> ve <a href="https://support.kraken.com/articles/watchlist-alerts-on-kraken" target="_blank" rel="noopener">izleme listesi alarmları</a>).</p>
+
+            <h2>Kraken'i bulunduğunuz yerde kullanabilir misiniz?</h2>
+            <p>Kraken birçok ülkede düzenlemeye tabi veya kayıtlıdır; koşullar ülkeye ve ürüne göre (örneğin türev ürünlerde) değişir. Hesap açmadan önce <strong>Kraken'in bulunduğunuz yerde hizmet verip vermediğini</strong> <a href="https://support.kraken.com/articles/where-is-kraken-licensed-or-regulated" target="_blank" rel="noopener">lisans sayfasından</a> kontrol edin. BitLogic yalnızca herkese açık piyasa verilerini okur; tarama yapmak için hesabınıza ihtiyaç duymaz.</p>
+
+            <h2 id="nasil-taranir">BitLogic'te Kraken nasıl taranır?</h2>
+            <h3>Adım 1: Kraken'i ve piyasayı seçin</h3>
+            <p>Strateji sekmesini açın, Kraken'i ve ardından Spot ya da Futures'ı seçin. Spot, USD ve USDT çiftlerini kapsar; Futures, Kraken'in perpetual kontratlarını okur. Ekran görüntüleri, arayüzü İngilizce olan uygulamaya aittir.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/01-kraken-setup.webp" alt="BitLogic strateji oluşturucu: Kraken Spot, EMA Cross Momentum şablonu ve 2 milyonluk minimum hacim filtresi" width="540" height="1205" loading="lazy">
+                <figcaption>Günlük 2 milyon US$ minimum hacim filtresiyle Kraken Spot.</figcaption>
+            </figure>
+
+            <p>Kraken'de hacim filtresi önemlidir: Borsa 700'den fazla USD ve USDT çifti listeler ve bunların çoğu çok az işlem görür. Günlük 2 milyon US$ minimum, yalnızca gerçekten işlem yapabileceğiniz çiftleri bırakır.</p>
+            <h3>Adım 2: Kuralı oluşturun</h3>
+            <p>Bir kural, koşullardan oluşan bir zincirdir ve bir çiftin eşleşmesi için hepsinin sağlanması gerekir. Bu kural, uzun vadeli bir trendin içinde artan hacimli kısa vadeli bir trend arar:</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Kural oluşturucu: EMA 9, EMA 21 üzerinde; EMA 21, EMA 200 üzerinde ve hacim 20 periyotluk ortalamasının üzerinde" width="540" height="1205" loading="lazy">
+                <figcaption>Üç koşullu bir kural: Bir çiftin eşleşmesi için hepsi sağlanmalıdır.</figcaption>
+            </figure>
+
+            <p>Her indikatörün kendi ayarları vardır: periyot, kaynak ve hangi mumun okunacağı. <strong>Last Closed</strong> az önce kapanan mumu okur; böylece sinyal mum kapanmadan kaybolmaz.</p>
+            <h3>Adım 3: Çıkışları belirleyin</h3>
+            <p>Her eşleşme, seçtiğiniz yüzdelere göre hesaplanmış bir giriş, kâr al ve zarar durdur seviyesiyle gelir.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risk ayarları: %3,5 kâr al ve %1,5 zarar durdur" width="540" height="1205" loading="lazy">
+                <figcaption>%3,5 kâr al ve %1,5 zarar durdur.</figcaption>
+            </figure>
+
+            <h3>Adım 4: Tarayın</h3>
+            <p><strong>Scan Market Now</strong>'a dokunun. Bu, Kraken'de yapılmış gerçek bir taramadır:</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/05-kraken-results.webp" alt="BitLogic Kraken tarama sonuçları: 104 saniyede 8 eşleşme, aralarında giriş, hedef ve stop ile ENAUSD" width="540" height="1205" loading="lazy">
+                <figcaption>104 saniyede 8 eşleşme, her biri giriş, hedef ve stop ile.</figcaption>
+            </figure>
+
+            <h3>Adım 5: Taramayı bir alarma dönüştürün</h3>
+            <p>Canlı izleme (Live Monitoring), aynı stratejiyi arka planda tekrarlar (5, 15 veya 30 dakikada bir, saatte bir, 4 saatte bir ya da günde bir kez) ve uygulama kapalı olsa bile yeni bir çift eşleştiğinde haber verir. Aynı anda beş stratejiye kadar izleyebilirsiniz. Pro ile aynı alarmlar Telegram'a da gelir.</p>
+
+            <h2>Kraken'de bir tarama ne buldu?</h2>
+            <p>Aynı kuralı 26 Eylül 2026'da Kraken Spot'ta, 1 saatlik mumlarla iki kez çalıştırdık:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Çalıştırma</th><th>Kontrol edilen çift</th><th>Süre</th><th>Eşleşme</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Hacim filtresi olmadan</td><td>400</td><td>64 sn</td><td>89</td></tr>
+                        <tr><td>Günlük en az 2 milyon US$ hacim</td><td>400</td><td>104 sn</td><td>8</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Ders bu farktadır. Filtre olmadan liste, çok az işlem gören tokenlarla doldu. Filtreyle aralarında ENA, XPL ve PUMP'ın da bulunduğu sekiz likit çift kaldı: giriş fiyatını gerçekten alabileceğiniz çiftler. Bunlar tarama sonuçlarıdır, öneri değildir: Bir eşleşme yalnızca çiftin o anda kuralı sağladığı anlamına gelir.</p>
+
+            <h2>Kraken için üç kural</h2>
+            <p>Kurallar, uygulamada bu şekilde göründükleri için İngilizce yazılmıştır. Öğrenmek için örneklerdir, işlem kurulumu değildir.</p>
+            <h3>1. Trend içinde geri çekilme</h3>
+            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
+    Is Less Than 40
+AND Close [1h] Is Greater Than
+    EMA(200) [1h]</code></pre>
+            <p>Uzun vadeli trend yukarı bakarken kısa vadede soğumuş çiftleri bulur.</p>
+            <h3>2. Hacimli kırılım</h3>
+            <pre class="rule-block"><code>IF  Close [4h, Last Closed]
+    Crosses Above
+    Bollinger Upper (20, 2)
+AND Volume [4h] Is Greater Than
+    Volume SMA(20) x 1.5</code></pre>
+            <p>Üst bandın üzerinde bir kapanış, ancak hacim onaylarsa sayılır.</p>
+            <h3>3. Aşırı satımda dönüş mumu</h3>
+            <pre class="rule-block"><code>IF  Hammer [4h, Last Closed]
+    Is Bullish
+AND RSI(14) [4h] Is Less Than 35</code></pre>
+            <p>Momentum zaten gerilmişken oluşan bir dönüş mumunu yakalar. İki formasyondan herhangi birinin aynı alarmı tetiklemesini istiyorsanız ikinci bir Long kuralı ekleyin: BitLogic her kuralı ayrı kontrol eder ve biri eşleşirse haber verir.</p>
+
+            <h2>BitLogic'te Kraken zaman dilimleri</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Piyasa</th><th>Zaman dilimleri</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kraken Spot ve Futures</td><td>1m, 5m, 15m, 30m, 1h, 4h, 12h, 1d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Kraken 2 ve 6 saatlik mum yayınlamaz; bu yüzden Kraken'de bu dilimler görünmez.</p>
+
+            <h2>BitLogic'in Kraken'de yapmadıkları</h2>
+            <ul>
+                <li><strong>İşlem yapmaz.</strong> BitLogic asla Kraken API anahtarı istemez. Yalnızca herkese açık piyasa verilerini okur; işlemleri siz yaparsınız.</li>
+                <li><strong>Bir grafik aracı değildir.</strong> Çizim ve derinlemesine analiz için borsanızın grafiklerini veya TradingView'i kullanın (bkz. <a href="../ucretsiz-tradingview-alternatifi/">ücretsiz TradingView alternatifi</a>).</li>
+                <li><strong>Arayüz İngilizcedir.</strong> Uygulama şimdilik yalnızca İngilizce.</li>
+            </ul>
+            <div id="indir"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Kraken'i ücretsiz tarayın</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>İşlem yapmadan önce: kuralı geçmiş verilerle test edin</h2>
+            <p>Bir kuralın bugün eşleşme bulması, son yıllarda para kazandırıp kazandırmayacağını söylemez. Önce komisyon ve kayma dahil test edin, örneğin <a href="../backtester/">BitLogic Backtester</a> ile. Ayrıntılar <a href="../kodsuz-kripto-backtest/">kodsuz kripto backtest</a> rehberinde.</p>
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">Kraken Pro'da tarayıcı var mı?</h3>
+            <p>Hayır. Kraken Pro fiyat, volatilite ve izleme listesi alarmları sunar, ancak çiftleri teknik indikatörlere göre filtreleyen bir tarayıcı sunmaz. BitLogic bunu ekler ve 400'e kadar Kraken çiftini kurduğunuz kurallarla kontrol eder.</p>
+            <h3 class="faq-q">Kraken için RSI alarmı alabilir miyim?</h3>
+            <p>Evet, BitLogic ile. 1 saatlik mumlarda RSI(14) 30'un altında gibi bir kural kurun, canlı izlemeyi açın; herhangi bir Kraken çifti eşleştiğinde BitLogic size haber verir.</p>
+            <h3 class="faq-q">BitLogic Kraken API anahtarımı istiyor mu?</h3>
+            <p>Hayır. BitLogic yalnızca Kraken'in herkese açık piyasa verilerini okur ve asla işlem açmaz; oluşturulacak ya da korunacak bir anahtar yoktur.</p>
+            <h3 class="faq-q">Kraken'i bulunduğum yerden kullanabilir miyim?</h3>
+            <p>Bu, yargı bölgenize ve ürüne bağlıdır. Kraken birçok ülkede düzenlemeye tabi veya kayıtlıdır. Hesap açmadan önce Kraken'in lisans sayfasını kontrol edin.</p>
+            <h3 class="faq-q">BitLogic ne kadar?</h3>
+            <p>Tarama, kural oluşturucu, canlı izleme ve anlık bildirim alarmları ücretsizdir. Misafirler 24 saatte 3 tarama yapabilir; ücretsiz bir hesap sınırı kaldırır. Pro; Telegram, reklamsız uygulama ve öncelikli destek ekler: aylık 4,99 US$ veya yıllık 49,99 US$, 14 gün ücretsiz deneme. Mağazalar fiyatı kendi para biriminizle gösterir.</p>
+
+            <h2>Sonuç</h2>
+            <p>Kraken Pro, bir fiyata ulaşıldığında haber verir. Yüzlerce çiftinden hangisinin az önce formasyonunuzu oluşturduğunu söyleyemez; bir tarayıcı söyler. Kuralı bir kez yazın, likit olmayan çiftleri eleyin ve Kraken'i canlı izlemeye bırakın.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
+                </a>
+                <a href="../okx-tarayici/" class="ghost-btn">OKX tarayıcı →</a>
+            </div>
+
+            <p class="post-disclaimer">Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir. Tarama sonuçları, bir kuralın belirli bir anda neyi sağladığını gösterir; öneri değildir. BitLogic, Kraken ile bağlantılı değildir. Borsaların erişilebilirliği değişir: Ülkeniz için Kraken'in koşullarını inceleyin. İngilizce mi tercih edersiniz? <a href="../../blog/kraken-crypto-screener/" hreflang="en" lang="en">Kraken crypto screener</a> rehberini okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../okx-tarayici/" class="related-card">
+                        <h4>OKX tarayıcı</h4>
+                        <p>OKX'te spot ve perpetual swap'ları kişisel alarmlarla tarayın.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../binance-tarayici/" class="related-card">
+                        <h4>Binance tarayıcı</h4>
+                        <p>Binance spot ve vadeli işlemlerde RSI, EMA ve hacim alarmları.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../ucretsiz-tradingview-alternatifi/" class="related-card">
+                        <h4>Ücretsiz TradingView alternatifi</h4>
+                        <p>Pine Script olmadan, tüm borsada kendi kurallarınıza alarm.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/kraken-tarayici/">Kraken tarayıcı</a>
+                        <a href="../../tr/okx-tarayici/">OKX tarayıcı</a>
+                        <a href="../../tr/kucoin-tarayici/">KuCoin tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
