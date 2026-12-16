@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Kripto İçin SuperTrend + RSI Stratejisi | BitLogic</title>
+    <meta name="description" content="Kriptoda trend dönüşlerini yakalamak için RSI filtreli SuperTrend (10, 3) stratejisi: kesin kurallar, kâr al, zarar durdur ve kodsuz alarmlar.">
+    <link rel="canonical" href="https://bitlogic.info/tr/supertrend-rsi-stratejisi/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-supertrend-flip-rsi-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-supertrend-rsi/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/supertrend-rsi-strategie/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/supertrend-rsi-stratejisi/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-supertrend-flip-rsi-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Kripto İçin SuperTrend + RSI Stratejisi | BitLogic">
+    <meta property="og:description" content="Kriptoda trend dönüşlerini yakalamak için RSI filtreli SuperTrend (10, 3) stratejisi: kesin kurallar, kâr al, zarar durdur ve kodsuz alarmlar.">
+    <meta property="og:url" content="https://bitlogic.info/tr/supertrend-rsi-stratejisi/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kripto İçin SuperTrend + RSI Stratejisi | BitLogic">
+    <meta name="twitter:description" content="Kriptoda trend dönüşlerini yakalamak için RSI filtreli SuperTrend (10, 3) stratejisi: kesin kurallar, kâr al, zarar durdur ve kodsuz alarmlar.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SuperTrend + RSI Stratejisi: Kriptoda Trend Dönüşleri Nasıl Yakalanır?",
+      "description": "Kriptoda trend dönüşlerini yakalamak için RSI filtreli SuperTrend (10, 3) stratejisi: kesin kurallar, kâr al, zarar durdur ve kodsuz alarmlar.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/supertrend-rsi-stratejisi/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "SuperTrend"
+        },
+        {
+          "@type": "Thing",
+          "name": "Göreceli Güç Endeksi (RSI)"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "SuperTrend + RSI stratejisi nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bir trend dönüşü stratejisidir: SuperTrend (10, 3) döndüğünde girer, ama yalnızca RSI(14) nötr bir bölgedeyse (alışlarda 45-65, satışlarda 35-55). Böylece hareket tükenmişken girmekten kaçınır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "SuperTrend'in \"dönmesi\" ne demek?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fiyatın SuperTrend çizgisinin diğer tarafında kapandığı ve indikatörün yön değiştirdiği anlamına gelir: düşüşten yükselişe veya tersine. Çizgi fiyatın üstünden altına geçer ya da tersi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Neden RSI aşırı alım veya aşırı satımda kullanılmıyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Çünkü SuperTrend, RSI zaten uç bir değerdeyken döndüğünde hareketin büyük kısmı geçmiştir. 45-65 bölgesi, yeni başlayan ve hâlâ alanı olan bir momentumu arar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hangi SuperTrend ayarlarını kullanır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Olağan ayarları: 10 ATR periyodu ve 3 çarpan. RSI 14 periyot kullanır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "%59 kazanma oranı garanti mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Belirli koşullarda ölçülmüştür ve bir tahmin değildir. İşlem yapmadan önce kendi çiftleriniz, zaman diliminiz ve maliyetlerinizle bir backtest yapın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic bu stratejiyle benim yerime işlem yapar mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. BitLogic bir coin kuralı karşıladığında hesaplanmış giriş, hedef ve stopla size haber verir. İşlem yapmaz ve API anahtarı istemez."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SuperTrend stratejisi",
+          "item": "https://bitlogic.info/tr/supertrend-rsi-stratejisi/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-supertrend-flip-rsi-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-supertrend-rsi/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/supertrend-rsi-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/supertrend-rsi-stratejisi/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">SuperTrend stratejisi</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strateji</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+            </div>
+
+            <h1>SuperTrend + RSI Stratejisi: Kriptoda Trend Dönüşleri Nasıl Yakalanır?</h1>
+
+            <p><strong>Kısaca:</strong> <strong>SuperTrend + RSI stratejisi</strong>, SuperTrend (10, 3) yön değiştirirken RSI(14)'ün nötr bir bölgede olduğu anı arar: alışlar için 45 ile 65, satışlar için 35 ile 55 arası. Böylece hareket tükenmişken almak yerine, taze momentumlu trend dönüşlerini yakalarsınız. 1 ve 4 saatlik mumlar için tasarlanmıştır. BitLogic uygulamasında hazır şablon <strong>05 SuperTrend Flip</strong>'tir.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Bu, BitLogic uygulamasındaki hazır bir şablondur. Eğitim amaçlı içeriktir; yatırım tavsiyesi veya işlem önerisi değildir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
+                </a>
+                <a href="#indir" class="ghost-btn">BitLogic'i indirin ↓</a>
+            </div>
+
+
+            <h2>SuperTrend nedir?</h2>
+            <p>SuperTrend, yükseliş trendinde fiyatın altına, düşüş trendinde üstüne bir çizgi çizen bir trend indikatörüdür. Fiyata uzaklığı ATR (ortalama gerçek aralık) ile hesaplanır, yani oynaklığa uyum sağlar. Olağan ayarlarla, 10 ATR periyodu ve 3 çarpanla, çizgi fiyattan üç ATR uzakta durur.</p>
+            <p>Fiyat çizginin diğer tarafında kapandığında SuperTrend "döner" (flip): düşüşten yükselişe veya tersine geçer. Bu değişim sinyaldir. Sorun şu ki yatay piyasalarda sık sık döner; bu yüzden bu strateji bir RSI filtresi ekler.</p>
+
+            <h2>Neden nötr bölgede RSI?</h2>
+            <p>RSI genellikle uç değerleri aramak için kullanılır: 30'un altında aşırı satım, 70'in üzerinde aşırı alım. Bu strateji tersini yapar. SuperTrend yukarı döndüğünde RSI zaten 80'deyse ilk itki geçmiştir ve zirveye yakın alırsınız. RSI'ın 45 ile 65 arasında olmasını istemek, momentumun orta bölgeyi devam etme payıyla geçtiği anı arar.</p>
+
+            <h2>Stratejinin mantığı</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Koşul</th><th>Uzun (alış)</th><th>Kısa (satış)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Trend değişimi</td><td>SuperTrend(10, 3) yükselişe döner</td><td>SuperTrend(10, 3) düşüşe döner</td></tr>
+                        <tr><td>Momentum bölgesi</td><td>RSI(14) 45 ile 65 arası</td><td>RSI(14) 35 ile 55 arası</td></tr>
+                        <tr><td>Zaman dilimi</td><td>1 saat ve 4 saat</td><td>1 saat ve 4 saat</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Alış sinyali</h3>
+            <pre class="rule-block"><code>IF  SuperTrend(10,3)
+    Flips To Bullish
+AND RSI(14) Is Greater Than 45
+AND RSI(14) Is Less Than 65</code></pre>
+            <h3>Satış sinyali</h3>
+            <pre class="rule-block"><code>IF  SuperTrend(10,3)
+    Flips To Bearish
+AND RSI(14) Is Less Than 55
+AND RSI(14) Is Greater Than 35</code></pre>
+            <p>Satışta 35 ile 55 arasındaki RSI, fiyat henüz genellikle tepki verdiği aşırı satıma düşmeden satıcıların kontrolü ele aldığını doğrular. Kurallar, uygulamada böyle göründüğü için İngilizce yazılmıştır; indikatörlerin tam adları menüde biraz farklı olabilir.</p>
+
+            <h2>Kazanma oranı ve risk yönetimi</h2>
+            <p>Bunlar şablonun değerleridir. Her eşleşme, bunlarla hesaplanmış bir giriş, kâr al ve zarar durdur gösterir; taramadan önce bunları değiştirebilirsiniz.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Ayar</th><th>Şablon değeri</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Geçmiş kazanma oranı</td><td>Uzunlarda %59, kısalarda %57 (nota bakın)</td></tr>
+                        <tr><td>Kâr al</td><td>İşlem başına +%4,0</td></tr>
+                        <tr><td>Zarar durdur</td><td>İşlem başına −%2,0</td></tr>
+                        <tr><td>Risk/getiri oranı</td><td>1:2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Bu kazanma oranları hakkında:</strong> Belirli koşullarda, belirli coinler, zaman dilimleri ve piyasa dönemleriyle ölçülmüştür. Bir tahmin değildir. Başka coinlerde veya piyasanın başka bir döneminde sonuçlar çok farklı olabilir ve BitLogic hiçbir stratejinin başarısını veya kârlılığını garanti etmez.</div>
+            <p>1:2 ile kazanan bir işlem, kaybeden bir işlemin maliyetinin iki katını kazandırır; yani işlemlerin yaklaşık %33'ü stoptan önce hedefe ulaşırsa strateji başa baş kalır (komisyon ve kayma öncesinde): 1 ÷ (1 + 2) ≈ %33. Bu değerleri bir başlangıç noktası olarak görün ve sinyallerin kendi çiftlerinizde nasıl davrandığına bakın.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="BitLogic&#x27;te risk ayarları: bir stratejinin kâr al ve zarar durdur seviyesi" width="540" height="1205" loading="lazy">
+                <figcaption>Risk bölümünde her stratejinin kâr al ve zarar durdur seviyesini belirlersiniz (burada başka bir örnek: %3,5 ve %1,5). Uygulama İngilizcedir.</figcaption>
+            </figure>
+
+
+            <h2 id="nasil-kullanilir">BitLogic'te nasıl kullanılır?</h2>
+            <ol>
+                <li>BitLogic'i Android, iPhone veya Windows için indirin.</li>
+                <li>Ücretsiz bir hesap oluşturun veya giriş yapın. Hazır şablonlar hesap gerektirir; misafir olarak kendi kurallarınızla tarama yapabilirsiniz (24 saatte 3 tarama).</li>
+                <li>Strateji oluşturucuyu (Strategy Builder) açın ve <strong>Prebuilt</strong>'e dokunun.</li>
+                <li><strong>05 SuperTrend Flip</strong> şablonunu seçin.</li>
+                <li>Borsayı (Binance, Bybit, OKX ve diğerleri) ve piyasayı seçip taramayı başlatın.</li>
+                <li>BitLogic'in taramayı arka planda tekrarlaması ve yeni bir coin kuralı karşıladığında size haber vermesi için canlı izlemeyi açın.</li>
+            </ol>
+
+            <h2>SuperTrend ile sık yapılan hatalar</h2>
+            <ul>
+                <li><strong>Her dönüşte işlem yapmak.</strong> Yatay dönemlerde SuperTrend tekrar tekrar döner. RSI filtresi bu dönüşlerin bir kısmını eler ama hepsini değil: Günlük grafiğin bir yönü olup olmadığına bakın.</li>
+                <li><strong>Dakikalık mumlar kullanmak.</strong> Çok kısa mumlarda ATR küçüktür ve çizgi fiyata yapışır. 1 ve 4 saatte sinyal daha temizdir.</li>
+                <li><strong>Ayarları test etmeden değiştirmek.</strong> Daha düşük bir çarpan daha çok ve daha çok yanlış sinyal verir; daha yüksek bir çarpan daha az ve daha geç. Değiştirmeden önce bir backtestle kontrol edin.</li>
+                <li><strong>Stopun sabit olduğunu unutmak.</strong> Şablon %2'lik bir stop kullanır. SuperTrend çizgisi çok daha uzaktaysa, trend gerçekten dönmeden stop tetiklenebilir.</li>
+            </ul>
+            <div id="indir"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">BitLogic'i ücretsiz indirin</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>İşlem yapmadan önce test edin</h2>
+            <p>Trend dönüşü stratejileri 4 saatlik mumlarda seyrek işlem yapar. <a href="../backtest-icin-kac-islem-gerekir/">Yeterli işlem</a> toplamak için backtesti komisyon ve kayma dahil aynı anda birkaç coinde yapın, ardından ayarları bir <a href="../walk-forward-testi/">walk-forward testiyle</a> doğrulayın.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../kodsuz-kripto-backtest/" class="ghost-btn">Kodsuz kripto backtest →</a>
+            </div>
+
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">SuperTrend + RSI stratejisi nedir?</h3>
+            <p>Bir trend dönüşü stratejisidir: SuperTrend (10, 3) döndüğünde girer, ama yalnızca RSI(14) nötr bir bölgedeyse (alışlarda 45-65, satışlarda 35-55). Böylece hareket tükenmişken girmekten kaçınır.</p>
+            <h3 class="faq-q">SuperTrend'in "dönmesi" ne demek?</h3>
+            <p>Fiyatın SuperTrend çizgisinin diğer tarafında kapandığı ve indikatörün yön değiştirdiği anlamına gelir: düşüşten yükselişe veya tersine. Çizgi fiyatın üstünden altına geçer ya da tersi.</p>
+            <h3 class="faq-q">Neden RSI aşırı alım veya aşırı satımda kullanılmıyor?</h3>
+            <p>Çünkü SuperTrend, RSI zaten uç bir değerdeyken döndüğünde hareketin büyük kısmı geçmiştir. 45-65 bölgesi, yeni başlayan ve hâlâ alanı olan bir momentumu arar.</p>
+            <h3 class="faq-q">Hangi SuperTrend ayarlarını kullanır?</h3>
+            <p>Olağan ayarları: 10 ATR periyodu ve 3 çarpan. RSI 14 periyot kullanır.</p>
+            <h3 class="faq-q">%59 kazanma oranı garanti mi?</h3>
+            <p>Hayır. Belirli koşullarda ölçülmüştür ve bir tahmin değildir. İşlem yapmadan önce kendi çiftleriniz, zaman diliminiz ve maliyetlerinizle bir backtest yapın.</p>
+            <h3 class="faq-q">BitLogic bu stratejiyle benim yerime işlem yapar mı?</h3>
+            <p>Hayır. BitLogic bir coin kuralı karşıladığında hesaplanmış giriş, hedef ve stopla size haber verir. İşlem yapmaz ve API anahtarı istemez.</p>
+
+            <h2>Sonuç</h2>
+            <p>SuperTrend trendin ne zaman değiştiğini gösterir; nötr bölgedeki RSI ise değişimin hareketin sonunda değil taze momentumla geldiğini kontrol eder. BitLogic iki koşulu borsadaki tüm çiftlerde kontrol eder ve çakıştıklarında size haber verir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
+                </a>
+                <a href="../rsi-tepki-stratejisi/" class="ghost-btn">RSI tepki stratejisi →</a>
+            </div>
+
+            <p class="post-disclaimer">Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir. Kazanma oranları belirli koşullarda ölçülmüştür ve gelecekteki sonuçları garanti etmez; BitLogic hiçbir stratejinin başarısını garanti etmez. Kâr al, zarar durdur ve risk/getiri değerleri şablonunkilerdir. Kripto para işlemleri önemli bir kayıp riski taşır. İngilizce mi tercih edersiniz? <a href="../../blog/prebuilt-supertrend-flip-rsi-crypto-screener/" hreflang="en" lang="en">SuperTrend Flip strategy</a> yazısını okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../rsi-tepki-stratejisi/" class="related-card">
+                        <h4>RSI tepki stratejisi</h4>
+                        <p>Aşırı satımı yalnızca 50 EMA üzerinde ve hacimle almak.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../bollinger-sikisma-stratejisi/" class="related-card">
+                        <h4>Bollinger sıkışması</h4>
+                        <p>Bollinger bantları sıkışmadan sonra açılırken kırılımları yakalamak.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../zarar-durdur-kar-al-indikatorler/" class="related-card">
+                        <h4>Zarar durdur ve kâr al</h4>
+                        <p>ATR, swing seviyeleri ve risk/getiriyle stop ve hedef koyma, hangi indikatörlerin birleştirileceği.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/kraken-tarayici/">Kraken tarayıcı</a>
+                        <a href="../../tr/okx-tarayici/">OKX tarayıcı</a>
+                        <a href="../../tr/kucoin-tarayici/">KuCoin tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/backtest-nedir/">Backtest nedir?</a>
+                        <a href="../../tr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe ve düşüş</a>
+                        <a href="../../tr/walk-forward-testi/">Walk-forward testi</a>
+                        <a href="../../tr/backtest-neden-gercekte-kaybeder/">Backtest neden gerçekte kaybeder</a>
+                        <a href="../../tr/backtest-icin-kac-islem-gerekir/">Ne kadar veri ve işlem gerekir</a>
+                        <a href="../../tr/paper-trading-mi-backtest-mi/">Paper trading mi, backtest mi</a>
+                        <a href="../../tr/zarar-durdur-kar-al-indikatorler/">Zarar durdur ve kâr al</a>
+                        <a href="../../tr/kripto-strateji-optimizasyonu/">Strateji optimizasyonu</a>
+                        <a href="../../tr/tradingview-strategy-tester-alternatifi/">Strategy Tester alternatifi</a>
+                        <a href="../../tr/rsi-tepki-stratejisi/">RSI tepki stratejisi</a>
+                        <a href="../../tr/bollinger-sikisma-stratejisi/">Bollinger sıkışması</a>
+                        <a href="../../tr/supertrend-rsi-stratejisi/">SuperTrend + RSI stratejisi</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

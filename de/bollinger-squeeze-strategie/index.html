@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Bollinger-Squeeze: Ausbruchsstrategie für Krypto | BitLogic</title>
+    <meta name="description" content="So erkennst du Ausbrüche bei Kryptowährungen, wenn sich die Bollinger-Bänder zusammenziehen: exakte Regeln, Bestätigung durch Volumen, Risikomanagement und Alarme ohne Code.">
+    <link rel="canonical" href="https://bitlogic.info/de/bollinger-squeeze-strategie/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-bollinger-band-squeeze-breakout-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-squeeze-bandas-bollinger/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/bollinger-squeeze-strategie/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/bollinger-sikisma-stratejisi/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-bollinger-band-squeeze-breakout-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Bollinger-Squeeze: Ausbruchsstrategie für Krypto | BitLogic">
+    <meta property="og:description" content="So erkennst du Ausbrüche bei Kryptowährungen, wenn sich die Bollinger-Bänder zusammenziehen: exakte Regeln, Bestätigung durch Volumen, Risikomanagement und Alarme ohne Code.">
+    <meta property="og:url" content="https://bitlogic.info/de/bollinger-squeeze-strategie/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bollinger-Squeeze: Ausbruchsstrategie für Krypto | BitLogic">
+    <meta name="twitter:description" content="So erkennst du Ausbrüche bei Kryptowährungen, wenn sich die Bollinger-Bänder zusammenziehen: exakte Regeln, Bestätigung durch Volumen, Risikomanagement und Alarme ohne Code.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Bollinger-Squeeze: Krypto-Ausbrüche erkennen, wenn sich die Bänder öffnen",
+      "description": "So erkennst du Ausbrüche bei Kryptowährungen, wenn sich die Bollinger-Bänder zusammenziehen: exakte Regeln, Bestätigung durch Volumen, Risikomanagement und Alarme ohne Code.",
+      "inLanguage": "de",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/de/bollinger-squeeze-strategie/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-Team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Bollinger-Bänder"
+        },
+        {
+          "@type": "Thing",
+          "name": "Volatilität"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist ein Bollinger-Squeeze?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eine Phase, in der sich die Bollinger-Bänder zusammenziehen, weil die Volatilität sinkt. Sie geht oft einer stärkeren Bewegung voraus, zeigt aber nicht die Richtung. Deshalb wartet die Strategie, bis der Kurs eines der Bänder durchbricht."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Woran erkenne ich, dass der Squeeze echt ist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Vorlage von BitLogic misst ihn, indem sie die aktuelle Bandbreite BB_WIDTH(20, 2) mit ihrem 20-Perioden-Durchschnitt vergleicht. Liegt die Breite unter dem Durchschnitt, ist der Markt komprimiert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum verlangt sie das 1,5-Fache des Durchschnittsvolumens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weil viele Ausbrüche mit wenig Volumen falsch sind und der Kurs in die Bänder zurückkehrt. Mindestens 50 % mehr Volumen als der 20-Kerzen-Durchschnitt filtert einen guten Teil davon heraus."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Zeiteinheit passt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Vorlage ist für 1- und 4-Stunden-Kerzen gedacht. Auf sehr kurzen Zeiteinheiten ziehen sich die Bänder ständig zusammen und auseinander, und das Signal verliert an Wert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist die Trefferquote von 62 % garantiert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Sie wurde unter bestimmten Bedingungen gemessen und ist keine Prognose. Mach einen Backtest mit deinen eigenen Paaren, deiner Zeiteinheit und deinen Kosten, bevor du sie handelst."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Handelt BitLogic diese Strategie für mich?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. BitLogic meldet sich, wenn ein Coin die Regel erfüllt, mit berechnetem Einstieg, Ziel und Stop. Es führt keine Trades aus und fragt nicht nach API-Schlüsseln."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://bitlogic.info/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bollinger-Squeeze",
+          "item": "https://bitlogic.info/de/bollinger-squeeze-strategie/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../de/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../de/krypto-screener-kostenlos/">Screener</a>
+                    <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
+                    <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
+                    <a href="../../de/#ratgeber">Ratgeber</a>
+                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-bollinger-band-squeeze-breakout-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-squeeze-bandas-bollinger/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/bollinger-squeeze-strategie/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+                            <a href="/tr/bollinger-sikisma-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Kostenlos laden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone und iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brotkrümelnavigation" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Startseite</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Bollinger-Squeeze</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strategie</span>
+                <span>Vom <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-Team</a></span>
+                <span>Veröffentlicht am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+                <span>Aktualisiert am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+            </div>
+
+            <h1>Bollinger-Squeeze: Krypto-Ausbrüche erkennen, wenn sich die Bänder öffnen</h1>
+
+            <p><strong>Kurz gesagt:</strong> Ein <strong>Bollinger-Squeeze</strong> entsteht, wenn sich die Bollinger-Bänder zusammenziehen, weil die Volatilität sinkt. Oft ist das die Ruhe vor einer starken Bewegung. Die Vorlage von BitLogic sucht den Moment, in dem der Kurs das obere (oder untere) Band durchbricht, während die Bandbreite noch unter ihrem Durchschnitt liegt und das Volumen mindestens das 1,5-Fache des Normalen beträgt. Es ist eine Ausbruchsstrategie für 1- und 4-Stunden-Kerzen.</p>
+            <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Dies ist eine vorgefertigte Vorlage der BitLogic-App. Bildungsinhalt, keine Anlageberatung und keine Handelsempfehlung.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
+            </div>
+
+
+            <h2>Was Bollinger-Bänder sind und was ein Squeeze ist</h2>
+            <p>John Bollinger entwickelte seine Bänder, um Volatilität zu messen. Sie haben drei Linien: einen gleitenden 20-Perioden-Durchschnitt in der Mitte und zwei Bänder im Abstand von 2 Standardabweichungen darüber und darunter. Wird der Markt unruhig, gehen die Bänder auseinander; beruhigt er sich, rücken sie zusammen.</p>
+            <p>Dieses Zusammenziehen ist der <em>Squeeze</em>. Volatilität wechselt meist zwischen ruhigen und lebhaften Phasen, eine lange Kompression endet also oft in einer Ausdehnung. Der Squeeze sagt nicht, in welche Richtung der Kurs ausbricht; deshalb wartet die Strategie auf den Ausbruch und verlangt Volumen als Bestätigung.</p>
+
+            <h2>Die Logik der Strategie</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Bedingung</th><th>Long (Ausbruch)</th><th>Short (Durchbruch nach unten)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kompression</td><td>Bandbreite BB_WIDTH(20, 2) unter ihrem 20-Perioden-Durchschnitt</td><td>Gleich</td></tr>
+                        <tr><td>Auslöser</td><td>Der Schluss überschreitet das obere Band BB_UPPER(20, 2)</td><td>Der Schluss fällt unter das untere Band BB_LOWER(20, 2)</td></tr>
+                        <tr><td>Volumen</td><td>Volumen über AVG_VOL(20) × 1,5</td><td>Volumen über AVG_VOL(20) × 1,5</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Das Kaufsignal: Ausbruch nach oben</h3>
+            <pre class="rule-block"><code>IF  BB_WIDTH(20,2) [1h]
+    Is Less Than
+    BB_WIDTH_AVG(20) [1h]
+AND Close [1h, Last Closed]
+    Crosses Above
+    BB_UPPER(20,2) [1h]
+AND Volume [1h] Is Greater Than
+    AVG_VOL(20) [1h] x 1.5</code></pre>
+            <ul>
+                <li><strong>Die Kompression:</strong> Die aktuelle Bandbreite liegt unter ihrem Durchschnitt. Das bestätigt, dass der Markt ruhig war.</li>
+                <li><strong>Der Auslöser:</strong> Der Schluss überschreitet das obere Band. Das zeigt Stärke.</li>
+                <li><strong>Das Volumen:</strong> mindestens 50 % mehr als der 20-Kerzen-Durchschnitt. Ein Ausbruch mit wenig Volumen ist oft falsch, vor allem bei wenig liquiden Paaren.</li>
+            </ul>
+            <h3>Das Verkaufssignal: Durchbruch nach unten</h3>
+            <pre class="rule-block"><code>IF  BB_WIDTH(20,2) [1h]
+    Is Less Than
+    BB_WIDTH_AVG(20) [1h]
+AND Close [1h, Last Closed]
+    Crosses Below
+    BB_LOWER(20,2) [1h]
+AND Volume [1h] Is Greater Than
+    AVG_VOL(20) [1h] x 1.5</code></pre>
+            <p>Dieselbe Kompression, aber der Schluss durchbricht das untere Band bei hohem Verkaufsvolumen. Die Regeln stehen auf Englisch, weil sie so in der App erscheinen; die genauen Indikatornamen können im Menü leicht abweichen.</p>
+
+            <h2>Trefferquote und Risikomanagement</h2>
+            <p>Das sind die Werte der Vorlage. Jeder Treffer zeigt einen Einstieg, einen Take-Profit und einen Stop-Loss, die damit berechnet sind, und du kannst sie vor dem Scan ändern.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Einstellung</th><th>Wert der Vorlage</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Historische Trefferquote</td><td>62 % bei Longs, 60 % bei Shorts (siehe Hinweis)</td></tr>
+                        <tr><td>Take-Profit</td><td>+5,0 % pro Trade</td></tr>
+                        <tr><td>Stop-Loss</td><td>−2,0 % pro Trade</td></tr>
+                        <tr><td>Chance-Risiko-Verhältnis</td><td>1:2,5</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Zu diesen Trefferquoten:</strong> Sie wurden unter bestimmten Bedingungen gemessen, mit bestimmten Coins, Zeiteinheiten und Marktphasen. Sie sind keine Prognose. Bei anderen Coins oder zu einem anderen Zeitpunkt können die Ergebnisse ganz anders ausfallen, und BitLogic garantiert weder Erfolg noch Rentabilität einer Strategie.</div>
+            <p>Bei 1:2,5 bringt ein Gewinner etwa das 2,5-Fache dessen, was ein Verlierer kostet; die Strategie erreicht die Gewinnschwelle, wenn etwa 29 % der Trades das Ziel vor dem Stop erreichen (vor Gebühren und Slippage): 1 ÷ (1 + 2,5) ≈ 29 %. Nimm diese Werte als Ausgangspunkt und beobachte, wie sich die Signale bei deinen eigenen Paaren verhalten.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risikoeinstellungen in BitLogic: Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1205" loading="lazy">
+                <figcaption>Im Risikobereich legst du Take-Profit und Stop-Loss jeder Strategie fest (hier ein anderes Beispiel: 3,5 % und 1,5 %). Die App ist auf Englisch.</figcaption>
+            </figure>
+
+
+            <h2 id="so-nutzt-du-sie">So nutzt du sie in BitLogic</h2>
+            <ol>
+                <li>Lade BitLogic für Android, iPhone oder Windows herunter.</li>
+                <li>Erstelle ein kostenloses Konto oder melde dich an. Vorgefertigte Vorlagen brauchen ein Konto; als Gast kannst du mit eigenen Regeln scannen (3 Scans alle 24 Stunden).</li>
+                <li>Öffne den Strategie-Baukasten (Strategy Builder) und tippe auf <strong>Prebuilt</strong>.</li>
+                <li>Wähle die Vorlage <strong>04 Bollinger Band Squeeze</strong>.</li>
+                <li>Wähle Börse und Markt und starte den Scan. Füge einen Filter für Mindestvolumen hinzu, um Ausbrüche bei illiquiden Paaren zu vermeiden.</li>
+                <li>Schalte die Live-Überwachung ein, damit BitLogic den Scan im Hintergrund wiederholt und sich meldet, wenn ein neuer Ausbruch auftaucht.</li>
+            </ol>
+
+            <h2>Häufige Fehler beim Squeeze</h2>
+            <ul>
+                <li><strong>Vor dem Ausbruch einsteigen.</strong> Der Squeeze zeigt keine Richtung. Auf den Schluss außerhalb des Bands zu warten erspart das Raten.</li>
+                <li><strong>Das Volumen ignorieren.</strong> Ohne Volumen kehren viele Ausbrüche in der nächsten Kerze in die Bänder zurück.</li>
+                <li><strong>Ihn auf sehr kurzen Kerzen nutzen.</strong> Auf 1 oder 5 Minuten ziehen sich die Bänder ständig zusammen und auseinander; auf 1 und 4 Stunden ist das Signal sauberer.</li>
+                <li><strong>Paare ohne Liquidität.</strong> Bei kleinen Altcoins kann ein einziger Trade das Band „durchbrechen“. Nutze einen Filter für das Tagesvolumen, wie im Ratgeber zu <a href="../kucoin-screener/">KuCoin</a>.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">BitLogic kostenlos herunterladen</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">JETZT BEI</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LADEN IM</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">BEZIEHEN VON</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Teste sie, bevor du sie handelst</h2>
+            <p>Ausbruchsstrategien gewinnen selten, aber viel, oder scheitern oft in Seitwärtsmärkten. Mach vor dem Handeln einen Backtest mit Jahren an Daten, inklusive Gebühren und Slippage, und prüfe <a href="../profit-factor-sharpe-drawdown/">Profit Factor, Sharpe und Drawdown</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../krypto-backtesting-ohne-code/" class="ghost-btn">Backtesting ohne Code →</a>
+            </div>
+
+
+            <h2>Häufige Fragen</h2>
+            <h3 class="faq-q">Was ist ein Bollinger-Squeeze?</h3>
+            <p>Eine Phase, in der sich die Bollinger-Bänder zusammenziehen, weil die Volatilität sinkt. Sie geht oft einer stärkeren Bewegung voraus, zeigt aber nicht die Richtung. Deshalb wartet die Strategie, bis der Kurs eines der Bänder durchbricht.</p>
+            <h3 class="faq-q">Woran erkenne ich, dass der Squeeze echt ist?</h3>
+            <p>Die Vorlage von BitLogic misst ihn, indem sie die aktuelle Bandbreite BB_WIDTH(20, 2) mit ihrem 20-Perioden-Durchschnitt vergleicht. Liegt die Breite unter dem Durchschnitt, ist der Markt komprimiert.</p>
+            <h3 class="faq-q">Warum verlangt sie das 1,5-Fache des Durchschnittsvolumens?</h3>
+            <p>Weil viele Ausbrüche mit wenig Volumen falsch sind und der Kurs in die Bänder zurückkehrt. Mindestens 50 % mehr Volumen als der 20-Kerzen-Durchschnitt filtert einen guten Teil davon heraus.</p>
+            <h3 class="faq-q">Welche Zeiteinheit passt?</h3>
+            <p>Die Vorlage ist für 1- und 4-Stunden-Kerzen gedacht. Auf sehr kurzen Zeiteinheiten ziehen sich die Bänder ständig zusammen und auseinander, und das Signal verliert an Wert.</p>
+            <h3 class="faq-q">Ist die Trefferquote von 62 % garantiert?</h3>
+            <p>Nein. Sie wurde unter bestimmten Bedingungen gemessen und ist keine Prognose. Mach einen Backtest mit deinen eigenen Paaren, deiner Zeiteinheit und deinen Kosten, bevor du sie handelst.</p>
+            <h3 class="faq-q">Handelt BitLogic diese Strategie für mich?</h3>
+            <p>Nein. BitLogic meldet sich, wenn ein Coin die Regel erfüllt, mit berechnetem Einstieg, Ziel und Stop. Es führt keine Trades aus und fragt nicht nach API-Schlüsseln.</p>
+
+            <h2>Fazit</h2>
+            <p>Der Bollinger-Squeeze sagt dir, dass der Markt komprimiert ist; der Ausbruch mit Volumen sagt dir, wohin es ging. BitLogic überwacht die drei Bedingungen auf allen Paaren der Börse und meldet sich, sobald sie erfüllt sind, damit du das Setup prüfen kannst, während es sich noch bildet.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
+                </a>
+                <a href="../rsi-rebound-strategie/" class="ghost-btn">RSI-Rebound-Strategie →</a>
+            </div>
+
+            <p class="post-disclaimer">Bildungsinhalt, keine Anlageberatung. Die Trefferquoten wurden unter bestimmten Bedingungen gemessen und garantieren keine künftigen Ergebnisse; BitLogic garantiert nicht den Erfolg einer Strategie. Die Werte für Take-Profit, Stop-Loss und Chance/Risiko sind die der Vorlage. Der Handel mit Kryptowährungen birgt ein erhebliches Verlustrisiko. Lieber auf Englisch? Lies die <a href="../../blog/prebuilt-bollinger-band-squeeze-breakout-screener/" hreflang="en" lang="en">Bollinger Band Squeeze strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Weiterlesen</h3>
+                <div class="related-grid">
+                    <a href="../rsi-rebound-strategie/" class="related-card">
+                        <h4>RSI-Rebound-Strategie</h4>
+                        <p>Überverkauftheit nur über der 50er-EMA und mit Volumen kaufen.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../kucoin-screener/" class="related-card">
+                        <h4>KuCoin-Screener</h4>
+                        <p>Altcoin-Ausbrüche unter über 800 KuCoin-Paaren finden.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>Profit Factor, Sharpe und Drawdown</h4>
+                        <p>Welche Werte in einem Backtest gut sind und wie viel Drawdown vertretbar ist.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto-Screener mit Alarmen und Strategien ohne Code für iPhone, Android, Windows und das Web.</p>
+                    <p class="disclaimer">
+                        <strong>Hinweis:</strong> BitLogic ist ein Werkzeug für technische Analyse und ein Markt-Scanner. BitLogic ist mit keiner der auf dieser Website genannten Börsen verbunden, bietet keine Anlageberatung und führt keine Trades für dich aus. Recherchiere immer selbst, bevor du mit Kryptowährungen handelst.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Auf Deutsch</h4>
+                    <div class="footer-links">
+                        <a href="../../de/">Startseite</a>
+                        <a href="../../de/krypto-screener-kostenlos/">Kostenloser Krypto-Screener</a>
+                        <a href="../../de/tradingview-alternative-kostenlos/">Kostenlose TradingView-Alternative</a>
+                        <a href="../../de/krypto-backtesting-ohne-code/">Krypto-Backtesting ohne Code</a>
+                        <a href="../../de/binance-screener/">Binance-Screener</a>
+                        <a href="../../de/krypto-liquidationen-alarme/">Liquidations-Alarme</a>
+                        <a href="../../de/funding-rate-alarme/">Funding-Rate-Alarme</a>
+                        <a href="../../de/bybit-futures-screener/">Bybit-Futures-Screener</a>
+                        <a href="../../de/kraken-screener/">Kraken-Screener</a>
+                        <a href="../../de/okx-screener/">OKX-Screener</a>
+                        <a href="../../de/kucoin-screener/">KuCoin-Screener</a>
+                        <a href="../../de/backtester/">BitLogic Backtester</a>
+                        <a href="../../de/was-ist-backtesting/">Was ist Backtesting?</a>
+                        <a href="../../de/profit-factor-sharpe-drawdown/">Profit Factor, Sharpe und Drawdown</a>
+                        <a href="../../de/walk-forward-test/">Walk-Forward-Test</a>
+                        <a href="../../de/warum-backtest-live-verliert/">Warum ein Backtest live scheitert</a>
+                        <a href="../../de/wie-viele-daten-trades-backtesting/">Wie viele Daten und Trades</a>
+                        <a href="../../de/paper-trading-oder-backtesting/">Paper Trading oder Backtesting</a>
+                        <a href="../../de/stop-loss-take-profit-indikatoren/">Stop-Loss und Take-Profit</a>
+                        <a href="../../de/krypto-strategie-optimierer/">Strategie-Optimierer</a>
+                        <a href="../../de/tradingview-strategy-tester-alternative/">Strategy-Tester-Alternative</a>
+                        <a href="../../de/rsi-rebound-strategie/">RSI-Rebound-Strategie</a>
+                        <a href="../../de/bollinger-squeeze-strategie/">Bollinger-Squeeze</a>
+                        <a href="../../de/supertrend-rsi-strategie/">SuperTrend-RSI-Strategie</a>
+                        <a href="../../de/was-ist-bitlogic/">Was ist BitLogic?</a>
+                        <a href="../../blog/krypto-screener-mit-alarmen/">Krypto-Screener mit Alarmen (MiCA-Börsen)</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Unternehmen und Rechtliches (auf Englisch)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Über BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Datenschutz</a>
+                        <a href="../../terms.html" hreflang="en">Nutzungsbedingungen</a>
+                        <a href="../../data-deletion.html" hreflang="en">Datenlöschung</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
