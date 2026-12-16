@@ -130,6 +130,10 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [RSI-Rebound-Strategie](https://bitlogic.info/de/rsi-rebound-strategie/): RSI(14) kreuzt über 30 mit Kurs über der 50er-EMA und Volumen über dem Durchschnitt; Regeln, Take-Profit 3 %, Stop-Loss 1,5 % und Alarme ohne Code.
 - [Bollinger-Squeeze](https://bitlogic.info/de/bollinger-squeeze-strategie/): Ausbrüche nach einer Volatilitätskompression mit 1,5-fachem Volumen; Regeln, Risikomanagement und Alarme ohne Code.
 - [SuperTrend-RSI-Strategie](https://bitlogic.info/de/supertrend-rsi-strategie/): SuperTrend (10, 3) dreht mit RSI(14) in der neutralen Zone; Regeln, Take-Profit 4 %, Stop-Loss 2 % und Alarme ohne Code.
+- [Triple-EMA-Strategie](https://bitlogic.info/de/triple-ema-strategie/): EMA 9 über EMA 21, EMA 21 über EMA 200 und Volumen über dem Durchschnitt; Regeln, Take-Profit 3,5 %, Stop-Loss 1,5 % und Alarme ohne Code.
+- [MACD-Nulllinien-Strategie](https://bitlogic.info/de/macd-nulllinie-strategie/): MACD kreuzt seine Signallinie, während das Histogramm noch auf der Gegenseite der Null liegt; 1- und 4-Stunden-Kerzen.
+- [VWAP-Pullback-Strategie](https://bitlogic.info/de/vwap-pullback-strategie/): EMA 9 über EMA 20, Schluss erobert den VWAP zurück, Volumen über dem 10-Kerzen-Durchschnitt; 5- und 15-Minuten-Kerzen.
+- [Stochastic-RSI-Strategie](https://bitlogic.info/de/stochastic-rsi-strategie/): %K unter 20 kreuzt über %D (Kauf) oder über 80 kreuzt unter %D (Verkauf); 15-Minuten- und 1-Stunden-Kerzen.
 
 ## Türkçe (Turkish)
 - [BitLogic Türkçe](https://bitlogic.info/tr/): tarayıcı, alarmlar, borsalar, Backtester ve tüm Türkçe rehberlerle Türkçe ana sayfa
@@ -157,6 +161,10 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [RSI tepki stratejisi](https://bitlogic.info/tr/rsi-tepki-stratejisi/): fiyat 50 EMA üzerindeyken ve hacim ortalamanın üzerindeyken RSI(14) 30'un üzerine çıkar; kurallar, %3 kâr al, %1,5 zarar durdur ve kodsuz alarmlar.
 - [Bollinger sıkışması](https://bitlogic.info/tr/bollinger-sikisma-stratejisi/): oynaklık sıkışmasından sonra 1,5 kat hacimle kırılımlar; kurallar, risk yönetimi ve kodsuz alarmlar.
 - [SuperTrend + RSI stratejisi](https://bitlogic.info/tr/supertrend-rsi-stratejisi/): RSI(14) nötr bölgedeyken SuperTrend (10, 3) döner; kurallar, %4 kâr al, %2 zarar durdur ve kodsuz alarmlar.
+- [Üçlü EMA stratejisi](https://bitlogic.info/tr/uclu-ema-stratejisi/): EMA 9, EMA 21'in; EMA 21, EMA 200'ün üzerinde ve hacim ortalamanın üzerinde; kurallar, %3,5 kâr al, %1,5 zarar durdur ve kodsuz alarmlar.
+- [MACD sıfır kesişim stratejisi](https://bitlogic.info/tr/macd-sifir-kesisim-stratejisi/): histogram hâlâ sıfırın karşı tarafındayken MACD sinyal çizgisini keser; 1 ve 4 saatlik mumlar.
+- [VWAP geri çekilme stratejisi](https://bitlogic.info/tr/vwap-geri-cekilme-stratejisi/): EMA 9, EMA 20'nin üzerinde, kapanış VWAP'ı geri alır, hacim 10 mumluk ortalamanın üzerinde; 5 ve 15 dakikalık mumlar.
+- [Stokastik RSI stratejisi](https://bitlogic.info/tr/stokastik-rsi-stratejisi/): %K 20'nin altında %D'nin üzerine çıkar (alış) veya 80'in üzerinde %D'nin altına iner (satış); 15 dakika ve 1 saat.
 
 ## Optional
 - [About](https://bitlogic.info/about.html)

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>MACD-Nulllinien-Strategie für Kryptowährungen | BitLogic</title>
+    <meta name="description" content="MACD-Strategie für Krypto: Kreuz mit der Signallinie, während das Histogramm noch auf der Gegenseite der Null liegt, auf 1- und 4-Stunden-Kerzen. Regeln, Risiko und Alarme ohne Code.">
+    <link rel="canonical" href="https://bitlogic.info/de/macd-nulllinie-strategie/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-macd-zero-cross-momentum-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-macd-cruce-cero/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/macd-nulllinie-strategie/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/macd-sifir-kesisim-stratejisi/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-macd-zero-cross-momentum-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="MACD-Nulllinien-Strategie für Kryptowährungen | BitLogic">
+    <meta property="og:description" content="MACD-Strategie für Krypto: Kreuz mit der Signallinie, während das Histogramm noch auf der Gegenseite der Null liegt, auf 1- und 4-Stunden-Kerzen. Regeln, Risiko und Alarme ohne Code.">
+    <meta property="og:url" content="https://bitlogic.info/de/macd-nulllinie-strategie/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MACD-Nulllinien-Strategie für Kryptowährungen | BitLogic">
+    <meta name="twitter:description" content="MACD-Strategie für Krypto: Kreuz mit der Signallinie, während das Histogramm noch auf der Gegenseite der Null liegt, auf 1- und 4-Stunden-Kerzen. Regeln, Risiko und Alarme ohne Code.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "MACD-Kreuz nahe der Nulllinie: Momentum-Wenden bei Kryptowährungen erkennen",
+      "description": "MACD-Strategie für Krypto: Kreuz mit der Signallinie, während das Histogramm noch auf der Gegenseite der Null liegt, auf 1- und 4-Stunden-Kerzen. Regeln, Risiko und Alarme ohne Code.",
+      "inLanguage": "de",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/de/macd-nulllinie-strategie/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-Team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "MACD"
+        },
+        {
+          "@type": "Thing",
+          "name": "Technische Analyse"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist die MACD-Nulllinien-Strategie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eine Momentum-Strategie, die das Kreuz der MACD-Linie mit ihrer Signallinie sucht, während das Histogramm noch auf der anderen Seite der Null liegt. So versucht sie, am Anfang eines Momentum-Wechsels einzusteigen, nicht wenn er schon fortgeschritten ist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum muss das Histogramm bei einem Kauf unter null liegen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weil es zeigt, dass das übergeordnete Momentum noch negativ ist. Ein bullisches Kreuz in diesem Moment entsteht oft, wenn der Rückgang an Kraft verliert, bevor der MACD über null steigt. Wäre das Histogramm schon positiv, käme der Einstieg später."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche MACD-Einstellungen nutzt sie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Standardeinstellungen: EMAs mit 12 und 26 Perioden und eine Signallinie mit 9 Perioden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Zeiteinheit passt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1- und 4-Stunden-Kerzen. Auf kürzeren Zeiteinheiten kreuzt der MACD seine Signallinie zu oft, und die meisten Signale sind Rauschen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist die Trefferquote von 53 % garantiert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Sie wurde unter bestimmten Bedingungen gemessen und ist keine Prognose. Mach einen Backtest mit deinen eigenen Paaren, deiner Zeiteinheit und deinen Kosten, bevor du sie handelst."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Handelt BitLogic diese Strategie für mich?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. BitLogic meldet sich, wenn ein Coin die Regel erfüllt, mit berechnetem Einstieg, Ziel und Stop. Es führt keine Trades aus und fragt nicht nach API-Schlüsseln."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://bitlogic.info/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MACD-Strategie",
+          "item": "https://bitlogic.info/de/macd-nulllinie-strategie/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../de/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../de/krypto-screener-kostenlos/">Screener</a>
+                    <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
+                    <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
+                    <a href="../../de/#ratgeber">Ratgeber</a>
+                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-macd-zero-cross-momentum-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-macd-cruce-cero/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/macd-nulllinie-strategie/" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+                            <a href="/tr/macd-sifir-kesisim-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Kostenlos laden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone und iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brotkrümelnavigation" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Startseite</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">MACD-Strategie</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strategie</span>
+                <span>Vom <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-Team</a></span>
+                <span>Veröffentlicht am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+                <span>Aktualisiert am <time datetime="2026-12-16">16. Dezember 2026</time></span>
+            </div>
+
+            <h1>MACD-Kreuz nahe der Nulllinie: Momentum-Wenden bei Kryptowährungen erkennen</h1>
+
+            <p><strong>Kurz gesagt:</strong> Die <strong>MACD-Nulllinien-Strategie</strong> sucht den Moment, in dem die MACD-Linie ihre Signallinie kreuzt, während das Histogramm noch auf der anderen Seite der Null liegt. Ein bullisches Kreuz bei negativem Histogramm kann den Beginn eines Momentum-Wechsels markieren, bevor der MACD über null steigt. Sie ist für 1- und 4-Stunden-Kerzen gedacht. In der BitLogic-App ist es die vorgefertigte Vorlage <strong>03 MACD Zero Cross</strong>.</p>
+            <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Dies ist eine vorgefertigte Vorlage der BitLogic-App. Bildungsinhalt, keine Anlageberatung und keine Handelsempfehlung.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
+            </div>
+
+
+            <h2>Was der MACD ist</h2>
+            <p>Der MACD (Moving Average Convergence Divergence) zieht die 26-Perioden-EMA von der 12-Perioden-EMA ab. Diese Differenz ist die <strong>MACD-Linie</strong>. Ihre 9-Perioden-EMA ist die <strong>Signallinie</strong>, und der Abstand zwischen beiden ist das <strong>Histogramm</strong>. Liegt der MACD über null, ist der schnelle Durchschnitt über dem langsamen; liegt er darunter, ist es umgekehrt.</p>
+            <p>Viele Trader warten, bis der MACD deutlich über oder unter null liegt, und bis dahin ist ein guter Teil der Bewegung schon vorbei. Diese Strategie schaut früher hin: auf das Kreuz mit der Signallinie, während das Momentum noch auf der Gegenseite steht.</p>
+
+            <h2>Die Logik der Strategie</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Bedingung</th><th>Long (Kauf)</th><th>Short (Verkauf)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kreuz</td><td>MACD(12, 26, 9) kreuzt über die Signallinie</td><td>MACD(12, 26, 9) kreuzt unter die Signallinie</td></tr>
+                        <tr><td>Filter</td><td>Histogramm kleiner als 0</td><td>Histogramm größer als 0</td></tr>
+                        <tr><td>Zeiteinheit</td><td>1 Stunde und 4 Stunden</td><td>1 Stunde und 4 Stunden</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Das Kaufsignal: frühe Wende nach oben</h3>
+            <pre class="rule-block"><code>IF  MACD(12,26,9)
+    Crosses Above
+    MACD Signal(9)
+AND MACD Histogram
+    Is Less Than 0</code></pre>
+            <p>Das bullische Kreuz entsteht, während das übergeordnete Momentum noch negativ ist. Das passiert oft, wenn sich der Kurs nach einem Rückgang stabilisiert und der Verkaufsdruck nachlässt. Setzt sich die Wende fort, kreuzt der MACD irgendwann über null, und der Einstieg ist schon erfolgt.</p>
+            <h3>Das Verkaufssignal: frühe Wende nach unten</h3>
+            <pre class="rule-block"><code>IF  MACD(12,26,9)
+    Crosses Below
+    MACD Signal(9)
+AND MACD Histogram
+    Is Greater Than 0</code></pre>
+            <p>Der umgekehrte Fall: Der MACD kreuzt unter seine Signallinie, während das Histogramm noch positiv ist, ein Zeichen, dass der Anstieg erlahmt. Die Regeln stehen auf Englisch, weil sie so in der App erscheinen; die genauen Indikatornamen können im Menü leicht abweichen.</p>
+
+            <h2>Trefferquote und Risikomanagement</h2>
+            <p>Das sind die Werte der Vorlage. Jeder Treffer zeigt einen Einstieg, einen Take-Profit und einen Stop-Loss, die damit berechnet sind, und du kannst sie vor dem Scan ändern.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Einstellung</th><th>Wert der Vorlage</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Historische Trefferquote</td><td>53 % bei Longs, 51 % bei Shorts (siehe Hinweis)</td></tr>
+                        <tr><td>Take-Profit</td><td>+4,0 % pro Trade</td></tr>
+                        <tr><td>Stop-Loss</td><td>−1,7 % pro Trade</td></tr>
+                        <tr><td>Chance-Risiko-Verhältnis</td><td>1:2,4</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Zu diesen Trefferquoten:</strong> Sie wurden unter bestimmten Bedingungen gemessen, mit bestimmten Coins, Zeiteinheiten und Marktphasen. Sie sind keine Prognose. Bei anderen Coins oder zu einem anderen Zeitpunkt können die Ergebnisse ganz anders ausfallen, und BitLogic garantiert weder Erfolg noch Rentabilität einer Strategie.</div>
+            <p>Bei 1:2,4 bringt ein Gewinner etwa das 2,4-Fache dessen, was ein Verlierer kostet; die Strategie erreicht die Gewinnschwelle, wenn etwa 29 % der Trades das Ziel vor dem Stop erreichen (vor Gebühren und Slippage): 1 ÷ (1 + 2,4) ≈ 29 %. Nimm diese Werte als Ausgangspunkt und beobachte, wie sich die Signale bei deinen eigenen Paaren verhalten.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risikoeinstellungen in BitLogic: Take-Profit und Stop-Loss einer Strategie" width="540" height="1205" loading="lazy">
+                <figcaption>Im Risikobereich legst du Take-Profit und Stop-Loss jeder Strategie fest (hier ein anderes Beispiel: 3,5 % und 1,5 %). Die App ist auf Englisch.</figcaption>
+            </figure>
+
+
+            <h2 id="so-nutzt-du-sie">So nutzt du sie in BitLogic</h2>
+            <ol>
+                <li>Lade BitLogic für Android, iPhone oder Windows herunter.</li>
+                <li>Erstelle ein kostenloses Konto oder melde dich an. Vorgefertigte Vorlagen brauchen ein Konto; als Gast kannst du mit eigenen Regeln scannen (3 Scans alle 24 Stunden).</li>
+                <li>Öffne den Strategie-Baukasten (Strategy Builder) und tippe auf <strong>Prebuilt</strong>.</li>
+                <li>Wähle die Vorlage <strong>03 MACD Zero Cross</strong>.</li>
+                <li>Wähle Börse und Markt und starte den Scan.</li>
+                <li>Schalte die Live-Überwachung ein, damit BitLogic den Scan im Hintergrund wiederholt (frühestens alle 5 Minuten) und sich meldet, wenn ein neues Kreuz auftaucht.</li>
+            </ol>
+
+            <h2>Häufige Fehler mit dem MACD</h2>
+            <ul>
+                <li><strong>Jedes Kreuz handeln.</strong> In engen Seitwärtsphasen kreuzt der MACD seine Signallinie sehr oft. Deshalb verlangt die Vorlage das Histogramm auf der Gegenseite: Sie verwirft Kreuze, die zu spät kommen.</li>
+                <li><strong>Minutenkerzen nutzen.</strong> Auf 1 oder 5 Minuten wird der MACD unruhig. Die Strategie ist für 1 und 4 Stunden gedacht.</li>
+                <li><strong>Den Tagestrend ignorieren.</strong> Eine bullische Wende auf 1 Stunde in einem starken Abwärtstrend im Tageschart ist eine Wette gegen den Strom. Du kannst sie mit der <a href="../triple-ema-strategie/">Triple-EMA</a> als Filter kombinieren.</li>
+                <li><strong>Paare mit wenig Volumen.</strong> Füge einen Filter für Mindestvolumen hinzu, damit du keine Kreuze bei illiquiden Coins bekommst.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">BitLogic kostenlos herunterladen</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">JETZT BEI</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LADEN IM</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">BEZIEHEN VON</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Teste sie, bevor du sie handelst</h2>
+            <p>Ein früher Einstieg scheitert auch öfter: Manchmal kommt die Wende nicht. Mach vor dem Handeln einen Backtest mit Jahren an Daten, inklusive Gebühren und Slippage, und prüfe <a href="../profit-factor-sharpe-drawdown/">Profit Factor, Sharpe und Drawdown</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 Backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester laden</span></div>
+                </a>
+                <a href="../krypto-backtesting-ohne-code/" class="ghost-btn">Backtesting ohne Code →</a>
+            </div>
+
+
+            <h2>Häufige Fragen</h2>
+            <h3 class="faq-q">Was ist die MACD-Nulllinien-Strategie?</h3>
+            <p>Eine Momentum-Strategie, die das Kreuz der MACD-Linie mit ihrer Signallinie sucht, während das Histogramm noch auf der anderen Seite der Null liegt. So versucht sie, am Anfang eines Momentum-Wechsels einzusteigen, nicht wenn er schon fortgeschritten ist.</p>
+            <h3 class="faq-q">Warum muss das Histogramm bei einem Kauf unter null liegen?</h3>
+            <p>Weil es zeigt, dass das übergeordnete Momentum noch negativ ist. Ein bullisches Kreuz in diesem Moment entsteht oft, wenn der Rückgang an Kraft verliert, bevor der MACD über null steigt. Wäre das Histogramm schon positiv, käme der Einstieg später.</p>
+            <h3 class="faq-q">Welche MACD-Einstellungen nutzt sie?</h3>
+            <p>Die Standardeinstellungen: EMAs mit 12 und 26 Perioden und eine Signallinie mit 9 Perioden.</p>
+            <h3 class="faq-q">Welche Zeiteinheit passt?</h3>
+            <p>1- und 4-Stunden-Kerzen. Auf kürzeren Zeiteinheiten kreuzt der MACD seine Signallinie zu oft, und die meisten Signale sind Rauschen.</p>
+            <h3 class="faq-q">Ist die Trefferquote von 53 % garantiert?</h3>
+            <p>Nein. Sie wurde unter bestimmten Bedingungen gemessen und ist keine Prognose. Mach einen Backtest mit deinen eigenen Paaren, deiner Zeiteinheit und deinen Kosten, bevor du sie handelst.</p>
+            <h3 class="faq-q">Handelt BitLogic diese Strategie für mich?</h3>
+            <p>Nein. BitLogic meldet sich, wenn ein Coin die Regel erfüllt, mit berechnetem Einstieg, Ziel und Stop. Es führt keine Trades aus und fragt nicht nach API-Schlüsseln.</p>
+
+            <h2>Fazit</h2>
+            <p>Das MACD-Kreuz nahe der Nulllinie will am Anfang der Bewegung dabei sein, nicht in der Mitte. Dafür führen manche Signale ins Leere; deshalb sind Stop und Backtest so wichtig wie der Einstieg. BitLogic überwacht das Kreuz auf allen Paaren der Börse und meldet sich, wenn es auftaucht.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
+                </a>
+                <a href="../triple-ema-strategie/" class="ghost-btn">Triple-EMA-Strategie →</a>
+            </div>
+
+            <p class="post-disclaimer">Bildungsinhalt, keine Anlageberatung. Die Trefferquoten wurden unter bestimmten Bedingungen gemessen und garantieren keine künftigen Ergebnisse; BitLogic garantiert nicht den Erfolg einer Strategie. Die Werte für Take-Profit, Stop-Loss und Chance/Risiko sind die der Vorlage. Der Handel mit Kryptowährungen birgt ein erhebliches Verlustrisiko. Lieber auf Englisch? Lies die <a href="../../blog/prebuilt-macd-zero-cross-momentum-screener/" hreflang="en" lang="en">MACD Zero Cross strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Weiterlesen</h3>
+                <div class="related-grid">
+                    <a href="../triple-ema-strategie/" class="related-card">
+                        <h4>Triple-EMA-Strategie</h4>
+                        <p>EMA 9, 21 und 200 mit Volumen: Momentum in Richtung des übergeordneten Trends.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../bollinger-squeeze-strategie/" class="related-card">
+                        <h4>Bollinger-Squeeze</h4>
+                        <p>Ausbrüche erkennen, wenn sich die Bollinger-Bänder nach einer Kompression öffnen.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                    <a href="../bybit-futures-screener/" class="related-card">
+                        <h4>Bybit-Futures-Screener</h4>
+                        <p>Pumps, Ausbrüche und Trends auf allen Bybit-Perpetuals mit eigenen Regeln finden.</p>
+                        <div class="read-more">Zum Ratgeber &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic-Logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto-Screener mit Alarmen und Strategien ohne Code für iPhone, Android, Windows und das Web.</p>
+                    <p class="disclaimer">
+                        <strong>Hinweis:</strong> BitLogic ist ein Werkzeug für technische Analyse und ein Markt-Scanner. BitLogic ist mit keiner der auf dieser Website genannten Börsen verbunden, bietet keine Anlageberatung und führt keine Trades für dich aus. Recherchiere immer selbst, bevor du mit Kryptowährungen handelst.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Auf Deutsch</h4>
+                    <div class="footer-links">
+                        <a href="../../de/">Startseite</a>
+                        <a href="../../de/krypto-screener-kostenlos/">Kostenloser Krypto-Screener</a>
+                        <a href="../../de/tradingview-alternative-kostenlos/">Kostenlose TradingView-Alternative</a>
+                        <a href="../../de/krypto-backtesting-ohne-code/">Krypto-Backtesting ohne Code</a>
+                        <a href="../../de/binance-screener/">Binance-Screener</a>
+                        <a href="../../de/krypto-liquidationen-alarme/">Liquidations-Alarme</a>
+                        <a href="../../de/funding-rate-alarme/">Funding-Rate-Alarme</a>
+                        <a href="../../de/bybit-futures-screener/">Bybit-Futures-Screener</a>
+                        <a href="../../de/kraken-screener/">Kraken-Screener</a>
+                        <a href="../../de/okx-screener/">OKX-Screener</a>
+                        <a href="../../de/kucoin-screener/">KuCoin-Screener</a>
+                        <a href="../../de/backtester/">BitLogic Backtester</a>
+                        <a href="../../de/was-ist-backtesting/">Was ist Backtesting?</a>
+                        <a href="../../de/profit-factor-sharpe-drawdown/">Profit Factor, Sharpe und Drawdown</a>
+                        <a href="../../de/walk-forward-test/">Walk-Forward-Test</a>
+                        <a href="../../de/warum-backtest-live-verliert/">Warum ein Backtest live scheitert</a>
+                        <a href="../../de/wie-viele-daten-trades-backtesting/">Wie viele Daten und Trades</a>
+                        <a href="../../de/paper-trading-oder-backtesting/">Paper Trading oder Backtesting</a>
+                        <a href="../../de/stop-loss-take-profit-indikatoren/">Stop-Loss und Take-Profit</a>
+                        <a href="../../de/krypto-strategie-optimierer/">Strategie-Optimierer</a>
+                        <a href="../../de/tradingview-strategy-tester-alternative/">Strategy-Tester-Alternative</a>
+                        <a href="../../de/rsi-rebound-strategie/">RSI-Rebound-Strategie</a>
+                        <a href="../../de/bollinger-squeeze-strategie/">Bollinger-Squeeze</a>
+                        <a href="../../de/supertrend-rsi-strategie/">SuperTrend-RSI-Strategie</a>
+                        <a href="../../de/triple-ema-strategie/">Triple-EMA-Strategie</a>
+                        <a href="../../de/macd-nulllinie-strategie/">MACD-Nulllinien-Strategie</a>
+                        <a href="../../de/vwap-pullback-strategie/">VWAP-Pullback-Strategie</a>
+                        <a href="../../de/stochastic-rsi-strategie/">Stochastic-RSI-Strategie</a>
+                        <a href="../../de/was-ist-bitlogic/">Was ist BitLogic?</a>
+                        <a href="../../blog/krypto-screener-mit-alarmen/">Krypto-Screener mit Alarmen (MiCA-Börsen)</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Unternehmen und Rechtliches (auf Englisch)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Über BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Datenschutz</a>
+                        <a href="../../terms.html" hreflang="en">Nutzungsbedingungen</a>
+                        <a href="../../data-deletion.html" hreflang="en">Datenlöschung</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

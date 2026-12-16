@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Kripto İçin Üçlü EMA Stratejisi (9, 21 ve 200) | BitLogic</title>
+    <meta name="description" content="Kripto için hacimli üçlü EMA stratejisi: 9, 21 ve 200 EMA ile kesin kurallar, şablonun kâr al ve zarar durdur değerleri ve kodsuz alarmlar.">
+    <link rel="canonical" href="https://bitlogic.info/tr/uclu-ema-stratejisi/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-triple-ema-cross-momentum-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-triple-ema/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/triple-ema-strategie/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/uclu-ema-stratejisi/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-triple-ema-cross-momentum-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Kripto İçin Üçlü EMA Stratejisi (9, 21 ve 200) | BitLogic">
+    <meta property="og:description" content="Kripto için hacimli üçlü EMA stratejisi: 9, 21 ve 200 EMA ile kesin kurallar, şablonun kâr al ve zarar durdur değerleri ve kodsuz alarmlar.">
+    <meta property="og:url" content="https://bitlogic.info/tr/uclu-ema-stratejisi/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kripto İçin Üçlü EMA Stratejisi (9, 21 ve 200) | BitLogic">
+    <meta name="twitter:description" content="Kripto için hacimli üçlü EMA stratejisi: 9, 21 ve 200 EMA ile kesin kurallar, şablonun kâr al ve zarar durdur değerleri ve kodsuz alarmlar.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Kripto İçin Üçlü EMA Stratejisi: Hacim Teyitli EMA 9, 21 ve 200",
+      "description": "Kripto için hacimli üçlü EMA stratejisi: 9, 21 ve 200 EMA ile kesin kurallar, şablonun kâr al ve zarar durdur değerleri ve kodsuz alarmlar.",
+      "inLanguage": "tr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/tr/uclu-ema-stratejisi/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic ekibi",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Üstel hareketli ortalama (EMA)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Teknik analiz"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Üçlü EMA stratejisi nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Üç üstel hareketli ortalama kullanan bir trend stratejisidir: momentum için 9 EMA, kısa vadeli referans olarak 21 EMA ve ana trend filtresi olarak 200 EMA. BitLogic sürümü ayrıca hacmin 20 mumluk ortalamasını aşmasını ister."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Neden 200 EMA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Çünkü ana trende karşı olan kesişimleri eler. Alışlar yalnızca 21 EMA 200'ün üzerindeyken, satışlar yalnızca altındayken aranır. Böylece ayı veya yatay piyasalardaki birçok yanlış sinyalden kaçınılır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hangi zaman dilimi uygundur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1 saatlik ve daha uzun mumlarda en iyi çalışır. Çok kısa zaman dilimlerinde 200 EMA yalnızca birkaç saatlik piyasayı kapsar ve ana trendi yansıtmaz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Uygulamadaki şablonun adı nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EMA Cross Momentum. Strateji oluşturucuda, Prebuilt sekmesinde bulunur. Hazır şablonları kullanmak için ücretsiz bir hesap gerekir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "%55 kazanma oranı garanti mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Belirli koşullarda ölçülmüştür ve bir tahmin değildir. İşlem yapmadan önce kendi çiftleriniz, zaman diliminiz ve maliyetlerinizle bir backtest yapın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic bu stratejiyle benim yerime işlem yapar mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. BitLogic bir coin kuralı karşıladığında hesaplanmış giriş, hedef ve stopla size haber verir. İşlem yapmaz ve API anahtarı istemez."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana sayfa",
+          "item": "https://bitlogic.info/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Üçlü EMA stratejisi",
+          "item": "https://bitlogic.info/tr/uclu-ema-stratejisi/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../tr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../tr/ucretsiz-kripto-tarayici/">Tarayıcı</a>
+                    <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
+                    <a href="../../tr/binance-tarayici/">Binance</a>
+                    <a href="../../tr/#rehberler">Rehberler</a>
+                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-triple-ema-cross-momentum-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-triple-ema/" hreflang="es" lang="es">Español</a>
+                            <a href="/de/triple-ema-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/tr/uclu-ema-stratejisi/" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Ücretsiz indir ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone ve iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Sayfa yolu" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Ana sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Üçlü EMA stratejisi</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strateji</span>
+                <span>Yazan: <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic ekibi</a></span>
+                <span>Yayın: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+                <span>Güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time></span>
+            </div>
+
+            <h1>Kripto İçin Üçlü EMA Stratejisi: Hacim Teyitli EMA 9, 21 ve 200</h1>
+
+            <p><strong>Kısaca:</strong> <strong>Üçlü EMA stratejisi</strong>, üç üstel hareketli ortalamayı (9, 21 ve 200) bir hacim filtresiyle birleştirir. 9 EMA'nın 21'in, 21'in de 200'ün üzerinde olduğu ve hacmin 20 mumluk ortalamasını aştığı coinleri arar. Yani: kısa vadeli momentum, ana trend yönünde ve gerçek katılımla. BitLogic uygulamasında hazır şablon <strong>EMA Cross Momentum</strong>'dur.</p>
+            <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Bu, BitLogic uygulamasındaki hazır bir şablondur. Eğitim amaçlı içeriktir; yatırım tavsiyesi veya işlem önerisi değildir.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
+                </a>
+                <a href="#indir" class="ghost-btn">BitLogic'i indirin ↓</a>
+            </div>
+
+
+            <h2>Neden iki değil üç EMA?</h2>
+            <p>İki ortalamanın klasik kesişimi (örneğin 9 ve 21 EMA) takip etmesi kolaydır, ama yatay bir piyasada tekrar tekrar yukarı ve aşağı keser. Her sahte kesişim zarar durdurla biter ve bu küçük kayıplar birikir.</p>
+            <p>Üçüncü ortalama, <strong>200 EMA</strong>, trend filtresi görevi görür: Yükseliş kesişimleri yalnızca piyasa zaten ana yükseliş trendindeyken, düşüş kesişimleri yalnızca düşüş trendindeyken kabul edilir. <strong>Hacim</strong> ikinci kontroldür: Düşük hacimli bir hareket çoğu zaman gürültüdür.</p>
+
+            <h2>Stratejinin mantığı</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Koşul</th><th>Uzun (alış)</th><th>Kısa (satış)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kısa vadeli momentum</td><td>EMA(9), EMA(21)'in üzerinde</td><td>EMA(9), EMA(21)'in altına iner</td></tr>
+                        <tr><td>Ana trend</td><td>EMA(21), EMA(200)'ün üzerinde</td><td>EMA(21), EMA(200)'ün altında</td></tr>
+                        <tr><td>Hacim</td><td>Hacim AVG_VOL(20)'nin üzerinde</td><td>Hacim AVG_VOL(20)'nin üzerinde</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Alış sinyali</h3>
+            <pre class="rule-block"><code>IF  EMA(9) Is Greater Than
+    EMA(21)
+AND EMA(21) Is Greater Than
+    EMA(200)
+AND Volume Is Greater Than
+    AVG_VOL(20)</code></pre>
+            <ul>
+                <li><strong>EMA(9), EMA(21)'in üzerinde:</strong> Son mumların fiyatı, son 21 mumun ortalamasından güçlüdür. Bu momentumdur.</li>
+                <li><strong>EMA(21), EMA(200)'ün üzerinde:</strong> Ana trend yükseliştedir. Uzun bir düşüş içindeki tepkileri almaktan kaçınırsınız.</li>
+                <li><strong>Hacim 20 mumluk ortalamanın üzerinde:</strong> Hareketin arkasında normalden fazla işlem vardır.</li>
+            </ul>
+            <h3>Satış sinyali</h3>
+            <pre class="rule-block"><code>IF  EMA(9) Crosses Below EMA(21)
+AND EMA(21) Is Less Than
+    EMA(200)
+AND Volume Is Greater Than
+    AVG_VOL(20)</code></pre>
+            <p>Düşüş sürümüdür: Ana trend zaten düşüşteyken ve hacim yüksekken 9 EMA, 21'in altına iner. Kurallar, uygulamada böyle göründüğü için İngilizce yazılmıştır; indikatörlerin tam adları menüde biraz farklı olabilir.</p>
+
+            <h2>Kazanma oranı ve risk yönetimi</h2>
+            <p>Bunlar şablonun değerleridir. Her eşleşme, bunlarla hesaplanmış bir giriş, kâr al ve zarar durdur gösterir; taramadan önce bunları değiştirebilirsiniz.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Ayar</th><th>Şablon değeri</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Geçmiş kazanma oranı</td><td>%55 (nota bakın)</td></tr>
+                        <tr><td>Kâr al</td><td>İşlem başına +%3,5</td></tr>
+                        <tr><td>Zarar durdur</td><td>İşlem başına −%1,5</td></tr>
+                        <tr><td>Risk/getiri oranı</td><td>1:2,3</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Bu kazanma oranı hakkında:</strong> Belirli koşullarda, belirli coinler, zaman dilimleri ve piyasa dönemleriyle ölçülmüştür. Bir tahmin değildir. Başka coinlerde veya piyasanın başka bir döneminde sonuçlar çok farklı olabilir ve BitLogic hiçbir stratejinin başarısını veya kârlılığını garanti etmez.</div>
+            <p>1:2,3 ile kazanan bir işlem, kaybeden bir işlemin maliyetinin yaklaşık 2,3 katını kazandırır; yani işlemlerin yaklaşık %30'u stoptan önce hedefe ulaşırsa strateji başa baş kalır (komisyon ve kayma öncesinde): 1 ÷ (1 + 2,3) ≈ %30. Bu değerleri bir başlangıç noktası olarak görün ve sinyallerin kendi çiftlerinizde nasıl davrandığına bakın.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="BitLogic&#x27;te risk ayarları: %3,5 kâr al ve %1,5 zarar durdur" width="540" height="1205" loading="lazy">
+                <figcaption>Risk bölümünde her stratejinin kâr al (burada %3,5) ve zarar durdur (%1,5) seviyesini belirlersiniz. Uygulama İngilizcedir.</figcaption>
+            </figure>
+
+
+            <h2 id="nasil-kullanilir">BitLogic'te nasıl kullanılır?</h2>
+            <ol>
+                <li>BitLogic'i Android, iPhone veya Windows için indirin.</li>
+                <li>Ücretsiz bir hesap oluşturun veya giriş yapın. Hazır şablonlar hesap gerektirir; misafir olarak kendi kurallarınızla tarama yapabilirsiniz (24 saatte 3 tarama).</li>
+                <li>Strateji oluşturucuyu (Strategy Builder) açın ve <strong>Prebuilt</strong>'e dokunun.</li>
+                <li><strong>EMA Cross Momentum</strong> şablonunu seçin.</li>
+                <li>Borsayı (Binance, Bybit, OKX, Kraken ve diğerleri) ve piyasayı seçip taramayı başlatın.</li>
+                <li>BitLogic'in taramayı arka planda tekrarlaması ve yeni bir coin üç koşulu karşıladığında size haber vermesi için canlı izlemeyi açın.</li>
+            </ol>
+
+            <h2>Ortalama kesişimlerinde sık yapılan hatalar</h2>
+            <ul>
+                <li><strong>Yatay piyasada kullanmak.</strong> 200 EMA filtresi yardımcı olur, ama fiyat bu ortalamanın etrafında gidip geldiğinde sinyaller yönsüz tekrarlanır. Girmeden önce günlük grafiğe bakın.</li>
+                <li><strong>Geç girmek.</strong> Ortalamalar fiyattan sonra tepki verir. Coin kesişimden bu yana çok yükseldiyse, %1,5'lik stop gerçek destekten çok uzakta kalır.</li>
+                <li><strong>Hacmi unutmak.</strong> Üçüncü koşul olmadan strateji sıradan bir ortalama kesişimine döner.</li>
+                <li><strong>Çok kısa mumlar kullanmak.</strong> 1 veya 5 dakikada 200 EMA yalnızca birkaç saati kapsar ve artık ana trend olmaz.</li>
+            </ul>
+            <div id="indir"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">BitLogic'i ücretsiz indirin</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">İNDİR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>İşlem yapmadan önce test edin</h2>
+            <p>Ortalama kesişimleri uzun trendlerde kazanır, yatay dönemlerde kaybeder. İşlem yapmadan önce komisyon ve kayma dahil yıllarca veriyle bir backtest yapın ve stratejiyi ayarlarken kullanmadığınız verilerle kontrol edin (<a href="../walk-forward-testi/">walk-forward</a>).</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtest ücretsiz · Windows</span><span class="btn-large">BitLogic Backtester'ı indirin</span></div>
+                </a>
+                <a href="../kodsuz-kripto-backtest/" class="ghost-btn">Kodsuz kripto backtest →</a>
+            </div>
+
+
+            <h2>Sık sorulan sorular</h2>
+            <h3 class="faq-q">Üçlü EMA stratejisi nedir?</h3>
+            <p>Üç üstel hareketli ortalama kullanan bir trend stratejisidir: momentum için 9 EMA, kısa vadeli referans olarak 21 EMA ve ana trend filtresi olarak 200 EMA. BitLogic sürümü ayrıca hacmin 20 mumluk ortalamasını aşmasını ister.</p>
+            <h3 class="faq-q">Neden 200 EMA?</h3>
+            <p>Çünkü ana trende karşı olan kesişimleri eler. Alışlar yalnızca 21 EMA 200'ün üzerindeyken, satışlar yalnızca altındayken aranır. Böylece ayı veya yatay piyasalardaki birçok yanlış sinyalden kaçınılır.</p>
+            <h3 class="faq-q">Hangi zaman dilimi uygundur?</h3>
+            <p>1 saatlik ve daha uzun mumlarda en iyi çalışır. Çok kısa zaman dilimlerinde 200 EMA yalnızca birkaç saatlik piyasayı kapsar ve ana trendi yansıtmaz.</p>
+            <h3 class="faq-q">Uygulamadaki şablonun adı nedir?</h3>
+            <p>EMA Cross Momentum. Strateji oluşturucuda, Prebuilt sekmesinde bulunur. Hazır şablonları kullanmak için ücretsiz bir hesap gerekir.</p>
+            <h3 class="faq-q">%55 kazanma oranı garanti mi?</h3>
+            <p>Hayır. Belirli koşullarda ölçülmüştür ve bir tahmin değildir. İşlem yapmadan önce kendi çiftleriniz, zaman diliminiz ve maliyetlerinizle bir backtest yapın.</p>
+            <h3 class="faq-q">BitLogic bu stratejiyle benim yerime işlem yapar mı?</h3>
+            <p>Hayır. BitLogic bir coin kuralı karşıladığında hesaplanmış giriş, hedef ve stopla size haber verir. İşlem yapmaz ve API anahtarı istemez.</p>
+
+            <h2>Sonuç</h2>
+            <p>Üçlü EMA dönüşleri tahmin etmeye çalışmaz: Kısa vadeli momentumun, ana trendin ve hacmin aynı yönü göstermesini bekler. BitLogic bu üç koşulu borsadaki tüm çiftlerde kontrol eder ve hizalandıklarında size haber verir; böylece onlarca grafiği izlemeniz gerekmez.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
+                </a>
+                <a href="../macd-sifir-kesisim-stratejisi/" class="ghost-btn">MACD sıfır kesişimi →</a>
+            </div>
+
+            <p class="post-disclaimer">Eğitim amaçlı içeriktir, yatırım tavsiyesi değildir. Kazanma oranı belirli koşullarda ölçülmüştür ve gelecekteki sonuçları garanti etmez; BitLogic hiçbir stratejinin başarısını garanti etmez. Kâr al, zarar durdur ve risk/getiri değerleri şablonunkilerdir. Kripto para işlemleri önemli bir kayıp riski taşır. İngilizce mi tercih edersiniz? <a href="../../blog/prebuilt-triple-ema-cross-momentum-screener/" hreflang="en" lang="en">Triple EMA strategy</a> yazısını okuyun.</p>
+
+            <div class="related-strategies">
+                <h3>Okumaya devam et</h3>
+                <div class="related-grid">
+                    <a href="../macd-sifir-kesisim-stratejisi/" class="related-card">
+                        <h4>MACD sıfır kesişim stratejisi</h4>
+                        <p>Erken momentum dönüşleri: histogram hâlâ karşı taraftayken MACD kesişimi.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../rsi-tepki-stratejisi/" class="related-card">
+                        <h4>RSI tepki stratejisi</h4>
+                        <p>Aşırı satımı yalnızca 50 EMA üzerinde ve hacimle almak.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                    <a href="../binance-tarayici/" class="related-card">
+                        <h4>Binance tarayıcı</h4>
+                        <p>Binance spot ve vadeli işlemlerde RSI, EMA ve hacim alarmları.</p>
+                        <div class="read-more">Rehberi oku &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic logosu" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">iPhone, Android, Windows ve web için alarmlı kripto tarayıcı ve kodsuz strateji oluşturucu.</p>
+                    <p class="disclaimer">
+                        <strong>Uyarı:</strong> BitLogic bir teknik analiz aracı ve piyasa tarayıcısıdır. Bu sitede adı geçen borsaların hiçbiriyle bağlantılı değildir. Yatırım tavsiyesi vermez ve sizin adınıza otomatik işlem yapmaz. Kripto paralarla işlem yapmadan önce her zaman kendi araştırmanızı yapın.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Türkçe</h4>
+                    <div class="footer-links">
+                        <a href="../../tr/">Ana sayfa</a>
+                        <a href="../../tr/ucretsiz-kripto-tarayici/">Ücretsiz kripto tarayıcı</a>
+                        <a href="../../tr/ucretsiz-tradingview-alternatifi/">Ücretsiz TradingView alternatifi</a>
+                        <a href="../../tr/binance-tarayici/">Binance tarayıcı</a>
+                        <a href="../../tr/kripto-likidasyon-alarmlari/">Likidasyon alarmları</a>
+                        <a href="../../tr/fonlama-orani-alarmlari/">Fonlama oranı alarmları</a>
+                        <a href="../../tr/kodsuz-kripto-backtest/">Kodsuz kripto backtest</a>
+                        <a href="../../tr/bybit-vadeli-tarayici/">Bybit vadeli işlem tarayıcı</a>
+                        <a href="../../tr/kraken-tarayici/">Kraken tarayıcı</a>
+                        <a href="../../tr/okx-tarayici/">OKX tarayıcı</a>
+                        <a href="../../tr/kucoin-tarayici/">KuCoin tarayıcı</a>
+                        <a href="../../tr/backtester/">BitLogic Backtester</a>
+                        <a href="../../tr/backtest-nedir/">Backtest nedir?</a>
+                        <a href="../../tr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe ve düşüş</a>
+                        <a href="../../tr/walk-forward-testi/">Walk-forward testi</a>
+                        <a href="../../tr/backtest-neden-gercekte-kaybeder/">Backtest neden gerçekte kaybeder</a>
+                        <a href="../../tr/backtest-icin-kac-islem-gerekir/">Ne kadar veri ve işlem gerekir</a>
+                        <a href="../../tr/paper-trading-mi-backtest-mi/">Paper trading mi, backtest mi</a>
+                        <a href="../../tr/zarar-durdur-kar-al-indikatorler/">Zarar durdur ve kâr al</a>
+                        <a href="../../tr/kripto-strateji-optimizasyonu/">Strateji optimizasyonu</a>
+                        <a href="../../tr/tradingview-strategy-tester-alternatifi/">Strategy Tester alternatifi</a>
+                        <a href="../../tr/rsi-tepki-stratejisi/">RSI tepki stratejisi</a>
+                        <a href="../../tr/bollinger-sikisma-stratejisi/">Bollinger sıkışması</a>
+                        <a href="../../tr/supertrend-rsi-stratejisi/">SuperTrend + RSI stratejisi</a>
+                        <a href="../../tr/uclu-ema-stratejisi/">Üçlü EMA stratejisi</a>
+                        <a href="../../tr/macd-sifir-kesisim-stratejisi/">MACD sıfır kesişim stratejisi</a>
+                        <a href="../../tr/vwap-geri-cekilme-stratejisi/">VWAP geri çekilme stratejisi</a>
+                        <a href="../../tr/stokastik-rsi-stratejisi/">Stokastik RSI stratejisi</a>
+                        <a href="../../tr/bitlogic-nedir/">BitLogic nedir?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Şirket ve yasal (İngilizce)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">BitLogic hakkında</a>
+                        <a href="../../privacy.html" hreflang="en">Gizlilik politikası</a>
+                        <a href="../../terms.html" hreflang="en">Kullanım koşulları</a>
+                        <a href="../../data-deletion.html" hreflang="en">Veri silme</a>
+                        <a href="../../support.html" hreflang="en">Destek</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
