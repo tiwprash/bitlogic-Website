@@ -127,6 +127,7 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Stop-Loss und Take-Profit](https://bitlogic.info/de/stop-loss-take-profit-indikatoren/): Stop und Ziel mit ATR, Swing-Niveaus, Chance/Risiko und Trailing-Stop setzen, Positionsgröße berechnen und Indikatoren kombinieren
 - [Krypto-Strategie-Optimierer](https://bitlogic.info/de/krypto-strategie-optimierer/): optimieren ohne Überanpassung, welche Parameter sich lohnen und wie Walk-Forward die Einstellungen prüft
 - [Alternative zum TradingView Strategy Tester](https://bitlogic.info/de/tradingview-strategy-tester-alternative/): Funktionsvergleich mit BitLogic Backtester (ohne Pine Script, Funding, mehrere Coins, Walk-Forward)
+- [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/de/bitlogic-vs-tradingview-vs-3commas/): Screener und Alarme, Charts oder Bots; Funktionen, Preise, API-Schlüssel und wo jedes Tool verliert.
 - [RSI-Rebound-Strategie](https://bitlogic.info/de/rsi-rebound-strategie/): RSI(14) kreuzt über 30 mit Kurs über der 50er-EMA und Volumen über dem Durchschnitt; Regeln, Take-Profit 3 %, Stop-Loss 1,5 % und Alarme ohne Code.
 - [Bollinger-Squeeze](https://bitlogic.info/de/bollinger-squeeze-strategie/): Ausbrüche nach einer Volatilitätskompression mit 1,5-fachem Volumen; Regeln, Risikomanagement und Alarme ohne Code.
 - [SuperTrend-RSI-Strategie](https://bitlogic.info/de/supertrend-rsi-strategie/): SuperTrend (10, 3) dreht mit RSI(14) in der neutralen Zone; Regeln, Take-Profit 4 %, Stop-Loss 2 % und Alarme ohne Code.
@@ -158,6 +159,7 @@ Facts verified 5 December 2026 against BitLogic 1.0.48. Prices vary by country a
 - [Zarar durdur ve kâr al](https://bitlogic.info/tr/zarar-durdur-kar-al-indikatorler/): ATR, swing seviyeleri, risk/getiri ve iz süren stopla stop ve hedef koyma, pozisyon büyüklüğü ve indikatör kombinasyonları
 - [Kripto strateji optimizasyonu](https://bitlogic.info/tr/kripto-strateji-optimizasyonu/): aşırı uydurmadan optimizasyon, test edilecek parametreler ve walk-forward ile ayar kontrolü
 - [TradingView Strategy Tester alternatifi](https://bitlogic.info/tr/tradingview-strategy-tester-alternatifi/): BitLogic Backtester ile özellik karşılaştırması (Pine Script'siz, fonlama, çoklu coin, walk-forward)
+- [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/tr/bitlogic-vs-tradingview-vs-3commas/): tarayıcı ve alarmlar, grafikler veya botlar; özellikler, fiyatlar, API anahtarları ve her aracın kaybettiği yerler.
 - [RSI tepki stratejisi](https://bitlogic.info/tr/rsi-tepki-stratejisi/): fiyat 50 EMA üzerindeyken ve hacim ortalamanın üzerindeyken RSI(14) 30'un üzerine çıkar; kurallar, %3 kâr al, %1,5 zarar durdur ve kodsuz alarmlar.
 - [Bollinger sıkışması](https://bitlogic.info/tr/bollinger-sikisma-stratejisi/): oynaklık sıkışmasından sonra 1,5 kat hacimle kırılımlar; kurallar, risk yönetimi ve kodsuz alarmlar.
 - [SuperTrend + RSI stratejisi](https://bitlogic.info/tr/supertrend-rsi-stratejisi/): RSI(14) nötr bölgedeyken SuperTrend (10, 3) döner; kurallar, %4 kâr al, %2 zarar durdur ve kodsuz alarmlar.
