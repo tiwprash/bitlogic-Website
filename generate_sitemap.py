@@ -12,7 +12,9 @@ def last_modified(path):
         out = subprocess.run(['git', 'log', '-1', '--format=%cI', '--', path], cwd=base_dir,
                              capture_output=True, text=True, timeout=20).stdout.strip()
         if out:
-            return out
+            # Report in UTC so the sitemap does not carry a local time zone
+            dt = datetime.datetime.fromisoformat(out).astimezone(datetime.timezone.utc)
+            return dt.strftime("%Y-%m-%dT%H:%M:%S+00:00")
     except Exception:
         pass
     mtime = datetime.datetime.fromtimestamp(os.path.getmtime(path), datetime.timezone.utc)
