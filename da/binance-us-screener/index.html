@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Binance.US-screener: RSI, EMA og volumen | BitLogic</title>
+    <meta name="description" content="Binance.US har ingen teknisk screener. Tjek parrene i USDT og USD med dine egne regler for RSI, EMA og volumen, og få alarmer på telefonen.">
+    <link rel="canonical" href="https://bitlogic.info/da/binance-us-screener/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/binance-us-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-binance-us/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/screener-binance-us/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/screener-binance-us/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/binance-us-screener/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/binance-us-screener/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/binance-us-screener/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/binance-us-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/binance-us-tarayici/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/binance-us-screener/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/binance-us-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="da_DK">
+    <meta property="og:title" content="Binance.US-screener: RSI, EMA og volumen | BitLogic">
+    <meta property="og:description" content="Binance.US har ingen teknisk screener. Tjek parrene i USDT og USD med dine egne regler for RSI, EMA og volumen, og få alarmer på telefonen.">
+    <meta property="og:url" content="https://bitlogic.info/da/binance-us-screener/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Binance.US-screener: RSI, EMA og volumen | BitLogic">
+    <meta name="twitter:description" content="Binance.US har ingen teknisk screener. Tjek parrene i USDT og USD med dine egne regler for RSI, EMA og volumen, og få alarmer på telefonen.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Binance.US-screener: sådan tjekker du alle par på Binance.US",
+      "description": "Binance.US har ingen teknisk screener. Tjek parrene i USDT og USD med dine egne regler for RSI, EMA og volumen, og få alarmer på telefonen.",
+      "inLanguage": "da",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/da/binance-us-screener/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Binance.US"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "da",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Er Binance.US det samme som Binance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. Binance.US er et separat amerikansk selskab for folk, der bor i de stater, hvor det opererer. Binance.com er den globale børs; den tager ikke imod folk, der bor i USA, og afviser forbindelser derfra."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I hvilke stater virker Binance.US?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I de fleste, men ikke i alle, og listen ændrer sig. Se den aktuelle liste i Binance.US' hjælpecenter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Har Binance.US en screener?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Binance.US har markedslister og kursoversigter, men ingen screener, der tjekker alle par med din egen tekniske regel. Det gør BitLogic, og liveovervågning gentager tjekket af sig selv."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Skal BitLogic bruge min API-nøgle til Binance.US?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. BitLogic læser kun offentlige markedsdata fra Binance.US og udfører aldrig handler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg få alarmer fra Binance.US på Telegram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. BitLogic Pro sender hvert match fra liveovervågningen til Telegram. Du forbinder med ét tryk og trykker på Start i botten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvad koster BitLogic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scanning, regelbyggeren, liveovervågning og push-alarmer er gratis. Gæster har 3 scanninger pr. 24 timer; en gratis konto fjerner grænsen. Pro giver også Telegram, en app uden reklamer og prioriteret support for 4,99 US$ om måneden eller 49,99 US$ om året med 7 dages prøveperiode."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/da/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Binance.US-screener",
+          "item": "https://bitlogic.info/da/binance-us-screener/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til indholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../da/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åbn menuen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../da/gratis-krypto-screener/">Screener</a>
+                    <a href="../../da/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                    <a href="../../da/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=da">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprog: Dansk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DA</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/binance-us-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-binance-us/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/screener-binance-us/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/screener-binance-us/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/binance-us-screener/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/binance-us-screener/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/binance-us-screener/" hreflang="da" lang="da" aria-current="page">Dansk</a>
+                            <a href="/no/binance-us-screener/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/binance-us-tarayici/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/binance-us-screener/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Hent gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødkrummesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Binance.US-screener</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Børsguide</span>
+                <span>Af <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Udgivet <time datetime="2026-12-31">31. december 2026</time></span>
+                <span>Opdateret <time datetime="2026-12-31">31. december 2026</time></span>
+            </div>
+
+            <h1>Binance.US-screener: sådan tjekker du alle par på Binance.US</h1>
+
+            <p><strong>Kort fortalt:</strong> Binance.com tager ikke imod folk, der bor i USA, og afviser forbindelser derfra. Bor du der, bruger du <strong>Binance.US</strong>, en separat børs kun til USA. Du kan købe, sælge og følge priser, men der er ingen screener, som tjekker alle par med en teknisk regel. Den tilføjer BitLogic: Den scanner Binance.US' par i USDT og USD med dine regler og giver besked, når et par passer.</p>
+            <p class="post-disclaimer">Af BitLogic-teamet. Udgivet den 31. december 2026. BitLogic er et analyseværktøj: Det udfører ingen handler og beder ikke om API-nøgler. Intet på denne side er finansiel rådgivning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=da" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uden konto · I browseren</span><span class="btn-large">Prøv den gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Hent BitLogic ↓</a>
+            </div>
+
+            <p>BitLogic er en kryptoscreener uden kode med alarmer til iPhone, Android og Windows og en gratis screener i browseren. Den tjekker op til 400 par på en børs med de regler, du bygger, og sender match som push-besked og med Pro også via Telegram.</p>
+            <h2>Binance eller Binance.US: Hvilken kan du bruge?</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Punkt</th><th>Binance.com</th><th>Binance.US</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>For folk, der bor i USA</td><td>Nej</td><td>Ja, i de fleste stater</td></tr>
+                        <tr><td>Selskab</td><td>Binance (globalt)</td><td>BAM Trading Services (USA)</td></tr>
+                        <tr><td>Marked, som BitLogic scanner</td><td>Spot og futures</td><td>Kun spot</td></tr>
+                        <tr><td>Data via en amerikansk forbindelse</td><td>Blokeret</td><td>Virker</td></tr>
+                        <tr><td>Navn i BitLogic</td><td>»Binance«</td><td>»Binance.US«</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Er du i USA, så vælg Binance.US i BitLogic. Valget »Binance« læser Binance.com, som afviser amerikanske forbindelser. Bor du et andet sted? Så er Binance.US ikke for dig: Se <a href="../binance-screener/">Binance-screeneren</a>.</p>
+            <p>Vil du også have alarmer fra Binance Futures? Liveovervågning kører på servere uden for USA, så de alarmer når frem til dig der. Det forklarer vi i <a href="../kryptoalarmer-usa/">kryptoalarmer i USA</a>.</p>
+            <h2>Er Binance.US tilgængelig i din stat?</h2>
+            <p>Binance.US dækker de fleste stater, men ikke alle, og listen ændrer sig. <strong>Tjek, om din stat er med</strong>, på <a href="https://support.binance.us/en/articles/9842798-list-of-supported-and-unsupported-states-and-regions" target="_blank" rel="noopener">listen over stater i Binance.US' hjælpecenter</a> (på engelsk), før du opretter en konto. Er den ikke det, er Coinbase, Kraken og Bitstamp andre børser med tilbud i USA, som BitLogic scanner.</p>
+            <h2 id="saadan-goer-du">Sådan scanner du Binance.US med BitLogic</h2>
+            <h3>Trin 1: Vælg Binance.US</h3>
+            <p>Vælg Binance.US på fanen Strategi; markedet er Spot. BitLogic bruger ét par pr. mønt (det mest handlede), udelader par mellem stablecoins og par uden handel i to dage og sorterer resten efter døgnvolumen. Skærmbillederne viser den engelske version af appen.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/binance-us-screener/images/01-binance-us-setup.webp" alt="BitLogics strategibygger med Binance.US Spot, lys på 1 time og en minimumsvolumen på 5 mio." width="540" height="1205" loading="lazy">
+                <figcaption>Binance.US Spot, lys på 1 time og en minimumsvolumen på 5 mio. dollar om dagen.</figcaption>
+            </figure>
+
+            <p>Binance.US er meget mindre end Binance.com. Sæt minimumsvolumen med omtanke: højt nok til at fjerne illikvide par, lavt nok til, at der er noget tilbage at tjekke.</p>
+            <h3>Trin 2: Byg eller indlæs en regel</h3>
+            <p>Vælg indikatorer og sammenligninger i menuerne. Alle betingelser i en regel skal være opfyldt.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="BitLogics strategibygger på dansk: volumen større end gennemsnittet af 20 lys, take profit 3,5 % og stop loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Strategibyggeren på dansk: volumenbetingelsen fra EMA Cross Momentum med en take profit på 3,5 % og et stop loss på 1,5 %.</figcaption>
+            </figure>
+
+            <h3>Trin 3: Scan</h3>
+            <p>Hvert match viser en indgang, en take profit og et stop loss, beregnet med de procenter, du vælger.</p>
+            <h3>Trin 4: Gør scanningen til en alarm</h3>
+            <p>Liveovervågning gentager strategien i baggrunden (hvert 5., 15. eller 30. minut, hver time, hver 4. time eller én gang om dagen) på de 200 mest handlede par og giver besked, når et nyt par dukker op, også når appen er lukket. Gratis kører én overvågning; med Pro op til fem, og så kommer alarmerne også via Telegram.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/06-telegram.webp" alt="En BitLogic-alarm modtaget i Telegram" width="540" height="1205" loading="lazy">
+                <figcaption>Alarmer via Telegram er en del af Pro.</figcaption>
+            </figure>
+            <h2>Tre regler til spotmarkedet på Binance.US</h2>
+            <p>Reglerne står, som de gør i den danske app. Det er eksempler til læring, ikke opsætninger til handel.</p>
+            <p>Fordi det er et spotmarked, leder reglerne efter indgange. En short-regel er stadig nyttig som tegn på, at du bør sælge eller undgå en mønt, du har.</p>
+            <h3>1. Oversolgt RSI på alle par</h3>
+            <pre class="rule-block"><code>HVIS RSI(14) [1h,
+     Senest lukkede]
+     Er mindre end 30</code></pre>
+            <p>En klassiker og en alarm, som et kursmål ikke kan udtrykke. Læs mere i <a href="../rsi-vendingsstrategi/">RSI-vendingsstrategien</a>.</p>
+            <h3>2. Korrektion i en opadgående trend</h3>
+            <pre class="rule-block"><code>HVIS RSI(14) [4h,
+     Senest lukkede]
+     Er mindre end 40
+OG   Close [1d]
+     Er større end
+     EMA(50) [1d]</code></pre>
+            <p>Finder et kortvarigt fald, mens den daglige trend stadig peger op. Brug tilstanden Multi-Timeframe til at kombinere lys på 4 timer og 1 dag.</p>
+            <h3>3. Udbrud med volumen</h3>
+            <pre class="rule-block"><code>HVIS Close [1h,
+     Senest lukkede]
+     Krydser op over
+     Bollinger upper (20,2)
+OG   Volume [1h]
+     Er større end
+     Volume SMA(20) x 2</code></pre>
+            <p>En lukning over det øvre bånd tæller kun, når volumen bekræfter den.</p>
+            <h2>Binance.US-tidsrammer i BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Marked</th><th>Tidsrammer</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Binance.US Spot</td><td>1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1d, 3d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Det gør BitLogic ikke på Binance.US</h2>
+            <ul>
+                <li><strong>Den handler ikke.</strong> BitLogic beder aldrig om API-nøgler til Binance.US. Den læser kun offentlige markedsdata, og handlerne står du selv for.</li>
+                <li><strong>Den er ikke et grafværktøj.</strong> Brug børsens grafer eller TradingView til at tegne og analysere i dybden.</li>
+                <li><strong>Den tjekker ikke din stat.</strong> BitLogic kan læse Binance.US' data overalt; om du må handle der, afhænger af, hvor du bor.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Scan Binance.US gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT PÅ</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT I</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT I</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Før du handler: test reglen på historiske data</h2>
+            <p>Screeneren viser, hvilke par på Binance.US der opfylder reglen i dag. Den siger ikke, om reglen har virket de seneste år. Find ud af det først med en backtest, der regner gebyrer og slippage med. Begynd med guiden om <a href="../krypto-backtesting-uden-kode/">backtesting uden kode</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtests · Windows</span><span class="btn-large">Hent BitLogic Backtester</span></div>
+                </a>
+                <a href="../krypto-backtesting-uden-kode/" class="ghost-btn">Krypto-backtesting uden kode →</a>
+            </div>
+
+            <h2>Ofte stillede spørgsmål</h2>
+            <h3 class="faq-q">Er Binance.US det samme som Binance?</h3>
+            <p>Nej. Binance.US er et separat amerikansk selskab for folk, der bor i de stater, hvor det opererer. Binance.com er den globale børs; den tager ikke imod folk, der bor i USA, og afviser forbindelser derfra.</p>
+            <h3 class="faq-q">I hvilke stater virker Binance.US?</h3>
+            <p>I de fleste, men ikke i alle, og listen ændrer sig. Se den aktuelle liste i Binance.US' hjælpecenter.</p>
+            <h3 class="faq-q">Har Binance.US en screener?</h3>
+            <p>Binance.US har markedslister og kursoversigter, men ingen screener, der tjekker alle par med din egen tekniske regel. Det gør BitLogic, og liveovervågning gentager tjekket af sig selv.</p>
+            <h3 class="faq-q">Skal BitLogic bruge min API-nøgle til Binance.US?</h3>
+            <p>Nej. BitLogic læser kun offentlige markedsdata fra Binance.US og udfører aldrig handler.</p>
+            <h3 class="faq-q">Kan jeg få alarmer fra Binance.US på Telegram?</h3>
+            <p>Ja. BitLogic Pro sender hvert match fra liveovervågningen til Telegram. Du forbinder med ét tryk og trykker på Start i botten.</p>
+            <h3 class="faq-q">Hvad koster BitLogic?</h3>
+            <p>Scanning, regelbyggeren, liveovervågning og push-alarmer er gratis. Gæster har 3 scanninger pr. 24 timer; en gratis konto fjerner grænsen. Pro giver også Telegram, en app uden reklamer og prioriteret support for 4,99 US$ om måneden eller 49,99 US$ om året med 7 dages prøveperiode.</p>
+
+            <h2>Konklusion</h2>
+            <p>Bor du i USA, er Binance.US den Binance, du faktisk kan bruge: et spotmarked, tilgængeligt i de fleste stater og med for mange par til at se på ét ad gangen. En screener tjekker hvert par, og liveovervågning bliver ved med at tjekke.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=da" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uden konto · I browseren</span><span class="btn-large">Prøv den gratis screener</span></div>
+                </a>
+                <a href="../kryptoalarmer-usa/" class="ghost-btn">Kryptoalarmer i USA →</a>
+            </div>
+
+            <p class="post-disclaimer">Intet på denne side er finansiel rådgivning. Scanningsresultater viser, hvad der opfyldte en regel på et bestemt tidspunkt; de er ikke anbefalinger. BitLogic er ikke tilknyttet Binance.US. Børsernes tilgængelighed ændrer sig: Tjek vilkårene hos Binance.US for det sted, hvor du bor. Vil du hellere læse på engelsk? Se <a href="../../blog/binance-us-screener/" hreflang="en" lang="en">Binance.US screener</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Læs videre</h3>
+                <div class="related-grid">
+                    <a href="../kryptoalarmer-usa/" class="related-card">
+                        <h4>Kryptoalarmer i USA</h4>
+                        <p>Coinbase, Kraken, Bitstamp og Binance.US til dig, der bor i USA.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                    <a href="../coinbase-alarmer/" class="related-card">
+                        <h4>Coinbase-alarmer</h4>
+                        <p>RSI, EMA og volumen på hundredvis af par, ikke kun et kursmål.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                    <a href="../kraken-screener/" class="related-card">
+                        <h4>Kraken-screener</h4>
+                        <p>Tekniske regler på 400 par, som Kraken Pro ikke kan.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med alarmer og strategier uden kode til iPhone, Android, Windows og browseren.</p>
+                    <p class="disclaimer">
+                        <strong>Bemærk:</strong> BitLogic er et værktøj til teknisk analyse og en markedsscanner. Det har ingen tilknytning til de børser, der nævnes på siden, giver ikke finansiel rådgivning og handler ikke for dig. Undersøg altid tingene selv, før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På dansk</h4>
+                    <div class="footer-links">
+                        <a href="../../da/">Forside</a>
+                        <a href="../../da/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../da/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                        <a href="../../da/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../da/krypto-likvidationsalarmer/">Likvidationsalarmer</a>
+                        <a href="../../da/funding-rate-alarmer/">Funding rate-alarmer</a>
+                        <a href="../../da/binance-screener/">Binance-screener</a>
+                        <a href="../../da/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../da/okx-screener/">OKX-screener</a>
+                        <a href="../../da/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../da/kraken-screener/">Kraken-screener</a>
+                        <a href="../../da/coinbase-alarmer/">Coinbase-alarmer</a>
+                        <a href="../../da/bitstamp-screener/">Bitstamp-screener</a>
+                        <a href="../../da/binance-us-screener/">Binance.US-screener</a>
+                        <a href="../../da/upbit-screener/">Upbit-screener</a>
+                        <a href="../../da/kryptoalarmer-usa/">Kryptoalarmer i USA</a>
+                        <a href="../../da/krypto-backtesting-uden-kode/">Krypto-backtesting uden kode</a>
+                        <a href="../../da/backtester/">BitLogic Backtester</a>
+                        <a href="../../da/hvad-er-backtesting/">Hvad er backtesting?</a>
+                        <a href="../../da/profit-factor-sharpe-drawdown/">Profit factor, Sharpe og drawdown</a>
+                        <a href="../../da/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../da/hvorfor-backtest-fejler-live/">Hvorfor en backtest fejler live</a>
+                        <a href="../../da/hvor-mange-data-og-handler-backtest/">Hvor mange data og handler?</a>
+                        <a href="../../da/paper-trading-eller-backtesting/">Paper trading eller backtesting?</a>
+                        <a href="../../da/stop-loss-take-profit-indikatorer/">Stop-loss og take-profit</a>
+                        <a href="../../da/optimering-af-kryptostrategi/">Optimering af kryptostrategi</a>
+                        <a href="../../da/alternativ-til-tradingview-strategy-tester/">Alternativ til Strategy Tester</a>
+                        <a href="../../da/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../da/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../da/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../da/tre-ema-strategi/">Strategi med tre EMA’er</a>
+                        <a href="../../da/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../da/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../da/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Virksomhed og jura (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privatlivspolitik</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletning af data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

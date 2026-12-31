@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Upbit-screener: følg det koreanske markedet | BitLogic</title>
+    <meta name="description" content="Følg Upbit, den største kryptobørsen i Sør-Korea, uansett hvor du er: 400 markeder med dine egne regler og varsler på volum og momentum.">
+    <link rel="canonical" href="https://bitlogic.info/no/upbit-screener/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/upbit-screener-korean-market/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-upbit/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/screener-upbit/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/screener-upbit/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/upbit-screener/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/upbit-screener/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/upbit-screener/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/upbit-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/upbit-tarayici/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/upbit-screener/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/upbit-screener-korean-market/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="Upbit-screener: følg det koreanske markedet | BitLogic">
+    <meta property="og:description" content="Følg Upbit, den største kryptobørsen i Sør-Korea, uansett hvor du er: 400 markeder med dine egne regler og varsler på volum og momentum.">
+    <meta property="og:url" content="https://bitlogic.info/no/upbit-screener/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Upbit-screener: følg det koreanske markedet | BitLogic">
+    <meta name="twitter:description" content="Følg Upbit, den største kryptobørsen i Sør-Korea, uansett hvor du er: 400 markeder med dine egne regler og varsler på volum og momentum.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Upbit-screener: følg det koreanske kryptomarkedet utenfor Korea",
+      "description": "Følg Upbit, den største kryptobørsen i Sør-Korea, uansett hvor du er: 400 markeder med dine egne regler og varsler på volum og momentum.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/upbit-screener/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Upbit"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kan utlendinger bruke Upbit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upbit er for folk som bor i Sør-Korea, og krever identitetskontroll og for won en koreansk bankkonto i eget navn. Utenfor Korea kan man vanligvis ikke handle der. De offentlige markedsdataene kan alle lese, og det er dem BitLogic bruker."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvordan følger jeg volumet på Upbit fra Norge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Med en screener som leser dataene fra Upbit. Velg Upbit i BitLogic, bruk en regel som volum over tre ganger snittet av 20 lys, og slå på liveovervåking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Varsler BitLogic om nye noteringer på Upbit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Den følger ikke kunngjøringer. Varslene kommer fra regler for pris, volum og indikatorer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hva er kimchi-premien?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Forskjellen som oppstår når en kryptovaluta er dyrere på koreanske børser enn på de globale. BitLogic viser prisene på Upbit i won, men beregner ikke premien."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Trenger BitLogic API-nøkkelen min til Upbit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. BitLogic leser bare offentlige markedsdata fra Upbit og utfører aldri handler."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Upbit-screener",
+          "item": "https://bitlogic.info/no/upbit-screener/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/upbit-screener-korean-market/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-upbit/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/screener-upbit/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/screener-upbit/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/upbit-screener/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/upbit-screener/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/upbit-screener/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/upbit-screener/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/upbit-tarayici/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/upbit-screener/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Upbit-screener</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Børsguide</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>Upbit-screener: følg det koreanske kryptomarkedet utenfor Korea</h1>
+
+            <p><strong>Kort fortalt:</strong> Upbit er den største kryptobørsen i Sør-Korea, og markedet i won (KRW) følges over hele verden. Børsen er for folk som bor i Korea, men markedsdataene er offentlige: <strong>BitLogic skanner 400 markeder på Upbit</strong> med reglene dine, uansett hvor du er. I en test 26. september 2026 tok det 119 sekunder og ga 23 momentumsignaler.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Testresultater fra 26. september 2026. BitLogic er et analyseverktøy: Det utfører ingen handler og ber ikke om API-nøkler. Ingenting på denne siden er finansiell rådgivning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Last ned BitLogic ↓</a>
+            </div>
+
+            <p>BitLogic er en kryptoscreener uten kode, med varsler til iPhone, Android og Windows og en gratis screener i nettleseren. Den sjekker opptil 400 par på en børs med reglene du bygger, og sender treff som push-varsel og med Pro også via Telegram.</p>
+            <h2>Hvorfor følge Upbit utenfor Korea</h2>
+            <p>En stor del av den koreanske kryptohandelen går gjennom Upbit. Tre grunner til å følge med:</p>
+            <ul>
+                <li><strong>Mye handel i altcoins.</strong> På KRW-par når mellomstore og små mynter noen ganger svært høyt volum, og et hopp kan synes der før på andre børser.</li>
+                <li><strong>Nye noteringer vekker oppsikt.</strong> En notering på Upbit er flere ganger blitt fulgt av kraftige bevegelser i mynten andre steder.</li>
+                <li><strong>«Kimchi-premien».</strong> Koreanske priser ligger av og til over de globale. Mange tradere bruker forskjellen som termometer for stemningen.</li>
+            </ul>
+            <p><strong>Hva BitLogic gjør og ikke gjør her:</strong> Den leser priser og volum fra Upbit og sier fra når et marked oppfyller regelen din. Den følger ikke kunngjøringer om noteringer og beregner ikke kimchi-premien.</p>
+            <h2>Kan du handle på Upbit?</h2>
+            <p>Sannsynligvis ikke hvis du ikke bor i Sør-Korea. Upbit krever identitetskontroll og for wonmarkedet en koreansk bankkonto i ditt eget navn. Sjekk vilkårene på den offisielle nettsiden til Upbit. For skanningen spiller det ingen rolle: BitLogic leser bare offentlige data. Når et signal går av, kan du se på den samme mynten på en børs som er tilgjengelig i jurisdiksjonen din.</p>
+            <h2 id="slik-gjor-du">Slik skanner du Upbit med BitLogic</h2>
+            <h3>Trinn 1: Velg Upbit</h3>
+            <p>Velg Upbit på fanen Strategi; markedet er Spot. Prisene står i markedets egen valuta, altså i won for KRW-par. Skjermbildene viser den engelske versjonen av appen.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/upbit-screener-korean-market/images/01-upbit-setup.webp" alt="Strategibyggeren i BitLogic med Upbit Spot og malen StochRSI Cross på lys på 15 minutter" width="540" height="1205" loading="lazy">
+                <figcaption>Upbit Spot med StochRSI Cross på lys på 15 minutter.</figcaption>
+            </figure>
+
+            <h3>Trinn 2: Velg en rask regel</h3>
+            <p>Testen brukte StochRSI Cross på lys på 15 minutter, en momentumregel som vi forklarer i den <a href="../stokastisk-rsi-strategi/">stokastiske RSI-strategien</a>:</p>
+            <ul>
+                <li><strong>Kjøp:</strong> %K krysser over %D mens %K er under 20.</li>
+                <li><strong>Salg:</strong> %K krysser under %D mens %K er over 80.</li>
+            </ul>
+            <h3>Trinn 3: Skann</h3>
+
+            <figure class="blog-shot">
+                <img src="../../blog/upbit-screener-korean-market/images/02-upbit-results.webp" alt="Skanneresultater fra BitLogic på Upbit: 23 signaler på 400 markeder med priser i won" width="540" height="1205" loading="lazy">
+                <figcaption>23 signaler på 400 markeder på Upbit med priser i won.</figcaption>
+            </figure>
+
+            <h3>Trinn 4: Fortsett å følge med</h3>
+            <p>Liveovervåking gjentar strategien i bakgrunnen (hvert 5., 15. eller 30. minutt, hver time, hver 4. time eller én gang om dagen) på de 200 mest handlede parene og sier fra når et nytt par dukker opp, også når appen er lukket. Gratis kjører én overvåking; med Pro opptil fem, og da kommer varslene også via Telegram.</p>
+            <h2>Testen: Upbit 26. september 2026</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Innstilling</th><th>Verdi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Marked</td><td>Upbit Spot, lys på 15 minutter</td></tr>
+                        <tr><td>Regel</td><td>StochRSI Cross (kjøp og salg)</td></tr>
+                        <tr><td>Sjekkede markeder</td><td>400</td></tr>
+                        <tr><td>Varighet</td><td>119 sekunder</td></tr>
+                        <tr><td>Treff</td><td>23, blant andre KRW-CC (salg), KRW-POLYX og KRW-UP2 (kjøp)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Dette er skanneresultater, ikke anbefalinger. Et par på listen betyr bare at det oppfylte regelen i det øyeblikket.</p>
+            <p>Et signal på wonmarkedet er heller ikke en grunn til å kjøpe den samme mynten et annet sted til enhver pris.</p>
+            <h2>Tre regler for det koreanske markedet</h2>
+            <p>Reglene står som i den norske appen. Det er eksempler til læring, ikke oppsett for handel.</p>
+            <h3>1. Volumhopp</h3>
+            <pre class="rule-block"><code>HVIS Volume [15m,
+     Sist lukkede]
+     Er større enn
+     Volume SMA(20) x 3
+OG   Close [15m]
+     Er større enn Open [15m]</code></pre>
+            <p>Går av ved et grønt lys på 15 minutter med tre ganger det vanlige volumet.</p>
+            <h3>2. Kurshopp</h3>
+            <pre class="rule-block"><code>HVIS Close [15m, Sist lukkede]
+     Øker med % 4</code></pre>
+            <p>Regelen sammenligner det sist lukkede lyset med det forrige. Et hopp på 4 % i ett enkelt lys på 15 minutter er verdt et varsel.</p>
+            <h3>3. Momentum bekreftet på 1 time</h3>
+            <pre class="rule-block"><code>HVIS RSI(14) [1h,
+     Sist lukkede]
+     Krysser over 60
+OG   EMA(9) [1h]
+     Er større enn
+     EMA(21) [1h]</code></pre>
+            <p>Fjerner støyen fra de 15 minuttene: Det må være momentum på 1 time og samtidig en kort trend oppover.</p>
+            <h2>Når det koreanske markedet er mest aktivt</h2>
+            <p>På dagen og kvelden i Korea (KST, UTC+9). I Norge tilsvarer det omtrent midt på natten og fram til tidlig ettermiddag. Liveovervåking dekker de timene for deg.</p>
+            <h2>Upbit-tidsrammer i BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Marked</th><th>Tidsrammer</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Upbit Spot</td><td>1m, 3m, 5m, 15m, 30m, 1h, 4h, 1d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Følg Upbit gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Før du handler: test regelen på historiske data</h2>
+            <p>Screeneren viser hvilke par på Upbit som oppfyller regelen i dag. Den sier ikke om regelen har fungert de siste årene. Finn det ut først med en backtest som tar med gebyrer og slippage. Begynn med guiden om <a href="../krypto-backtesting-uten-kode/">backtesting uten kode</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../krypto-backtesting-uten-kode/" class="ghost-btn">Krypto-backtesting uten kode →</a>
+            </div>
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Kan utlendinger bruke Upbit?</h3>
+            <p>Upbit er for folk som bor i Sør-Korea, og krever identitetskontroll og for won en koreansk bankkonto i eget navn. Utenfor Korea kan man vanligvis ikke handle der. De offentlige markedsdataene kan alle lese, og det er dem BitLogic bruker.</p>
+            <h3 class="faq-q">Hvordan følger jeg volumet på Upbit fra Norge?</h3>
+            <p>Med en screener som leser dataene fra Upbit. Velg Upbit i BitLogic, bruk en regel som volum over tre ganger snittet av 20 lys, og slå på liveovervåking.</p>
+            <h3 class="faq-q">Varsler BitLogic om nye noteringer på Upbit?</h3>
+            <p>Nei. Den følger ikke kunngjøringer. Varslene kommer fra regler for pris, volum og indikatorer.</p>
+            <h3 class="faq-q">Hva er kimchi-premien?</h3>
+            <p>Forskjellen som oppstår når en kryptovaluta er dyrere på koreanske børser enn på de globale. BitLogic viser prisene på Upbit i won, men beregner ikke premien.</p>
+            <h3 class="faq-q">Trenger BitLogic API-nøkkelen min til Upbit?</h3>
+            <p>Nei. BitLogic leser bare offentlige markedsdata fra Upbit og utfører aldri handler.</p>
+
+            <h2>Konklusjon</h2>
+            <p>Utenfor Korea kan du sannsynligvis ikke handle på Upbit, men du kan se hva som skjer, med dine egne regler. Skyter volumet i won i været, får du vite det uten å sitte foran skjermen.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="../kucoin-screener/" class="ghost-btn">KuCoin-screener →</a>
+            </div>
+
+            <p class="post-disclaimer">Ingenting på denne siden er finansiell rådgivning. Skanneresultater viser hva som oppfylte en regel på et bestemt tidspunkt; de er ikke anbefalinger. BitLogic er ikke tilknyttet Upbit. Tilgjengeligheten til børsene endrer seg: Sjekk vilkårene til Upbit for stedet der du bor. Vil du heller lese på engelsk? Se <a href="../../blog/upbit-screener-korean-market/" hreflang="en" lang="en">Upbit screener</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../stokastisk-rsi-strategi/" class="related-card">
+                        <h4>Stokastisk RSI-strategi</h4>
+                        <p>Raske vendinger i yttersoner: %K krysser %D under 20 eller over 80.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../kucoin-screener/" class="related-card">
+                        <h4>KuCoin-screener</h4>
+                        <p>Altcoin-utbrudd blant de 400 mest handlede parene.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../binance-screener/" class="related-card">
+                        <h4>Binance-screener</h4>
+                        <p>Varsler på RSI, EMA og volum for opptil 400 spot- eller futurespar.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../no/krypto-likvidasjonsvarsler/">Likvidasjonsvarsler</a>
+                        <a href="../../no/funding-rate-varsler/">Funding rate-varsler</a>
+                        <a href="../../no/binance-screener/">Binance-screener</a>
+                        <a href="../../no/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../no/okx-screener/">OKX-screener</a>
+                        <a href="../../no/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../no/kraken-screener/">Kraken-screener</a>
+                        <a href="../../no/coinbase-varsler/">Coinbase-varsler</a>
+                        <a href="../../no/bitstamp-screener/">Bitstamp-screener</a>
+                        <a href="../../no/binance-us-screener/">Binance.US-screener</a>
+                        <a href="../../no/upbit-screener/">Upbit-screener</a>
+                        <a href="../../no/kryptovarsler-usa/">Kryptovarsler i USA</a>
+                        <a href="../../no/krypto-backtesting-uten-kode/">Krypto-backtesting uten kode</a>
+                        <a href="../../no/backtester/">BitLogic Backtester</a>
+                        <a href="../../no/hva-er-backtesting/">Hva er backtesting?</a>
+                        <a href="../../no/profit-factor-sharpe-drawdown/">Profit factor, Sharpe og drawdown</a>
+                        <a href="../../no/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../no/hvorfor-backtest-svikter-live/">Hvorfor en backtest svikter live</a>
+                        <a href="../../no/hvor-mye-data-og-handler-backtest/">Hvor mye data og hvor mange handler?</a>
+                        <a href="../../no/paper-trading-eller-backtesting/">Paper trading eller backtesting?</a>
+                        <a href="../../no/stop-loss-take-profit-indikatorer/">Stop-loss og take-profit</a>
+                        <a href="../../no/optimalisere-kryptostrategi/">Optimalisering av kryptostrategi</a>
+                        <a href="../../no/alternativ-til-tradingview-strategy-tester/">Alternativ til Strategy Tester</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Coinbase 提醒：RSI、EMA 和成交量 | BitLogic</title>
+    <meta name="description" content="Coinbase 自带的提醒只看价格。用自己的规则为数百个 Coinbase 交易对设置 RSI、EMA 和成交量提醒，无需授权账户。附真实测试结果。">
+    <link rel="canonical" href="https://bitlogic.info/zh/coinbase-alerts/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/coinbase-custom-alerts/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-coinbase/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alertas-coinbase/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alertes-coinbase/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/coinbase-alarme/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/coinbase-alerts/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/coinbase-alarmer/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/coinbase-varsler/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/coinbase-alarmlari/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/coinbase-alerts/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/coinbase-custom-alerts/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="Coinbase 提醒：RSI、EMA 和成交量 | BitLogic">
+    <meta property="og:description" content="Coinbase 自带的提醒只看价格。用自己的规则为数百个 Coinbase 交易对设置 RSI、EMA 和成交量提醒，无需授权账户。附真实测试结果。">
+    <meta property="og:url" content="https://bitlogic.info/zh/coinbase-alerts/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Coinbase 提醒：RSI、EMA 和成交量 | BitLogic">
+    <meta name="twitter:description" content="Coinbase 自带的提醒只看价格。用自己的规则为数百个 Coinbase 交易对设置 RSI、EMA 和成交量提醒，无需授权账户。附真实测试结果。">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Coinbase 自定义提醒：如何接收 RSI、EMA 和成交量提醒",
+      "description": "Coinbase 自带的提醒只看价格。用自己的规则为数百个 Coinbase 交易对设置 RSI、EMA 和成交量提醒，无需授权账户。附真实测试结果。",
+      "inLanguage": "zh-Hans",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/zh/coinbase-alerts/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic 团队",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Coinbase"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Coinbase 能发送 RSI 提醒吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不能。Coinbase 的提醒只对价格作出反应。要接收 RSI、均线或成交量提醒，需要使用 BitLogic 这样的筛选器，用您的规则检查数百个 Coinbase 交易对。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么我的 Coinbase 价格提醒不起作用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "自动提醒只覆盖自选列表中的币，而且只有在 Coinbase 和手机上都开启通知时才会送达。它们从不对指标作出反应，只看价格。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Coinbase 有加密货币筛选器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Coinbase 会显示市场列表和涨跌幅较大的币，但没有能用您自己的技术规则检查所有交易对的筛选器。BitLogic 为 Coinbase 现货市场提供这一功能。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic 需要我的 Coinbase API 密钥吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。BitLogic 只读取 Coinbase 的公开行情数据，从不下单。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以在 Telegram 上接收 Coinbase 提醒吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。BitLogic Pro 会把实时监控的每个匹配结果发送到 Telegram。点一下即可连接，然后在机器人中点击“开始”。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic 怎么收费？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "扫描、规则构建、实时监控和推送提醒均免费。访客每 24 小时可扫描 3 次，注册免费账户即可取消限制。Pro 版增加 Telegram、无广告和优先支持，每月 4.99 美元或每年 49.99 美元，含 7 天试用。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://bitlogic.info/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Coinbase 提醒",
+          "item": "https://bitlogic.info/zh/coinbase-alerts/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">跳到正文</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../zh/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../zh/crypto-screener/">筛选器</a>
+                    <a href="../../zh/tradingview-alternative/">TradingView 替代方案</a>
+                    <a href="../../zh/what-is-bitlogic/">BitLogic 是什么</a>
+                    <a href="../../zh/#zhinan">指南</a>
+                    <a href="../../crypto-screener/app.html?lang=zh">试用筛选器</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ZH</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/coinbase-custom-alerts/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-coinbase/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alertas-coinbase/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/alertes-coinbase/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/coinbase-alarme/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/coinbase-alerts/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/coinbase-alarmer/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/coinbase-varsler/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/coinbase-alarmlari/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/coinbase-alerts/" hreflang="zh" lang="zh" aria-current="page">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">免费下载 ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone 和 iPad（App Store）</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android（Google Play）</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows（Microsoft Store）</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester（Windows）</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="当前位置" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">首页</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Coinbase 提醒</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">交易所指南</span>
+                <span>作者： <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic 团队</a></span>
+                <span>发布于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+                <span>更新于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+            </div>
+
+            <h1>Coinbase 自定义提醒：如何接收 RSI、EMA 和成交量提醒</h1>
+
+            <p><strong>简单来说：</strong>Coinbase 的提醒只对价格作出反应：对自选列表中的币自动提醒，或为单个币设置目标价。您无法让 Coinbase 在 RSI 跌破 30、两条均线交叉或成交量激增时通知您。BitLogic 补上了这一点：它用您构建的规则检查数百个 Coinbase 交易对，并把结果发送到手机。在 2026 年 9 月 26 日的测试中，它在 118 秒内检查了 282 个活跃交易对，找到 6 个匹配。</p>
+            <p class="post-disclaimer">作者：BitLogic 团队。发布于 2026 年 12 月 31 日。测试结果取自 2026 年 9 月 26 日。BitLogic 是分析工具，不会下单，也不需要 API 密钥。本页内容不构成投资建议。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=zh" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">免费 · 无需注册 · 浏览器中使用</span><span class="btn-large">免费试用筛选器</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">下载 BitLogic ↓</a>
+            </div>
+
+            <p>BitLogic 是一款无需编程的加密货币筛选器，提供 iPhone、Android 和 Windows 提醒，以及免费的网页版筛选器。它用您设定的规则检查一家交易所的最多 400 个交易对，并通过推送通知发送匹配结果，Pro 版还可发送到 Telegram。</p>
+            <h2>收不到 Coinbase 提醒？先检查这几点</h2>
+            <ul>
+                <li><strong>该币不在自选列表中。</strong>自动价格提醒只覆盖自选列表。请把它加入列表，或为它单独创建价格提醒。</li>
+                <li><strong>通知被关闭。</strong>先检查 Coinbase 通知设置中的价格提醒，再检查手机上该应用的通知权限。</li>
+                <li><strong>您等的是指标提醒。</strong>Coinbase 的提醒只看价格，RSI 或均线信号本来就不会出现。</li>
+            </ul>
+            <p>第三点才是真正的限制，也正是筛选器的用武之地。（英文来源：Coinbase 关于<a href="https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/what-are-price-alerts" target="_blank" rel="noopener">价格提醒</a>的说明。）</p>
+            <h2>Coinbase 提醒能做什么，不能做什么</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>项目</th><th>Coinbase 价格提醒</th><th>BitLogic 规则提醒</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>覆盖的币</td><td>自选列表，或每条提醒一个币</td><td>每次扫描数百个交易对</td></tr>
+                        <tr><td>触发条件</td><td>目标价和大幅价格变动</td><td>指标、价格、成交量和 K 线形态</td></tr>
+                        <tr><td>RSI、EMA、MACD、布林带</td><td>不支持</td><td>支持</td></tr>
+                        <tr><td>多个条件同时满足</td><td>不支持</td><td>支持，必须全部满足</td></tr>
+                        <tr><td>Telegram</td><td>不支持</td><td>支持（Pro）</td></tr>
+                        <tr><td>账户权限</td><td>就是您的 Coinbase 账户</td><td>无需权限，只读公开行情</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>您所在的国家或地区可以使用 Coinbase 吗？</h2>
+            <div class="post-callout"><strong>重要提示：</strong>扫描 Coinbase 的公开行情数据，与在 Coinbase 上交易是两回事。交易所提供哪些服务（尤其是衍生品）取决于您所在的国家或地区，并会随监管变化。开户或充值之前，请在 Coinbase 官方网站上确认您所在的司法管辖区能否使用该交易所以及可用的产品。</div>
+            <p>BitLogic 扫描的是 Coinbase 现货市场。应用中已不再提供 Coinbase 合约，因为 Coinbase 关闭了提供这些数据的国际衍生品交易所。</p>
+            <h2 id="how-to-scan">如何为 Coinbase 设置提醒</h2>
+            <h3>第 1 步：选择 Coinbase</h3>
+            <p>在“策略”标签页中选择 Coinbase 和现货。最低成交量可以排除成交稀少的市场；本次测试设为每日 200 万美元。截图为应用的英文版。</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/coinbase-custom-alerts/images/01-coinbase-setup.webp" alt="BitLogic 策略构建界面：Coinbase 现货，EMA Cross Momentum 预设，最低成交量 200 万" width="540" height="1205" loading="lazy">
+                <figcaption>Coinbase 现货，最低日成交量 200 万美元。</figcaption>
+            </figure>
+
+            <h3>第 2 步：构建规则</h3>
+            <p>从菜单中选择指标、比较方式和数值。如果添加更多条件，必须全部满足。</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="BitLogic 简体中文策略构建界面：成交量大于 20 根 K 线均值，止盈 3.5%，止损 1.5%" width="540" height="1081" loading="lazy">
+                <figcaption>中文策略构建界面：EMA Cross Momentum 的成交量条件，止盈 3.5%，止损 1.5%。</figcaption>
+            </figure>
+
+            <h3>第 3 步：扫描 Coinbase</h3>
+            <p>每个匹配都显示入场价、止盈价和止损价，按您选择的百分比计算。</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/coinbase-custom-alerts/images/02-coinbase-results.webp" alt="BitLogic 在 Coinbase 的扫描结果：118 秒内 6 个，包括 SOL-USD 和 LINK-USD，带入场价、目标价和止损价" width="540" height="1205" loading="lazy">
+                <figcaption>118 秒内在 282 个活跃交易对中找到 6 个匹配。</figcaption>
+            </figure>
+
+            <h3>第 4 步：开启提醒</h3>
+            <p>实时监控会在后台对成交量最高的 200 个交易对重复运行策略（每 5、15 或 30 分钟，每小时，每 4 小时或每天一次），出现新的匹配时通知您，应用关闭时也有效。免费版可运行一个监控，Pro 版最多五个，并可把提醒发送到 Telegram。</p>
+            <h2>测试：2026 年 9 月 26 日，Coinbase 现货</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>设置</th><th>数值</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>市场</td><td>Coinbase 现货，1 小时 K 线</td></tr>
+                        <tr><td>规则</td><td>EMA 9 > EMA 21 > EMA 200 且成交量高于均值（做多）；反向规则（做空）</td></tr>
+                        <tr><td>最低成交量</td><td>每日 200 万美元</td></tr>
+                        <tr><td>检查的交易对</td><td>282 个活跃的 USD、USDC 和 USDT 交易对</td></tr>
+                        <tr><td>用时</td><td>118 秒</td></tr>
+                        <tr><td>匹配</td><td>6 个，包括 SOL-USD 和 LINK-USD（买入）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>282 个里只有 6 个，说明规则很严格。成交量过滤去掉了交易清淡的币，规则还要求短期、中期和长期趋势方向一致。这样的列表两分钟就能看完。</p>
+            <p>这些只是扫描结果，不是推荐。出现在列表中，仅表示该交易对当时符合规则。</p>
+            <h2>三条适用于 Coinbase 的提醒</h2>
+            <p>规则按应用简体中文版的写法列出。它们是学习示例，不是交易方案。</p>
+            <h3>1. 所有交易对的 RSI 超卖</h3>
+            <pre class="rule-block"><code>如果 RSI(14) [1h,
+     上一根已收盘]
+     小于 30</code></pre>
+            <p>一个条件覆盖扫描中的所有交易对，这正是 Coinbase 无法创建的提醒。如果触发太频繁，可以像 <a href="../rsi-reversal-strategy/">RSI 策略</a>那样加入趋势过滤。</p>
+            <h3>2. 均线交叉</h3>
+            <pre class="rule-block"><code>如果 EMA(50) [1d,
+     上一根已收盘]
+     上穿 EMA(200) [1d]</code></pre>
+            <p>日线“黄金交叉”。它少见而缓慢，正因如此才值得一条通知。</p>
+            <h3>3. 阳线伴随成交量激增</h3>
+            <pre class="rule-block"><code>如果 Volume [1h, 上一根已收盘]
+     大于 Volume SMA(20) x 3
+且   Close [1h] 大于 Open [1h]</code></pre>
+            <p>找出成交量突然达到平时三倍、且买方占优的币。</p>
+            <h2>BitLogic 支持的 Coinbase 时间周期</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>市场</th><th>时间周期</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Coinbase 现货</td><td>1m, 5m, 15m, 1h, 6h, 1d</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Coinbase 没有 4 小时 K 线，波段规则可改用 6 小时。同样的规则也适用于 <a href="../kraken-screener/">Kraken</a>。</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">免费设置 Coinbase 提醒</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">下载应用</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">下载应用</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">下载应用</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>交易之前：用历史数据测试规则</h2>
+            <p>筛选器告诉您今天 Coinbase 上哪些交易对符合规则，但不会告诉您这条规则过去几年是否有效。请先做一次计入手续费和滑点的回测。可以从<a href="../no-code-crypto-backtesting/">无代码回测指南</a>开始。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 次免费回测 · Windows</span><span class="btn-large">下载 BitLogic Backtester</span></div>
+                </a>
+                <a href="../no-code-crypto-backtesting/" class="ghost-btn">无代码加密货币回测 →</a>
+            </div>
+
+            <h2>常见问题</h2>
+            <h3 class="faq-q">Coinbase 能发送 RSI 提醒吗？</h3>
+            <p>不能。Coinbase 的提醒只对价格作出反应。要接收 RSI、均线或成交量提醒，需要使用 BitLogic 这样的筛选器，用您的规则检查数百个 Coinbase 交易对。</p>
+            <h3 class="faq-q">为什么我的 Coinbase 价格提醒不起作用？</h3>
+            <p>自动提醒只覆盖自选列表中的币，而且只有在 Coinbase 和手机上都开启通知时才会送达。它们从不对指标作出反应，只看价格。</p>
+            <h3 class="faq-q">Coinbase 有加密货币筛选器吗？</h3>
+            <p>Coinbase 会显示市场列表和涨跌幅较大的币，但没有能用您自己的技术规则检查所有交易对的筛选器。BitLogic 为 Coinbase 现货市场提供这一功能。</p>
+            <h3 class="faq-q">BitLogic 需要我的 Coinbase API 密钥吗？</h3>
+            <p>不需要。BitLogic 只读取 Coinbase 的公开行情数据，从不下单。</p>
+            <h3 class="faq-q">可以在 Telegram 上接收 Coinbase 提醒吗？</h3>
+            <p>可以。BitLogic Pro 会把实时监控的每个匹配结果发送到 Telegram。点一下即可连接，然后在机器人中点击“开始”。</p>
+            <h3 class="faq-q">BitLogic 怎么收费？</h3>
+            <p>扫描、规则构建、实时监控和推送提醒均免费。访客每 24 小时可扫描 3 次，注册免费账户即可取消限制。Pro 版增加 Telegram、无广告和优先支持，每月 4.99 美元或每年 49.99 美元，含 7 天试用。</p>
+
+            <h2>总结</h2>
+            <p>Coinbase 的提醒告诉您价格何时变动。规则提醒告诉您，您的形态何时出现在扫描范围内的任意交易对上。规则只需写一次，开启实时监控，让它替您关注 Coinbase。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=zh" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">免费 · 无需注册 · 浏览器中使用</span><span class="btn-large">免费试用筛选器</span></div>
+                </a>
+                <a href="../kraken-screener/" class="ghost-btn">Kraken 筛选器 →</a>
+            </div>
+
+            <p class="post-disclaimer">本页内容不构成投资建议。扫描结果只显示某一时刻符合规则的交易对，并非推荐。BitLogic 与 Coinbase 没有关联。交易所的可用性会变化，请查看 Coinbase 针对您居住地的条款。 想看英文版？请阅读<a href="../../blog/coinbase-custom-alerts/" hreflang="en" lang="en">Coinbase custom alerts</a>。</p>
+
+            <div class="related-strategies">
+                <h3>继续阅读</h3>
+                <div class="related-grid">
+                    <a href="../kraken-screener/" class="related-card">
+                        <h4>Kraken 筛选器</h4>
+                        <p>在 400 个交易对上运行技术规则，这是 Kraken Pro 没有的功能。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../tradingview-alternative/" class="related-card">
+                        <h4>TradingView 免费替代方案</h4>
+                        <p>用您自己的规则为数百个交易对设置提醒，无需 Pine Script。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../rsi-reversal-strategy/" class="related-card">
+                        <h4>RSI 反转反弹策略</h4>
+                        <p>只在 EMA 50 之上且放量时买入超卖反弹。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">带提醒和无代码策略的加密货币筛选器，适用于 iPhone、Android、Windows 和网页。</p>
+                    <p class="disclaimer">
+                        <strong>提示：</strong> BitLogic 是技术分析工具和市场扫描器，与本网站提到的任何交易所均无关联，不提供财务建议，也不代您执行交易。部分国家和地区限制或禁止加密货币交易，请先了解并遵守当地法律，并自行研究后再做决定。
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>简体中文</h4>
+                    <div class="footer-links">
+                        <a href="../../zh/">首页</a>
+                        <a href="../../zh/crypto-screener/">免费加密货币筛选器</a>
+                        <a href="../../zh/tradingview-alternative/">TradingView 免费替代方案</a>
+                        <a href="../../zh/what-is-bitlogic/">BitLogic 是什么？</a>
+                        <a href="../../zh/bitlogic-vs-tradingview-vs-3commas/">BitLogic、TradingView 和 3Commas 对比</a>
+                        <a href="../../zh/crypto-liquidation-alerts/">爆仓提醒</a>
+                        <a href="../../zh/funding-rate-alerts/">资金费率提醒</a>
+                        <a href="../../zh/binance-screener/">币安（Binance）筛选器</a>
+                        <a href="../../zh/bybit-futures-screener/">Bybit 合约筛选器</a>
+                        <a href="../../zh/okx-screener/">OKX 筛选器</a>
+                        <a href="../../zh/kucoin-screener/">KuCoin 筛选器</a>
+                        <a href="../../zh/kraken-screener/">Kraken 筛选器</a>
+                        <a href="../../zh/coinbase-alerts/">Coinbase 提醒</a>
+                        <a href="../../zh/bitstamp-screener/">Bitstamp 筛选器</a>
+                        <a href="../../zh/binance-us-screener/">Binance.US 筛选器</a>
+                        <a href="../../zh/upbit-screener/">Upbit 筛选器</a>
+                        <a href="../../zh/us-crypto-alerts/">在美国使用的加密货币提醒</a>
+                        <a href="../../zh/no-code-crypto-backtesting/">无代码加密货币回测</a>
+                        <a href="../../zh/backtester/">BitLogic Backtester</a>
+                        <a href="../../zh/what-is-backtesting/">什么是回测？</a>
+                        <a href="../../zh/profit-factor-sharpe-drawdown/">盈利因子、夏普比率和回撤</a>
+                        <a href="../../zh/walk-forward-testing/">步进测试（Walk-Forward）</a>
+                        <a href="../../zh/why-backtest-fails-live/">为什么回测在实盘中失效</a>
+                        <a href="../../zh/how-much-data-for-backtesting/">需要多少数据和交易？</a>
+                        <a href="../../zh/paper-trading-vs-backtesting/">模拟交易还是回测？</a>
+                        <a href="../../zh/stop-loss-take-profit-indicators/">止损与止盈设置</a>
+                        <a href="../../zh/crypto-strategy-optimizer/">加密货币策略优化器</a>
+                        <a href="../../zh/tradingview-strategy-tester-alternative/">策略测试器替代方案</a>
+                        <a href="../../zh/rsi-reversal-strategy/">RSI 反转反弹策略</a>
+                        <a href="../../zh/bollinger-squeeze-strategy/">布林带收口突破策略</a>
+                        <a href="../../zh/supertrend-rsi-strategy/">SuperTrend 加 RSI 策略</a>
+                        <a href="../../zh/triple-ema-strategy/">三均线（EMA）策略</a>
+                        <a href="../../zh/macd-zero-line-strategy/">MACD 零轴交叉策略</a>
+                        <a href="../../zh/vwap-pullback-strategy/">VWAP 回调策略</a>
+                        <a href="../../zh/stochastic-rsi-strategy/">随机 RSI（StochRSI）策略</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>公司与法律信息（英文）</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">关于 BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">隐私政策</a>
+                        <a href="../../terms.html" hreflang="en">条款与条件</a>
+                        <a href="../../data-deletion.html" hreflang="en">数据删除</a>
+                        <a href="../../support.html" hreflang="en">支持</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic。保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

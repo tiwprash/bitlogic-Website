@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Alertes crypto pour les résidents américains | BitLogic</title>
+    <meta name="description" content="Alertes crypto aux États-Unis : analysez Coinbase, Kraken, Bitstamp et Binance.US avec vos règles, en français et sans clé API.">
+    <link rel="canonical" href="https://bitlogic.info/fr/alertes-crypto-etats-unis/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/crypto-alerts-for-us-traders/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-cripto-estados-unidos/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alertas-cripto-eua/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alertes-crypto-etats-unis/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/krypto-alarme-usa/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/crypto-alerts-vs/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/kryptoalarmer-usa/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/kryptovarsler-usa/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/abd-kripto-alarmlari/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/us-crypto-alerts/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/crypto-alerts-for-us-traders/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Alertes crypto pour les résidents américains | BitLogic">
+    <meta property="og:description" content="Alertes crypto aux États-Unis : analysez Coinbase, Kraken, Bitstamp et Binance.US avec vos règles, en français et sans clé API.">
+    <meta property="og:url" content="https://bitlogic.info/fr/alertes-crypto-etats-unis/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alertes crypto pour les résidents américains | BitLogic">
+    <meta name="twitter:description" content="Alertes crypto aux États-Unis : analysez Coinbase, Kraken, Bitstamp et Binance.US avec vos règles, en français et sans clé API.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Screener et alertes crypto gratuits pour ceux qui vivent aux États-Unis",
+      "description": "Alertes crypto aux États-Unis : analysez Coinbase, Kraken, Bitstamp et Binance.US avec vos règles, en français et sans clé API.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/alertes-crypto-etats-unis/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Crypto alerts"
+        },
+        {
+          "@type": "Thing",
+          "name": "United States"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Peut-on recevoir des signaux Binance Futures aux États-Unis ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous pouvez recevoir des alertes que les serveurs BitLogic, hors des États-Unis, créent à partir des données publiques de Binance Futures. Ce n’est que de l’information : Binance.com n’accepte toujours pas les résidents américains, et BitLogic ne trade pas pour vous."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi ne puis-je pas analyser Binance.com manuellement aux États-Unis ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une analyse manuelle part de votre propre connexion, et Binance.com refuse les adresses américaines. Utilisez Binance.US pour les analyses manuelles et la surveillance en direct pour les alertes Binance Futures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Où se trouvent les serveurs de BitLogic ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hors des États-Unis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic a-t-il besoin de mes clés API ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Il lit des données de marché publiques, ne demande jamais de clé API et ne passe jamais d’ordre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’application doit-elle rester ouverte ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Les alertes arrivent en notification push même quand l’application est fermée et, avec Pro, aussi sur Telegram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte BitLogic ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les analyses, l’éditeur de règles, la surveillance en direct et les alertes push sont gratuits. Les invités ont 3 analyses par 24 heures ; un compte gratuit supprime cette limite. Pro ajoute Telegram, une application sans publicité et un support prioritaire pour 4,99 $ US par mois ou 49,99 $ US par an, avec 7 jours d’essai."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alertes crypto aux États-Unis",
+          "item": "https://bitlogic.info/fr/alertes-crypto-etats-unis/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/crypto-alerts-for-us-traders/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-cripto-estados-unidos/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alertas-cripto-eua/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/alertes-crypto-etats-unis/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/krypto-alarme-usa/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/crypto-alerts-vs/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/kryptoalarmer-usa/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/kryptovarsler-usa/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/abd-kripto-alarmlari/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/us-crypto-alerts/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Alertes crypto aux États-Unis</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Guide pour les États-Unis</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>Screener et alertes crypto gratuits pour ceux qui vivent aux États-Unis</h1>
+
+            <p><strong>En bref :</strong> vous vivez aux États-Unis et préférez une application en français ? BitLogic est un screener crypto gratuit qui y fonctionne avec <strong>Coinbase, Kraken, Bitstamp et Binance.US</strong>. Vous créez une règle avec RSI, EMA, MACD ou volume, BitLogic vérifie jusqu’à 400 paires et vous prévient sur iPhone, Android ou Windows. Les données de Binance Futures, que Binance.com bloque pour les connexions américaines, sont lues par des serveurs BitLogic hors des États-Unis, et vous recevez le résultat sous forme d’alerte. Ce n’est que de l’information de marché : Binance.com n’en devient pas accessible aux résidents américains.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. BitLogic est un outil d’information : il ne passe aucun ordre, ne garde pas d’argent, ne demande pas de clé API et ne donne pas de conseil financier.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Télécharger BitLogic ↓</a>
+            </div>
+
+            <h2>Quelles plateformes analyser aux États-Unis</h2>
+            <p>Analysez la plateforme que vous pouvez réellement utiliser. Quatre de celles que BitLogic lit ont une offre aux États-Unis :</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Plateforme</th><th>Ce qui la caractérise</th><th>Ce que BitLogic analyse</th><th>Guide</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Coinbase</td><td>Grande plateforme américaine</td><td>Paires au comptant en USD, USDC et USDT</td><td><a href="../alertes-coinbase/">Alertes Coinbase</a></td></tr>
+                        <tr><td>Kraken</td><td>Très longue liste de paires</td><td>Les 400 paires les plus échangées</td><td><a href="../screener-kraken/">Screener Kraken</a></td></tr>
+                        <tr><td>Bitstamp</td><td>Liste courte, propriété de Robinhood</td><td>124 paires au comptant lors du test</td><td><a href="../screener-bitstamp/">Screener Bitstamp</a></td></tr>
+                        <tr><td>Binance.US</td><td>Plateforme distincte pour les États-Unis</td><td>Paires au comptant en USDT et USD</td><td><a href="../screener-binance-us/">Screener Binance.US</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Certaines plateformes excluent certains États, et cela évolue. <strong>Vérifiez sur le site de la plateforme si elle est disponible dans votre État</strong> avant d’ouvrir un compte.</p>
+            <h2>Les données de Binance ne sont pas un compte Binance</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Point</th><th>Lire les données de Binance</th><th>Trader sur Binance.com</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>De quoi il s’agit</td><td>Lire des prix et des bougies publics</td><td>Avoir un compte, déposer et passer des ordres</td></tr>
+                        <tr><td>Pour les résidents américains</td><td>Les serveurs BitLogic créent les alertes Binance Futures</td><td>Non disponible</td></tr>
+                        <tr><td>Depuis une connexion américaine</td><td>Analyse manuelle refusée ; utilisez la surveillance en direct</td><td>Non disponible</td></tr>
+                        <tr><td>Alternative</td><td>Analyser Binance.US, Coinbase, Kraken ou Bitstamp</td><td>Une plateforme qui dessert votre État</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Une alerte fondée sur des données de Binance n’est pas une invitation à ouvrir un compte sur Binance.com. Vous êtes responsable du respect des lois de votre État et des conditions de la plateforme.</p>
+            <h2>Pourquoi beaucoup de scanners échouent aux États-Unis</h2>
+            <p>Beaucoup d’applications téléchargent les données sur le téléphone lui-même. Aux États-Unis, cela pose deux problèmes :</p>
+            <ul>
+                <li><strong>Binance.com refuse les connexions américaines.</strong> L’analyse ne se charge même pas.</li>
+                <li><strong>Un téléphone ne surveille pas le marché toute la journée.</strong> iOS et Android limitent ce qu’une application fait en arrière-plan, et des signaux vous échappent quand elle est fermée.</li>
+            </ul>
+            <p>BitLogic déplace la surveillance du téléphone vers un serveur.</p>
+            <h2>Comment l’alerte Binance Futures arrive aux États-Unis</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Étape</th><th>Ce qui se passe</th><th>Où</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1. Créer la règle</td><td>Vous choisissez indicateurs et conditions dans les menus</td><td>Votre téléphone ou PC</td></tr>
+                        <tr><td>2. Activer la surveillance en direct</td><td>La règle est enregistrée sur le serveur</td><td>Votre appareil, puis le serveur</td></tr>
+                        <tr><td>3. Analyse</td><td>Le serveur vérifie les 200 paires les plus échangées, au plus toutes les 5 minutes</td><td>Serveur BitLogic, hors des États-Unis</td></tr>
+                        <tr><td>4. Alerte</td><td>Notification push et, avec Pro, Telegram</td><td>Votre appareil aux États-Unis</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Il existe aussi cinq flux de marché prêts à l’emploi, sans aucune règle à créer : <a href="../alertes-liquidation-crypto/">liquidations</a>, volume, mouvements de prix, <a href="../alertes-funding-rate/">funding</a> et intérêt ouvert.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/feeds.webp" alt="Alertes intelligentes de BitLogic avec cinq flux : liquidations, volume, prix, funding et intérêt ouvert" width="540" height="1081" loading="lazy">
+                <figcaption>Les cinq flux de marché de l’application, chacun avec son propre seuil.</figcaption>
+            </figure>
+
+            <h2 id="mode-d-emploi">Configurer des alertes aux États-Unis</h2>
+            <ol>
+                <li><strong>Installez BitLogic</strong> depuis l’App Store, Google Play ou le Microsoft Store, ou essayez d’abord le <a href="../../crypto-screener/">screener web</a> (en anglais).</li>
+                <li><strong>Choisissez la plateforme.</strong> Pour une analyse manuelle : Binance.US, Kraken, Coinbase ou Bitstamp. Pour des alertes Binance Futures : Binance, avec la surveillance en direct.</li>
+                <li><strong>Créez ou chargez une règle.</strong> Toutes les conditions sont obligatoires. Un exemple simple figure ci-dessous.</li>
+                <li><strong>Activez la surveillance en direct.</strong> Avec un compte gratuit, une surveillance démarre après une courte publicité ; avec Pro, sans publicité.</li>
+                <li><strong>Connectez Telegram</strong> (facultatif, Pro), et chaque résultat arrive aussi dans la discussion.</li>
+            </ol>
+            <pre class="rule-block"><code>SI RSI(14) [1h,
+   Dernière clôturée]
+   Est inférieur à 30</code></pre>
+            <h2>Ce que BitLogic ne fait pas</h2>
+            <ul>
+                <li>Il ne passe pas d’ordres, ne garde pas d’argent et ne se connecte pas à votre compte.</li>
+                <li>Il ne rend pas Binance.com accessible aux résidents américains.</li>
+                <li>Il ne garantit pas que Binance.US fonctionne dans votre État.</li>
+                <li>Il ne promet pas qu’une alerte soit rentable.</li>
+                <li>Sur le serveur, il n’analyse pas plus souvent que toutes les 5 minutes. Les analyses manuelles, elles, se lancent quand vous voulez.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Télécharger BitLogic gratuitement</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONIBLE SUR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">TÉLÉCHARGER SUR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">OBTENIR SUR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Tester la règle avant de trader</h2>
+            <p>Une alerte dit qu’un actif remplit votre règle aujourd’hui. Elle ne dit pas si la règle aurait gagné de l’argent ces dernières années. Vérifiez-le d’abord avec un backtest qui inclut frais et slippage : <a href="../backtesting-crypto-sans-code/">backtesting crypto sans code</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtesting-crypto-sans-code/" class="ghost-btn">Backtesting crypto sans coder →</a>
+            </div>
+
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">Peut-on recevoir des signaux Binance Futures aux États-Unis ?</h3>
+            <p>Vous pouvez recevoir des alertes que les serveurs BitLogic, hors des États-Unis, créent à partir des données publiques de Binance Futures. Ce n’est que de l’information : Binance.com n’accepte toujours pas les résidents américains, et BitLogic ne trade pas pour vous.</p>
+            <h3 class="faq-q">Pourquoi ne puis-je pas analyser Binance.com manuellement aux États-Unis ?</h3>
+            <p>Une analyse manuelle part de votre propre connexion, et Binance.com refuse les adresses américaines. Utilisez Binance.US pour les analyses manuelles et la surveillance en direct pour les alertes Binance Futures.</p>
+            <h3 class="faq-q">Où se trouvent les serveurs de BitLogic ?</h3>
+            <p>Hors des États-Unis.</p>
+            <h3 class="faq-q">BitLogic a-t-il besoin de mes clés API ?</h3>
+            <p>Non. Il lit des données de marché publiques, ne demande jamais de clé API et ne passe jamais d’ordre.</p>
+            <h3 class="faq-q">L’application doit-elle rester ouverte ?</h3>
+            <p>Non. Les alertes arrivent en notification push même quand l’application est fermée et, avec Pro, aussi sur Telegram.</p>
+            <h3 class="faq-q">Combien coûte BitLogic ?</h3>
+            <p>Les analyses, l’éditeur de règles, la surveillance en direct et les alertes push sont gratuits. Les invités ont 3 analyses par 24 heures ; un compte gratuit supprime cette limite. Pro ajoute Telegram, une application sans publicité et un support prioritaire pour 4,99 $ US par mois ou 49,99 $ US par an, avec 7 jours d’essai.</p>
+
+            <h2>Conclusion</h2>
+            <p>Aux États-Unis, le scanner habituel échoue dès le premier pas, car la plateforme refuse la connexion. BitLogic déplace la surveillance vers un serveur hors des États-Unis, inclut Binance.US pour les analyses manuelles et envoie les résultats sur votre téléphone, sans clé API.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="../screener-binance-us/" class="ghost-btn">Screener Binance.US →</a>
+            </div>
+
+            <p class="post-disclaimer">Rien sur cette page n’est un conseil financier. Les alertes sont des résultats d’analyse, pas des recommandations d’achat ou de vente. BitLogic n’est pas affilié à Binance, Binance.US, Kraken, Coinbase ou Bitstamp. Vous préférez l’anglais ? Lisez <a href="../../blog/crypto-alerts-for-us-traders/" hreflang="en" lang="en">Crypto alerts for US traders</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../screener-binance-us/" class="related-card">
+                        <h4>Screener Binance.US</h4>
+                        <p>Pour les résidents américains : paires au comptant en USDT et USD.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../alertes-coinbase/" class="related-card">
+                        <h4>Alertes Coinbase</h4>
+                        <p>RSI, EMA et volume sur des centaines de paires, pas seulement un prix.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../screener-kraken/" class="related-card">
+                        <h4>Screener Kraken</h4>
+                        <p>Des règles techniques sur 400 paires, ce que Kraken Pro ne fait pas.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../fr/alertes-liquidation-crypto/">Alertes de liquidation</a>
+                        <a href="../../fr/alertes-funding-rate/">Alertes de funding rate</a>
+                        <a href="../../fr/screener-binance/">Screener Binance</a>
+                        <a href="../../fr/screener-futures-bybit/">Screener futures Bybit</a>
+                        <a href="../../fr/screener-okx/">Screener OKX</a>
+                        <a href="../../fr/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../fr/screener-kraken/">Screener Kraken</a>
+                        <a href="../../fr/alertes-coinbase/">Alertes Coinbase</a>
+                        <a href="../../fr/screener-bitstamp/">Screener Bitstamp</a>
+                        <a href="../../fr/screener-binance-us/">Screener Binance.US</a>
+                        <a href="../../fr/screener-upbit/">Screener Upbit</a>
+                        <a href="../../fr/alertes-crypto-etats-unis/">Alertes crypto aux États-Unis</a>
+                        <a href="../../fr/backtesting-crypto-sans-code/">Backtesting crypto sans coder</a>
+                        <a href="../../fr/backtester/">BitLogic Backtester</a>
+                        <a href="../../fr/qu-est-ce-que-le-backtesting/">Qu’est-ce que le backtesting ?</a>
+                        <a href="../../fr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe et drawdown</a>
+                        <a href="../../fr/test-walk-forward/">Test walk-forward</a>
+                        <a href="../../fr/pourquoi-backtest-echoue-en-reel/">Pourquoi un backtest échoue en réel</a>
+                        <a href="../../fr/combien-de-donnees-et-trades-backtest/">Combien de données et de trades ?</a>
+                        <a href="../../fr/paper-trading-ou-backtesting/">Paper trading ou backtesting ?</a>
+                        <a href="../../fr/stop-loss-take-profit-indicateurs/">Stop-loss et take-profit</a>
+                        <a href="../../fr/optimiseur-strategie-crypto/">Optimiseur de stratégie crypto</a>
+                        <a href="../../fr/alternative-strategy-tester-tradingview/">Alternative au Strategy Tester</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -136,6 +136,11 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Stop loss e take profit](https://bitlogic.info/pt/stop-loss-take-profit-indicadores/): ATR, tamanho da posição, trailing stop e indicadores
 - [Otimizador de estratégias cripto](https://bitlogic.info/pt/otimizador-estrategias-cripto/): Encontrar bons ajustes sem decorar o passado
 - [Alternativa ao Strategy Tester](https://bitlogic.info/pt/alternativa-strategy-tester-tradingview/): Comparação com o TradingView para testar estratégias
+- [Alertas da Coinbase](https://bitlogic.info/pt/alertas-coinbase/): RSI, EMA e volume em centenas de pares, não só preço-alvo
+- [Screener Bitstamp](https://bitlogic.info/pt/screener-bitstamp/): Todos os pares spot em segundos, inclusive pares em euro
+- [Screener Binance.US](https://bitlogic.info/pt/screener-binance-us/): Para quem mora nos EUA: pares spot em USDT e USD
+- [Screener Upbit](https://bitlogic.info/pt/screener-upbit/): Volume e momentum no mercado em won, visto de fora da Coreia
+- [Alertas cripto nos EUA](https://bitlogic.info/pt/alertas-cripto-eua/): Coinbase, Kraken, Bitstamp e Binance.US para quem vive nos EUA
 
 ## En français (French)
 - [BitLogic en français](https://bitlogic.info/fr/): page d'accueil avec screener, alertes, plateformes, fonctions et questions fréquentes
@@ -168,6 +173,11 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Stop-loss et take-profit](https://bitlogic.info/fr/stop-loss-take-profit-indicateurs/): ATR, taille de position, stop suiveur et indicateurs
 - [Optimiseur de stratégie crypto](https://bitlogic.info/fr/optimiseur-strategie-crypto/): Trouver de bons réglages sans apprendre le passé par cœur
 - [Alternative au Strategy Tester](https://bitlogic.info/fr/alternative-strategy-tester-tradingview/): Comparaison avec TradingView pour tester ses stratégies
+- [Alertes Coinbase](https://bitlogic.info/fr/alertes-coinbase/): RSI, EMA et volume sur des centaines de paires, pas seulement un prix
+- [Screener Bitstamp](https://bitlogic.info/fr/screener-bitstamp/): Toutes les paires au comptant en quelques secondes, euro compris
+- [Screener Binance.US](https://bitlogic.info/fr/screener-binance-us/): Pour les résidents américains : paires au comptant en USDT et USD
+- [Screener Upbit](https://bitlogic.info/fr/screener-upbit/): Volume et momentum du marché en won, vus de l’étranger
+- [Alertes crypto aux États-Unis](https://bitlogic.info/fr/alertes-crypto-etats-unis/): Coinbase, Kraken, Bitstamp et Binance.US pour ceux qui y vivent
 
 ## Auf Deutsch (German)
 - [BitLogic auf Deutsch](https://bitlogic.info/de/): deutsche Startseite mit Screener, Alarmen, Börsen, Backtester und allen deutschen Ratgebern
@@ -201,6 +211,11 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [MACD-Nulllinien-Strategie](https://bitlogic.info/de/macd-nulllinie-strategie/): MACD kreuzt seine Signallinie, während das Histogramm noch auf der Gegenseite der Null liegt; 1- und 4-Stunden-Kerzen.
 - [VWAP-Pullback-Strategie](https://bitlogic.info/de/vwap-pullback-strategie/): EMA 9 über EMA 20, Schluss erobert den VWAP zurück, Volumen über dem 10-Kerzen-Durchschnitt; 5- und 15-Minuten-Kerzen.
 - [Stochastic-RSI-Strategie](https://bitlogic.info/de/stochastic-rsi-strategie/): %K unter 20 kreuzt über %D (Kauf) oder über 80 kreuzt unter %D (Verkauf); 15-Minuten- und 1-Stunden-Kerzen.
+- [Coinbase-Alarme](https://bitlogic.info/de/coinbase-alarme/): RSI, EMA und Volumen auf Hunderten Paaren statt nur ein Kursziel
+- [Bitstamp-Screener](https://bitlogic.info/de/bitstamp-screener/): Alle Spot-Paare in Sekunden geprüft, auch die Euro-Paare
+- [Binance.US-Screener](https://bitlogic.info/de/binance-us-screener/): Für alle, die in den USA leben: Spot-Paare in USDT und USD
+- [Upbit-Screener](https://bitlogic.info/de/upbit-screener/): Volumen und Momentum im Won-Markt, von außerhalb Koreas gesehen
+- [Krypto-Alarme in den USA](https://bitlogic.info/de/krypto-alarme-usa/): Coinbase, Kraken, Bitstamp und Binance.US für alle, die dort leben
 
 ## Türkçe (Turkish)
 - [BitLogic Türkçe](https://bitlogic.info/tr/): tarayıcı, alarmlar, borsalar, Backtester ve tüm Türkçe rehberlerle Türkçe ana sayfa
@@ -233,6 +248,11 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [MACD sıfır kesişim stratejisi](https://bitlogic.info/tr/macd-sifir-kesisim-stratejisi/): histogram hâlâ sıfırın karşı tarafındayken MACD sinyal çizgisini keser; 1 ve 4 saatlik mumlar.
 - [VWAP geri çekilme stratejisi](https://bitlogic.info/tr/vwap-geri-cekilme-stratejisi/): EMA 9, EMA 20'nin üzerinde, kapanış VWAP'ı geri alır, hacim 10 mumluk ortalamanın üzerinde; 5 ve 15 dakikalık mumlar.
 - [Stokastik RSI stratejisi](https://bitlogic.info/tr/stokastik-rsi-stratejisi/): %K 20'nin altında %D'nin üzerine çıkar (alış) veya 80'in üzerinde %D'nin altına iner (satış); 15 dakika ve 1 saat.
+- [Coinbase alarmları](https://bitlogic.info/tr/coinbase-alarmlari/): Yalnızca hedef fiyat değil: yüzlerce çiftte RSI, EMA ve hacim
+- [Bitstamp tarayıcı](https://bitlogic.info/tr/bitstamp-tarayici/): Euro çiftleri dahil tüm spot çiftler saniyeler içinde
+- [Binance.US tarayıcı](https://bitlogic.info/tr/binance-us-tarayici/): ABD'de yaşayanlar için: USDT ve USD spot çiftleri
+- [Upbit tarayıcı](https://bitlogic.info/tr/upbit-tarayici/): Kore dışından won piyasasında hacim ve momentum
+- [ABD'de kripto alarmları](https://bitlogic.info/tr/abd-kripto-alarmlari/): ABD'de yaşayanlar için Coinbase, Kraken, Bitstamp ve Binance.US
 
 ## Optional
 - [About](https://bitlogic.info/about.html)
@@ -269,6 +289,11 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Stop-loss en take-profit](https://bitlogic.info/nl/stop-loss-take-profit-indicatoren/): ATR, positiegrootte, trailing stop en indicatoren
 - [Cryptostrategie optimaliseren](https://bitlogic.info/nl/crypto-strategie-optimaliseren/): Goede instellingen vinden zonder het verleden uit het hoofd te leren
 - [Alternatief voor de Strategy Tester](https://bitlogic.info/nl/tradingview-strategy-tester-alternatief/): Vergelijking met TradingView voor het testen van strategieën
+- [Coinbase-alerts](https://bitlogic.info/nl/coinbase-alerts/): RSI, EMA en volume op honderden paren, niet alleen een koersdoel
+- [Bitstamp-screener](https://bitlogic.info/nl/bitstamp-screener/): Alle spotparen in seconden gescand, ook de europaren
+- [Binance.US-screener](https://bitlogic.info/nl/binance-us-screener/): Voor wie in de VS woont: spotparen in USDT en USD
+- [Upbit-screener](https://bitlogic.info/nl/upbit-screener/): Volume en momentum op de wonmarkt, gezien van buiten Korea
+- [Crypto-alerts in de VS](https://bitlogic.info/nl/crypto-alerts-vs/): Coinbase, Kraken, Bitstamp en Binance.US voor wie in de VS woont
 
 ## På dansk (Danish)
 - [BitLogic på dansk](https://bitlogic.info/da/): forside med screener, alarmer, børser, funktioner og ofte stillede spørgsmål
@@ -301,6 +326,11 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Stop-loss og take-profit](https://bitlogic.info/da/stop-loss-take-profit-indikatorer/): ATR, positionsstørrelse, trailing stop og indikatorer
 - [Optimering af kryptostrategi](https://bitlogic.info/da/optimering-af-kryptostrategi/): Find gode indstillinger uden at lære fortiden udenad
 - [Alternativ til Strategy Tester](https://bitlogic.info/da/alternativ-til-tradingview-strategy-tester/): Sammenligning med TradingView til test af strategier
+- [Coinbase-alarmer](https://bitlogic.info/da/coinbase-alarmer/): RSI, EMA og volumen på hundredvis af par, ikke kun et kursmål
+- [Bitstamp-screener](https://bitlogic.info/da/bitstamp-screener/): Alle spotpar scannet på få sekunder, også europarrene
+- [Binance.US-screener](https://bitlogic.info/da/binance-us-screener/): Til dig, der bor i USA: spotpar i USDT og USD
+- [Upbit-screener](https://bitlogic.info/da/upbit-screener/): Volumen og momentum på wonmarkedet, set uden for Korea
+- [Kryptoalarmer i USA](https://bitlogic.info/da/kryptoalarmer-usa/): Coinbase, Kraken, Bitstamp og Binance.US til dig, der bor i USA
 
 ## På norsk (Norwegian)
 - [BitLogic på norsk](https://bitlogic.info/no/): forside med screener, varsler, børser, funksjoner og vanlige spørsmål
@@ -333,6 +363,11 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Stop-loss og take-profit](https://bitlogic.info/no/stop-loss-take-profit-indikatorer/): ATR, posisjonsstørrelse, trailing stop og indikatorer
 - [Optimalisering av kryptostrategi](https://bitlogic.info/no/optimalisere-kryptostrategi/): Finn gode innstillinger uten å pugge fortiden
 - [Alternativ til Strategy Tester](https://bitlogic.info/no/alternativ-til-tradingview-strategy-tester/): Sammenligning med TradingView for testing av strategier
+- [Coinbase-varsler](https://bitlogic.info/no/coinbase-varsler/): RSI, EMA og volum på hundrevis av par, ikke bare et kursmål
+- [Bitstamp-screener](https://bitlogic.info/no/bitstamp-screener/): Alle spotpar skannet på sekunder, også europarene
+- [Binance.US-screener](https://bitlogic.info/no/binance-us-screener/): For deg som bor i USA: spotpar i USDT og USD
+- [Upbit-screener](https://bitlogic.info/no/upbit-screener/): Volum og momentum på wonmarkedet, sett utenfor Korea
+- [Kryptovarsler i USA](https://bitlogic.info/no/kryptovarsler-usa/): Coinbase, Kraken, Bitstamp og Binance.US for deg som bor i USA
 
 ## 简体中文 (Simplified Chinese)
 - [BitLogic 中文版](https://bitlogic.info/zh/): 首页，包含筛选器、提醒、交易所、功能和常见问题
@@ -365,3 +400,8 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [止损与止盈设置](https://bitlogic.info/zh/stop-loss-take-profit-indicators/): ATR、仓位大小、移动止损和指标
 - [加密货币策略优化器](https://bitlogic.info/zh/crypto-strategy-optimizer/): 找到好参数，而不是死记过去
 - [策略测试器替代方案](https://bitlogic.info/zh/tradingview-strategy-tester-alternative/): 与 TradingView 在策略测试方面的对比
+- [Coinbase 提醒](https://bitlogic.info/zh/coinbase-alerts/): 不只是目标价：数百个交易对的 RSI、EMA 和成交量提醒
+- [Bitstamp 筛选器](https://bitlogic.info/zh/bitstamp-screener/): 几秒内检查全部现货交易对，包括欧元交易对
+- [Binance.US 筛选器](https://bitlogic.info/zh/binance-us-screener/): 面向美国居民：USDT 和 USD 现货交易对
+- [Upbit 筛选器](https://bitlogic.info/zh/upbit-screener/): 在韩国境外观察韩元市场的成交量和动量
+- [在美国使用的加密货币提醒](https://bitlogic.info/zh/us-crypto-alerts/): 面向美国居民：Coinbase、Kraken、Bitstamp 和 Binance.US

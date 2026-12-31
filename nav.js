@@ -74,6 +74,13 @@ BITLOGIC_BACKTESTING.push('backtesting-cripto-sem-codigo', 'o-que-e-backtesting'
     'hvorfor-backtest-svikter-live', 'hvor-mye-data-og-handler-backtest', 'optimalisere-kryptostrategi',
     'what-is-backtesting', 'walk-forward-testing', 'why-backtest-fails-live',
     'how-much-data-for-backtesting', 'stop-loss-take-profit-indicators', 'crypto-strategy-optimizer');
+BITLOGIC_EXCHANGE.push('alertas-cripto-eua', 'alertes-coinbase', 'alertes-crypto-etats-unis',
+    'coinbase-alerts', 'bitstamp-screener', 'upbit-screener',
+    'crypto-alerts-vs', 'coinbase-alarmer', 'kryptoalarmer-usa',
+    'coinbase-varsler', 'kryptovarsler-usa', 'us-crypto-alerts',
+    'coinbase-alarme', 'krypto-alarme-usa', 'coinbase-alarmlari',
+    'bitstamp-tarayici', 'binance-us-tarayici', 'upbit-tarayici',
+    'abd-kripto-alarmlari');
 
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');

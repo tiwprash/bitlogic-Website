@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Coinbase-alarmer på RSI, EMA og volumen | BitLogic</title>
+    <meta name="description" content="Alarmer fra Coinbase reagerer kun på prisen. Få alarmer på RSI, EMA og volumen for hundredvis af Coinbase-par uden adgang til din konto.">
+    <link rel="canonical" href="https://bitlogic.info/da/coinbase-alarmer/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/coinbase-custom-alerts/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-coinbase/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alertas-coinbase/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alertes-coinbase/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/coinbase-alarme/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/coinbase-alerts/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/coinbase-alarmer/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/coinbase-varsler/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/coinbase-alarmlari/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/coinbase-alerts/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/coinbase-custom-alerts/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="da_DK">
+    <meta property="og:title" content="Coinbase-alarmer på RSI, EMA og volumen | BitLogic">
+    <meta property="og:description" content="Alarmer fra Coinbase reagerer kun på prisen. Få alarmer på RSI, EMA og volumen for hundredvis af Coinbase-par uden adgang til din konto.">
+    <meta property="og:url" content="https://bitlogic.info/da/coinbase-alarmer/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Coinbase-alarmer på RSI, EMA og volumen | BitLogic">
+    <meta name="twitter:description" content="Alarmer fra Coinbase reagerer kun på prisen. Få alarmer på RSI, EMA og volumen for hundredvis af Coinbase-par uden adgang til din konto.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Egne alarmer til Coinbase: få besked på RSI, EMA og volumen",
+      "description": "Alarmer fra Coinbase reagerer kun på prisen. Få alarmer på RSI, EMA og volumen for hundredvis af Coinbase-par uden adgang til din konto.",
+      "inLanguage": "da",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/da/coinbase-alarmer/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Coinbase"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "da",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kan Coinbase sende RSI-alarmer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. Coinbases alarmer reagerer på prisen. Til alarmer på RSI, glidende gennemsnit eller volumen skal du bruge en screener som BitLogic, der tjekker hundredvis af Coinbase-par med dine regler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor virker mine kursalarmer i Coinbase ikke?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Automatiske alarmer dækker kun mønter på din watchlist, og de kommer kun frem, hvis notifikationer er slået til både i Coinbase og på telefonen. De reagerer aldrig på en indikator, kun på prisen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Har Coinbase en kryptoscreener?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Coinbase viser markedslister og de mønter, der bevæger sig mest, men ikke en screener, der tjekker alle par med din egen tekniske regel. Det gør BitLogic for Coinbases spotmarked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Skal BitLogic bruge min API-nøgle til Coinbase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. BitLogic læser kun offentlige markedsdata fra Coinbase og udfører aldrig handler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg få alarmer fra Coinbase på Telegram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. BitLogic Pro sender hvert match fra liveovervågningen til Telegram. Du forbinder med ét tryk og trykker på Start i botten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvad koster BitLogic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scanning, regelbyggeren, liveovervågning og push-alarmer er gratis. Gæster har 3 scanninger pr. 24 timer; en gratis konto fjerner grænsen. Pro giver også Telegram, en app uden reklamer og prioriteret support for 4,99 US$ om måneden eller 49,99 US$ om året med 7 dages prøveperiode."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/da/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Coinbase-alarmer",
+          "item": "https://bitlogic.info/da/coinbase-alarmer/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til indholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../da/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åbn menuen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../da/gratis-krypto-screener/">Screener</a>
+                    <a href="../../da/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                    <a href="../../da/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=da">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprog: Dansk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DA</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/coinbase-custom-alerts/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-coinbase/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alertas-coinbase/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/alertes-coinbase/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/coinbase-alarme/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/coinbase-alerts/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/coinbase-alarmer/" hreflang="da" lang="da" aria-current="page">Dansk</a>
+                            <a href="/no/coinbase-varsler/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/coinbase-alarmlari/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/coinbase-alerts/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Hent gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødkrummesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Coinbase-alarmer</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Børsguide</span>
+                <span>Af <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Udgivet <time datetime="2026-12-31">31. december 2026</time></span>
+                <span>Opdateret <time datetime="2026-12-31">31. december 2026</time></span>
+            </div>
+
+            <h1>Egne alarmer til Coinbase: få besked på RSI, EMA og volumen</h1>
+
+            <p><strong>Kort fortalt:</strong> Alarmer fra Coinbase reagerer på prisen: automatiske alarmer for de mønter, du har på din watchlist, eller et kursmål for én mønt. Du kan ikke bede Coinbase om at give besked, når RSI falder under 30, når to glidende gennemsnit krydser, eller når volumen skyder i vejret. Det tilføjer BitLogic: Den tjekker hundredvis af Coinbase-par med de regler, du bygger, og sender en besked til din telefon. I en test den 26. september 2026 tjekkede den 282 aktive par på 118 sekunder og fandt 6 match.</p>
+            <p class="post-disclaimer">Af BitLogic-teamet. Udgivet den 31. december 2026. Testresultater fra den 26. september 2026. BitLogic er et analyseværktøj: Det udfører ingen handler og beder ikke om API-nøgler. Intet på denne side er finansiel rådgivning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=da" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uden konto · I browseren</span><span class="btn-large">Prøv den gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Hent BitLogic ↓</a>
+            </div>
+
+            <p>BitLogic er en kryptoscreener uden kode med alarmer til iPhone, Android og Windows og en gratis screener i browseren. Den tjekker op til 400 par på en børs med de regler, du bygger, og sender match som push-besked og med Pro også via Telegram.</p>
+            <h2>Kommer dine Coinbase-alarmer ikke frem? Tjek dette først</h2>
+            <ul>
+                <li><strong>Mønten er ikke på din watchlist.</strong> Automatiske kursalarmer dækker kun den liste. Tilføj mønten, eller opret en kursalarm for den.</li>
+                <li><strong>Notifikationer er slået fra.</strong> Tjek kursalarmerne i Coinbases notifikationsindstillinger og derefter appens notifikationer på din telefon.</li>
+                <li><strong>Du ventede en indikatoralarm.</strong> Coinbases alarmer ser på prisen. Et signal fra RSI eller glidende gennemsnit ville aldrig komme.</li>
+            </ul>
+            <p>Det tredje punkt er den egentlige begrænsning, og det er her, en screener kommer ind. (Kilde, på engelsk: Coinbase om <a href="https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/what-are-price-alerts" target="_blank" rel="noopener">kursalarmer</a>.)</p>
+            <h2>Hvad Coinbases alarmer kan og ikke kan</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Punkt</th><th>Kursalarmer i Coinbase</th><th>Regelalarmer i BitLogic</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Hvilke mønter</td><td>Din watchlist eller én mønt pr. alarm</td><td>Hundredvis af par pr. scanning</td></tr>
+                        <tr><td>Udløser</td><td>Kursmål og store kursbevægelser</td><td>Indikatorer, pris, volumen og lysmønstre</td></tr>
+                        <tr><td>RSI, EMA, MACD, Bollinger</td><td>Nej</td><td>Ja</td></tr>
+                        <tr><td>Flere betingelser på én gang</td><td>Nej</td><td>Ja, alle skal være opfyldt</td></tr>
+                        <tr><td>Telegram</td><td>Nej</td><td>Ja (Pro)</td></tr>
+                        <tr><td>Adgang til din konto</td><td>Det er din Coinbase-konto</td><td>Ingen: kun offentlige markedsdata</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Må du bruge Coinbase i dit land?</h2>
+            <div class="post-callout"><strong>Vigtigt:</strong> At scanne offentlige markedsdata fra Coinbase er noget andet end at handle på Coinbase. Hvilke tjenester der tilbydes, især derivater, afhænger af landet og ændrer sig med reguleringen. I EU skal kryptoudbydere have en tilladelse efter MiCA. Tjek på den officielle hjemmeside for Coinbase, om børsen er tilgængelig, hvor du bor, og med hvilke produkter, før du opretter en konto eller indsætter penge.</div>
+            <p>BitLogic scanner Coinbases spotmarked. Coinbase-futures er ikke længere i appen, fordi Coinbase har lukket den internationale derivatbørs, som dataene kom fra.</p>
+            <h2 id="saadan-goer-du">Sådan opretter du alarmer til Coinbase</h2>
+            <h3>Trin 1: Vælg Coinbase</h3>
+            <p>Vælg Coinbase og Spot på fanen Strategi. En minimumsvolumen sorterer markeder med lidt handel fra; denne test brugte 2 mio. dollar om dagen. Skærmbillederne viser den engelske version af appen.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/coinbase-custom-alerts/images/01-coinbase-setup.webp" alt="BitLogics strategibygger med Coinbase Spot, skabelonen EMA Cross Momentum og en minimumsvolumen på 2 mio." width="540" height="1205" loading="lazy">
+                <figcaption>Coinbase Spot med en minimumsvolumen på 2 mio. dollar om dagen.</figcaption>
+            </figure>
+
+            <h3>Trin 2: Byg reglen</h3>
+            <p>Vælg en indikator, en sammenligning og en værdi i menuerne. Tilføjer du flere betingelser, skal alle være opfyldt.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="BitLogics strategibygger på dansk: volumen større end gennemsnittet af 20 lys, take profit 3,5 % og stop loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Strategibyggeren på dansk: volumenbetingelsen fra EMA Cross Momentum med en take profit på 3,5 % og et stop loss på 1,5 %.</figcaption>
+            </figure>
+
+            <h3>Trin 3: Scan Coinbase</h3>
+            <p>Hvert match viser en indgang, en take profit og et stop loss, beregnet med de procenter, du vælger.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/coinbase-custom-alerts/images/02-coinbase-results.webp" alt="Scanningsresultater fra BitLogic på Coinbase: 6 på 118 sekunder, blandt andre SOL-USD og LINK-USD, med indgang, mål og stop" width="540" height="1205" loading="lazy">
+                <figcaption>6 match ud af 282 aktive par på 118 sekunder.</figcaption>
+            </figure>
+
+            <h3>Trin 4: Slå alarmen til</h3>
+            <p>Liveovervågning gentager strategien i baggrunden (hvert 5., 15. eller 30. minut, hver time, hver 4. time eller én gang om dagen) på de 200 mest handlede par og giver besked, når et nyt par dukker op, også når appen er lukket. Gratis kører én overvågning; med Pro op til fem, og så kommer alarmerne også via Telegram.</p>
+            <h2>Testen: Coinbase Spot den 26. september 2026</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Indstilling</th><th>Værdi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Marked</td><td>Coinbase Spot, lys på 1 time</td></tr>
+                        <tr><td>Regel</td><td>EMA 9 > EMA 21 > EMA 200 og volumen over gennemsnittet (long); det omvendte (short)</td></tr>
+                        <tr><td>Minimumsvolumen</td><td>2 mio. dollar om dagen</td></tr>
+                        <tr><td>Tjekkede par</td><td>282 aktive par i USD, USDC og USDT</td></tr>
+                        <tr><td>Varighed</td><td>118 sekunder</td></tr>
+                        <tr><td>Match</td><td>6, blandt andre SOL-USD og LINK-USD (køb)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Seks ud af 282 er et skarpt resultat. Volumenfilteret fjernede mønter med lidt handel, og reglen kræver, at den korte, den mellemlange og den lange trend peger samme vej. Sådan en liste kan du gennemgå på to minutter.</p>
+            <p>Det er scanningsresultater, ikke anbefalinger. Et par på listen betyder kun, at det opfyldte reglen i det øjeblik.</p>
+            <h2>Tre alarmer til Coinbase</h2>
+            <p>Reglerne står, som de gør i den danske app. Det er eksempler til læring, ikke opsætninger til handel.</p>
+            <h3>1. Oversolgt RSI på alle par</h3>
+            <pre class="rule-block"><code>HVIS RSI(14) [1h,
+     Senest lukkede]
+     Er mindre end 30</code></pre>
+            <p>Én betingelse for alle par i scanningen: den alarm, Coinbase ikke kan lave. Går den for ofte, så tilføj et trendfilter som i <a href="../rsi-vendingsstrategi/">RSI-vendingsstrategien</a>.</p>
+            <h3>2. Kryds mellem glidende gennemsnit</h3>
+            <pre class="rule-block"><code>HVIS EMA(50) [1d,
+     Senest lukkede]
+     Krydser op over
+     EMA(200) [1d]</code></pre>
+            <p>Det daglige »golden cross«. Det er sjældent og langsomt, og netop derfor en besked værd.</p>
+            <h3>3. Volumenspring med et grønt lys</h3>
+            <pre class="rule-block"><code>HVIS Volume [1h,
+     Senest lukkede]
+     Er større end
+     Volume SMA(20) x 3
+OG   Close [1h]
+     Er større end Open [1h]</code></pre>
+            <p>Finder en mønt, der pludselig handler tre gange sin normale volumen, mens køberne har overtaget.</p>
+            <h2>Coinbase-tidsrammer i BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Marked</th><th>Tidsrammer</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Coinbase Spot</td><td>1m, 5m, 15m, 1h, 6h, 1d</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Lyset på 4 timer findes ikke for Coinbase; brug det på 6 timer til swingregler. Den samme regel virker også på <a href="../kraken-screener/">Kraken</a>.</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Gratis alarmer til Coinbase</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT PÅ</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT I</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT I</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Før du handler: test reglen på historiske data</h2>
+            <p>Screeneren viser, hvilke par på Coinbase der opfylder reglen i dag. Den siger ikke, om reglen har virket de seneste år. Find ud af det først med en backtest, der regner gebyrer og slippage med. Begynd med guiden om <a href="../krypto-backtesting-uden-kode/">backtesting uden kode</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtests · Windows</span><span class="btn-large">Hent BitLogic Backtester</span></div>
+                </a>
+                <a href="../krypto-backtesting-uden-kode/" class="ghost-btn">Krypto-backtesting uden kode →</a>
+            </div>
+
+            <h2>Ofte stillede spørgsmål</h2>
+            <h3 class="faq-q">Kan Coinbase sende RSI-alarmer?</h3>
+            <p>Nej. Coinbases alarmer reagerer på prisen. Til alarmer på RSI, glidende gennemsnit eller volumen skal du bruge en screener som BitLogic, der tjekker hundredvis af Coinbase-par med dine regler.</p>
+            <h3 class="faq-q">Hvorfor virker mine kursalarmer i Coinbase ikke?</h3>
+            <p>Automatiske alarmer dækker kun mønter på din watchlist, og de kommer kun frem, hvis notifikationer er slået til både i Coinbase og på telefonen. De reagerer aldrig på en indikator, kun på prisen.</p>
+            <h3 class="faq-q">Har Coinbase en kryptoscreener?</h3>
+            <p>Coinbase viser markedslister og de mønter, der bevæger sig mest, men ikke en screener, der tjekker alle par med din egen tekniske regel. Det gør BitLogic for Coinbases spotmarked.</p>
+            <h3 class="faq-q">Skal BitLogic bruge min API-nøgle til Coinbase?</h3>
+            <p>Nej. BitLogic læser kun offentlige markedsdata fra Coinbase og udfører aldrig handler.</p>
+            <h3 class="faq-q">Kan jeg få alarmer fra Coinbase på Telegram?</h3>
+            <p>Ja. BitLogic Pro sender hvert match fra liveovervågningen til Telegram. Du forbinder med ét tryk og trykker på Start i botten.</p>
+            <h3 class="faq-q">Hvad koster BitLogic?</h3>
+            <p>Scanning, regelbyggeren, liveovervågning og push-alarmer er gratis. Gæster har 3 scanninger pr. 24 timer; en gratis konto fjerner grænsen. Pro giver også Telegram, en app uden reklamer og prioriteret support for 4,99 US$ om måneden eller 49,99 US$ om året med 7 dages prøveperiode.</p>
+
+            <h2>Konklusion</h2>
+            <p>Coinbases alarmer fortæller, hvornår en pris bevæger sig. Regelalarmer fortæller, hvornår dit mønster opstår, på ethvert par i scanningen. Skriv reglen én gang, slå liveovervågning til, og lad den holde øje med Coinbase for dig.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=da" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uden konto · I browseren</span><span class="btn-large">Prøv den gratis screener</span></div>
+                </a>
+                <a href="../kraken-screener/" class="ghost-btn">Kraken-screener →</a>
+            </div>
+
+            <p class="post-disclaimer">Intet på denne side er finansiel rådgivning. Scanningsresultater viser, hvad der opfyldte en regel på et bestemt tidspunkt; de er ikke anbefalinger. BitLogic er ikke tilknyttet Coinbase. Børsernes tilgængelighed ændrer sig: Tjek vilkårene hos Coinbase for det sted, hvor du bor. Vil du hellere læse på engelsk? Se <a href="../../blog/coinbase-custom-alerts/" hreflang="en" lang="en">Coinbase custom alerts</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Læs videre</h3>
+                <div class="related-grid">
+                    <a href="../kraken-screener/" class="related-card">
+                        <h4>Kraken-screener</h4>
+                        <p>Tekniske regler på 400 par, som Kraken Pro ikke kan.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                    <a href="../gratis-tradingview-alternativ/" class="related-card">
+                        <h4>Gratis alternativ til TradingView</h4>
+                        <p>Alarmer med dine egne regler for hundredvis af par, uden Pine Script.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                    <a href="../rsi-vendingsstrategi/" class="related-card">
+                        <h4>RSI-vendingsstrategi</h4>
+                        <p>Køb kun oversolgt over EMA 50 og med volumen.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med alarmer og strategier uden kode til iPhone, Android, Windows og browseren.</p>
+                    <p class="disclaimer">
+                        <strong>Bemærk:</strong> BitLogic er et værktøj til teknisk analyse og en markedsscanner. Det har ingen tilknytning til de børser, der nævnes på siden, giver ikke finansiel rådgivning og handler ikke for dig. Undersøg altid tingene selv, før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På dansk</h4>
+                    <div class="footer-links">
+                        <a href="../../da/">Forside</a>
+                        <a href="../../da/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../da/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                        <a href="../../da/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../da/krypto-likvidationsalarmer/">Likvidationsalarmer</a>
+                        <a href="../../da/funding-rate-alarmer/">Funding rate-alarmer</a>
+                        <a href="../../da/binance-screener/">Binance-screener</a>
+                        <a href="../../da/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../da/okx-screener/">OKX-screener</a>
+                        <a href="../../da/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../da/kraken-screener/">Kraken-screener</a>
+                        <a href="../../da/coinbase-alarmer/">Coinbase-alarmer</a>
+                        <a href="../../da/bitstamp-screener/">Bitstamp-screener</a>
+                        <a href="../../da/binance-us-screener/">Binance.US-screener</a>
+                        <a href="../../da/upbit-screener/">Upbit-screener</a>
+                        <a href="../../da/kryptoalarmer-usa/">Kryptoalarmer i USA</a>
+                        <a href="../../da/krypto-backtesting-uden-kode/">Krypto-backtesting uden kode</a>
+                        <a href="../../da/backtester/">BitLogic Backtester</a>
+                        <a href="../../da/hvad-er-backtesting/">Hvad er backtesting?</a>
+                        <a href="../../da/profit-factor-sharpe-drawdown/">Profit factor, Sharpe og drawdown</a>
+                        <a href="../../da/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../da/hvorfor-backtest-fejler-live/">Hvorfor en backtest fejler live</a>
+                        <a href="../../da/hvor-mange-data-og-handler-backtest/">Hvor mange data og handler?</a>
+                        <a href="../../da/paper-trading-eller-backtesting/">Paper trading eller backtesting?</a>
+                        <a href="../../da/stop-loss-take-profit-indikatorer/">Stop-loss og take-profit</a>
+                        <a href="../../da/optimering-af-kryptostrategi/">Optimering af kryptostrategi</a>
+                        <a href="../../da/alternativ-til-tradingview-strategy-tester/">Alternativ til Strategy Tester</a>
+                        <a href="../../da/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../da/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../da/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../da/tre-ema-strategi/">Strategi med tre EMA’er</a>
+                        <a href="../../da/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../da/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../da/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Virksomhed og jura (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privatlivspolitik</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletning af data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

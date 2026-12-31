@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Bitstamp-screener: alerts op RSI, EMA en volume | BitLogic</title>
+    <meta name="description" content="Bitstamp heeft geen technische screener. Controleer de spotparen met regels op RSI, EMA en volume. In de test: 124 paren in 22 seconden.">
+    <link rel="canonical" href="https://bitlogic.info/nl/bitstamp-screener/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/bitstamp-screener-alerts/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-bitstamp/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/screener-bitstamp/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/screener-bitstamp/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/bitstamp-screener/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/bitstamp-screener/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/bitstamp-screener/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/bitstamp-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/bitstamp-tarayici/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/bitstamp-screener/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/bitstamp-screener-alerts/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Bitstamp-screener: alerts op RSI, EMA en volume | BitLogic">
+    <meta property="og:description" content="Bitstamp heeft geen technische screener. Controleer de spotparen met regels op RSI, EMA en volume. In de test: 124 paren in 22 seconden.">
+    <meta property="og:url" content="https://bitlogic.info/nl/bitstamp-screener/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bitstamp-screener: alerts op RSI, EMA en volume | BitLogic">
+    <meta name="twitter:description" content="Bitstamp heeft geen technische screener. Controleer de spotparen met regels op RSI, EMA en volume. In de test: 124 paren in 22 seconden.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Bitstamp-screener: technische alerts voor alle spotparen van Bitstamp",
+      "description": "Bitstamp heeft geen technische screener. Controleer de spotparen met regels op RSI, EMA en volume. In de test: 124 paren in 22 seconden.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/bitstamp-screener/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Bitstamp"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Heeft Bitstamp een screener?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bitstamp heeft grafieken en prijzen per markt, maar geen screener die alle paren met een technische regel controleert. BitLogic doet dat voor de spotparen van Bitstamp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Van wie is Bitstamp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Van Robinhood, dat de overname in juni 2025 afrondde. Bitstamp heeft in meerdere rechtsgebieden vergunde of geregistreerde bedrijven; kijk op de officiële website welk bedrijf voor jou geldt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan BitLogic futures van Bitstamp scannen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. BitLogic leest alleen de spotmarkt van Bitstamp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heeft BitLogic mijn API-sleutel van Bitstamp nodig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. BitLogic leest alleen de openbare marktdata van Bitstamp en voert nooit trades uit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mag ik Bitstamp in mijn land gebruiken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dat hangt af van waar je woont en van het product, en het kan veranderen met de regelgeving. BitLogic leest alleen openbare data en controleert niet of je een account mag openen. Kijk op de officiële website van Bitstamp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat kost BitLogic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scannen, de regelbouwer, live monitoring en pushalerts zijn gratis. Gasten hebben 3 scans per 24 uur; met een gratis account vervalt die limiet. Pro voegt Telegram, een app zonder advertenties en snellere support toe voor US$ 4,99 per maand of US$ 49,99 per jaar, met 7 dagen proefperiode."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bitstamp-screener",
+          "item": "https://bitlogic.info/nl/bitstamp-screener/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/bitstamp-screener-alerts/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-bitstamp/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/screener-bitstamp/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/screener-bitstamp/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/bitstamp-screener/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/bitstamp-screener/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/bitstamp-screener/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/bitstamp-screener/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/bitstamp-tarayici/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/bitstamp-screener/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Bitstamp-screener</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Exchange-gids</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>Bitstamp-screener: technische alerts voor alle spotparen van Bitstamp</h1>
+
+            <p><strong>Kort gezegd:</strong> Bitstamp is sinds 2025 van Robinhood. Je koopt en verkoopt er en bekijkt de grafiek van één markt tegelijk, maar er is geen screener die alle paren met een technische regel controleert. Een <strong>Bitstamp-screener</strong> zoals BitLogic doet dat wel: in een test op 26 september 2026 controleerde hij alle 124 spotparen in 22 seconden en vond hij 20 matches.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. Testresultaten van 26 september 2026. BitLogic is een analysetool: het voert geen trades uit en vraagt niet om API-sleutels. Niets op deze pagina is financieel advies.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">BitLogic downloaden ↓</a>
+            </div>
+
+            <p>BitLogic is een cryptoscreener zonder code, met alerts voor iPhone, Android en Windows en een gratis screener in je browser. Hij controleert tot 400 paren van een exchange met de regels die jij bouwt en stuurt matches als pushmelding, en met Pro ook via Telegram.</p>
+            <h2>Waarom Bitstamp scannen?</h2>
+            <p>Veel screeners zijn bedacht voor markten met honderden perpetuals. De spotmarkt van Bitstamp is anders:</p>
+            <ul>
+                <li><strong>Echte aankopen en verkopen.</strong> BitLogic leest de spotmarkt van Bitstamp, zonder de reeksen liquidaties van contracten met hefboom.</li>
+                <li><strong>Een korte lijst.</strong> In de test 124 paren, geen 600. Een regel loopt de hele exchange in minder dan een minuut door.</li>
+                <li><strong>Europaren.</strong> Naast de dollar heeft Bitstamp paren in EUR, en die scant BitLogic op dezelfde manier.</li>
+            </ul>
+            <p>Staan je munten op Bitstamp, dan is het logisch dat je signalen van de prijzen op Bitstamp komen, en niet van een exchange die je niet gebruikt.</p>
+            <h2>Mag je Bitstamp in jouw land gebruiken?</h2>
+            <div class="post-callout"><strong>Belangrijk:</strong> openbare marktdata van Bitstamp scannen is iets anders dan handelen op Bitstamp. Welke diensten worden aangeboden, vooral derivaten, hangt af van je land en verandert met de regelgeving. In de EU hebben cryptoaanbieders een vergunning onder MiCA nodig. Controleer op de officiële website van Bitstamp of de exchange beschikbaar is waar je woont, en met welke producten, voordat je een account opent of geld stort.</div>
+            <p>In sommige regio's biedt Bitstamp ook derivaten aan. BitLogic scant die niet; hier gaat het alleen om de spotmarkt.</p>
+            <h2 id="zo-werkt-het">Zo scan je Bitstamp met BitLogic</h2>
+            <h3>Stap 1: kies Bitstamp</h3>
+            <p>Kies op het tabblad Strategie voor Bitstamp. De markt blijft op Spot staan.</p>
+            <h3>Stap 2: bouw of laad een regel</h3>
+            <p>De test gebruikte een gestapelde trend: EMA 9 boven EMA 21, EMA 21 boven EMA 200 en volume boven het gemiddelde van 20 candles, alles op candles van 1 uur. Aan alle voorwaarden moet zijn voldaan.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="Strategiebouwer van BitLogic in het Nederlands: volume groter dan het gemiddelde van 20 candles, take profit 3,5% en stop-loss 1,5%" width="540" height="1081" loading="lazy">
+                <figcaption>De strategiebouwer in het Nederlands: de volumevoorwaarde van EMA Cross Momentum, met een take profit van 3,5% en een stop-loss van 1,5%.</figcaption>
+            </figure>
+
+            <h3>Stap 3: scan de hele exchange</h3>
+            <p>Elke match toont een instap, een take profit en een stop-loss, berekend met jouw percentages. De screenshots tonen de Engelse versie van de app.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/bitstamp-screener-alerts/images/01-bitstamp-results.webp" alt="Scanresultaten van BitLogic op Bitstamp: 20 in 22 seconden, elk met instap, doel en stop" width="540" height="1205" loading="lazy">
+                <figcaption>De hele exchange in 22 seconden: 20 matches.</figcaption>
+            </figure>
+
+            <h3>Stap 4: laat de app opletten</h3>
+            <p>Live monitoring herhaalt de strategie op de achtergrond (elke 5, 15 of 30 minuten, elk uur, elke 4 uur of één keer per dag) op de 200 meest verhandelde paren en waarschuwt je als er een nieuw paar verschijnt, ook als de app dicht is. Gratis draait er één monitor; met Pro tot vijf, en dan komen de alerts ook via Telegram.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/06-telegram.webp" alt="Een BitLogic-alert ontvangen in Telegram" width="540" height="1205" loading="lazy">
+                <figcaption>Alerts via Telegram horen bij Pro.</figcaption>
+            </figure>
+            <h2>De test: heel Bitstamp in 22 seconden</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Instelling</th><th>Waarde</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Markt</td><td>Bitstamp Spot, candles van 1 uur</td></tr>
+                        <tr><td>Regel</td><td>EMA 9 > EMA 21 > EMA 200, volume boven het gemiddelde</td></tr>
+                        <tr><td>Gecontroleerde paren</td><td>124</td></tr>
+                        <tr><td>Duur</td><td>22 seconden</td></tr>
+                        <tr><td>Matches</td><td>20, waaronder ONDO, UNI en TRUMP</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Een exchange met weinig paren is snel gecontroleerd: je kunt heel Bitstamp om de paar minuten nalopen zonder te wachten.</p>
+            <p>Dit zijn scanresultaten, geen aanbevelingen. Een paar in de lijst betekent alleen dat het op dat moment aan de regel voldeed.</p>
+            <h2>Drie regels voor de spotmarkt</h2>
+            <p>De regels staan hier zoals in de Nederlandse app. Het zijn voorbeelden om van te leren, geen setups om te verhandelen.</p>
+            <p>Wie spot handelt, houdt vaak langer vast en kijkt meer naar de trend. Daar zijn deze drie regels voor bedoeld.</p>
+            <h3>1. Terugval in een opwaartse trend</h3>
+            <pre class="rule-block"><code>ALS RSI(14) [4h,
+    Laatst gesloten]
+    Is kleiner dan 40
+EN  Close [1d]
+    Is groter dan EMA(50) [1d]</code></pre>
+            <p>Vindt een terugval op korte termijn terwijl de dagelijkse trend omhoog blijft wijzen. Gebruik de modus Multi-Timeframe om candles van 4 uur en 1 dag te combineren.</p>
+            <h3>2. Dagelijkse golden cross</h3>
+            <pre class="rule-block"><code>ALS EMA(50) [1d,
+    Laatst gesloten]
+    Kruist omhoog
+    EMA(200) [1d]</code></pre>
+            <p>De dagelijkse ‘golden cross’. Hij is zeldzaam en traag, en juist daarom een melding waard.</p>
+            <p>Meer over kruisende gemiddelden lees je bij de <a href="../drie-ema-strategie/">triple-EMA-strategie</a>.</p>
+            <h3>3. Volume dat binnenkomt</h3>
+            <pre class="rule-block"><code>ALS OBV [1d, Laatst gesloten]
+    Stijgt met % 5
+EN  Close [1d]
+    Is groter dan SMA(20) [1d]</code></pre>
+            <p>De OBV (on-balance volume) steeg die dag terwijl de prijs boven zijn gemiddelde van 20 dagen blijft.</p>
+            <h2>Tijdframes van Bitstamp in BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Markt</th><th>Tijdframes</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bitstamp Spot</td><td>1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d, 3d</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>De candle van 3 dagen is handig voor trage trendregels.</p>
+            <h2>Wat BitLogic op Bitstamp niet doet</h2>
+            <ul>
+                <li><strong>Hij handelt niet.</strong> BitLogic vraagt nooit om API-sleutels van Bitstamp. Het leest alleen openbare marktdata, en de trades doe je zelf.</li>
+                <li><strong>Hij scant geen derivaten van Bitstamp.</strong> Alleen de spotmarkt is beschikbaar.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Bitstamp gratis scannen</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">ONTDEK HET OP</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Voordat je handelt: test de regel op historische data</h2>
+            <p>De screener laat zien welke paren op Bitstamp vandaag aan je regel voldoen. Hij zegt niet of de regel de afgelopen jaren heeft gewerkt. Zoek dat eerst uit met een backtest inclusief kosten en slippage. Begin met de gids over <a href="../crypto-backtesten-zonder-code/">backtesten zonder code</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../crypto-backtesten-zonder-code/" class="ghost-btn">Crypto backtesten zonder code →</a>
+            </div>
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Heeft Bitstamp een screener?</h3>
+            <p>Bitstamp heeft grafieken en prijzen per markt, maar geen screener die alle paren met een technische regel controleert. BitLogic doet dat voor de spotparen van Bitstamp.</p>
+            <h3 class="faq-q">Van wie is Bitstamp?</h3>
+            <p>Van Robinhood, dat de overname in juni 2025 afrondde. Bitstamp heeft in meerdere rechtsgebieden vergunde of geregistreerde bedrijven; kijk op de officiële website welk bedrijf voor jou geldt.</p>
+            <h3 class="faq-q">Kan BitLogic futures van Bitstamp scannen?</h3>
+            <p>Nee. BitLogic leest alleen de spotmarkt van Bitstamp.</p>
+            <h3 class="faq-q">Heeft BitLogic mijn API-sleutel van Bitstamp nodig?</h3>
+            <p>Nee. BitLogic leest alleen de openbare marktdata van Bitstamp en voert nooit trades uit.</p>
+            <h3 class="faq-q">Mag ik Bitstamp in mijn land gebruiken?</h3>
+            <p>Dat hangt af van waar je woont en van het product, en het kan veranderen met de regelgeving. BitLogic leest alleen openbare data en controleert niet of je een account mag openen. Kijk op de officiële website van Bitstamp.</p>
+            <h3 class="faq-q">Wat kost BitLogic?</h3>
+            <p>Scannen, de regelbouwer, live monitoring en pushalerts zijn gratis. Gasten hebben 3 scans per 24 uur; met een gratis account vervalt die limiet. Pro voegt Telegram, een app zonder advertenties en snellere support toe voor US$ 4,99 per maand of US$ 49,99 per jaar, met 7 dagen proefperiode.</p>
+
+            <h2>Conclusie</h2>
+            <p>Op Bitstamp koop, verkoop en bewaar je spotposities. Een screener maakt van de hele lijst paren iets wat je in seconden controleert, en live monitoring herhaalt dat voor je.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="../coinbase-alerts/" class="ghost-btn">Coinbase-alerts →</a>
+            </div>
+
+            <p class="post-disclaimer">Niets op deze pagina is financieel advies. Scanresultaten laten zien wat op een bepaald moment aan een regel voldeed; het zijn geen aanbevelingen. BitLogic is niet verbonden aan Bitstamp. De beschikbaarheid van exchanges verandert: controleer de voorwaarden van Bitstamp voor de plek waar je woont. Liever in het Engels? Lees <a href="../../blog/bitstamp-screener-alerts/" hreflang="en" lang="en">Bitstamp screener</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../kraken-screener/" class="related-card">
+                        <h4>Kraken-screener</h4>
+                        <p>Technische regels op 400 paren, iets wat Kraken Pro niet doet.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../coinbase-alerts/" class="related-card">
+                        <h4>Coinbase-alerts</h4>
+                        <p>RSI, EMA en volume op honderden paren, niet alleen een koersdoel.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../drie-ema-strategie/" class="related-card">
+                        <h4>Strategie met drie EMA’s</h4>
+                        <p>EMA 9, 21 en 200 met volume: momentum mee met de grote trend.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../nl/crypto-liquidatie-alerts/">Liquidatie-alerts</a>
+                        <a href="../../nl/funding-rate-alerts/">Funding-rate-alerts</a>
+                        <a href="../../nl/binance-screener/">Binance-screener</a>
+                        <a href="../../nl/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../nl/okx-screener/">OKX-screener</a>
+                        <a href="../../nl/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../nl/kraken-screener/">Kraken-screener</a>
+                        <a href="../../nl/coinbase-alerts/">Coinbase-alerts</a>
+                        <a href="../../nl/bitstamp-screener/">Bitstamp-screener</a>
+                        <a href="../../nl/binance-us-screener/">Binance.US-screener</a>
+                        <a href="../../nl/upbit-screener/">Upbit-screener</a>
+                        <a href="../../nl/crypto-alerts-vs/">Crypto-alerts in de VS</a>
+                        <a href="../../nl/crypto-backtesten-zonder-code/">Crypto backtesten zonder code</a>
+                        <a href="../../nl/backtester/">BitLogic Backtester</a>
+                        <a href="../../nl/wat-is-backtesten/">Wat is backtesten?</a>
+                        <a href="../../nl/profit-factor-sharpe-drawdown/">Profit factor, Sharpe en drawdown</a>
+                        <a href="../../nl/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../nl/waarom-backtest-live-faalt/">Waarom een backtest live faalt</a>
+                        <a href="../../nl/hoeveel-data-en-trades-backtest/">Hoeveel data en trades?</a>
+                        <a href="../../nl/paper-trading-of-backtesten/">Paper trading of backtesten?</a>
+                        <a href="../../nl/stop-loss-take-profit-indicatoren/">Stop-loss en take-profit</a>
+                        <a href="../../nl/crypto-strategie-optimaliseren/">Cryptostrategie optimaliseren</a>
+                        <a href="../../nl/tradingview-strategy-tester-alternatief/">Alternatief voor de Strategy Tester</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
