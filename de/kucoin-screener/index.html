@@ -179,7 +179,7 @@
                     <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
                     <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
                     <a href="../../de/#ratgeber">Ratgeber</a>
-                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <a href="../../crypto-screener/app.html?lang=de">Screener testen</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
@@ -228,7 +228,7 @@
             <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Testergebnisse vom 26. September 2026. BitLogic ist ein Analysewerkzeug: Es führt keine Trades aus und fragt nicht nach API-Schlüsseln. Nichts auf dieser Seite ist Anlageberatung.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
@@ -306,26 +306,29 @@
             <p>Das sind Scan-Ergebnisse, keine Empfehlungen. Ein Treffer heißt nur, dass das Paar die Regel in diesem Moment erfüllt hat.</p>
 
             <h2>Drei Altcoin-Regeln für KuCoin</h2>
-            <p>Die Regeln stehen hier wie in der englischen Version der App. Es sind Lernbeispiele, keine Handels-Setups.</p>
+            <p>Die Regeln stehen hier wie in der deutschen App (Android und Windows). Es sind Lernbeispiele, keine Handels-Setups.</p>
             <h3>1. Volumen springt an</h3>
-            <pre class="rule-block"><code>IF  Volume [15m, Last Closed]
-    Is Greater Than
-    Volume SMA(20) x 3
-AND Close [15m]
-    Is Greater Than Open [15m]</code></pre>
+            <pre class="rule-block"><code>WENN Volume [15m,
+     Letzte geschlossene]
+     Ist größer als
+     Volume SMA(20) x 3
+UND  Close [15m]
+     Ist größer als Open [15m]</code></pre>
             <p>Eine grüne Kerze mit dem Dreifachen des üblichen Volumens: das typische erste Zeichen, dass ein kleiner Coin in Bewegung kommt.</p>
             <h3>2. Ausbruch aus einer engen Spanne</h3>
-            <pre class="rule-block"><code>IF  Close [1h, Last Closed]
-    Crosses Above
-    Bollinger upper (20, 2)
-AND RSI(14) [1h]
-    Is Between 55 and 75</code></pre>
+            <pre class="rule-block"><code>WENN Close [1h,
+     Letzte geschlossene]
+     Kreuzt nach oben
+     Bollinger upper (20, 2)
+UND  RSI(14) [1h]
+     Liegt zwischen 55 und 75</code></pre>
             <p>Erkennt einen Ausbruch über das Band mit Momentum dahinter, aber ohne Überhitzung.</p>
             <h3>3. Kurzfristige Trendwende</h3>
-            <pre class="rule-block"><code>IF  EMA(9) [1h, Last Closed]
-    Crosses Above EMA(21) [1h]
-AND Close [1h]
-    Is Greater Than EMA(50) [1h]</code></pre>
+            <pre class="rule-block"><code>WENN EMA(9) [1h,
+     Letzte geschlossene]
+     Kreuzt nach oben EMA(21) [1h]
+UND  Close [1h]
+     Ist größer als EMA(50) [1h]</code></pre>
             <p>Ein schnelles Kreuz zählt nur, wenn der Kurs auch über seinem mittelfristigen Durchschnitt liegt.</p>
 
             <h2>KuCoin-Zeiteinheiten in BitLogic</h2>
@@ -378,7 +381,7 @@ AND Close [1h]
             <p>KuCoin bietet mehr Coins, als ein Mensch beobachten kann. Mit einem Screener beobachtest du stattdessen die Setups. Entferne illiquide Paare, wähle eine Momentum- oder Volumenregel und lass BitLogic KuCoin prüfen, während du etwas anderes machst.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="../kraken-screener/" class="ghost-btn">Kraken-Screener →</a>

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:html' as html;
 import 'package:shimmer/shimmer.dart';
 import 'package:provider/provider.dart';
 import '../models/condition_block.dart';
@@ -7,6 +6,8 @@ import '../services/scan_coordinator.dart';
 import '../services/sharing_service.dart';
 import '../providers/auth_provider.dart';
 import '../services/database_service.dart';
+import '../l10n/tr.dart';
+import '../widgets/site_header.dart';
 
 
 class ScanResultsScreen extends StatefulWidget {
@@ -70,83 +71,11 @@ class _ScanResultsScreenState extends State<ScanResultsScreen> {
                   if (context.mounted) Navigator.pop(context);
                 },
               ),
-              MouseRegion(
-                cursor: SystemMouseCursors.click,
-                child: GestureDetector(
-                  onTap: () => html.window.location.href = '../index.html',
-                  child: Row(
-                    children: [
-                      Image.asset('assets/images/logo.png', height: 24),
-                      const SizedBox(width: 10),
-                    ],
-                  ),
-                ),
-              ),
-              Text('Scanning: ${widget.strategy.name}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              Flexible(child: SiteTitle(tr('Scanning: {name}', {'name': widget.strategy.name}))),
             ],
           ),
           elevation: 0,
-          actions: [
-            TextButton(
-              onPressed: () => html.window.location.href = '../index.html#features',
-              child: const Text('Features', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w500, fontSize: 14)),
-            ),
-            const SizedBox(width: 16),
-            TextButton(
-              onPressed: () => html.window.location.href = '../index.html#indicators',
-              child: const Text('Indicators', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w500, fontSize: 14)),
-            ),
-            const SizedBox(width: 16),
-            TextButton(
-              onPressed: () => html.window.location.href = '../index.html#exchanges',
-              child: const Text('Exchanges', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w500, fontSize: 14)),
-            ),
-            const SizedBox(width: 16),
-            TextButton(
-            onPressed: () => html.window.location.href = '../strategies/index.html',
-            child: const Text('Strategies', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w500, fontSize: 14)),
-          ),
-          const SizedBox(width: 16),
-          PopupMenuButton<String>(
-            tooltip: 'Download App',
-            position: PopupMenuPosition.under,
-            offset: const Offset(0, 8),
-            color: const Color(0xFF1E293B),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              decoration: BoxDecoration(
-                color: const Color(0xFF00E676),
-                borderRadius: BorderRadius.circular(50),
-              ),
-              child: const Text('Download Free ▾', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 14)),
-            ),
-            itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-              const PopupMenuItem<String>(
-                value: 'ios',
-                child: Text('iOS App (App Store)', style: TextStyle(color: Colors.white)),
-              ),
-              const PopupMenuItem<String>(
-                value: 'android',
-                child: Text('Android App', style: TextStyle(color: Colors.white)),
-              ),
-              const PopupMenuItem<String>(
-                value: 'windows',
-                child: Text('Windows App', style: TextStyle(color: Colors.white)),
-              ),
-            ],
-            onSelected: (String result) {
-              if (result == 'ios') {
-                html.window.open('https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342', '_blank');
-              } else if (result == 'android') {
-                html.window.open('https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro', '_blank');
-              } else if (result == 'windows') {
-                html.window.open('https://apps.microsoft.com/detail/9PGBXSLTP4DS', '_blank');
-              }
-            },
-          ),
-          const SizedBox(width: 24),
-        ],
+          actions: siteActions(context),
         ),
         body: SafeArea(
         child: Column(
@@ -157,7 +86,7 @@ class _ScanResultsScreenState extends State<ScanResultsScreen> {
               stream: _scanStream,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-             return Center(child: Text('Error: ${snapshot.error}', style: const TextStyle(color: Colors.red)));
+             return Center(child: Text(tr('Error: {e}', {'e': snapshot.error}), style: const TextStyle(color: Colors.red)));
           }
 
           if (!snapshot.hasData) {
@@ -191,7 +120,7 @@ class _ScanResultsScreenState extends State<ScanResultsScreen> {
                   child: Column(
                     children: [
                       Text(
-                        isComplete ? 'Analysis Complete' : 'Finding Opportunities',
+                        isComplete ? tr('Analysis Complete') : tr('Finding Opportunities'),
                         style: TextStyle(
                            fontSize: 20, 
                            fontWeight: FontWeight.bold,
@@ -218,7 +147,7 @@ class _ScanResultsScreenState extends State<ScanResultsScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              '${progress.currentMatches.length} Matches Found',
+                              tr('{n} Matches Found', {'n': progress.currentMatches.length}),
                               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white),
                             ),
                             if (progress.currentMatches.isNotEmpty)
@@ -229,7 +158,7 @@ class _ScanResultsScreenState extends State<ScanResultsScreen> {
                                   context.read<AuthProvider>().user
                                 ),
                                 icon: const Icon(Icons.share, size: 16, color: const Color(0xFF05C270)),
-                                label: const Text('Share All', style: TextStyle(color: const Color(0xFF05C270), fontSize: 12, fontWeight: FontWeight.bold)),
+                                label: Text(tr('Share All'), style: TextStyle(color: const Color(0xFF05C270), fontSize: 12, fontWeight: FontWeight.bold)),
                                 style: TextButton.styleFrom(
                                   backgroundColor: const Color(0xFF05C270).withOpacity(0.1),
                                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -246,13 +175,13 @@ class _ScanResultsScreenState extends State<ScanResultsScreen> {
                 const SizedBox(height: 32),
                 
                 // Static List of Matches
-                const Text('LIVE OPPORTUNITIES', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white54, letterSpacing: 1.2)),
+                Text(tr('LIVE OPPORTUNITIES'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white54, letterSpacing: 1.2)),
                 const SizedBox(height: 12),
                 
                 if (progress.currentMatches.isEmpty)
                   Center(
                     child: Text(
-                      isComplete ? 'No symbols matched your strategy.' : 'Waiting for matches...',
+                      isComplete ? tr('No symbols matched your strategy.') : tr('Waiting for matches...'),
                       style: const TextStyle(color: Colors.white70),
                     ),
                   )
@@ -333,7 +262,7 @@ class _ScanResultsScreenState extends State<ScanResultsScreen> {
                                              borderRadius: BorderRadius.circular(6),
                                            ),
                                            child: Text(
-                                             isLong ? 'BUY' : 'SELL',
+                                             isLong ? tr('BUY') : tr('SELL'),
                                              style: TextStyle(color: accentColor, fontSize: 10, fontWeight: FontWeight.w900),
                                            ),
                                          ),
@@ -346,7 +275,7 @@ class _ScanResultsScreenState extends State<ScanResultsScreen> {
                                              context.read<AuthProvider>().user
                                            ),
                                            icon: const Icon(Icons.share_rounded, color: Color(0xFF05C270), size: 20),
-                                           tooltip: 'Share Signal',
+                                           tooltip: tr('Share Signal'),
                                            padding: EdgeInsets.zero,
                                            constraints: const BoxConstraints(),
                                          ),
@@ -366,21 +295,21 @@ class _ScanResultsScreenState extends State<ScanResultsScreen> {
                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                          children: [
                                            _buildTargetInfo(
-                                             'ENTRY', 
+                                             tr('ENTRY'), 
                                              match.entryPrice, 
                                              Colors.white, 
                                              Icons.login
                                            ),
                                            if (match.tp != null)
                                              _buildTargetInfo(
-                                               'TARGET (TP)', 
+                                               tr('TARGET (TP)'), 
                                                match.tp!, 
                                                const Color(0xFF05C270), 
                                                Icons.flag_rounded
                                              ),
                                            if (match.sl != null)
                                              _buildTargetInfo(
-                                               'SAFETY (SL)', 
+                                               tr('SAFETY (SL)'), 
                                                match.sl!, 
                                                const Color(0xFFFF3B30), 
                                                Icons.shield_rounded

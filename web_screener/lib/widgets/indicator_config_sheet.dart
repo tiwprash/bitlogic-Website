@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/condition_block.dart';
 import '../utils/timeframe_config.dart';
 import 'indicator_search_sheet.dart';
+import '../l10n/tr.dart';
 
 class IndicatorConfigSheet extends StatefulWidget {
   final ConfigurableIndicator indicator;
@@ -212,7 +213,7 @@ class _IndicatorConfigSheetState extends State<IndicatorConfigSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Configure ${_currentIndicator.name}',
+                    tr('Configure {name}', {'name': _currentIndicator.name}),
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   if (widget.onChange != null || widget.onReset != null)
@@ -227,7 +228,7 @@ class _IndicatorConfigSheetState extends State<IndicatorConfigSheet> {
                                 widget.onChange!();
                               },
                               icon: const Icon(Icons.swap_horiz, size: 14, color: Color(0xFF4361EE)),
-                              label: const Text('Change', style: TextStyle(color: Color(0xFF4361EE), fontSize: 12)),
+                              label: Text(tr('Change'), style: TextStyle(color: Color(0xFF4361EE), fontSize: 12)),
                               style: TextButton.styleFrom(
                                 padding: const EdgeInsets.symmetric(horizontal: 0),
                                 minimumSize: Size.zero,
@@ -243,7 +244,7 @@ class _IndicatorConfigSheetState extends State<IndicatorConfigSheet> {
                                 widget.onReset!();
                               },
                               icon: const Icon(Icons.delete_outline, size: 14, color: const Color(0xFFFF3B30)),
-                              label: const Text('Reset', style: TextStyle(color: const Color(0xFFFF3B30), fontSize: 12)),
+                              label: Text(tr('Reset'), style: TextStyle(color: const Color(0xFFFF3B30), fontSize: 12)),
                               style: TextButton.styleFrom(
                                 padding: const EdgeInsets.symmetric(horizontal: 0),
                                 minimumSize: Size.zero,
@@ -265,7 +266,7 @@ class _IndicatorConfigSheetState extends State<IndicatorConfigSheet> {
           
           // Timeframe
           if (widget.isMultiTimeframe) ...[
-            const Text('Timeframe', style: TextStyle(color: Colors.white70, fontSize: 13)),
+            Text(tr('Timeframe'), style: TextStyle(color: Colors.white70, fontSize: 13)),
             const SizedBox(height: 8),
             _buildDropdown<String>(
               value: _currentIndicator.timeframe,
@@ -285,12 +286,12 @@ class _IndicatorConfigSheetState extends State<IndicatorConfigSheet> {
           ],
 
           // Offset
-          const Text('Candle Offset', style: TextStyle(color: Colors.white70, fontSize: 13)),
+          Text(tr('Candle Offset'), style: TextStyle(color: Colors.white70, fontSize: 13)),
           const SizedBox(height: 8),
           _buildDropdown<int>(
             value: _currentIndicator.offset,
             items: _offsets.keys.toList(),
-            itemLabel: (val) => _offsets[val!]!,
+            itemLabel: (val) => tr(_offsets[val!]!),
             onChanged: (val) {
               if (val != null) {
                 setState(() => _currentIndicator.offset = val);
@@ -301,12 +302,12 @@ class _IndicatorConfigSheetState extends State<IndicatorConfigSheet> {
 
           // Indicator Output Line (Attributes)
           if (_getAvailableLines(_currentIndicator.name).isNotEmpty) ...[
-            const Text('Indicator Attribute', style: TextStyle(color: Colors.white70, fontSize: 13)),
+            Text(tr('Indicator Attribute'), style: TextStyle(color: Colors.white70, fontSize: 13)),
             const SizedBox(height: 8),
             _buildDropdown<String>(
               value: _currentIndicator.outputLine ?? _getAvailableLines(_currentIndicator.name).first,
               items: _getAvailableLines(_currentIndicator.name),
-              itemLabel: (val) => _lineLabels[val] ?? val!,
+              itemLabel: (val) => tr(_lineLabels[val] ?? val!),
               onChanged: (val) {
                 if (val != null) {
                   setState(() => _currentIndicator.outputLine = val);
@@ -318,7 +319,7 @@ class _IndicatorConfigSheetState extends State<IndicatorConfigSheet> {
 
           // Dynamic Parameters
           if (_currentIndicator.parameters.isNotEmpty) ...[
-            const Text('Parameters', style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.bold)),
+            Text(tr('Parameters'), style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.bold)),
             const SizedBox(height: 12),
             ..._currentIndicator.parameters.entries.map((entry) {
               return _buildParameterInput(entry.key, entry.value);
@@ -339,7 +340,7 @@ class _IndicatorConfigSheetState extends State<IndicatorConfigSheet> {
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               ),
-              child: const Text('Save Settings', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: Text(tr('Save Settings'), style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           ),
           const SizedBox(height: 60), // Extra padding to prevent hiding behind taskbar

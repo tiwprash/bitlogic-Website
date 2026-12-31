@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic：带实时提醒的加密货币筛选器</title>
+    <meta name="description" content="免费扫描 11 家交易所的数百个币种，接收 RSI、EMA、MACD、成交量和爆仓提醒。无需编程即可创建策略，适用于 Android、iPhone 和 Windows。">
+    <link rel="canonical" href="https://bitlogic.info/zh/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/">
+    <meta name="apple-itunes-app" content="app-id=6817704342">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="BitLogic：带实时提醒的加密货币筛选器">
+    <meta property="og:description" content="免费扫描 11 家交易所的数百个币种，接收 RSI、EMA、MACD、成交量和爆仓提醒。无需编程即可创建策略，适用于 Android、iPhone 和 Windows。">
+    <meta property="og:url" content="https://bitlogic.info/zh/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic：带实时提醒的加密货币筛选器">
+    <meta name="twitter:description" content="免费扫描 11 家交易所的数百个币种，接收 RSI、EMA、MACD、成交量和爆仓提醒。无需编程即可创建策略，适用于 Android、iPhone 和 Windows。">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preload" as="image" href="../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://bitlogic.info/zh/",
+      "url": "https://bitlogic.info/zh/",
+      "name": "BitLogic：带实时提醒的加密货币筛选器",
+      "description": "免费扫描 11 家交易所的数百个币种，接收 RSI、EMA、MACD、成交量和爆仓提醒。无需编程即可创建策略，适用于 Android、iPhone 和 Windows。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "BitLogic",
+        "url": "https://bitlogic.info/"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "BitLogic Crypto Alert Screener",
+      "alternateName": "BitLogic",
+      "description": "无需编程的加密货币筛选与提醒应用：按您自己的规则扫描 11 家交易所的数百个币种，并通过推送通知或 Telegram 提醒您。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "iOS, Android, Windows, Web",
+      "url": "https://bitlogic.info/zh/",
+      "downloadUrl": [
+        "https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342",
+        "https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro",
+        "https://apps.microsoft.com/detail/9PGBXSLTP4DS"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "name": "BitLogic（免费版）"
+        },
+        {
+          "@type": "Offer",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "name": "BitLogic Pro（月度）"
+        },
+        {
+          "@type": "Offer",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "name": "BitLogic Pro（年度）"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BitLogic 免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "免费。在 iPhone 和 Android 上，筛选器、六类提醒、1 个实时监控、自选列表和价格提醒都免费，含广告。未注册时每 24 小时可扫描 3 次，注册免费账号后不再限制。Windows 免费版每月包含 7 次扫描和 1 个提醒频道。BitLogic Pro 增加 Telegram，去除广告，同步多台设备，并提高列表、监控和价格提醒的上限。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic 应用支持中文吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持。Android 版和 Windows 版有简体中文，浏览器中的筛选器也有。首次打开应用时可以选择语言，之后也可以在“设置”中更改。iPhone 版目前仍为英文，简体中文将随下一次更新提供。指标、币种和交易所保留通用名称（RSI、EMA、MACD、Bollinger）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic 支持人民币（CNY）交易对吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不支持。应用扫描以 USDT 或美元计价的交易对，在七家交易所还支持欧元。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要会编程吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。策略通过菜单创建，用“且 / 或”连接条件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic 扫描哪些交易所？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "应用扫描 11 家交易所：Binance、Bybit、OKX、KuCoin、Kraken、Coinbase、Bitstamp、Binance.US、Upbit、VALR 和 CoinDCX。浏览器筛选器支持 5 家：Binance、Bybit、OKX、Bitstamp 和 Upbit。这并不代表您可以在所有交易所交易，请确认该交易所在您所在地可用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic 能做回测吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，使用单独的应用。BitLogic Backtester 用多年真实数据测试加密货币和股票策略，并带有优化和模拟交易功能。适用于 Windows，英文界面，使用同一个 BitLogic 账号。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic 会索取 API 密钥或动用我的资金吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。BitLogic 从不索取交易所的 API 密钥，也无法接触您的资金。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic 会提供投资建议或替我交易吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。它是信息工具：不执行交易，不保管资金，也不提供财务建议。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://bitlogic.info/zh/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">跳到正文</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../zh/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../zh/crypto-screener/">筛选器</a>
+                    <a href="../zh/tradingview-alternative/">TradingView 替代方案</a>
+                    <a href="../zh/what-is-bitlogic/">BitLogic 是什么</a>
+                    <a href="../zh/#zhinan">指南</a>
+                    <a href="../crypto-screener/app.html?lang=zh">试用筛选器</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ZH</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/" hreflang="en" lang="en">English</a>
+                            <a href="/es/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/" hreflang="zh" lang="zh" aria-current="page">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">免费下载 ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone 和 iPad（App Store）</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android（Google Play）</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows（Microsoft Store）</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester（Windows）</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="shouye">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="eyebrow"><span class="dot"></span>免费加密货币提醒 · 无需注册</div>
+                    <h1>带<span class="highlight">实时提醒</span>的加密货币筛选器，无需编程</h1>
+                    <p class="hero-subtitle">不必整天盯着图表。BitLogic 替您扫描数百个币种，并在您的形态出现时通知您。</p>
+                    <p class="hero-description">条件只需设置一次：RSI 低于 30、EMA 交叉、MACD 转向，或任意组合。BitLogic 扫描 Binance、Bybit、OKX、KuCoin、Kraken、Coinbase、Bitstamp、Binance.US、Upbit、VALR 和 CoinDCX，发现匹配时通知您。</p>
+
+                    <div class="hero-actions">
+                        <a href="../crypto-screener/app.html?lang=zh" class="download-btn primary-download">
+                            <svg viewBox="0 0 24 24" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#05130d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">免费 · 浏览器中使用</span>
+                                <span class="btn-large">免费试用筛选器</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="hero-download-label">免费下载 BitLogic</p>
+                    <div class="hero-actions hero-stores">
+                        <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">免费下载</span>
+                                <span class="btn-large">App Store</span>
+                            </div>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">免费下载</span>
+                                <span class="btn-large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">免费下载</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="hero-note">先在浏览器中免费试用基础版筛选器。需要<strong>后台监控和通知</strong>时，再下载 iPhone、Android 或 Windows 应用。Android 版和 Windows 版支持简体中文。</p>
+
+                    <div class="stat-strip">
+                        <div class="stat"><strong>128</strong><span>指标与数据</span></div>
+                        <div class="stat"><strong>11</strong><span>交易所</span></div>
+                        <div class="stat"><strong>6</strong><span>类免费提醒</span></div>
+                        <div class="stat"><strong>0 美元</strong><span>即可开始</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="glow-ring"></div>
+                    <div class="mockup-frame">
+                        <img src="../App%20Images/app-alerts-zh.webp" alt="BitLogic 简体中文智能提醒界面：爆仓、成交量激增、价格异动、资金费率和未平仓合约量" width="292" height="598">
+                    </div>
+                    <div class="floating-chip chip-1"><span class="chip-dot"></span>11 家交易所</div>
+                    <div class="floating-chip chip-2"><span class="chip-dot"></span>无需账号</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-alt products-section" id="chanpin">
+            <div class="container">
+                <p class="products-lead">在 Binance、Bybit、OKX、Kraken 等交易所中寻找您所交易的形态。不需要 API 密钥，不需要代码，也不需要账号就能开始。</p>
+                <div class="features-grid products-grid">
+                    <div class="feature-card product-card">
+                        <h3>BitLogic Screener</h3>
+                        <p>在 11 家加密货币交易所中实时寻找形态。</p>
+                        <div class="product-actions"><a href="crypto-screener/" class="ghost-btn">了解筛选器 →</a></div>
+                        <div class="product-stores">
+                        <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">免费下载</span>
+                                <span class="btn-large">App Store</span>
+                            </div>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">免费下载</span>
+                                <span class="btn-large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">免费下载</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                        </div>
+                    </div>
+                    <div class="feature-card product-card">
+                        <h3>BitLogic Backtester</h3>
+                        <p>在投入真实资金之前先测试策略。</p>
+                        <div class="product-actions"><a href="../backtester/" class="ghost-btn" hreflang="en">了解 Backtester（英文） →</a></div>
+                        <div class="product-stores">
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#05130d"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">WINDOWS</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="shiyong-fangfa">
+            <div class="container">
+                <div class="section-header">
+                    <h2>三步，从想法到提醒</h2>
+                    <p>无需服务器，无需脚本，也无需代码，只需要条件和逻辑。</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-num">步骤 01</span>
+                        <h3>创建策略</h3>
+                        <p>在可视化编辑器中用“且 / 或”组合指标、价格数据和 K 线形态。条件也可以在最近 2 到 10 根 K 线中的任意一根上成立。</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">步骤 02</span>
+                        <h3>选择交易所和周期</h3>
+                        <p>从 11 家交易所中选择，并可同时扫描多个时间周期，从 1 分钟到 1 周，视交易所而定。</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">步骤 03</span>
+                        <h3>接收通知</h3>
+                        <p>BitLogic 在后台运行您的策略，有币种符合条件时通知您。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tixing">
+            <div class="container">
+                <div class="section-header">
+                    <h2>六类实时提醒，全部免费</h2>
+                    <p>每类提醒的阈值由您设定，应用会保存最近 24 小时的提醒。</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card"><h3>爆仓提醒</h3><p>及时了解 Binance Futures 上的大额强制平仓。</p></div>
+                    <div class="feature-card"><h3>资金费率提醒</h3><p>发现极端费率，这可能说明市场在单一方向上杠杆过高。</p></div>
+                    <div class="feature-card"><h3>未平仓合约提醒</h3><p>了解持仓量何时快速上升或下降。</p></div>
+                    <div class="feature-card"><h3>成交量激增提醒</h3><p>发现成交量远高于近期均值的币种。</p></div>
+                    <div class="feature-card"><h3>价格异动提醒</h3><p>币价快速上涨或下跌时收到通知。</p></div>
+                    <div class="feature-card"><h3>多条件提醒</h3><p>在任意时间周期上，用“且 / 或”组合 RSI、EMA、MACD、成交量和 60 多种指标。</p></div>
+                </div>
+                <div class="pro-card" style="margin-top: 2.5rem;">
+                    <h3>BitLogic Pro</h3>
+                    <p>上述筛选器和提醒在 iPhone 和 Android 上继续免费。Pro 额外提供：</p>
+                    <ul>
+                        <li>所有监控和频道均可通过 Telegram 提醒</li>
+                        <li>在多台设备间同步策略、列表、频道和监控</li>
+                        <li>最多 5 个各含 30 个币的列表和 25 条价格提醒</li>
+                        <li>成交量激增和价格异动提醒各支持最多 3 条规则</li>
+                        <li>最多 5 个实时监控，启动时无需观看广告</li>
+                        <li>超卖与超买提醒：六个现成形态，不占用 5 个实时监控名额</li>
+                        <li>无广告</li>
+                        <li>优先支持</li>
+                    </ul>
+                    <p style="margin: 1rem 0 0; font-size: 0.9rem;">免费试用 7 天，之后每月 4.99 美元或每年 49.99 美元（相当于免 2 个月）。确认之前，商店会以您的当地货币显示价格。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="zhinan" class="section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>中文指南</h2>
+                    <p>逐步了解如何使用 BitLogic，包含应用的真实截图和可以照做的规则示例。</p>
+                </div>
+                <h3 style="margin: 2rem 0 1rem;">筛选与提醒</h3>
+                <div class="features-grid">
+                    <a href="crypto-screener/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">免费加密货币筛选器</h4>
+                        <p>筛选器有什么用、BitLogic 如何工作，以及什么时候用网页版、什么时候用应用。</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">阅读指南 →</p>
+                    </a>
+                    <a href="tradingview-alternative/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">TradingView 免费替代方案</h4>
+                        <p>用您自己的规则为数百个交易对设置提醒，无需 Pine Script。</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">阅读指南 →</p>
+                    </a>
+                    <a href="what-is-bitlogic/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">BitLogic 是什么？</h4>
+                        <p>应用的关键信息：平台、价格、交易所、提醒类型和限制。</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">阅读指南 →</p>
+                    </a>
+                </div>
+                <h3 style="margin: 2rem 0 1rem;">英文指南</h3>
+                <div class="features-grid">
+                    <a href="../blog/binance-crypto-screener/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;" hreflang="en">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Binance 筛选器</h4>
+                        <p>Binance 现货和合约交易对的 RSI、EMA 与成交量提醒。</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">阅读指南（英文） →</p>
+                    </a>
+                    <a href="../blog/crypto-liquidation-alerts-explained/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;" hreflang="en">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">爆仓提醒</h4>
+                        <p>什么是爆仓，以及如何设定提醒的最低金额。</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">阅读指南（英文） →</p>
+                    </a>
+                    <a href="../blog/no-code-crypto-backtesting/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;" hreflang="en">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">无需编程的回测</h4>
+                        <p>在交易之前用历史数据测试策略。</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">阅读指南（英文） →</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="gongneng">
+            <div class="container">
+                <div class="section-header">
+                    <h2>主要功能</h2>
+                    <p>用专为交易者设计的工具自动完成市场分析。</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 4-4-4-4"/><path d="m8 8-4 4 4 4"/><path d="m12 4v16"/></svg>
+                        </div>
+                        <h3>无代码策略构建</h3>
+                        <p>用“且 / 或”组合条件，不需要写一行代码。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3>后台监控</h3>
+                        <p>免费 1 个实时监控，Pro 最多 5 个。即使应用已关闭也会收到提醒，每个监控跟踪成交量最高的 200 个交易对或您的一个自选列表。免费版在观看一段短广告后启动监控。Windows 上的实时监控属于 Pro 功能。在“同一币种再次提醒”中，可以设置某个币种提醒后保持安静多长时间。在 iPhone 和 Android 上，免费账号如果 15 天未打开应用，监控会暂停；Pro 不会暂停。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3>同时使用多个时间周期</h3>
+                        <p>同时扫描多个周期，从 1 分钟到 1 周，视交易所而定，便于把短期波动与更大的趋势对照。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <h3>无需账号即可使用</h3>
+                        <p>不需要账号和邮箱就能开始扫描。未注册时每 24 小时 3 次，注册免费账号后不再限制。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+                        </div>
+                        <h3>标准指标算法</h3>
+                        <p>数值采用 TA-Lib 库的标准算法，库中的每种 K 线形态都可以作为信号。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3>不需要密钥，不自动下单</h3>
+                        <p>BitLogic 只读取公开的市场数据，不索取 API 密钥，不保管资金，也不执行交易。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <h3>每个匹配都有入场、目标和止损</h3>
+                        <p>每个匹配都会按您设定的止盈和止损百分比显示入场价、目标价、止损价以及风险回报比。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        </div>
+                        <h3>10 个预设策略</h3>
+                        <p>加载现成的策略，例如 RSI 反弹或布林带收窄，再按需要修改。需要免费账号。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                        </div>
+                        <h3>自选列表</h3>
+                        <p>把币种保存到列表中，只扫描或监控这些币。免费账号最多 2 个列表，各 15 个币（Windows 为 1 个）；Pro 有 5 个列表，各 30 个币。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h3>超卖与超买提醒（Pro）</h3>
+                        <p>六个现成形态会在币种走出超卖区或从超买区回落时通知您：RSI、随机 RSI 和布林带，涵盖两个方向。它们只显示形态，不预测之后的走势。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        </div>
+                        <h3>价格提醒</h3>
+                        <p>选择币种和价格，币价越过该价位时收到通知。免费版可启用 3 条，Pro 版 25 条。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg>
+                        </div>
+                        <h3>美元和欧元交易对</h3>
+                        <p>扫描 USDT 和美元交易对；在 Kraken、Coinbase、Binance、Bitstamp、OKX、Bybit 和 KuCoin 上还支持欧元（EUR）。Binance 上另有股票、基金和大宗商品合约。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                        </div>
+                        <h3>多设备同步（Pro）</h3>
+                        <p>使用同一账号登录后，策略、列表、提醒频道和监控会在手机、平板和电脑之间同步。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                        </div>
+                        <h3>应用支持 10 种语言</h3>
+                        <p>简体中文、英语、西班牙语、葡萄牙语（巴西）、法语、德语、荷兰语、丹麦语、挪威语和土耳其语。Android 和 Windows 版已提供；iPhone 版目前为英文，其他语言将随下一次更新提供。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="zhibiao" class="section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>可用的指标与数据</h2>
+                    <p>BitLogic 提供 <span class="highlight-text">128 种数据</span>来创建策略：64 种指标和价格条件，以及 64 种 K 线形态。</p>
+                </div>
+                <div class="indicators-grid">
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">19</span>
+                            <h3>趋势</h3>
+                        </div>
+                        <p>SMA、EMA、MACD、布林带、一目均衡表、Supertrend 等。</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">23</span>
+                            <h3>动量与震荡指标</h3>
+                        </div>
+                        <p>RSI、随机指标、MFI、ADX、CCI、Williams %R 等。</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">6</span>
+                            <h3>波动率</h3>
+                        </div>
+                        <p>ATR、肯特纳通道、唐奇安通道等。</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">8</span>
+                            <h3>成交量</h3>
+                        </div>
+                        <p>OBV、Chaikin Money Flow、VWMA、Volume SMA 等。</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">8</span>
+                            <h3>价格</h3>
+                        </div>
+                        <p>开盘价、最高价、最低价、收盘价、成交量及其均值。</p>
+                    </div>
+                    <div class="indicator-group accent-group">
+                        <div class="group-header">
+                            <span class="count highlight-badge">64</span>
+                            <h3>K 线形态</h3>
+                        </div>
+                        <p>锤子线、吞没、晨星、Pin Bar、孕线等多种形态。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jiaoyisuo">
+            <div class="container">
+                <div class="section-header">
+                    <h2>支持的交易所</h2>
+                    <p>用一个筛选器扫描 11 家交易所的市场。BitLogic 能扫描某家交易所，并不代表您可以在那里交易：部分国家和地区限制或禁止加密货币交易，开户前请先了解当地法律，并确认该交易所在您所在地可用。</p>
+                </div>
+                <div class="exchange-grid">
+                    <div class="exchange-card">
+                        <h3>Binance</h3>
+                        <p>流动性高，现货与合约</p>
+                        <p><a href="../blog/binance-crypto-screener/" hreflang="en">Binance 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Bybit</h3>
+                        <p>现货与永续合约</p>
+                        <p><a href="../blog/bybit-futures-screener/" hreflang="en">Bybit 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>OKX</h3>
+                        <p>现货、永续合约和山寨币</p>
+                        <p><a href="../blog/okx-crypto-screener/" hreflang="en">OKX 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>KuCoin</h3>
+                        <p>山寨币种类丰富</p>
+                        <p><a href="../blog/kucoin-altcoin-screener/" hreflang="en">KuCoin 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Kraken</h3>
+                        <p>现货与合约，支持欧元</p>
+                        <p><a href="../blog/kraken-crypto-screener/" hreflang="en">Kraken 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Coinbase</h3>
+                        <p>现货，支持欧元</p>
+                        <p><a href="../blog/coinbase-custom-alerts/" hreflang="en">Coinbase 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Bitstamp</h3>
+                        <p>现货，支持欧元</p>
+                        <p><a href="../blog/bitstamp-screener-alerts/" hreflang="en">Bitstamp 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Binance.US</h3>
+                        <p>美国现货市场</p>
+                        <p><a href="../blog/binance-us-screener/" hreflang="en">Binance.US 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Upbit</h3>
+                        <p>韩元（KRW）市场</p>
+                        <p><a href="../blog/upbit-screener-korean-market/" hreflang="en">Upbit 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>VALR</h3>
+                        <p>南非兰特（ZAR）市场</p>
+                        <p><a href="../blog/valr-crypto-screener/" hreflang="en">VALR 筛选器（英文） →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>CoinDCX</h3>
+                        <p>卢比（INR）市场</p>
+                        <p><a href="../blog/how-to-screen-crypto-on-coindcx/" hreflang="en">CoinDCX 筛选器（英文） →</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="backtester" class="section-alt">
+            <div class="container">
+                <div class="bt-home">
+                    <div>
+                        <span class="bt-badge">BitLogic 新产品</span>
+                        <h2>BitLogic Backtester：交易之前先测试策略</h2>
+                        <p>无需编程即可创建策略，用多年真实的加密货币和股票数据进行测试，用 walk-forward 方法优化，并以实时价格进行模拟交易。Backtester 为英文界面。</p>
+                        <ul class="bt-list">
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>60 多种指标和形态，16 个现成模板</span></li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>加密货币现货与合约，以及 8 个国家的股票</span></li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>计入手续费、滑点和资金费率；一次最多测试 10 个市场</span></li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>免费开始：3 次回测和 1 次优化。月度和年度套餐包含 BitLogic Pro</span></li>
+                        </ul>
+                        <div class="hero-actions">
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                            <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#05130d"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">WINDOWS</span>
+                                <span class="btn-large">下载 BitLogic Backtester</span>
+                            </div>
+                        </a>
+                            <a href="../backtester/" class="ghost-btn" hreflang="en">了解 Backtester（英文） →</a>
+                        </div>
+                        <p style="font-size: 0.9rem; margin: 0;">Mac、iPhone、iPad 和 Android 版即将推出。</p>
+                    </div>
+                    <figure class="bt-shot">
+                        <img src="../backtester/images/01-backtest-crypto-and-stocks.webp" alt="BitLogic Backtester 中比特币 Turtle Breakout 策略的结果，包含资金曲线和关键指标" width="1280" height="720" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-banner-wrap">
+            <div class="cta-banner">
+                <div class="container text-center">
+                    <h2>用数据做决定，而不是凭情绪</h2>
+                    <p>下载 BitLogic，自动分析加密货币市场。</p>
+                    <div class="cta-actions">
+                        <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn pulse">
+                            <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">下载应用</span>
+                                <span class="btn-large">App Store</span>
+                            </div>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn pulse">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">下载应用</span>
+                                <span class="btn-large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn pulse">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">下载应用</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                        <a href="../crypto-screener/app.html?lang=zh" class="ghost-btn">或在浏览器中免费试用筛选器 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container" style="max-width: 800px; margin: 0 auto;">
+                <div class="section-header" style="margin-bottom: 2.5rem;">
+                    <h2>常见问题</h2>
+                </div>
+                <div class="faq-item">
+                    <h3>BitLogic 免费吗？</h3>
+                    <p>免费。在 iPhone 和 Android 上，筛选器、六类提醒、1 个实时监控、自选列表和价格提醒都免费，含广告。未注册时每 24 小时可扫描 3 次，注册免费账号后不再限制。Windows 免费版每月包含 7 次扫描和 1 个提醒频道。BitLogic Pro 增加 Telegram，去除广告，同步多台设备，并提高列表、监控和价格提醒的上限。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>BitLogic 应用支持中文吗？</h3>
+                    <p>支持。Android 版和 Windows 版有简体中文，浏览器中的筛选器也有。首次打开应用时可以选择语言，之后也可以在“设置”中更改。iPhone 版目前仍为英文，简体中文将随下一次更新提供。指标、币种和交易所保留通用名称（RSI、EMA、MACD、Bollinger）。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>BitLogic 支持人民币（CNY）交易对吗？</h3>
+                    <p>不支持。应用扫描以 USDT 或美元计价的交易对，在七家交易所还支持欧元。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>需要会编程吗？</h3>
+                    <p>不需要。策略通过菜单创建，用“且 / 或”连接条件。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>BitLogic 扫描哪些交易所？</h3>
+                    <p>应用扫描 11 家交易所：Binance、Bybit、OKX、KuCoin、Kraken、Coinbase、Bitstamp、Binance.US、Upbit、VALR 和 CoinDCX。浏览器筛选器支持 5 家：Binance、Bybit、OKX、Bitstamp 和 Upbit。这并不代表您可以在所有交易所交易，请确认该交易所在您所在地可用。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>BitLogic 能做回测吗？</h3>
+                    <p>可以，使用单独的应用。BitLogic Backtester 用多年真实数据测试加密货币和股票策略，并带有优化和模拟交易功能。适用于 Windows，英文界面，使用同一个 BitLogic 账号。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>BitLogic 会索取 API 密钥或动用我的资金吗？</h3>
+                    <p>不会。BitLogic 从不索取交易所的 API 密钥，也无法接触您的资金。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>BitLogic 会提供投资建议或替我交易吗？</h3>
+                    <p>不会。它是信息工具：不执行交易，不保管资金，也不提供财务建议。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">带提醒和无代码策略的加密货币筛选器，适用于 iPhone、Android、Windows 和网页。</p>
+                    <p class="disclaimer">
+                        <strong>提示：</strong> BitLogic 是技术分析工具和市场扫描器，与本网站提到的任何交易所均无关联，不提供财务建议，也不代您执行交易。部分国家和地区限制或禁止加密货币交易，请先了解并遵守当地法律，并自行研究后再做决定。
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>简体中文</h4>
+                    <div class="footer-links">
+                        <a href="../zh/">首页</a>
+                        <a href="../zh/crypto-screener/">免费加密货币筛选器</a>
+                        <a href="../zh/tradingview-alternative/">TradingView 免费替代方案</a>
+                        <a href="../zh/what-is-bitlogic/">BitLogic 是什么？</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>公司与法律信息（英文）</h4>
+                    <div class="footer-links">
+                        <a href="../about.html" hreflang="en">关于 BitLogic</a>
+                        <a href="../privacy.html" hreflang="en">隐私政策</a>
+                        <a href="../terms.html" hreflang="en">条款与条件</a>
+                        <a href="../data-deletion.html" hreflang="en">数据删除</a>
+                        <a href="../support.html" hreflang="en">支持</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic。保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../nav.js"></script>
+</body>
+</html>

@@ -8,6 +8,7 @@ import 'exchange_service.dart';
 import 'sync_service.dart';
 import 'strategy_evaluator.dart';
 import 'analytics_service.dart';
+import '../l10n/tr.dart';
 
 class SymbolMatch {
   final String symbol;
@@ -55,7 +56,7 @@ class ScanCoordinator {
     yield* _performSync(strategy, requiredTimeframes, matchedSymbols);
 
     // 3. Evaluation Phase
-    yield ScanProgress(0.5, 'Evaluating symbols...', matchedSymbols);
+    yield ScanProgress(0.5, tr('Evaluating symbols...'), matchedSymbols);
     
     final symbols = await _exchange.getTopSymbols(limit: 400);
     int total = symbols.length;
@@ -78,14 +79,14 @@ class ScanCoordinator {
       
       yield ScanProgress(
         0.5 + (completedSymbols / total) * 0.45, 
-        'Analysing $completedSymbols/$total...', 
+        tr('Analysing {completedSymbols}/{total}...', {'completedSymbols': completedSymbols, 'total': total}), 
         matchedSymbols
       );
     }
 
     stopwatch.stop();
     debugPrint('ðŸ Scan Complete in ${stopwatch.elapsed.inSeconds}s. Found ${matchedSymbols.length} matches.');
-    yield ScanProgress(1.0, 'Scan Complete in ${stopwatch.elapsed.inSeconds}s! Found ${matchedSymbols.length} matches.', matchedSymbols);
+    yield ScanProgress(1.0, tr('Scan Complete in {inSeconds}s! Found {length} matches.', {'inSeconds': stopwatch.elapsed.inSeconds, 'length': matchedSymbols.length}), matchedSymbols);
   }
 
   /// Processes a single batch of symbols from start to finish

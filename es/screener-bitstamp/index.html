@@ -172,7 +172,7 @@
                     <a href="../../es/alternativa-tradingview-gratis/">Alternativa a TradingView</a>
                     <a href="../../es/backtester/">Backtester</a>
                     <a href="../../es/#guias">Guías</a>
-                    <a href="../../crypto-screener/#screener">Probar el screener</a>
+                    <a href="../../crypto-screener/app.html?lang=es">Probar el screener</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ES</span> ▾</a>
@@ -219,7 +219,7 @@
             <p class="post-disclaimer">Escrito por el equipo de BitLogic. Publicado el 5 de diciembre de 2026. Funciones y resultados de la prueba revisados el 26 de septiembre de 2026. BitLogic es una herramienta de análisis: no ejecuta operaciones ni pide claves API. Nada de lo que lees aquí es asesoría financiera.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="#descargar" class="ghost-btn">Descargar BitLogic ↓</a>
@@ -247,12 +247,12 @@
             <p>Esta prueba usó una tendencia escalonada: EMA 9 sobre EMA 21, EMA 21 sobre EMA 200 y volumen sobre su promedio de 20 velas, todo en velas de 1 hora. Todas las condiciones deben cumplirse para que un par coincida.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Constructor de reglas de BitLogic con EMA 9 sobre EMA 21, EMA 21 sobre EMA 200 y volumen sobre su promedio de 20 periodos" width="540" height="1205" loading="lazy">
-                <figcaption>Una regla de tres condiciones: todas deben cumplirse para que un par coincida. La captura muestra la versión en inglés.</figcaption>
+                <img src="../images/app-builder.webp" alt="Constructor de estrategias de BitLogic en español con una condición de volumen, un take profit de 3.5% y un stop loss de 1.5%" width="540" height="1081" loading="lazy">
+                <figcaption>El constructor en español: la condición de volumen de EMA Cross Momentum (mayor que su promedio de 20 velas) y, abajo, el take profit (3.5%) y el stop loss (1.5%).</figcaption>
             </figure>
 
             <h3>Paso 3: escanea todo Bitstamp</h3>
-            <p>Toca <strong>Scan Market Now</strong>:</p>
+            <p>Toca <strong>Escanear el mercado</strong>:</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/bitstamp-screener-alerts/images/01-bitstamp-results.webp" alt="Resultados del escaneo de Bitstamp en BitLogic: 20 coincidencias en 22 segundos, cada una con entrada, objetivo y stop" width="540" height="1205" loading="lazy">
@@ -261,7 +261,7 @@
 
             <p>Cada coincidencia muestra un precio de entrada, un take profit y un stop loss, calculados con los porcentajes que defines en la estrategia.</p>
             <h3>Paso 4: deja que vigile por ti</h3>
-            <p>El monitoreo en vivo (Live Monitoring) repite la misma estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas o una vez al día) y te avisa cuando un par nuevo coincide, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las mismas alertas llegan también a Telegram: tocas Connect Telegram, pulsas Start en el bot y listo.</p>
+            <p>El monitoreo en vivo repite la misma estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas o una vez al día) y te avisa cuando un par nuevo coincide, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las mismas alertas llegan también a Telegram: tocas Conectar Telegram, pulsas Start en el bot y listo.</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/kraken-crypto-screener/images/06-telegram.webp" alt="Una alerta de BitLogic recibida en Telegram" width="540" height="1200" loading="lazy">
@@ -291,20 +291,20 @@
             <h2>Tres reglas para un exchange spot</h2>
             <p>Sin apalancamiento, quien opera spot suele mantener más tiempo y fijarse más en la tendencia y en las zonas de valor. Tres reglas pensadas para eso:</p>
             <h3>1. Comprar el retroceso dentro de una tendencia alcista</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [4h, Last Closed]
-    Is Less Than 40
-AND Close [1d] Is Greater Than
+            <pre class="rule-block"><code>SI  RSI(14) [4h, Última cerrada]
+    Es menor que 40
+Y   Close [1d] Es mayor que
     EMA(50) [1d]</code></pre>
             <p>Encuentra un retroceso de corto plazo mientras la tendencia diaria sigue al alza. Usa el modo Multi-Timeframe para combinar velas de 4 horas y diarias.</p>
             <h3>2. Cruce dorado diario</h3>
-            <pre class="rule-block"><code>IF  EMA(50) [1d, Last Closed]
-    Crosses Above
+            <pre class="rule-block"><code>SI  EMA(50) [1d, Última cerrada]
+    Cruza por encima
     EMA(200) [1d]</code></pre>
             <p>Salta pocas veces, y esa es la idea: es una señal de tendencia de largo plazo que vale la pena recibir. Para entender los cruces de medias, mira la <a href="../estrategia-triple-ema/">estrategia de triple EMA</a>.</p>
             <h3>3. Acumulación con volumen creciente</h3>
-            <pre class="rule-block"><code>IF  OBV [1d, Last Closed]
-    Increased by % 5
-AND Close [1d] Is Greater Than
+            <pre class="rule-block"><code>SI  OBV [1d, Última cerrada]
+    Sube un % 5
+Y   Close [1d] Es mayor que
     SMA(20) [1d]</code></pre>
             <p>El OBV (on-balance volume) subió en el día mientras el precio se mantiene sobre su promedio de 20 días.</p>
 
@@ -365,7 +365,7 @@ AND Close [1d] Is Greater Than
             <p>Bitstamp es donde muchos traders regulados guardan sus posiciones spot. Un screener convierte su mercado enfocado en una lista que revisas en segundos, y el monitoreo en vivo la revisa por ti.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="../screener-kraken/" class="ghost-btn">Screener de Kraken →</a>

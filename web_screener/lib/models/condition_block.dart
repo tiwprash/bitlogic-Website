@@ -1,3 +1,4 @@
+import '../l10n/tr.dart';
 class ConfigurableIndicator {
   String name;
   String timeframe;
@@ -34,7 +35,7 @@ class ConfigurableIndicator {
         ? ''
         : ' $timeframe';
         
-    return '$name$outputString$paramsString ($friendlyOffset)$tfString';
+    return '$name$outputString$paramsString (${tr(friendlyOffset)})$tfString';
   }
 
   @override

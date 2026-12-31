@@ -217,7 +217,7 @@
                     <a href="../../es/alternativa-tradingview-gratis/">Alternativa a TradingView</a>
                     <a href="../../es/backtester/">Backtester</a>
                     <a href="../../es/#guias">Guías</a>
-                    <a href="../../crypto-screener/#screener">Probar el screener</a>
+                    <a href="../../crypto-screener/app.html?lang=es">Probar el screener</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ES</span> ▾</a>
@@ -266,7 +266,7 @@
             <p class="post-disclaimer">Escrito por el equipo de BitLogic. Publicado el 5 de diciembre de 2026. Resultados de la prueba del 26 de septiembre de 2026. BitLogic es una herramienta de análisis: no ejecuta operaciones ni pide claves API. Nada de lo que lees aquí es asesoría financiera.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="#descargar" class="ghost-btn">Descargar BitLogic ↓</a>
@@ -298,7 +298,7 @@
 
             <h2 id="como-escanear">Cómo escanear Binance en BitLogic</h2>
             <h3>Paso 1: elige Binance y luego Spot o Futures</h3>
-            <p>Futures escanea los contratos perpetuos USDⓈ-M; Spot, el mercado al contado. Agrega un filtro de volumen mínimo: Binance lista cientos de pares y esta prueba usó US$10 millones diarios para quedarse solo con los líquidos. Las capturas muestran la versión en inglés de la app.</p>
+            <p>Futures escanea los contratos perpetuos USDⓈ-M; Spot, el mercado al contado. Agrega un filtro de volumen mínimo: Binance lista cientos de pares y esta prueba usó US$10 millones diarios para quedarse solo con los líquidos. Parte de las capturas muestra la versión en inglés de la app.</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/binance-crypto-screener/images/01-binance-setup.webp" alt="Constructor de estrategias de BitLogic con Binance Futures y un filtro de volumen mínimo diario de 10 millones" width="540" height="1205" loading="lazy">
@@ -309,8 +309,8 @@
             <p>Todas las condiciones deben cumplirse para que un par aparezca. La regla de la prueba apila tres medias móviles y pide volumen por encima del promedio:</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Constructor de reglas: EMA 9 sobre EMA 21, EMA 21 sobre EMA 200 y volumen sobre su promedio de 20 velas" width="540" height="1205" loading="lazy">
-                <figcaption>Una regla de tres condiciones: un par aparece solo si cumple todas.</figcaption>
+                <img src="../images/app-builder.webp" alt="Constructor de estrategias de BitLogic en español con una condición de volumen, un take profit de 3.5% y un stop loss de 1.5%" width="540" height="1081" loading="lazy">
+                <figcaption>El constructor en español: la condición de volumen de EMA Cross Momentum (mayor que su promedio de 20 velas) y, abajo, el take profit (3.5%) y el stop loss (1.5%).</figcaption>
             </figure>
 
             <h3>Paso 3: escanea</h3>
@@ -321,7 +321,7 @@
             </figure>
 
             <h3>Paso 4: conviértela en alerta</h3>
-            <p>El monitoreo en vivo repite la estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas, o una vez al día) y te avisa cuando aparece un par nuevo, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las alertas llegan también a Telegram: tocas Connect Telegram, presionas Start en el bot y listo.</p>
+            <p>El monitoreo en vivo repite la estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas, o una vez al día) y te avisa cuando aparece un par nuevo, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las alertas llegan también a Telegram: tocas Conectar Telegram, presionas Start en el bot y listo.</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/kraken-crypto-screener/images/06-telegram.webp" alt="Tarjeta de integración con Telegram en la configuración de BitLogic, con el botón Connect Telegram" width="540" height="1200" loading="lazy">
@@ -351,22 +351,22 @@
             <p>Son resultados de un escaneo, no recomendaciones. Una coincidencia solo significa que el par cumplía la regla en ese momento.</p>
 
             <h2>Reglas para alertas de RSI, EMA y volumen en Binance</h2>
-            <p>Las reglas se escriben como en la versión en inglés de la app. Son ejemplos para aprender, no configuraciones para operar.</p>
+            <p>Las reglas usan las palabras de la app en español (Android y Windows). Son ejemplos para aprender, no configuraciones para operar.</p>
             <h3>1. La alerta de RSI clásica, en cientos de pares</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Is Less Than 30</code></pre>
+            <pre class="rule-block"><code>SI  RSI(14) [1h, Última cerrada]
+    Es menor que 30</code></pre>
             <p>Una sola condición y cubre cientos de pares. Es la alerta de Binance que más se pide, y la app de Binance no la puede hacer.</p>
             <h3>2. Sobreventa, pero solo en tendencia alcista</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Is Less Than 35
-AND Close [4h]
-    Is Greater Than EMA(200) [4h]</code></pre>
+            <pre class="rule-block"><code>SI  RSI(14) [1h, Última cerrada]
+    Es menor que 35
+Y   Close [4h]
+    Es mayor que EMA(200) [4h]</code></pre>
             <p>Las señales de sobreventa a secas se disparan todo el tiempo en tendencias bajistas. El filtro de tendencia de 4 horas elimina la mayoría. Usa el modo Multi-Timeframe para mezclar velas de 1 y 4 horas.</p>
             <h3>3. Ruptura con volumen</h3>
-            <pre class="rule-block"><code>IF  Close [1h, Last Closed]
-    Crosses Above
+            <pre class="rule-block"><code>SI  Close [1h, Última cerrada]
+    Cruza por encima
     Bollinger upper (20, 2)
-AND Volume [1h] Is Greater Than
+Y   Volume [1h] Es mayor que
     Volume SMA(20) x 2</code></pre>
             <p>Un cierre fuera de la banda solo cuenta cuando el volumen lo confirma. ¿Quieres dos configuraciones distintas en una sola alerta? Agrega una segunda regla Long: BitLogic revisa cada regla por separado y te avisa si cualquiera se cumple.</p>
 
@@ -426,7 +426,7 @@ AND Volume [1h] Is Greater Than
             <p>Binance tiene la mayor cantidad de pares y de volumen, y justamente por eso no puedes vigilarlo a mano. Un screener revisa cientos de pares con tu regla, y el monitoreo en vivo sigue revisando mientras haces otra cosa. Eso sí: primero confirma que Binance está disponible para ti.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="../screener-futuros-bybit/" class="ghost-btn">Bybit: screener de futuros →</a>

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:html' as html;
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../models/user_model.dart';
@@ -23,6 +22,8 @@ import '../services/rating_service.dart';
 
 import '../widgets/indicator_config_sheet.dart';
 import '../utils/timeframe_config.dart';
+import '../l10n/tr.dart';
+import '../widgets/site_header.dart';
 
 class StrategyTab extends StatefulWidget {
   const StrategyTab({super.key});
@@ -70,81 +71,9 @@ class _StrategyTabState extends State<StrategyTab> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: GestureDetector(
-            onTap: () => html.window.location.href = '../index.html',
-            child: Row(
-              children: [
-                Image.asset('assets/images/logo.png', height: 24),
-                const SizedBox(width: 10),
-                const Text('Strategy Builder', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-              ],
-            ),
-          ),
-        ),
+        title: SiteTitle(tr('Strategy Builder')),
         elevation: 0,
-        actions: [
-          TextButton(
-            onPressed: () => html.window.location.href = '../index.html#features',
-            child: const Text('Features', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w500, fontSize: 14)),
-          ),
-          const SizedBox(width: 16),
-          TextButton(
-            onPressed: () => html.window.location.href = '../index.html#indicators',
-            child: const Text('Indicators', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w500, fontSize: 14)),
-          ),
-          const SizedBox(width: 16),
-          TextButton(
-            onPressed: () => html.window.location.href = '../index.html#exchanges',
-            child: const Text('Exchanges', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w500, fontSize: 14)),
-          ),
-          const SizedBox(width: 16),
-          TextButton(
-            onPressed: () => html.window.location.href = '../strategies/index.html',
-            child: const Text('Strategies', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w500, fontSize: 14)),
-          ),
-          const SizedBox(width: 16),
-          PopupMenuButton<String>(
-            tooltip: 'Download App',
-            position: PopupMenuPosition.under,
-            offset: const Offset(0, 8),
-            color: const Color(0xFF1E293B),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              decoration: BoxDecoration(
-                color: const Color(0xFF00E676),
-                borderRadius: BorderRadius.circular(50),
-              ),
-              child: const Text('Download Free ▾', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 14)),
-            ),
-            itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-              const PopupMenuItem<String>(
-                value: 'ios',
-                child: Text('iOS App (App Store)', style: TextStyle(color: Colors.white)),
-              ),
-              const PopupMenuItem<String>(
-                value: 'android',
-                child: Text('Android App', style: TextStyle(color: Colors.white)),
-              ),
-              const PopupMenuItem<String>(
-                value: 'windows',
-                child: Text('Windows App', style: TextStyle(color: Colors.white)),
-              ),
-            ],
-            onSelected: (String result) {
-              if (result == 'ios') {
-                html.window.open('https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342', '_blank');
-              } else if (result == 'android') {
-                html.window.open('https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro', '_blank');
-              } else if (result == 'windows') {
-                html.window.open('https://apps.microsoft.com/detail/9PGBXSLTP4DS', '_blank');
-              }
-            },
-          ),
-          const SizedBox(width: 24),
-        ],
+        actions: siteActions(context),
       ),
       body: Column(
         children: [
@@ -162,7 +91,7 @@ class _StrategyTabState extends State<StrategyTab> {
                           key: HomeScreen.newStrategyButtonKey,
                           onPressed: () => provider.createNewStrategy(),
                           icon: const Icon(Icons.add_box_outlined),
-                          label: const Text('New Strategy'),
+                          label: Text(tr('New Strategy')),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF828DF8).withOpacity(0.15),
                             foregroundColor: const Color(0xFF828DF8),
@@ -188,7 +117,7 @@ class _StrategyTabState extends State<StrategyTab> {
                             });
                           },
                           icon: const Icon(Icons.auto_awesome),
-                          label: const Text('Use Prebuilt Strategies'),
+                          label: Text(tr('Use Prebuilt Strategies')),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF828DF8).withOpacity(0.15),
                             foregroundColor: const Color(0xFF828DF8),
@@ -202,34 +131,46 @@ class _StrategyTabState extends State<StrategyTab> {
                   ),
                   const SizedBox(height: 24),
 
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Container(
-                          key: HomeScreen.marketConfigKey,
-                          child: _buildMarketSelection(context, strategy, provider),
-                        ),
+                  // Side by side on a wide screen, one below the other on a phone.
+                  LayoutBuilder(builder: (context, constraints) {
+                    final boxes = [
+                      Container(
+                        key: HomeScreen.marketConfigKey,
+                        child: _buildMarketSelection(context, strategy, provider),
                       ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Container(
-                          key: HomeScreen.timeframeConfigKey,
-                          child: _buildTimeframeModeSelection(context, strategy, provider),
-                        ),
+                      Container(
+                        key: HomeScreen.timeframeConfigKey,
+                        child: _buildTimeframeModeSelection(context, strategy, provider),
                       ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: _buildVolumeFilterSelection(context, strategy, provider),
-                      ),
-                    ],
-                  ),
+                      _buildVolumeFilterSelection(context, strategy, provider),
+                    ];
+                    if (constraints.maxWidth < 800) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (var i = 0; i < boxes.length; i++) ...[
+                            if (i > 0) const SizedBox(height: 20),
+                            boxes[i],
+                          ],
+                        ],
+                      );
+                    }
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (var i = 0; i < boxes.length; i++) ...[
+                          if (i > 0) const SizedBox(width: 16),
+                          Expanded(child: boxes[i]),
+                        ],
+                      ],
+                    );
+                  }),
                   const SizedBox(height: 32),
 
                   // Section Title: Entry Rules
                   Container(
                     key: HomeScreen.rulesListKey,
-                    child: const Text('SIGNAL RULES (ENTRY POINTS)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white54, letterSpacing: 1.2)),
+                    child: Text(tr('SIGNAL RULES (ENTRY POINTS)'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white54, letterSpacing: 1.2)),
                   ),
                   const SizedBox(height: 12),
 
@@ -245,7 +186,7 @@ class _StrategyTabState extends State<StrategyTab> {
                   const SizedBox(height: 48),
                   
                   // Section Title: Global Setup
-                  const Text('RISK & PROFIT MANAGEMENT', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white54, letterSpacing: 1.2)),
+                  Text(tr('RISK & PROFIT MANAGEMENT'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white54, letterSpacing: 1.2)),
                   const SizedBox(height: 12),
                   Container(
                     key: HomeScreen.riskConfigKey,
@@ -286,7 +227,7 @@ class _StrategyTabState extends State<StrategyTab> {
                           }
 
                           if (_isStrategyEmpty(strategy)) {
-                             AppToast.show(context, 'Cannot run an empty strategy. Add some conditions first.', isError: true);
+                             AppToast.show(context, tr('Cannot run an empty strategy. Add some conditions first.'), isError: true);
                              return;
                           }
                           RatingService.incrementScanCount(context);
@@ -296,7 +237,7 @@ class _StrategyTabState extends State<StrategyTab> {
                           );
                         },
                         icon: const Icon(Icons.play_circle_filled, size: 28),
-                        label: const Text('SCAN MARKET NOW', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, letterSpacing: 1.1)),
+                        label: Text(tr('SCAN MARKET NOW'), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, letterSpacing: 1.1)),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF05C270),
                           foregroundColor: Colors.white,
@@ -346,7 +287,7 @@ class _StrategyTabState extends State<StrategyTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('EXCHANGE & MARKET TYPE', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white70, letterSpacing: 1.2)),
+        Text(tr('EXCHANGE & MARKET TYPE'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white70, letterSpacing: 1.2)),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -360,8 +301,8 @@ class _StrategyTabState extends State<StrategyTab> {
               // Exchange Dropdown
               Expanded(
                 child: _buildCompactDropdown(
-                  label: 'EXCHANGE',
-                  options: ['Binance', 'Bybit', 'OKX', 'Bitstamp', 'Upbit'],
+                  label: tr('EXCHANGE'),
+                  options: const ['Binance', 'Bybit', 'OKX', 'Bitstamp', 'Upbit'],
                   selectedValue: strategy.exchange,
                   onSelected: (val) => provider.setExchange(val),
                   activeColor: const Color(0xFF828DF8),
@@ -373,7 +314,7 @@ class _StrategyTabState extends State<StrategyTab> {
               // Market Dropdown
               Expanded(
                 child: _buildCompactDropdown(
-                  label: 'MARKET',
+                  label: tr('MARKET'),
                   options: (strategy.exchange == 'Bitstamp' || strategy.exchange == 'Upbit') 
                       ? ['Spot'] 
                       : ['Spot', 'Futures'],
@@ -413,7 +354,7 @@ class _StrategyTabState extends State<StrategyTab> {
               items: options.map((opt) {
                 return DropdownMenuItem(
                   value: opt,
-                  child: Text(opt),
+                  child: Text(tr(opt), overflow: TextOverflow.ellipsis),
                 );
               }).toList(),
             ),
@@ -427,7 +368,7 @@ class _StrategyTabState extends State<StrategyTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('TIMEFRAME SETUP', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white70, letterSpacing: 1.2)),
+        Text(tr('TIMEFRAME SETUP'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white70, letterSpacing: 1.2)),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -443,7 +384,7 @@ class _StrategyTabState extends State<StrategyTab> {
                   Expanded(
                     flex: 3,
                     child: _buildCompactDropdown(
-                      label: 'STRATEGY MODE',
+                      label: tr('STRATEGY MODE'),
                       options: ['Single Timeframe', 'Multi-Timeframe'],
                       selectedValue: strategy.isMultiTimeframe ? 'Multi-Timeframe' : 'Single Timeframe',
                       onSelected: (val) => provider.setIsMultiTimeframe(val == 'Multi-Timeframe'),
@@ -457,7 +398,7 @@ class _StrategyTabState extends State<StrategyTab> {
                     Expanded(
                       flex: 2,
                       child: _buildCompactDropdown(
-                        label: 'CANDLES',
+                        label: tr('CANDLES'),
                         options: TimeframeConfig.getSupportedTimeframes(strategy.exchange),
                         selectedValue: strategy.baseTimeframe,
                         onSelected: (val) => provider.setBaseTimeframe(val),
@@ -474,7 +415,7 @@ class _StrategyTabState extends State<StrategyTab> {
                     children: [
                       const Icon(Icons.info_outline, color: Colors.amber, size: 16),
                       const SizedBox(width: 8),
-                      const Expanded(child: Text('Timeframes are configured individually inside each indicator.', style: TextStyle(color: Colors.amber, fontSize: 12))),
+                      Expanded(child: Text(tr('Timeframes are configured individually inside each indicator.'), style: TextStyle(color: Colors.amber, fontSize: 12))),
                     ],
                   ),
                 ),
@@ -489,7 +430,7 @@ class _StrategyTabState extends State<StrategyTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('VOLUME FILTER', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white70, letterSpacing: 1.2)),
+        Text(tr('VOLUME FILTER'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white70, letterSpacing: 1.2)),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -505,7 +446,7 @@ class _StrategyTabState extends State<StrategyTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('MINIMUM VOLUME (MILLIONS)', style: TextStyle(fontSize: 10, color: Colors.white70, fontWeight: FontWeight.w900, letterSpacing: 0.5)),
+                    Text(tr('MINIMUM VOLUME (MILLIONS)'), style: TextStyle(fontSize: 10, color: Colors.white70, fontWeight: FontWeight.w900, letterSpacing: 0.5)),
                     SizedBox(
                       height: 32,
                       child: TextFormField(
@@ -515,7 +456,7 @@ class _StrategyTabState extends State<StrategyTab> {
                         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
                         decoration: InputDecoration(
-                          hintText: 'e.g. 5 (Leave empty to disable)',
+                          hintText: tr('e.g. 5 (Leave empty to disable)'),
                           hintStyle: TextStyle(color: Colors.white24, fontSize: 12),
                           border: InputBorder.none,
                           contentPadding: const EdgeInsetsDirectional.only(bottom: 14), // Adjust alignment
@@ -546,7 +487,7 @@ class _StrategyTabState extends State<StrategyTab> {
                 Expanded(
                   flex: 1,
                   child: _buildCompactDropdown(
-                    label: 'TIMEFRAME',
+                    label: tr('TIMEFRAME'),
                     options: TimeframeConfig.getSupportedTimeframes(strategy.exchange),
                     selectedValue: strategy.volumeFilterTimeframe ?? '1d',
                     onSelected: (val) => provider.setVolumeFilterTimeframe(val),
@@ -605,11 +546,11 @@ class _StrategyTabState extends State<StrategyTab> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isLong ? 'LONG POSITION' : 'SHORT POSITION',
+                      isLong ? tr('LONG POSITION') : tr('SHORT POSITION'),
                       style: TextStyle(color: accentColor, fontWeight: FontWeight.w900, fontSize: 12, letterSpacing: 1.0),
                     ),
                     Text(
-                      isLong ? 'Buy conditions' : 'Sell conditions',
+                      isLong ? tr('Buy conditions') : tr('Sell conditions'),
                       style: const TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                   ],
@@ -675,7 +616,7 @@ class _StrategyTabState extends State<StrategyTab> {
                       }
                     },
                      icon: Icon(Icons.add_circle_outline, size: 16, color: accentColor),
-                     label: Text('ADD INDICATOR/CONDITION', style: TextStyle(color: accentColor, fontWeight: FontWeight.w900, fontSize: 13, letterSpacing: 0.5)),
+                     label: Text(tr('ADD INDICATOR/CONDITION'), style: TextStyle(color: accentColor, fontWeight: FontWeight.w900, fontSize: 13, letterSpacing: 0.5)),
                     style: TextButton.styleFrom(
                       backgroundColor: accentColor.withOpacity(0.04),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -698,7 +639,7 @@ class _StrategyTabState extends State<StrategyTab> {
       children: [
         Expanded(
           child: _buildMiniAddButton(
-            label: 'Add Long Rule',
+            label: tr('Add Long Rule'),
             color: const Color(0xFF05C270),
             onTap: longCount < 2 ? () => provider.addRule('Long') : null,
             isDisabled: longCount >= 2,
@@ -707,7 +648,7 @@ class _StrategyTabState extends State<StrategyTab> {
         const SizedBox(width: 12),
         Expanded(
           child: _buildMiniAddButton(
-            label: 'Add Short Rule',
+            label: tr('Add Short Rule'),
             color: const Color(0xFFFF3B30),
             onTap: shortCount < 2 ? () => provider.addRule('Short') : null,
             isDisabled: shortCount >= 2,

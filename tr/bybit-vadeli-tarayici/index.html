@@ -177,7 +177,7 @@
                     <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
                     <a href="../../tr/binance-tarayici/">Binance</a>
                     <a href="../../tr/#rehberler">Rehberler</a>
-                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <a href="../../crypto-screener/app.html?lang=tr">Tarayıcıyı dene</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
@@ -226,7 +226,7 @@
             <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 9 Aralık 2026. Test sonuçları 26 Eylül 2026 tarihlidir. BitLogic bir analiz aracıdır: İşlem açmaz ve API anahtarı istemez. Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=tr" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
                 </a>
                 <a href="#indir" class="ghost-btn">BitLogic'i indirin ↓</a>
@@ -261,7 +261,7 @@
 
             <h2 id="nasil-taranir">BitLogic'te Bybit vadeli işlemleri nasıl taranır?</h2>
             <h3>Adım 1: Bybit'i ve Futures'ı seçin</h3>
-            <p>Strateji sekmesinde Bybit'i, ardından USDT perpetual'lar için Futures'ı veya Spot'u seçin. Likit olmayan kontratları elemek için bir minimum hacim filtresi ekleyin; bu test günlük 5 milyon US$ kullandı. Ekran görüntüleri uygulamanın İngilizce sürümündendir.</p>
+            <p>Strateji sekmesinde Bybit'i, ardından USDT perpetual'lar için Futures'ı veya Spot'u seçin. Likit olmayan kontratları elemek için bir minimum hacim filtresi ekleyin; bu test günlük 5 milyon US$ kullandı. Ekran görüntülerinin bir kısmı uygulamanın İngilizce sürümündendir.</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/bybit-futures-screener/images/01-bybit-setup.webp" alt="BitLogic strateji oluşturucu: Bybit Futures ve günlük 5 milyonluk minimum hacim filtresi" width="540" height="1205" loading="lazy">
@@ -272,8 +272,8 @@
             <p>Bir kontratın listelenmesi için kuraldaki tüm koşulların sağlanması gerekir. Bu trend kuralı üç hareketli ortalamayı sıralar ve ortalamanın üzerinde hacim ister:</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Kural oluşturucu: EMA 9, EMA 21 üzerinde; EMA 21, EMA 200 üzerinde ve hacim 20 mumluk ortalamasının üzerinde" width="540" height="1205" loading="lazy">
-                <figcaption>Üç koşullu bir kural: Bir çift ancak üçünü de sağlarsa listelenir.</figcaption>
+                <img src="../images/app-builder.webp" alt="BitLogic&#x27;in Türkçe strateji oluşturucusu: hacim koşulu, %3,5 kâr al ve %1,5 zarar durdur" width="540" height="1081" loading="lazy">
+                <figcaption>Türkçe strateji oluşturucu: EMA Cross Momentum'un hacim koşulu (20 mumluk ortalamadan büyük) ve altında kâr al (%3,5) ile zarar durdur (%1,5).</figcaption>
             </figure>
 
             <h3>Adım 3: Tarayın</h3>
@@ -305,24 +305,24 @@
             <p>Bunlar tarama sonuçlarıdır, öneri değildir. Bir eşleşme yalnızca çiftin o anda kuralı sağladığı anlamına gelir.</p>
 
             <h2>Kurmaya değer üç Bybit kuralı</h2>
-            <p>Kurallar, uygulamanın İngilizce sürümündeki gibi yazılmıştır. Öğrenmek için örneklerdir, işlem kurulumu değildir.</p>
+            <p>Kurallar, uygulamanın Türkçe sürümündeki (Android ve Windows) sözcüklerle yazılmıştır. Öğrenmek için örneklerdir, işlem kurulumu değildir.</p>
             <h3>1. Pump dedektörü</h3>
-            <pre class="rule-block"><code>IF  Close [15m, Last Closed]
-    Increased by % 3
-AND Volume [15m] Is Greater Than
-    Volume SMA(20) x 2</code></pre>
-            <p>"Increased by %" son kapanmış mumu bir öncekiyle karşılaştırır. Bu kural, tek bir 15 dakikalık mumda olağan hacminin iki katıyla %3 veya daha fazla yükselen her perpetual'ı işaretler.</p>
+            <pre class="rule-block"><code>EĞER Close [15m, Son kapanan]
+     % artar 3
+VE   Volume [15m] Büyüktür
+     Volume SMA(20) x 2</code></pre>
+            <p>"% artar" son kapanmış mumu bir öncekiyle karşılaştırır. Bu kural, tek bir 15 dakikalık mumda olağan hacminin iki katıyla %3 veya daha fazla yükselen her perpetual'ı işaretler.</p>
             <h3>2. Dump dedektörü (Short kuralı)</h3>
-            <pre class="rule-block"><code>IF  Close [15m, Last Closed]
-    Decreased by % 3
-AND Volume [15m] Is Greater Than
-    Volume SMA(20) x 2</code></pre>
+            <pre class="rule-block"><code>EĞER Close [15m, Son kapanan]
+     % azalır 3
+VE   Volume [15m] Büyüktür
+     Volume SMA(20) x 2</code></pre>
             <p>Aynı mantık, ters yönde. Aynı stratejiye Short kuralı olarak ekleyin; tek bir alarm iki yöndeki hareketleri de kapsar.</p>
             <h3>3. Trend içindeki geri çekilmede giriş</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Is Between 35 and 45
-AND EMA(50) [1h]
-    Is Greater Than EMA(200) [1h]</code></pre>
+            <pre class="rule-block"><code>EĞER RSI(14) [1h, Son kapanan]
+     Arasında: 35 ve 45
+VE   EMA(50) [1h]
+     Büyüktür EMA(200) [1h]</code></pre>
             <p>Yerleşik bir yükseliş trendinde soğumuş bir RSI'ı yakalar: aşağı yönlü bir kırılım değil, bir geri çekilme.</p>
 
             <h2>Tüm piyasa alarmlarını ekleyin</h2>
@@ -378,7 +378,7 @@ AND EMA(50) [1h]
             <p>Bybit alarmları tek bir coin ve tek bir fiyat için tasarlanmıştır. Perpetual'larda ise hareketler her yerde aynı anda olur. 400 kontratın hepsini kuralınızla kontrol eden ve gerçek bir şey olana kadar sessiz kalan bir tarayıcı, bu iş için doğru araçtır.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=tr" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
                 </a>
                 <a href="../binance-tarayici/" class="ghost-btn">Binance tarayıcı →</a>

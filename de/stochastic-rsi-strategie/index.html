@@ -182,7 +182,7 @@
                     <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
                     <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
                     <a href="../../de/#ratgeber">Ratgeber</a>
-                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <a href="../../crypto-screener/app.html?lang=de">Screener testen</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
@@ -231,7 +231,7 @@
             <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Dies ist eine vorgefertigte Vorlage der BitLogic-App. Bildungsinhalt, keine Anlageberatung und keine Handelsempfehlung.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
@@ -263,15 +263,15 @@
             </div>
 
             <h3>Das Kaufsignal: Wende aus der Überverkauftheit</h3>
-            <pre class="rule-block"><code>IF  STOCHRSI_K Is Less Than 20
-AND STOCHRSI_K
-    Crosses Above STOCHRSI_D</code></pre>
+            <pre class="rule-block"><code>WENN STOCHRSI_K Ist kleiner als 20
+UND  STOCHRSI_K
+     Kreuzt nach oben STOCHRSI_D</code></pre>
             <p>Gekauft wird nicht, weil der Coin „billig“ ist, sondern in dem Moment, in dem der Verkaufsdruck stoppt und die schnelle Linie wieder über die Signallinie steigt.</p>
             <h3>Das Verkaufssignal: Abweisung aus der Überkauftheit</h3>
-            <pre class="rule-block"><code>IF  STOCHRSI_K Is Greater Than 80
-AND STOCHRSI_K
-    Crosses Below STOCHRSI_D</code></pre>
-            <p>Die umgekehrte Logik: Das Momentum war nach oben überdehnt und beginnt zu drehen. Die Regeln stehen hier wie in der englischen Version der App; die genauen Indikatornamen können im Menü leicht abweichen.</p>
+            <pre class="rule-block"><code>WENN STOCHRSI_K Ist größer als 80
+UND  STOCHRSI_K
+     Kreuzt nach unten STOCHRSI_D</code></pre>
+            <p>Die umgekehrte Logik: Das Momentum war nach oben überdehnt und beginnt zu drehen. Die Regeln stehen hier wie in der deutschen App (Android und Windows); die genauen Indikatornamen können im Menü leicht abweichen.</p>
 
             <h2>Trefferquote und Risikomanagement</h2>
             <p>Das sind die Werte der Vorlage. Jeder Treffer zeigt einen Einstieg, einen Take-Profit und einen Stop-Loss, die damit berechnet sind, und du kannst sie vor dem Scan ändern.</p>
@@ -294,8 +294,8 @@ AND STOCHRSI_K
             <p>Bei 1:2,1 bringt ein Gewinner etwa das 2,1-Fache dessen, was ein Verlierer kostet; die Strategie erreicht die Gewinnschwelle, wenn etwa 32 % der Trades das Ziel vor dem Stop erreichen (vor Gebühren und Slippage): 1 ÷ (1 + 2,1) ≈ 32 %. Nimm diese Werte als Ausgangspunkt und beobachte, wie sich die Signale bei deinen eigenen Paaren verhalten.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risikoeinstellungen in BitLogic: Take-Profit und Stop-Loss einer Strategie" width="540" height="1205" loading="lazy">
-                <figcaption>Im Risikobereich legst du Take-Profit und Stop-Loss jeder Strategie fest (hier ein anderes Beispiel: 3,5 % und 1,5 %). Der Screenshot zeigt die englische Version.</figcaption>
+                <img src="../images/app-builder.webp" alt="Strategie-Baukasten von BitLogic auf Deutsch mit einer Volumenbedingung, Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Der Baukasten auf Deutsch: die Volumenbedingung von EMA Cross Momentum (größer als der Durchschnitt aus 20 Kerzen), darunter Take-Profit (3,5 %) und Stop-Loss (1,5 %).</figcaption>
             </figure>
 
 
@@ -303,7 +303,7 @@ AND STOCHRSI_K
             <ol>
                 <li>Lade BitLogic für Android, iPhone oder Windows herunter.</li>
                 <li>Erstelle ein kostenloses Konto oder melde dich an. Vorgefertigte Vorlagen brauchen ein Konto; als Gast kannst du mit eigenen Regeln scannen (3 Scans alle 24 Stunden).</li>
-                <li>Öffne den Strategie-Baukasten (Strategy Builder) und tippe auf <strong>Prebuilt</strong>.</li>
+                <li>Öffne den Strategie-Baukasten und tippe auf <strong>Vorlagen</strong>.</li>
                 <li>Wähle die Vorlage <strong>06 StochRSI Cross</strong>.</li>
                 <li>Wähle Börse (Binance, Bybit, OKX, Kraken und andere) und Markt und starte den Scan.</li>
                 <li>Schalte die Live-Überwachung ein, damit BitLogic den Scan im Hintergrund wiederholt und sich meldet, wenn ein neues Kreuz auftaucht.</li>
@@ -365,7 +365,7 @@ AND STOCHRSI_K
             <p>Der Stochastic RSI ist schnell, und das ist sein Vorteil und sein Risiko. Die Vorlage zähmt ihn mit zwei Bedingungen: einer Extremzone und einem Kreuz von %K über %D. BitLogic überwacht beide auf den 200 meistgehandelten Paaren der Börse und meldet sich, sobald sie zusammentreffen.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="../rsi-rebound-strategie/" class="ghost-btn">RSI-Rebound-Strategie →</a>

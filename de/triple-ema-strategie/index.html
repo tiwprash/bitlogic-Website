@@ -121,7 +121,7 @@
           "name": "Wie heißt die Vorlage in der App?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "EMA Cross Momentum. Du findest sie im Strategie-Baukasten im Tab Prebuilt. Für vorgefertigte Vorlagen brauchst du ein kostenloses Konto."
+            "text": "EMA Cross Momentum. Du findest sie im Strategie-Baukasten unter Vorlagen. Für vorgefertigte Vorlagen brauchst du ein kostenloses Konto."
           }
         },
         {
@@ -182,7 +182,7 @@
                     <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
                     <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
                     <a href="../../de/#ratgeber">Ratgeber</a>
-                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <a href="../../crypto-screener/app.html?lang=de">Screener testen</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
@@ -231,7 +231,7 @@
             <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Dies ist eine vorgefertigte Vorlage der BitLogic-App. Bildungsinhalt, keine Anlageberatung und keine Handelsempfehlung.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
@@ -258,24 +258,25 @@
             </div>
 
             <h3>Das Kaufsignal</h3>
-            <pre class="rule-block"><code>IF  EMA(9) Is Greater Than
-    EMA(21)
-AND EMA(21) Is Greater Than
-    EMA(200)
-AND Volume Is Greater Than
-    AVG_VOL(20)</code></pre>
+            <pre class="rule-block"><code>WENN EMA(9) Ist größer als
+     EMA(21)
+UND  EMA(21) Ist größer als
+     EMA(200)
+UND  Volume Ist größer als
+     AVG_VOL(20)</code></pre>
             <ul>
                 <li><strong>EMA(9) über EMA(21):</strong> Der Kurs der letzten Kerzen ist stärker als der Durchschnitt der letzten 21. Das ist das Momentum.</li>
                 <li><strong>EMA(21) über EMA(200):</strong> Der übergeordnete Trend ist bullisch. So kaufst du keine Erholungen innerhalb eines langen Abwärtstrends.</li>
                 <li><strong>Volumen über dem 20-Kerzen-Durchschnitt:</strong> Hinter der Bewegung stehen mehr Trades als üblich.</li>
             </ul>
             <h3>Das Verkaufssignal</h3>
-            <pre class="rule-block"><code>IF  EMA(9) Crosses Below EMA(21)
-AND EMA(21) Is Less Than
-    EMA(200)
-AND Volume Is Greater Than
-    AVG_VOL(20)</code></pre>
-            <p>Das ist die bärische Variante: Die 9er-EMA kreuzt unter die 21er, während der übergeordnete Trend schon bärisch ist und das Volumen hoch ist. Die Regeln stehen hier wie in der englischen Version der App; die genauen Indikatornamen können im Menü leicht abweichen.</p>
+            <pre class="rule-block"><code>WENN EMA(9)
+     Kreuzt nach unten EMA(21)
+UND  EMA(21) Ist kleiner als
+     EMA(200)
+UND  Volume Ist größer als
+     AVG_VOL(20)</code></pre>
+            <p>Das ist die bärische Variante: Die 9er-EMA kreuzt unter die 21er, während der übergeordnete Trend schon bärisch ist und das Volumen hoch ist. Die Regeln stehen hier wie in der deutschen App (Android und Windows); die genauen Indikatornamen können im Menü leicht abweichen.</p>
 
             <h2>Trefferquote und Risikomanagement</h2>
             <p>Das sind die Werte der Vorlage. Jeder Treffer zeigt einen Einstieg, einen Take-Profit und einen Stop-Loss, die damit berechnet sind, und du kannst sie vor dem Scan ändern.</p>
@@ -298,8 +299,8 @@ AND Volume Is Greater Than
             <p>Bei 1:2,3 bringt ein Gewinner etwa das 2,3-Fache dessen, was ein Verlierer kostet; die Strategie erreicht die Gewinnschwelle, wenn etwa 30 % der Trades das Ziel vor dem Stop erreichen (vor Gebühren und Slippage): 1 ÷ (1 + 2,3) ≈ 30 %. Nimm diese Werte als Ausgangspunkt und beobachte, wie sich die Signale bei deinen eigenen Paaren verhalten.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risikoeinstellungen in BitLogic: Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1205" loading="lazy">
-                <figcaption>Im Risikobereich legst du Take-Profit (hier 3,5 %) und Stop-Loss (1,5 %) jeder Strategie fest. Der Screenshot zeigt die englische Version.</figcaption>
+                <img src="../images/app-builder.webp" alt="Strategie-Baukasten von BitLogic auf Deutsch mit einer Volumenbedingung, Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Der Baukasten auf Deutsch: die Volumenbedingung von EMA Cross Momentum (größer als der Durchschnitt aus 20 Kerzen), darunter Take-Profit (3,5 %) und Stop-Loss (1,5 %).</figcaption>
             </figure>
 
 
@@ -307,7 +308,7 @@ AND Volume Is Greater Than
             <ol>
                 <li>Lade BitLogic für Android, iPhone oder Windows herunter.</li>
                 <li>Erstelle ein kostenloses Konto oder melde dich an. Vorgefertigte Vorlagen brauchen ein Konto; als Gast kannst du mit eigenen Regeln scannen (3 Scans alle 24 Stunden).</li>
-                <li>Öffne den Strategie-Baukasten (Strategy Builder) und tippe auf <strong>Prebuilt</strong>.</li>
+                <li>Öffne den Strategie-Baukasten und tippe auf <strong>Vorlagen</strong>.</li>
                 <li>Wähle die Vorlage <strong>EMA Cross Momentum</strong>.</li>
                 <li>Wähle Börse (Binance, Bybit, OKX, Kraken und andere) und Markt und starte den Scan.</li>
                 <li>Schalte die Live-Überwachung ein, damit BitLogic den Scan im Hintergrund wiederholt und sich meldet, wenn ein neuer Coin alle drei Bedingungen erfüllt.</li>
@@ -358,7 +359,7 @@ AND Volume Is Greater Than
             <h3 class="faq-q">Welche Zeiteinheit passt?</h3>
             <p>Sie funktioniert am besten ab 1-Stunden-Kerzen. Auf sehr kurzen Zeiteinheiten deckt die 200er-EMA nur wenige Marktstunden ab und spiegelt keinen übergeordneten Trend mehr wider.</p>
             <h3 class="faq-q">Wie heißt die Vorlage in der App?</h3>
-            <p>EMA Cross Momentum. Du findest sie im Strategie-Baukasten im Tab Prebuilt. Für vorgefertigte Vorlagen brauchst du ein kostenloses Konto.</p>
+            <p>EMA Cross Momentum. Du findest sie im Strategie-Baukasten unter Vorlagen. Für vorgefertigte Vorlagen brauchst du ein kostenloses Konto.</p>
             <h3 class="faq-q">Ist die Trefferquote von 55 % garantiert?</h3>
             <p>Nein. Sie wurde unter bestimmten Bedingungen gemessen und ist keine Prognose. Mach einen Backtest mit deinen eigenen Paaren, deiner Zeiteinheit und deinen Kosten, bevor du sie handelst.</p>
             <h3 class="faq-q">Handelt BitLogic diese Strategie für mich?</h3>
@@ -368,7 +369,7 @@ AND Volume Is Greater Than
             <p>Die Triple-EMA versucht nicht, Wenden zu erraten: Sie wartet, bis kurzfristiges Momentum, übergeordneter Trend und Volumen in dieselbe Richtung zeigen. BitLogic prüft diese drei Bedingungen auf den 200 meistgehandelten Paaren der Börse und meldet sich, wenn sie übereinstimmen, damit du nicht Dutzende Charts beobachten musst.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="../macd-nulllinie-strategie/" class="ghost-btn">MACD-Nulllinien-Strategie →</a>

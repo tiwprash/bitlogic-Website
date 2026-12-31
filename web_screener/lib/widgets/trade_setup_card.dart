@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/condition_block.dart';
 import '../providers/strategy_provider.dart';
+import '../l10n/tr.dart';
 
 class TradeSetupCard extends StatefulWidget {
   const TradeSetupCard({super.key});
@@ -57,12 +58,12 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Risk & Profit Exits',
+                            tr('Risk & Profit Exits'),
                             style: TextStyle(
                               fontWeight: FontWeight.w900,
                               fontSize: 14,
@@ -72,7 +73,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
                             overflow: TextOverflow.ellipsis,
                           ),
                           Text(
-                            'Global exit configurations',
+                            tr('Global exit configurations'),
                             style: TextStyle(
                               fontSize: 10,
                               color: Colors.white38,
@@ -96,7 +97,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
                 child: Row(
                   children: [
                     _buildModeToggleButton(
-                      title: 'Fixed',
+                      title: tr('Fixed'),
                       isSelected: setup.setupType == 'Fixed',
                       onTap: () {
                         provider.updateTradeSetup(
@@ -111,7 +112,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
                       },
                     ),
                     _buildModeToggleButton(
-                      title: 'Conditional',
+                      title: tr('Conditional'),
                       isSelected: setup.setupType == 'Conditional',
                       onTap: () {
                         TargetConfig ensureConditional(TargetConfig c) {
@@ -146,7 +147,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
               children: [
                 Expanded(
                   child: _buildFixedTargetCard(
-                    title: 'TAKE PROFIT',
+                    title: tr('TAKE PROFIT'),
                     value: setup.longTP.value ?? '5.0',
                     accentColor: const Color(0xFF05C270),
                     icon: Icons.flag_rounded,
@@ -154,13 +155,13 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
                       provider.updateTarget('longTP', setup.longTP.copyWith(value: val, type: TargetType.fixed));
                       provider.updateTarget('shortTP', setup.shortTP.copyWith(value: val, type: TargetType.fixed));
                     },
-                    description: 'Closes target trade in profit',
+                    description: tr('Closes target trade in profit'),
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: _buildFixedTargetCard(
-                    title: 'STOP LOSS',
+                    title: tr('STOP LOSS'),
                     value: setup.longSL.value ?? '2.0',
                     accentColor: const Color(0xFFFF3B30),
                     icon: Icons.gpp_bad_rounded,
@@ -168,7 +169,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
                       provider.updateTarget('longSL', setup.longSL.copyWith(value: val, type: TargetType.fixed));
                       provider.updateTarget('shortSL', setup.shortSL.copyWith(value: val, type: TargetType.fixed));
                     },
-                    description: 'Closes target trade to limit loss',
+                    description: tr('Closes target trade to limit loss'),
                   ),
                 ),
               ],
@@ -190,7 +191,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
                     children: [
                       Expanded(
                         child: _buildTabButton(
-                          title: 'LONG STRATEGY EXITS',
+                          title: tr('LONG STRATEGY EXITS'),
                           isSelected: _activeTab == 0,
                           activeColor: const Color(0xFF05C270),
                           onTap: () => setState(() => _activeTab = 0),
@@ -198,7 +199,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
                       ),
                       Expanded(
                         child: _buildTabButton(
-                          title: 'SHORT STRATEGY EXITS',
+                          title: tr('SHORT STRATEGY EXITS'),
                           isSelected: _activeTab == 1,
                           activeColor: const Color(0xFFFF3B30),
                           onTap: () => setState(() => _activeTab = 1),
@@ -347,7 +348,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
     return Column(
       children: [
         _buildConditionalTargetCard(
-          title: 'TAKE PROFIT',
+          title: tr('TAKE PROFIT'),
           config: tpConfig,
           onUpdate: onTPUpdate,
           accentColor: const Color(0xFF05C270),
@@ -356,7 +357,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
         ),
         const SizedBox(height: 12),
         _buildConditionalTargetCard(
-          title: 'STOP LOSS',
+          title: tr('STOP LOSS'),
           config: slConfig,
           onUpdate: onSLUpdate,
           accentColor: const Color(0xFFFF3B30),
@@ -383,16 +384,16 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
       final candles = config.value ?? '5';
       if (isLong) {
         explanation = isStopLoss
-            ? 'Exit point set at the LOWEST LOW of the last $candles candles.'
-            : 'Exit point set at the HIGHEST HIGH of the last $candles candles.';
+            ? tr('Exit point set at the LOWEST LOW of the last {candles} candles.', {'candles': candles})
+            : tr('Exit point set at the HIGHEST HIGH of the last {candles} candles.', {'candles': candles});
       } else {
         explanation = isStopLoss
-            ? 'Exit point set at the HIGHEST HIGH of the last $candles candles.'
-            : 'Exit point set at the LOWEST LOW of the last $candles candles.';
+            ? tr('Exit point set at the HIGHEST HIGH of the last {candles} candles.', {'candles': candles})
+            : tr('Exit point set at the LOWEST LOW of the last {candles} candles.', {'candles': candles});
       }
     } else {
       final mult = config.value ?? '2.0';
-      explanation = 'Exit point set at $mult times the distance of your stop loss safety.';
+      explanation = tr('Exit point set at {mult} times the distance of your stop loss safety.', {'mult': mult});
     }
 
     return Container(
@@ -436,7 +437,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
                     items: [TargetType.structural, TargetType.riskReward].map((type) {
                       return DropdownMenuItem(
                         value: type,
-                        child: Text(type == TargetType.structural ? 'Pivot High/Low' : 'Risk/Reward'),
+                        child: Text(type == TargetType.structural ? tr('Pivot High/Low') : tr('Risk/Reward')),
                       );
                     }).toList(),
                     onChanged: (val) {
@@ -457,7 +458,7 @@ class _TradeSetupCardState extends State<TradeSetupCard> {
           // Value controller
           StatefulTargetValueInput(
             initialValue: config.value ?? (isStructural ? '5' : '2.0'),
-            suffixText: isStructural ? 'Candles' : 'x Risk',
+            suffixText: isStructural ? tr('Candles') : tr('x Risk'),
             step: isStructural ? 1.0 : 0.5,
             minVal: isStructural ? 1.0 : 0.5,
             maxVal: isStructural ? 100.0 : 10.0,

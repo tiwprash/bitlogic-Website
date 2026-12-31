@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic: krypto screener med varsler i sanntid</title>
+    <meta name="description" content="Skann hundrevis av coins på 11 børser med gratis varsler på RSI, EMA, MACD, volum og likvidasjoner. Strategier uten koding for Android, iPhone og Windows.">
+    <link rel="canonical" href="https://bitlogic.info/no/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/">
+    <meta name="apple-itunes-app" content="app-id=6817704342">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="BitLogic: krypto screener med varsler i sanntid">
+    <meta property="og:description" content="Skann hundrevis av coins på 11 børser med gratis varsler på RSI, EMA, MACD, volum og likvidasjoner. Strategier uten koding for Android, iPhone og Windows.">
+    <meta property="og:url" content="https://bitlogic.info/no/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic: krypto screener med varsler i sanntid">
+    <meta name="twitter:description" content="Skann hundrevis av coins på 11 børser med gratis varsler på RSI, EMA, MACD, volum og likvidasjoner. Strategier uten koding for Android, iPhone og Windows.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preload" as="image" href="../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://bitlogic.info/no/",
+      "url": "https://bitlogic.info/no/",
+      "name": "BitLogic: krypto screener med varsler i sanntid",
+      "description": "Skann hundrevis av coins på 11 børser med gratis varsler på RSI, EMA, MACD, volum og likvidasjoner. Strategier uten koding for Android, iPhone og Windows.",
+      "inLanguage": "nb",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "BitLogic",
+        "url": "https://bitlogic.info/"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "BitLogic Crypto Alert Screener",
+      "alternateName": "BitLogic",
+      "description": "Krypto screener og varslingsapp uten koding: skanner hundrevis av coins på 11 børser med dine egne regler og gir beskjed med et pushvarsel eller via Telegram.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "iOS, Android, Windows, Web",
+      "url": "https://bitlogic.info/no/",
+      "downloadUrl": [
+        "https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342",
+        "https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro",
+        "https://apps.microsoft.com/detail/9PGBXSLTP4DS"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "name": "BitLogic (gratis)"
+        },
+        {
+          "@type": "Offer",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "name": "BitLogic Pro (månedlig)"
+        },
+        {
+          "@type": "Offer",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "name": "BitLogic Pro (årlig)"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Er BitLogic gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. På iPhone og Android er screeneren, de seks varseltypene, én liveovervåking, lister og prisvarsler gratis, med annonser. Uten konto har du 3 skanninger per 24 timer; en gratis konto fjerner grensen. På Windows har gratisplanen 7 skanninger i måneden og én varselfeed. BitLogic Pro legger til Telegram, fjerner annonsene, synkroniserer enhetene dine og øker grensene for lister, overvåkinger og prisvarsler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er BitLogic-appen på norsk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, på Android og Windows, og det er screeneren i nettleseren også. I appen velger du språk første gang du åpner den, eller senere under Innstillinger. På iPhone er appen fortsatt på engelsk; norsk kommer med neste oppdatering. Indikatorer, coins og børser beholder de vanlige navnene sine (RSI, EMA, MACD, Bollinger)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan BitLogic skanne par i norske kroner (NOK)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Appen skanner par i USDT eller dollar og på sju børser i euro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Må jeg kunne programmere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Du bygger strategien i menyer og kobler betingelser med OG / ELLER."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilke børser skanner BitLogic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Appen skanner 11 børser: Binance, Bybit, OKX, KuCoin, Kraken, Coinbase, Bitstamp, Binance.US, Upbit, VALR og CoinDCX. Screeneren i nettleseren har 5: Binance, Bybit, OKX, Bitstamp og Upbit. Det betyr ikke at du kan handle på alle: Sjekk om børsen er tilgjengelig der du bor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan BitLogic backteste?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, i en egen app. BitLogic Backtester tester strategier for krypto og aksjer på flere års ekte data med optimalisering og paper trading. Den finnes for Windows på engelsk og bruker samme BitLogic-konto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ber BitLogic om API-nøklene mine eller rører det pengene mine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. BitLogic ber aldri om API-nøklene til børsen din og har ikke tilgang til pengene dine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gir BitLogic investeringsråd, eller handler det for meg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Det er et informasjonsverktøy: Det utfører ingen handler, oppbevarer ikke penger og gir ikke finansiell rådgivning."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../no/#guider">Guider</a>
+                    <a href="../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/" hreflang="en" lang="en">English</a>
+                            <a href="/es/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="start">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="eyebrow"><span class="dot"></span>Gratis kryptovarsler · Uten konto</div>
+                    <h1>Krypto screener med <span class="highlight">varsler i sanntid</span>, uten koding</h1>
+                    <p class="hero-subtitle">Slipp å se på grafer hele dagen. BitLogic skanner hundrevis av coins for deg og sier fra når oppsettet ditt dukker opp.</p>
+                    <p class="hero-description">Sett opp betingelsene én gang: RSI under 30, et EMA-kryss, en vending i MACD eller enhver kombinasjon. BitLogic skanner Binance, Bybit, OKX, KuCoin, Kraken, Coinbase, Bitstamp, Binance.US, Upbit, VALR og CoinDCX og gir beskjed når det er treff.</p>
+
+                    <div class="hero-actions">
+                        <a href="../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                            <svg viewBox="0 0 24 24" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#05130d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Gratis · I nettleseren</span>
+                                <span class="btn-large">Prøv den gratis screeneren</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="hero-download-label">Last ned BitLogic gratis</p>
+                    <div class="hero-actions hero-stores">
+                        <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Last ned gratis</span>
+                                <span class="btn-large">App Store</span>
+                            </div>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Last ned gratis</span>
+                                <span class="btn-large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Last ned gratis</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="hero-note">Prøv den enkle screeneren gratis i nettleseren. Vil du ha <strong>overvåking i bakgrunnen og varsler</strong>, laster du ned appen for iPhone, Android eller Windows. På Android og Windows er appen på norsk.</p>
+
+                    <div class="stat-strip">
+                        <div class="stat"><strong>128</strong><span>Indikatorer og data</span></div>
+                        <div class="stat"><strong>11</strong><span>Børser</span></div>
+                        <div class="stat"><strong>6</strong><span>Typer gratis varsler</span></div>
+                        <div class="stat"><strong>0 USD</strong><span>For å komme i gang</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="glow-ring"></div>
+                    <div class="mockup-frame">
+                        <img src="../App%20Images/app-alerts-no.webp" alt="Smarte varsler i BitLogic på norsk: likvidasjoner, volumtopper, prisavvik, finansieringsrater og open interest" width="292" height="598">
+                    </div>
+                    <div class="floating-chip chip-1"><span class="chip-dot"></span>11 børser</div>
+                    <div class="floating-chip chip-2"><span class="chip-dot"></span>Uten konto</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-alt products-section" id="produkter">
+            <div class="container">
+                <p class="products-lead">Finn akkurat det oppsettet du handler, på Binance, Bybit, OKX, Kraken og andre børser. Ingen API-nøkler, ingen kode og ingen konto for å begynne.</p>
+                <div class="features-grid products-grid">
+                    <div class="feature-card product-card">
+                        <h3>BitLogic Screener</h3>
+                        <p>Finn oppsett i sanntid på 11 kryptobørser.</p>
+                        <div class="product-actions"><a href="gratis-krypto-screener/" class="ghost-btn">Se screeneren →</a></div>
+                        <div class="product-stores">
+                        <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Last ned gratis</span>
+                                <span class="btn-large">App Store</span>
+                            </div>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Last ned gratis</span>
+                                <span class="btn-large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">Last ned gratis</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                        </div>
+                    </div>
+                    <div class="feature-card product-card">
+                        <h3>BitLogic Backtester</h3>
+                        <p>Test en strategi før du risikerer ekte penger.</p>
+                        <div class="product-actions"><a href="../backtester/" class="ghost-btn" hreflang="en">Se Backtester (på engelsk) →</a></div>
+                        <div class="product-stores">
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn">
+                            <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#05130d"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">WINDOWS</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slik-fungerer-det">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Fra idé til varsel i tre trinn</h2>
+                    <p>Ingen server, ikke noe skript og ingen kode: bare betingelser og logikk.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-num">TRINN 01</span>
+                        <h3>Bygg strategien</h3>
+                        <p>Kombiner indikatorer, kursdata og lysestakemønstre med OG / ELLER i et visuelt verktøy. En betingelse kan også gjelde for et av de siste 2 til 10 lysene.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">TRINN 02</span>
+                        <h3>Velg børs og tidsramme</h3>
+                        <p>Velg mellom elleve børser, og skann flere tidsrammer samtidig, fra 1 minutt til 1 uke avhengig av børsen.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">TRINN 03</span>
+                        <h3>Få beskjed</h3>
+                        <p>BitLogic kjører strategien i bakgrunnen og sier fra når en coin oppfyller betingelsene.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="varsler">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Seks typer varsler i sanntid, gratis</h2>
+                    <p>Du bestemmer grensen for hvert varsel, og appen lagrer varslene fra de siste 24 timene.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card"><h3>Likvidasjonsvarsler</h3><p>Få beskjed når det skjer store tvangslikvidasjoner på Binance Futures.</p></div>
+                    <div class="feature-card"><h3>Varsler om finansieringsrater</h3><p>Oppdag ekstreme rater (funding), som kan tyde på for mye giring i én retning.</p></div>
+                    <div class="feature-card"><h3>Open interest-varsler</h3><p>Se når open interest stiger eller faller raskt.</p></div>
+                    <div class="feature-card"><h3>Varsler om volumtopper</h3><p>Finn coins med volum langt over det siste snittet.</p></div>
+                    <div class="feature-card"><h3>Varsler om kursbevegelser</h3><p>Få beskjed når en coin stiger eller faller raskt.</p></div>
+                    <div class="feature-card"><h3>Varsler med flere betingelser</h3><p>Kombiner RSI, EMA, MACD, volum og over 60 indikatorer med OG / ELLER på alle tidsrammer.</p></div>
+                </div>
+                <div class="pro-card" style="margin-top: 2.5rem;">
+                    <h3>BitLogic Pro</h3>
+                    <p>Screeneren og varslene ovenfor er fortsatt gratis på iPhone og Android. Pro legger til:</p>
+                    <ul>
+                        <li>Varsler på Telegram for alle overvåkinger og feeder</li>
+                        <li>Strategier, lister, feeder og overvåkinger synkronisert mellom enhetene dine</li>
+                        <li>Opptil 5 lister med 30 coins og 25 prisvarsler</li>
+                        <li>Opptil 3 regler for volumtopper og for kursbevegelser</li>
+                        <li>Opptil 5 liveovervåkinger, startet uten annonse</li>
+                        <li>Varsler for oversolgt og overkjøpt: seks ferdige oppsett i tillegg til de 5 liveovervåkingene</li>
+                        <li>Ingen annonser</li>
+                        <li>Prioritert support</li>
+                    </ul>
+                    <p style="margin: 1rem 0 0; font-size: 0.9rem;">Gratis prøve i 7 dager, deretter 4,99 USD i måneden eller 49,99 USD i året (2 måneder gratis). Butikken viser prisen i din egen valuta før du bekrefter.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="guider" class="section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Guider på norsk</h2>
+                    <p>Slik bruker du BitLogic trinn for trinn, med ekte skjermbilder og eksempler på regler du kan bygge.</p>
+                </div>
+                <h3 style="margin: 2rem 0 1rem;">Screener og varsler</h3>
+                <div class="features-grid">
+                    <a href="gratis-krypto-screener/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Gratis krypto screener</h4>
+                        <p>Hva en screener gjør, hvordan BitLogic fungerer, og når du bør bruke nettleseren eller appen.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Les guiden →</p>
+                    </a>
+                    <a href="gratis-tradingview-alternativ/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Gratis alternativ til TradingView</h4>
+                        <p>Varsler med dine egne regler for hundrevis av par, uten Pine Script.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Les guiden →</p>
+                    </a>
+                    <a href="hva-er-bitlogic/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Hva er BitLogic?</h4>
+                        <p>Fakta om appen: plattformer, priser, børser, varsler og begrensninger.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Les guiden →</p>
+                    </a>
+                </div>
+                <h3 style="margin: 2rem 0 1rem;">Guider på engelsk</h3>
+                <div class="features-grid">
+                    <a href="../blog/binance-crypto-screener/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;" hreflang="en">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Binance screener</h4>
+                        <p>Varsler på RSI, EMA og volum for spot- og futurespar på Binance.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Les guiden (på engelsk) →</p>
+                    </a>
+                    <a href="../blog/crypto-liquidation-alerts-explained/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;" hreflang="en">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Likvidasjonsvarsler</h4>
+                        <p>Hva en likvidasjon er, og hvordan du velger grensen for varselet.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Les guiden (på engelsk) →</p>
+                    </a>
+                    <a href="../blog/no-code-crypto-backtesting/" class="feature-card guide-card" style="display: block; color: inherit; text-decoration: none;" hreflang="en">
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Backtesting uten koding</h4>
+                        <p>Test en strategi på historiske data før du handler.</p>
+                        <p style="margin: 0; color: var(--emerald); font-weight: 600;">Les guiden (på engelsk) →</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="funksjoner">
+            <div class="container">
+                <div class="section-header">
+                    <h2>De viktigste funksjonene</h2>
+                    <p>Automatiser markedsanalysen med verktøy laget for tradere.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 4-4-4-4"/><path d="m8 8-4 4 4 4"/><path d="m12 4v16"/></svg>
+                        </div>
+                        <h3>Strategibygger uten koding</h3>
+                        <p>Kombiner betingelser med OG / ELLER uten å skrive en linje kode.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3>Overvåking i bakgrunnen</h3>
+                        <p>Én liveovervåking gratis og opptil fem med Pro. Varslene kommer også når appen er lukket, og hver overvåking følger de 200 parene med størst volum eller en av listene dine. I gratisplanen starter du overvåkingen etter en kort annonse. På Windows er liveovervåking en del av Pro. Under «Samme coin igjen» velger du hvor lenge en coin er stille etter et varsel. På iPhone og Android settes overvåkingen på en gratis konto på pause etter 15 dager uten at appen åpnes; med Pro skjer det aldri.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3>Flere tidsrammer samtidig</h3>
+                        <p>Skann flere intervaller sammen, fra 1 minutt til 1 uke avhengig av børsen, og sammenlign den korte bevegelsen med den større trenden.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <h3>Begynn uten konto</h3>
+                        <p>Start skanningen uten konto og uten e-post. Du har 3 skanninger per 24 timer; en gratis konto fjerner grensen.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+                        </div>
+                        <h3>Standard beregning av indikatorer</h3>
+                        <p>Verdiene følger standardmetoden i TA-Lib-biblioteket, og alle lysestakemønstrene i biblioteket kan gi et signal.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3>Ingen nøkler og ingen automatiske ordrer</h3>
+                        <p>BitLogic leser bare offentlige markedsdata. Det ber ikke om API-nøkler, oppbevarer ikke penger og utfører ingen handler.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <h3>Inngang, mål og stopp på hvert treff</h3>
+                        <p>Hvert treff viser inngang, mål og stopp med forholdet mellom risiko og avkastning ut fra prosentene dine for take profit og stop loss.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        </div>
+                        <h3>10 ferdige strategier</h3>
+                        <p>Last inn en ferdig strategi, for eksempel RSI-reversering eller Bollinger-squeeze, og tilpass den. Det krever en gratis konto.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                        </div>
+                        <h3>Lister med coins</h3>
+                        <p>Lagre coinene dine på lister, og skann eller overvåk bare dem. Gratis kontoer har opptil 2 lister med 15 coins (1 på Windows); Pro har 5 lister med 30.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h3>Varsler for oversolgt og overkjøpt (Pro)</h3>
+                        <p>Seks ferdige oppsett sier fra når en coin kommer ut av oversolgt eller snur ned fra overkjøpt: RSI, Stochastic RSI og Bollinger Bands i begge retninger. De viser et oppsett, ikke hva som skjer etterpå.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        </div>
+                        <h3>Prisvarsler</h3>
+                        <p>Velg en coin og en kurs, og få beskjed når kursen passeres. 3 aktive varsler i gratisplanen og 25 med Pro.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg>
+                        </div>
+                        <h3>Par i dollar og euro</h3>
+                        <p>Skann par i USDT og dollar og også i euro (EUR) på Kraken, Coinbase, Binance, Bitstamp, OKX, Bybit og KuCoin. På Binance finnes det også futures på aksjer, fond og råvarer.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                        </div>
+                        <h3>Synkronisering mellom enheter (Pro)</h3>
+                        <p>Strategier, lister, varselfeeder og overvåkinger følger med på telefon, nettbrett og datamaskin når du logger inn med samme konto.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                        </div>
+                        <h3>App på 10 språk</h3>
+                        <p>Norsk, dansk, engelsk, tysk, nederlandsk, fransk, spansk, portugisisk (Brasil), tyrkisk og forenklet kinesisk. Finnes for Android og Windows; på iPhone er appen fortsatt på engelsk, og de andre språkene kommer med neste oppdatering.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="indikatorer" class="section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Indikatorer og data</h2>
+                    <p>BitLogic bygger strategiene dine av <span class="highlight-text">128 byggeklosser</span>: 64 indikatorer og kursbetingelser og 64 lysestakemønstre.</p>
+                </div>
+                <div class="indicators-grid">
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">19</span>
+                            <h3>Trend</h3>
+                        </div>
+                        <p>SMA, EMA, MACD, Bollinger Bands, Ichimoku, Supertrend og flere.</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">23</span>
+                            <h3>Momentum og oscillatorer</h3>
+                        </div>
+                        <p>RSI, Stochastic, MFI, ADX, CCI, Williams %R og flere.</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">6</span>
+                            <h3>Volatilitet</h3>
+                        </div>
+                        <p>ATR, Keltner Channels, Donchian Channels og flere.</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">8</span>
+                            <h3>Volum</h3>
+                        </div>
+                        <p>OBV, Chaikin Money Flow, VWMA, Volume SMA og flere.</p>
+                    </div>
+                    <div class="indicator-group">
+                        <div class="group-header">
+                            <span class="count">8</span>
+                            <h3>Kurs</h3>
+                        </div>
+                        <p>Åpning, høy, lav, slutt, volum og snittene deres.</p>
+                    </div>
+                    <div class="indicator-group accent-group">
+                        <div class="group-header">
+                            <span class="count highlight-badge">64</span>
+                            <h3>Lysestakemønstre</h3>
+                        </div>
+                        <p>Hammer, engulfing, morning star, pin bar, inside bar og mange flere.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="borser">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Børser som støttes</h2>
+                    <p>Skann markedene på elleve børser med én screener. At BitLogic skanner en børs, betyr ikke at du kan handle der: Sjekk om den er tilgjengelig og tillatt der du bor, før du åpner en konto.</p>
+                </div>
+                <div class="exchange-grid">
+                    <div class="exchange-card">
+                        <h3>Binance</h3>
+                        <p>Høy likviditet, spot og futures</p>
+                        <p><a href="../blog/binance-crypto-screener/" hreflang="en">Binance screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Bybit</h3>
+                        <p>Spot og perpetual futures</p>
+                        <p><a href="../blog/bybit-futures-screener/" hreflang="en">Bybit screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>OKX</h3>
+                        <p>Spot, perpetuals og altcoins</p>
+                        <p><a href="../blog/okx-crypto-screener/" hreflang="en">OKX screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>KuCoin</h3>
+                        <p>Stort utvalg av altcoins</p>
+                        <p><a href="../blog/kucoin-altcoin-screener/" hreflang="en">KuCoin screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Kraken</h3>
+                        <p>Spot og futures, med europar</p>
+                        <p><a href="../blog/kraken-crypto-screener/" hreflang="en">Kraken screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Coinbase</h3>
+                        <p>Spot, med europar</p>
+                        <p><a href="../blog/coinbase-custom-alerts/" hreflang="en">Coinbase screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Bitstamp</h3>
+                        <p>Spot, med europar</p>
+                        <p><a href="../blog/bitstamp-screener-alerts/" hreflang="en">Bitstamp screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Binance.US</h3>
+                        <p>Spotmarked i USA</p>
+                        <p><a href="../blog/binance-us-screener/" hreflang="en">Binance.US screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>Upbit</h3>
+                        <p>Marked i won (KRW)</p>
+                        <p><a href="../blog/upbit-screener-korean-market/" hreflang="en">Upbit screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>VALR</h3>
+                        <p>Marked i rand (ZAR)</p>
+                        <p><a href="../blog/valr-crypto-screener/" hreflang="en">VALR screener (på engelsk) →</a></p>
+                    </div>
+                    <div class="exchange-card">
+                        <h3>CoinDCX</h3>
+                        <p>Marked i rupi (INR)</p>
+                        <p><a href="../blog/how-to-screen-crypto-on-coindcx/" hreflang="en">CoinDCX screener (på engelsk) →</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="backtester" class="section-alt">
+            <div class="container">
+                <div class="bt-home">
+                    <div>
+                        <span class="bt-badge">Nytt fra BitLogic</span>
+                        <h2>BitLogic Backtester: Test en strategi før du handler</h2>
+                        <p>Bygg en strategi uten koding, test den på flere års ekte data for krypto og aksjer, optimaliser med walk-forward, og øv deg med paper trading på livekurser. Backtester er på engelsk.</p>
+                        <ul class="bt-list">
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Over 60 indikatorer og mønstre, 16 ferdige maler</span></li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Krypto spot og futures og aksjer fra 8 land</span></li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Gebyrer, slippage og funding er regnet med; test opptil 10 markeder samtidig</span></li>
+                            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Begynn gratis: 3 backtester og 1 optimalisering. Måneds- og årsplanen inkluderer BitLogic Pro</span></li>
+                        </ul>
+                        <div class="hero-actions">
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                            <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#05130d"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">WINDOWS</span>
+                                <span class="btn-large">Last ned BitLogic Backtester</span>
+                            </div>
+                        </a>
+                            <a href="../backtester/" class="ghost-btn" hreflang="en">Se Backtester (på engelsk) →</a>
+                        </div>
+                        <p style="font-size: 0.9rem; margin: 0;">Kommer snart også for Mac, iPhone, iPad og Android.</p>
+                    </div>
+                    <figure class="bt-shot">
+                        <img src="../backtester/images/01-backtest-crypto-and-stocks.webp" alt="Resultater fra BitLogic Backtester for en Turtle Breakout-strategi på bitcoin med kapitalkurve og nøkkeltall" width="1280" height="720" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-banner-wrap">
+            <div class="cta-banner">
+                <div class="container text-center">
+                    <h2>Bestem deg ut fra data, ikke følelser</h2>
+                    <p>Last ned BitLogic, og automatiser analysen av kryptomarkedet.</p>
+                    <div class="cta-actions">
+                        <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn pulse">
+                            <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">LAST NED FRA</span>
+                                <span class="btn-large">App Store</span>
+                            </div>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn pulse">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">LAST NED FRA</span>
+                                <span class="btn-large">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn pulse">
+                            <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                            <div class="btn-text">
+                                <span class="btn-small">LAST NED FRA</span>
+                                <span class="btn-large">Microsoft Store</span>
+                            </div>
+                        </a>
+                        <a href="../crypto-screener/app.html?lang=nb" class="ghost-btn">Eller prøv den gratis screeneren i nettleseren →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container" style="max-width: 800px; margin: 0 auto;">
+                <div class="section-header" style="margin-bottom: 2.5rem;">
+                    <h2>Ofte stilte spørsmål</h2>
+                </div>
+                <div class="faq-item">
+                    <h3>Er BitLogic gratis?</h3>
+                    <p>Ja. På iPhone og Android er screeneren, de seks varseltypene, én liveovervåking, lister og prisvarsler gratis, med annonser. Uten konto har du 3 skanninger per 24 timer; en gratis konto fjerner grensen. På Windows har gratisplanen 7 skanninger i måneden og én varselfeed. BitLogic Pro legger til Telegram, fjerner annonsene, synkroniserer enhetene dine og øker grensene for lister, overvåkinger og prisvarsler.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Er BitLogic-appen på norsk?</h3>
+                    <p>Ja, på Android og Windows, og det er screeneren i nettleseren også. I appen velger du språk første gang du åpner den, eller senere under Innstillinger. På iPhone er appen fortsatt på engelsk; norsk kommer med neste oppdatering. Indikatorer, coins og børser beholder de vanlige navnene sine (RSI, EMA, MACD, Bollinger).</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Kan BitLogic skanne par i norske kroner (NOK)?</h3>
+                    <p>Nei. Appen skanner par i USDT eller dollar og på sju børser i euro.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Må jeg kunne programmere?</h3>
+                    <p>Nei. Du bygger strategien i menyer og kobler betingelser med OG / ELLER.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Hvilke børser skanner BitLogic?</h3>
+                    <p>Appen skanner 11 børser: Binance, Bybit, OKX, KuCoin, Kraken, Coinbase, Bitstamp, Binance.US, Upbit, VALR og CoinDCX. Screeneren i nettleseren har 5: Binance, Bybit, OKX, Bitstamp og Upbit. Det betyr ikke at du kan handle på alle: Sjekk om børsen er tilgjengelig der du bor.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Kan BitLogic backteste?</h3>
+                    <p>Ja, i en egen app. BitLogic Backtester tester strategier for krypto og aksjer på flere års ekte data med optimalisering og paper trading. Den finnes for Windows på engelsk og bruker samme BitLogic-konto.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Ber BitLogic om API-nøklene mine eller rører det pengene mine?</h3>
+                    <p>Nei. BitLogic ber aldri om API-nøklene til børsen din og har ikke tilgang til pengene dine.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Gir BitLogic investeringsråd, eller handler det for meg?</h3>
+                    <p>Nei. Det er et informasjonsverktøy: Det utfører ingen handler, oppbevarer ikke penger og gir ikke finansiell rådgivning.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../no/">Forside</a>
+                        <a href="../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../nav.js"></script>
+</body>
+</html>

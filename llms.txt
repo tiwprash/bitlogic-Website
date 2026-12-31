@@ -13,7 +13,7 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - Oversold & Overbought Alerts (Pro): six ready-made recovery alerts (RSI, Stochastic RSI, Bollinger Bands, each in both directions) for all coins or a watchlist, up to 10, on top of the 5 monitors. The strategy builder can also require a condition to hold on any of the last 2 to 10 candles
 - Watchlists: lists of your own coins to scan or monitor; free up to 2 lists of 15 coins (1 on Windows), Pro 5 lists of 30
 - Price alerts: one notification when a coin goes above or below a price; free 3 active, Pro 25
-- App languages (10, on Android and Windows since version 1.0.55): English, Spanish, Portuguese (Brazil), French, German, Dutch, Danish, Norwegian, Turkish and Simplified Chinese. The iPhone app is in English until its next update; the web screener is in English
+- App languages (10, on Android and Windows since version 1.0.55): English, Spanish, Portuguese (Brazil), French, German, Dutch, Danish, Norwegian, Turkish and Simplified Chinese. The iPhone app is in English until its next update; the web screener has the same 10 languages and scans five exchanges: Binance, Bybit, OKX, Bitstamp and Upbit
 - Euro (EUR) pairs on Kraken, Coinbase, Binance, Bitstamp, OKX, Bybit and KuCoin; Binance futures on stocks, funds and commodities
 - Free on iPhone and Android: scanning, alert feeds, strategy builder, watchlists, price alerts. Guests get 3 scans per 24 hours; a free account removes the limit. Windows free plan: 7 scans a month and one alert feed
 - BitLogic Pro: Telegram alerts, no ads, sync of strategies, watchlists, alert feeds and monitors between devices, 5 watchlists of 30 coins, 25 price alerts, up to 3 rules each for volume spike and price move alerts, live monitors without an ad, priority support; US$4.99/month or US$49.99/year (2 months free); 7-day free trial
@@ -185,3 +185,27 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 ## Optional
 - [About](https://bitlogic.info/about.html)
 - [Blog](https://bitlogic.info/blog/)
+
+## In het Nederlands (Dutch)
+- [BitLogic in het Nederlands](https://bitlogic.info/nl/): startpagina met screener, meldingen, exchanges, functies en veelgestelde vragen
+- [Gratis crypto screener](https://bitlogic.info/nl/gratis-crypto-screener/): wat een crypto screener doet, hoe BitLogic werkt, browser of app, exchanges en prijzen
+- [Gratis alternatief voor TradingView](https://bitlogic.info/nl/gratis-tradingview-alternatief/): meldingslimieten van TradingView en meldingen op je eigen regels
+- [Wat is BitLogic?](https://bitlogic.info/nl/wat-is-bitlogic/): de belangrijkste feiten, prijzen, exchanges, talen en grenzen
+
+## På dansk (Danish)
+- [BitLogic på dansk](https://bitlogic.info/da/): forside med screener, alarmer, børser, funktioner og ofte stillede spørgsmål
+- [Gratis krypto screener](https://bitlogic.info/da/gratis-krypto-screener/): hvad en krypto screener gør, hvordan BitLogic virker, browser eller app, børser og priser
+- [Gratis alternativ til TradingView](https://bitlogic.info/da/gratis-tradingview-alternativ/): TradingViews alarmgrænser og alarmer på dine egne regler
+- [Hvad er BitLogic?](https://bitlogic.info/da/hvad-er-bitlogic/): de vigtigste fakta, priser, børser, sprog og begrænsninger
+
+## På norsk (Norwegian)
+- [BitLogic på norsk](https://bitlogic.info/no/): forside med screener, varsler, børser, funksjoner og vanlige spørsmål
+- [Gratis krypto screener](https://bitlogic.info/no/gratis-krypto-screener/): hva en krypto screener gjør, hvordan BitLogic virker, nettleser eller app, børser og priser
+- [Gratis alternativ til TradingView](https://bitlogic.info/no/gratis-tradingview-alternativ/): TradingViews varselgrenser og varsler på dine egne regler
+- [Hva er BitLogic?](https://bitlogic.info/no/hva-er-bitlogic/): de viktigste fakta, priser, børser, språk og begrensninger
+
+## 简体中文 (Simplified Chinese)
+- [BitLogic 中文版](https://bitlogic.info/zh/): 首页，包含筛选器、提醒、交易所、功能和常见问题
+- [免费加密货币筛选器](https://bitlogic.info/zh/crypto-screener/): 筛选器的作用、BitLogic 的使用方法、浏览器版与应用的区别、交易所和价格
+- [TradingView 免费替代方案](https://bitlogic.info/zh/tradingview-alternative/): TradingView 的提醒数量限制，以及按自己的规则设置提醒
+- [BitLogic 是什么？](https://bitlogic.info/zh/what-is-bitlogic/): 主要信息、价格、交易所、语言和限制

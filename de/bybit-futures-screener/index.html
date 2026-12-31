@@ -177,7 +177,7 @@
                     <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
                     <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
                     <a href="../../de/#ratgeber">Ratgeber</a>
-                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <a href="../../crypto-screener/app.html?lang=de">Screener testen</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
@@ -226,7 +226,7 @@
             <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 9. Dezember 2026. Testergebnisse vom 26. September 2026. BitLogic ist ein Analysewerkzeug: Es führt keine Trades aus und fragt nicht nach API-Schlüsseln. Nichts auf dieser Seite ist Anlageberatung.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
@@ -261,7 +261,7 @@
 
             <h2 id="so-scannst-du">So scannst du Bybit-Futures mit BitLogic</h2>
             <h3>Schritt 1: Bybit und Futures wählen</h3>
-            <p>Wähle im Strategie-Tab Bybit und dann Futures für die USDT-Perpetuals, oder Spot. Setze ein Mindestvolumen, damit illiquide Kontrakte herausfallen; dieser Test nutzte 5 Millionen US$ Tagesvolumen. Die Screenshots zeigen die englische Version der App.</p>
+            <p>Wähle im Strategie-Tab Bybit und dann Futures für die USDT-Perpetuals, oder Spot. Setze ein Mindestvolumen, damit illiquide Kontrakte herausfallen; dieser Test nutzte 5 Millionen US$ Tagesvolumen. Ein Teil der Screenshots zeigt die englische Version der App.</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/bybit-futures-screener/images/01-bybit-setup.webp" alt="Strategie-Baukasten von BitLogic mit Bybit Futures und einem Mindestvolumen von 5 Millionen pro Tag" width="540" height="1205" loading="lazy">
@@ -272,8 +272,8 @@
             <p>Alle Bedingungen einer Regel müssen erfüllt sein, damit ein Kontrakt erscheint. Diese Trendregel staffelt drei gleitende Durchschnitte und verlangt überdurchschnittliches Volumen:</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Regel-Baukasten: EMA 9 über EMA 21, EMA 21 über EMA 200 und Volumen über seinem 20-Kerzen-Durchschnitt" width="540" height="1205" loading="lazy">
-                <figcaption>Eine Regel mit drei Bedingungen: Ein Paar erscheint nur, wenn alle erfüllt sind.</figcaption>
+                <img src="../images/app-builder.webp" alt="Strategie-Baukasten von BitLogic auf Deutsch mit einer Volumenbedingung, Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Der Baukasten auf Deutsch: die Volumenbedingung von EMA Cross Momentum (größer als der Durchschnitt aus 20 Kerzen), darunter Take-Profit (3,5 %) und Stop-Loss (1,5 %).</figcaption>
             </figure>
 
             <h3>Schritt 3: Scannen</h3>
@@ -305,24 +305,27 @@
             <p>Das sind Scan-Ergebnisse, keine Empfehlungen. Ein Treffer heißt nur, dass das Paar die Regel in diesem Moment erfüllt hat.</p>
 
             <h2>Drei Bybit-Regeln, die sich lohnen</h2>
-            <p>Die Regeln stehen hier wie in der englischen Version der App. Es sind Lernbeispiele, keine Handels-Setups.</p>
+            <p>Die Regeln stehen hier wie in der deutschen App (Android und Windows). Es sind Lernbeispiele, keine Handels-Setups.</p>
             <h3>1. Pump-Detektor</h3>
-            <pre class="rule-block"><code>IF  Close [15m, Last Closed]
-    Increased by % 3
-AND Volume [15m] Is Greater Than
-    Volume SMA(20) x 2</code></pre>
-            <p>„Increased by %“ vergleicht die letzte geschlossene Kerze mit der davor. Diese Regel markiert jedes Perpetual, das in einer einzigen 15-Minuten-Kerze um 3 % oder mehr gestiegen ist, bei doppeltem üblichem Volumen.</p>
+            <pre class="rule-block"><code>WENN Close [15m,
+     Letzte geschlossene]
+     Steigt um % 3
+UND  Volume [15m] Ist größer als
+     Volume SMA(20) x 2</code></pre>
+            <p>„Steigt um %“ vergleicht die letzte geschlossene Kerze mit der davor. Diese Regel markiert jedes Perpetual, das in einer einzigen 15-Minuten-Kerze um 3 % oder mehr gestiegen ist, bei doppeltem üblichem Volumen.</p>
             <h3>2. Dump-Detektor (Short-Regel)</h3>
-            <pre class="rule-block"><code>IF  Close [15m, Last Closed]
-    Decreased by % 3
-AND Volume [15m] Is Greater Than
-    Volume SMA(20) x 2</code></pre>
+            <pre class="rule-block"><code>WENN Close [15m,
+     Letzte geschlossene]
+     Fällt um % 3
+UND  Volume [15m] Ist größer als
+     Volume SMA(20) x 2</code></pre>
             <p>Dieselbe Logik andersherum. Füge sie als Short-Regel derselben Strategie hinzu, dann deckt ein einziger Alarm Bewegungen in beide Richtungen ab.</p>
             <h3>3. Einstieg bei einem Rücksetzer im Trend</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Is Between 35 and 45
-AND EMA(50) [1h]
-    Is Greater Than EMA(200) [1h]</code></pre>
+            <pre class="rule-block"><code>WENN RSI(14) [1h,
+     Letzte geschlossene]
+     Liegt zwischen 35 und 45
+UND  EMA(50) [1h]
+     Ist größer als EMA(200) [1h]</code></pre>
             <p>Erkennt einen abgekühlten RSI in einem etablierten Aufwärtstrend: einen Rücksetzer, keinen Ausbruch nach unten.</p>
 
             <h2>Marktweite Alarme dazunehmen</h2>
@@ -378,7 +381,7 @@ AND EMA(50) [1h]
             <p>Bybit-Alarme sind für einen Coin und einen Preis gemacht. Bei Perpetuals passieren Bewegungen überall gleichzeitig. Ein Screener, der alle 400 Kontrakte mit deiner Regel prüft und still bleibt, bis etwas Echtes passiert, ist das passende Werkzeug.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="../binance-screener/" class="ghost-btn">Binance-Screener →</a>

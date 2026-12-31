@@ -177,7 +177,7 @@
                     <a href="../../es/alternativa-tradingview-gratis/">Alternativa a TradingView</a>
                     <a href="../../es/backtester/">Backtester</a>
                     <a href="../../es/#guias">Guías</a>
-                    <a href="../../crypto-screener/#screener">Probar el screener</a>
+                    <a href="../../crypto-screener/app.html?lang=es">Probar el screener</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ES</span> ▾</a>
@@ -226,7 +226,7 @@
             <p class="post-disclaimer">Escrito por el equipo de BitLogic. Publicado el 5 de diciembre de 2026. Resultados de la prueba del 26 de septiembre de 2026. BitLogic es una herramienta de análisis: no ejecuta operaciones ni pide claves API. Nada de lo que lees aquí es asesoría financiera.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="#descargar" class="ghost-btn">Descargar BitLogic ↓</a>
@@ -259,7 +259,7 @@
 
             <h2 id="como-escanear">Cómo escanear OKX en BitLogic</h2>
             <h3>Paso 1: elige OKX y un mercado</h3>
-            <p>En la pestaña de estrategias, elige OKX y luego Futures (swaps perpetuos con margen en USDT) o Spot. Un filtro de volumen mínimo deja fuera los contratos poco líquidos; esta prueba usó US$5 millones diarios. Las capturas muestran la versión en inglés de la app.</p>
+            <p>En la pestaña de estrategias, elige OKX y luego Futures (swaps perpetuos con margen en USDT) o Spot. Un filtro de volumen mínimo deja fuera los contratos poco líquidos; esta prueba usó US$5 millones diarios. Parte de las capturas muestra la versión en inglés de la app.</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/okx-crypto-screener/images/01-okx-setup.webp" alt="Constructor de estrategias de BitLogic con OKX Futures y un filtro de volumen mínimo diario de 5 millones" width="540" height="1205" loading="lazy">
@@ -267,11 +267,11 @@
             </figure>
 
             <h3>Paso 2: arma o carga una regla</h3>
-            <p>Arma tu propia regla o carga una desde la pestaña Prebuilt y ajústala. La prueba usó una pila de EMAs: EMA 9 sobre EMA 21, EMA 21 sobre EMA 200 y volumen sobre su promedio de 20 velas. Todas las condiciones deben cumplirse para que un par aparezca.</p>
+            <p>Arma tu propia regla o carga una desde la sección Plantillas y ajústala. La prueba usó una pila de EMAs: EMA 9 sobre EMA 21, EMA 21 sobre EMA 200 y volumen sobre su promedio de 20 velas. Todas las condiciones deben cumplirse para que un par aparezca.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Constructor de reglas: EMA 9 sobre EMA 21, EMA 21 sobre EMA 200 y volumen sobre su promedio de 20 velas" width="540" height="1205" loading="lazy">
-                <figcaption>Una regla de tres condiciones: un par aparece solo si cumple todas.</figcaption>
+                <img src="../images/app-builder.webp" alt="Constructor de estrategias de BitLogic en español con una condición de volumen, un take profit de 3.5% y un stop loss de 1.5%" width="540" height="1081" loading="lazy">
+                <figcaption>El constructor en español: la condición de volumen de EMA Cross Momentum (mayor que su promedio de 20 velas) y, abajo, el take profit (3.5%) y el stop loss (1.5%).</figcaption>
             </figure>
 
             <h3>Paso 3: escanea</h3>
@@ -283,7 +283,7 @@
 
             <p>Cada coincidencia muestra la dirección (BUY o SELL), una entrada, un take profit, un stop loss y la relación riesgo/beneficio que resulta.</p>
             <h3>Paso 4: automatízalo</h3>
-            <p>El monitoreo en vivo repite la estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas, o una vez al día) y te avisa cuando aparece un par nuevo, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las alertas llegan también a Telegram: tocas Connect Telegram, presionas Start en el bot y listo.</p>
+            <p>El monitoreo en vivo repite la estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas, o una vez al día) y te avisa cuando aparece un par nuevo, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las alertas llegan también a Telegram: tocas Conectar Telegram, presionas Start en el bot y listo.</p>
 
             <h2>La prueba: perpetuos de OKX, 26 de septiembre de 2026</h2>
 
@@ -307,27 +307,27 @@
             <p>Son resultados de un escaneo, no recomendaciones. Una coincidencia solo significa que el par cumplía la regla en ese momento.</p>
 
             <h2>Tres reglas de OKX para operar perpetuos</h2>
-            <p>Las reglas se escriben como en la versión en inglés de la app. Son ejemplos para aprender, no configuraciones para operar.</p>
+            <p>Las reglas usan las palabras de la app en español (Android y Windows). Son ejemplos para aprender, no configuraciones para operar.</p>
             <h3>1. Continuación del impulso</h3>
-            <pre class="rule-block"><code>IF  EMA(9) [1h, Last Closed]
-    Is Greater Than EMA(21) [1h]
-AND EMA(21) [1h]
-    Is Greater Than EMA(200) [1h]
-AND RSI(14) [1h]
-    Is Between 50 and 70</code></pre>
+            <pre class="rule-block"><code>SI  EMA(9) [1h, Última cerrada]
+    Es mayor que EMA(21) [1h]
+Y   EMA(21) [1h]
+    Es mayor que EMA(200) [1h]
+Y   RSI(14) [1h]
+    Está entre 50 y 70</code></pre>
             <p>Busca tendencias con recorrido. El rango de RSI deja fuera las monedas que ya están demasiado estiradas.</p>
             <h3>2. Corto en un rebote fallido (regla Short)</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [15m, Last Closed]
-    Crosses Below 70
-AND Close [15m]
-    Is Less Than EMA(50) [15m]</code></pre>
+            <pre class="rule-block"><code>SI  RSI(14) [15m, Última cerrada]
+    Cruza por debajo 70
+Y   Close [15m]
+    Es menor que EMA(50) [15m]</code></pre>
             <p>Los perpetuos permiten operar en ambas direcciones, y BitLogic evalúa las reglas Short igual que las Long.</p>
             <h3>3. Movimiento brusco con mucho volumen</h3>
-            <pre class="rule-block"><code>IF  Close [15m, Last Closed]
-    Increased by % 2
-AND Volume [15m] Is Greater Than
+            <pre class="rule-block"><code>SI  Close [15m, Última cerrada]
+    Sube un % 2
+Y   Volume [15m] Es mayor que
     Volume SMA(20) x 2</code></pre>
-            <p>"Increased by %" compara la última vela cerrada con la anterior. La regla marca cualquier contrato que subió 2% o más en una sola vela de 15 minutos con el doble de su volumen normal, a menudo la primera señal de que algo se está moviendo.</p>
+            <p>"Sube un %" compara la última vela cerrada con la anterior. La regla marca cualquier contrato que subió 2% o más en una sola vela de 15 minutos con el doble de su volumen normal, a menudo la primera señal de que algo se está moviendo.</p>
 
             <h2>Temporalidades de OKX en BitLogic</h2>
 
@@ -382,7 +382,7 @@ AND Volume [15m] Is Greater Than
             <p>Las alertas de OKX vigilan un precio. Un screener vigila una configuración, en todos los contratos a la vez. Filtra los mercados poco líquidos, escribe la regla y deja que el monitoreo en vivo te avise cuando OKX se alinee con ella.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="../screener-kucoin/" class="ghost-btn">KuCoin: screener de altcoins →</a>

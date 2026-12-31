@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/tr.dart';
 
 class IndicatorSearchSheet extends StatefulWidget {
   const IndicatorSearchSheet({super.key});
@@ -203,8 +204,8 @@ class _IndicatorSearchSheetState extends State<IndicatorSearchSheet> {
           ),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Select Indicator / Pattern',
+        Text(
+          tr('Select Indicator / Pattern'),
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
@@ -213,7 +214,7 @@ class _IndicatorSearchSheetState extends State<IndicatorSearchSheet> {
           child: TextField(
             controller: _searchController,
             decoration: InputDecoration(
-              hintText: 'Search...',
+              hintText: tr('Search...'),
               prefixIcon: const Icon(Icons.search, color: Colors.white54),
               filled: true,
               fillColor: Theme.of(context).scaffoldBackgroundColor,
@@ -248,7 +249,7 @@ class _IndicatorSearchSheetState extends State<IndicatorSearchSheet> {
                   Padding(
                     padding: const EdgeInsetsDirectional.only(top: 16.0, bottom: 8.0),
                     child: Text(
-                      category.toUpperCase(),
+                      trUpper(tr(category)),
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,

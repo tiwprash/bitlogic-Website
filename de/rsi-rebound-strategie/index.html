@@ -182,7 +182,7 @@
                     <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
                     <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
                     <a href="../../de/#ratgeber">Ratgeber</a>
-                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <a href="../../crypto-screener/app.html?lang=de">Screener testen</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
@@ -231,7 +231,7 @@
             <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Dies ist eine vorgefertigte Vorlage der BitLogic-App. Bildungsinhalt, keine Anlageberatung und keine Handelsempfehlung.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
@@ -260,25 +260,27 @@
             </div>
 
             <h3>Das Kaufsignal: Erholung aus der Überverkauftheit</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Crosses Above 30
-AND Close [1h]
-    Is Greater Than EMA(50) [1h]
-AND Volume [1h] Is Greater Than
-    AVG_VOL(20) [1h]</code></pre>
+            <pre class="rule-block"><code>WENN RSI(14) [1h,
+     Letzte geschlossene]
+     Kreuzt nach oben 30
+UND  Close [1h]
+     Ist größer als EMA(50) [1h]
+UND  Volume [1h] Ist größer als
+     AVG_VOL(20) [1h]</code></pre>
             <ul>
                 <li><strong>Das RSI-Kreuz:</strong> Gekauft wird nicht, während der RSI Richtung 20 fällt, sondern in dem Moment, in dem er wieder über 30 kreuzt. Das zeigt, dass der erste Verkaufsdruck erschöpft ist.</li>
                 <li><strong>Die 50er-EMA:</strong> Der Kurs muss darüber schließen. So kaufst du einen Rücksetzer in einem Aufwärtstrend, keinen Absturz in einem Abwärtstrend.</li>
                 <li><strong>Das Volumen:</strong> Liegt es über dem 20-Kerzen-Durchschnitt, verteidigen Käufer die Erholung.</li>
             </ul>
             <h3>Das Verkaufssignal: Abweisung aus der Überkauftheit</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Crosses Below 70
-AND Close [1h]
-    Is Less Than EMA(50) [1h]
-AND Volume [1h] Is Greater Than
-    AVG_VOL(20) [1h]</code></pre>
-            <p>Das ist die umgekehrte Logik: Du shortest einen Abwärtstrend, der kurz überhitzt ist, statt gegen einen Bullenmarkt zu kämpfen. Die Regeln stehen hier wie in der englischen Version der App.</p>
+            <pre class="rule-block"><code>WENN RSI(14) [1h,
+     Letzte geschlossene]
+     Kreuzt nach unten 70
+UND  Close [1h]
+     Ist kleiner als EMA(50) [1h]
+UND  Volume [1h] Ist größer als
+     AVG_VOL(20) [1h]</code></pre>
+            <p>Das ist die umgekehrte Logik: Du shortest einen Abwärtstrend, der kurz überhitzt ist, statt gegen einen Bullenmarkt zu kämpfen. Die Regeln stehen hier wie in der deutschen App (Android und Windows).</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/kraken-crypto-screener/images/03-configure-indicator.webp" alt="RSI-Einstellung in BitLogic: Kerze Last Closed, Quelle Close und Periode 14" width="540" height="1200" loading="lazy">
@@ -310,7 +312,7 @@ AND Volume [1h] Is Greater Than
             <ol>
                 <li>Lade BitLogic für Android, iPhone oder Windows herunter.</li>
                 <li>Erstelle ein kostenloses Konto oder melde dich an. Vorgefertigte Vorlagen brauchen ein Konto; als Gast kannst du mit eigenen Regeln scannen (3 Scans alle 24 Stunden).</li>
-                <li>Öffne den Strategie-Baukasten (Strategy Builder) und tippe auf den Tab <strong>Prebuilt</strong>.</li>
+                <li>Öffne den Strategie-Baukasten und tippe auf <strong>Vorlagen</strong>.</li>
                 <li>Wähle die Vorlage <strong>02 RSI Reversal Bounce</strong>.</li>
                 <li>Wähle die Börse (zum Beispiel <a href="../binance-screener/">Binance</a>, <a href="../bybit-futures-screener/">Bybit</a> oder <a href="../okx-screener/">OKX</a>) und starte den Scan.</li>
                 <li>Für Alarme schaltest du die Live-Überwachung ein: BitLogic wiederholt den Scan im Hintergrund alle 5, 15 oder 30 Minuten, jede Stunde, alle 4 Stunden oder einmal am Tag und meldet sich, wenn ein Coin die Regel erfüllt.</li>
@@ -370,7 +372,7 @@ AND Volume [1h] Is Greater Than
             <p>Der RSI allein sagt dir, dass der Kurs schnell gefallen ist. Die RSI-Rebound-Strategie wartet, bis das Momentum dreht, der Trend mitspielt und das Volumen es bestätigt. BitLogic prüft diese drei Bedingungen auf den 200 meistgehandelten Paaren der Börse und meldet sich, wenn sie erfüllt sind.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="../bollinger-squeeze-strategie/" class="ghost-btn">Bollinger-Squeeze →</a>

@@ -182,7 +182,7 @@
                     <a href="../../es/alternativa-tradingview-gratis/">Alternativa a TradingView</a>
                     <a href="../../es/backtester/">Backtester</a>
                     <a href="../../es/#guias">Guías</a>
-                    <a href="../../crypto-screener/#screener">Probar el screener</a>
+                    <a href="../../crypto-screener/app.html?lang=es">Probar el screener</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ES</span> ▾</a>
@@ -231,7 +231,7 @@
             <p class="post-disclaimer">Escrito por el equipo de BitLogic. Publicado el 5 de diciembre de 2026. Es una plantilla prediseñada de la app BitLogic. Contenido educativo, no asesoría financiera ni una recomendación de operación.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="#descargar" class="ghost-btn">Descargar BitLogic ↓</a>
@@ -258,13 +258,13 @@
             </div>
 
             <h3>La señal de compra: ruptura al alza</h3>
-            <pre class="rule-block"><code>IF  BB_WIDTH(20,2) [1h]
-    Is Less Than
+            <pre class="rule-block"><code>SI  BB_WIDTH(20,2) [1h]
+    Es menor que
     BB_WIDTH_AVG(20) [1h]
-AND Close [1h, Last Closed]
-    Crosses Above
+Y   Close [1h, Última cerrada]
+    Cruza por encima
     BB_UPPER(20,2) [1h]
-AND Volume [1h] Is Greater Than
+Y   Volume [1h] Es mayor que
     AVG_VOL(20) [1h] x 1.5</code></pre>
             <ul>
                 <li><strong>La compresión:</strong> el ancho actual de las bandas está por debajo de su promedio. Confirma que el mercado venía tranquilo.</li>
@@ -272,15 +272,15 @@ AND Volume [1h] Is Greater Than
                 <li><strong>El volumen:</strong> al menos 50% más que el promedio de 20 velas. Una ruptura con poco volumen suele ser falsa, sobre todo en pares poco líquidos.</li>
             </ul>
             <h3>La señal de venta: quiebre a la baja</h3>
-            <pre class="rule-block"><code>IF  BB_WIDTH(20,2) [1h]
-    Is Less Than
+            <pre class="rule-block"><code>SI  BB_WIDTH(20,2) [1h]
+    Es menor que
     BB_WIDTH_AVG(20) [1h]
-AND Close [1h, Last Closed]
-    Crosses Below
+Y   Close [1h, Última cerrada]
+    Cruza por debajo
     BB_LOWER(20,2) [1h]
-AND Volume [1h] Is Greater Than
+Y   Volume [1h] Es mayor que
     AVG_VOL(20) [1h] x 1.5</code></pre>
-            <p>La misma compresión, pero con el cierre rompiendo la banda inferior y volumen vendedor alto. Las reglas se escriben como en la versión en inglés de la app; los nombres exactos de los indicadores pueden variar un poco en el menú.</p>
+            <p>La misma compresión, pero con el cierre rompiendo la banda inferior y volumen vendedor alto. Las reglas usan las palabras de la app en español (Android y Windows); los nombres exactos de los indicadores pueden variar un poco en el menú.</p>
 
             <h2>Tasa de acierto y gestión del riesgo</h2>
             <p>Estos son los valores de la plantilla. Cada coincidencia muestra una entrada, un take profit y un stop loss calculados con ellos, y puedes cambiarlos antes de escanear.</p>
@@ -303,8 +303,8 @@ AND Volume [1h] Is Greater Than
             <p>Con 1:2.5, una ganadora gana unas 2.5 veces lo que cuesta una perdedora, así que la estrategia queda en equilibrio si cerca del 29% de las operaciones llegan al objetivo antes que al stop (antes de comisiones y slippage): 1 ÷ (1 + 2.5) ≈ 29%. Toma estos valores como punto de partida y mira cómo se comportan las señales en tus propios pares.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Ajustes de riesgo en BitLogic: take profit de 3.5% y stop loss de 1.5%" width="540" height="1205" loading="lazy">
-                <figcaption>En la sección de riesgo defines el take profit y el stop loss de cada estrategia (aquí, otro ejemplo: 3.5% y 1.5%).</figcaption>
+                <img src="../images/app-builder.webp" alt="Constructor de estrategias de BitLogic en español con una condición de volumen, un take profit de 3.5% y un stop loss de 1.5%" width="540" height="1081" loading="lazy">
+                <figcaption>El constructor en español: la condición de volumen de EMA Cross Momentum (mayor que su promedio de 20 velas) y, abajo, el take profit (3.5%) y el stop loss (1.5%).</figcaption>
             </figure>
 
 
@@ -312,7 +312,7 @@ AND Volume [1h] Is Greater Than
             <ol>
                 <li>Descarga BitLogic para Android, iPhone o Windows.</li>
                 <li>Crea una cuenta gratis o inicia sesión. Las plantillas prediseñadas necesitan una cuenta; como invitado puedes escanear con tus propias reglas (3 escaneos cada 24 horas).</li>
-                <li>Abre el constructor de estrategias (Strategy Builder) y toca <strong>Prebuilt</strong>.</li>
+                <li>Abre el constructor de estrategias (<strong>Crear estrategia</strong>) y toca <strong>Plantillas</strong>.</li>
                 <li>Elige la plantilla <strong>04 Bollinger Band Squeeze</strong>.</li>
                 <li>Elige el exchange y el mercado, y ejecuta el escaneo. Agrega un filtro de volumen mínimo para evitar rupturas en pares poco líquidos.</li>
                 <li>Activa el monitoreo en vivo para que BitLogic repita el escaneo en segundo plano y te avise cuando aparezca una ruptura nueva.</li>
@@ -373,7 +373,7 @@ AND Volume [1h] Is Greater Than
             <p>El squeeze de Bollinger te dice que el mercado está comprimido; la ruptura con volumen te dice hacia dónde salió. BitLogic vigila las tres condiciones en los 200 pares más negociados del exchange y te avisa en cuanto se cumplen, para que revises la configuración mientras todavía se está formando.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="../estrategia-rsi-rebote-criptomonedas/" class="ghost-btn">Estrategia RSI de rebote →</a>

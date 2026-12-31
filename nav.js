@@ -56,13 +56,13 @@ BITLOGIC_BACKTESTING.push('krypto-backtesting-ohne-code', 'kodsuz-kripto-backtes
 BITLOGIC_COMPARISON.push('tradingview-strategy-tester-alternatifi');
 
 // Portuguese (/pt/) and French (/fr/): the Portuguese comparison page shares its slug with the Spanish one.
-BITLOGIC_COMPARISON.push('alternative-tradingview-gratuite');
+BITLOGIC_COMPARISON.push('alternative-tradingview-gratuite', 'gratis-tradingview-alternatief', 'gratis-tradingview-alternativ', 'tradingview-alternative');
 
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
-    if (path === '/' || /^\/(?:es|pt|fr|de|tr)\/$/.test(path)) return 'homepage';
-    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic)|pt\/(?:screener-criptomoedas-gratis|o-que-e-bitlogic)|fr\/(?:screener-crypto-gratuit|qu-est-ce-que-bitlogic)|de\/(?:krypto-screener-kostenlos|backtester|was-ist-bitlogic)|tr\/(?:ucretsiz-kripto-tarayici|backtester|bitlogic-nedir))\//.test(path)) return 'product_page';
-    var m = path.match(/^\/(?:blog|es|pt|fr|de|tr)\/([^\/]+)\//);
+    if (path === '/' || /^\/(?:es|pt|fr|de|nl|da|no|tr|zh)\/$/.test(path)) return 'homepage';
+    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic)|pt\/(?:screener-criptomoedas-gratis|o-que-e-bitlogic)|fr\/(?:screener-crypto-gratuit|qu-est-ce-que-bitlogic)|de\/(?:krypto-screener-kostenlos|backtester|was-ist-bitlogic)|nl\/(?:gratis-crypto-screener|wat-is-bitlogic)|(?:da|no)\/(?:gratis-krypto-screener|hvad-er-bitlogic|hva-er-bitlogic)|zh\/(?:crypto-screener|what-is-bitlogic)|tr\/(?:ucretsiz-kripto-tarayici|backtester|bitlogic-nedir))\//.test(path)) return 'product_page';
+    var m = path.match(/^\/(?:blog|es|pt|fr|de|nl|da|no|tr|zh)\/([^\/]+)\//);
     if (!m) return 'other';
     var slug = m[1];
     if (BITLOGIC_COMPARISON.indexOf(slug) !== -1) return 'comparison';
@@ -91,7 +91,7 @@ document.addEventListener('click', function (e) {
     } else if (href.indexOf('apps.apple.com') !== -1) {
         params.store = 'app_store';
         window.gtag('event', 'download_click', params);
-    } else if (/(^|\/)crypto-screener\/?(#.*)?$/.test(href.split('?')[0])) {
+    } else if (href.charAt(0) !== '#' && /^\/crypto-screener\/(app\.html)?$/.test(a.pathname)) {
         window.gtag('event', 'web_screener_launch', params);
     }
 });

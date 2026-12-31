@@ -182,7 +182,7 @@
                     <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
                     <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
                     <a href="../../de/#ratgeber">Ratgeber</a>
-                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <a href="../../crypto-screener/app.html?lang=de">Screener testen</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
@@ -231,7 +231,7 @@
             <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Dies ist eine vorgefertigte Vorlage der BitLogic-App. Bildungsinhalt, keine Anlageberatung und keine Handelsempfehlung.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
@@ -260,23 +260,23 @@
             </div>
 
             <h3>Das Kaufsignal: VWAP zurückerobert</h3>
-            <pre class="rule-block"><code>IF  EMA(9) Is Greater Than
-    EMA(20)
-AND Close Crosses Above VWAP
-AND Volume Is Greater Than
-    AVG_VOL(10)</code></pre>
+            <pre class="rule-block"><code>WENN EMA(9) Ist größer als
+     EMA(20)
+UND  Close Kreuzt nach oben VWAP
+UND  Volume Ist größer als
+     AVG_VOL(10)</code></pre>
             <ul>
                 <li><strong>EMA(9) über EMA(20):</strong> Der kurzfristige Trend ist bereits bullisch. Es wird kein Rücksetzer in einem Abwärtstrend gekauft.</li>
                 <li><strong>Schluss kreuzt über den VWAP:</strong> Der Kurs ist unter den Sitzungsdurchschnitt gefallen und erobert ihn zurück. Das ist der Auslöser.</li>
                 <li><strong>Volumen über dem 10-Kerzen-Durchschnitt:</strong> Hinter der Erholung stehen echte Käufer.</li>
             </ul>
             <h3>Das Verkaufssignal: Abweisung am VWAP</h3>
-            <pre class="rule-block"><code>IF  EMA(9) Is Less Than
-    EMA(20)
-AND Close Crosses Below VWAP
-AND Volume Is Greater Than
-    AVG_VOL(10)</code></pre>
-            <p>Bei fallendem Intraday-Trend versucht der Kurs zu steigen, kann sich nicht über dem VWAP halten und schließt mit Volumen wieder darunter. Die Regeln stehen hier wie in der englischen Version der App; die genauen Indikatornamen können im Menü leicht abweichen.</p>
+            <pre class="rule-block"><code>WENN EMA(9) Ist kleiner als
+     EMA(20)
+UND  Close Kreuzt nach unten VWAP
+UND  Volume Ist größer als
+     AVG_VOL(10)</code></pre>
+            <p>Bei fallendem Intraday-Trend versucht der Kurs zu steigen, kann sich nicht über dem VWAP halten und schließt mit Volumen wieder darunter. Die Regeln stehen hier wie in der deutschen App (Android und Windows); die genauen Indikatornamen können im Menü leicht abweichen.</p>
 
             <h2>Trefferquote und Risikomanagement</h2>
             <p>Das sind die Werte der Vorlage. Jeder Treffer zeigt einen Einstieg, einen Take-Profit und einen Stop-Loss, die damit berechnet sind, und du kannst sie vor dem Scan ändern.</p>
@@ -299,8 +299,8 @@ AND Volume Is Greater Than
             <p>Bei 1:2 bringt ein Gewinner doppelt so viel, wie ein Verlierer kostet; die Strategie erreicht die Gewinnschwelle, wenn etwa 33 % der Trades das Ziel vor dem Stop erreichen (vor Gebühren und Slippage): 1 ÷ (1 + 2) ≈ 33 %. Auf 5- und 15-Minuten-Kerzen fallen die Gebühren stärker ins Gewicht, weil die Ziele klein sind: 0,2 % Kosten pro kompletten Trade sind ein Zehntel des Ziels.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risikoeinstellungen in BitLogic: Take-Profit und Stop-Loss einer Strategie" width="540" height="1205" loading="lazy">
-                <figcaption>Im Risikobereich legst du Take-Profit und Stop-Loss jeder Strategie fest (hier ein anderes Beispiel: 3,5 % und 1,5 %). Der Screenshot zeigt die englische Version.</figcaption>
+                <img src="../images/app-builder.webp" alt="Strategie-Baukasten von BitLogic auf Deutsch mit einer Volumenbedingung, Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Der Baukasten auf Deutsch: die Volumenbedingung von EMA Cross Momentum (größer als der Durchschnitt aus 20 Kerzen), darunter Take-Profit (3,5 %) und Stop-Loss (1,5 %).</figcaption>
             </figure>
 
 
@@ -308,7 +308,7 @@ AND Volume Is Greater Than
             <ol>
                 <li>Lade BitLogic für Android, iPhone oder Windows herunter.</li>
                 <li>Erstelle ein kostenloses Konto oder melde dich an. Vorgefertigte Vorlagen brauchen ein Konto; als Gast kannst du mit eigenen Regeln scannen (3 Scans alle 24 Stunden).</li>
-                <li>Öffne den Strategie-Baukasten (Strategy Builder) und tippe auf <strong>Prebuilt</strong>.</li>
+                <li>Öffne den Strategie-Baukasten und tippe auf <strong>Vorlagen</strong>.</li>
                 <li>Wähle die Vorlage <strong>07 VWAP Pullback Bounce</strong>.</li>
                 <li>Wähle Börse (Binance, Bybit, OKX und andere) und Markt und starte den Scan.</li>
                 <li>Schalte die Live-Überwachung ein, damit BitLogic den Scan im Hintergrund wiederholt und sich meldet, wenn ein Coin den VWAP mit Volumen zurückerobert. Das kürzeste Intervall ist 5 Minuten; bei 5-Minuten-Kerzen solltest du also vor dem Einstieg auf den Chart schauen.</li>
@@ -369,7 +369,7 @@ AND Volume Is Greater Than
             <p>Der VWAP-Pullback ist eine geordnete Art, Rücksetzer zu kaufen: nur in einem Intraday-Trend, nur wenn der Kurs den Sitzungsdurchschnitt zurückerobert, und nur mit Volumen. BitLogic überwacht diese drei Bedingungen auf den 200 meistgehandelten Paaren der Börse und meldet sich, wenn sie erfüllt sind.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="../supertrend-rsi-strategie/" class="ghost-btn">SuperTrend-RSI-Strategie →</a>

@@ -4,6 +4,7 @@ import '../providers/strategy_provider.dart';
 import 'indicator_search_sheet.dart';
 import 'package:provider/provider.dart';
 import 'indicator_config_sheet.dart';
+import '../l10n/tr.dart';
 
 class ConditionBlockCard extends StatelessWidget {
   final ConditionBlock block;
@@ -35,7 +36,7 @@ class ConditionBlockCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           if (isFirst)
-            _buildLabel('IF', accentColor ?? const Color(0xFF828DF8))
+            _buildLabel(tr('IF'), accentColor ?? const Color(0xFF828DF8))
           else
             _buildTypeDropdown(context),
           const SizedBox(width: 12),
@@ -71,9 +72,9 @@ class ConditionBlockCard extends StatelessWidget {
                     onUpdate(block);
                   }),
                   if (block.operator == 'Between') ...[
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-                      child: Text('and', style: TextStyle(color: Colors.white54, fontSize: 13, fontWeight: FontWeight.bold)),
+                      child: Text(tr('and'), style: TextStyle(color: Colors.white54, fontSize: 13, fontWeight: FontWeight.bold)),
                     ),
                     ..._buildExpressionWidgets(context, block.rightNode2 ?? ValueNode(0.0), (updatedNode) {
                       block.rightNode2 = updatedNode;
@@ -121,9 +122,9 @@ class ConditionBlockCard extends StatelessWidget {
           dropdownColor: Theme.of(context).cardColor,
           icon: const Icon(Icons.arrow_drop_down, color: Colors.white70, size: 14),
           style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12),
-          items: const [
-            DropdownMenuItem(value: 'AND', child: Text('AND')),
-            DropdownMenuItem(value: 'OR', child: Text('OR')),
+          items: [
+            DropdownMenuItem(value: 'AND', child: Text(tr('AND'))),
+            DropdownMenuItem(value: 'OR', child: Text(tr('OR'))),
           ],
           onChanged: (val) {
             if (val != null) {
@@ -152,7 +153,7 @@ class ConditionBlockCard extends StatelessWidget {
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: value,
-          hint: const Text('Condition', style: TextStyle(color: Colors.white38, fontSize: 13)),
+          hint: Text(tr('Condition'), style: TextStyle(color: Colors.white38, fontSize: 13)),
           dropdownColor: Theme.of(context).cardColor,
           style: const TextStyle(color: Colors.white, fontSize: 13),
           icon: const Icon(Icons.arrow_drop_down, color: Colors.white54, size: 14),
@@ -168,7 +169,7 @@ class ConditionBlockCard extends StatelessWidget {
           ].map((item) {
             return DropdownMenuItem<String>(
               value: item,
-              child: Text(item),
+              child: Text(tr(item)),
             );
           }).toList(),
           onChanged: onChanged,
@@ -202,10 +203,10 @@ class ConditionBlockCard extends StatelessWidget {
             value: nodeType,
             dropdownColor: Theme.of(context).cardColor,
             style: const TextStyle(color: Color(0xFF3B82F6), fontSize: 12, fontWeight: FontWeight.bold),
-            items: const [
-              DropdownMenuItem(value: 'VALUE', child: Text('VALUE')),
-              DropdownMenuItem(value: 'INDICATOR', child: Text('INDICATOR')),
-              DropdownMenuItem(value: 'MATH', child: Text('MATH')),
+            items: [
+              DropdownMenuItem(value: 'VALUE', child: Text(tr('VALUE'))),
+              DropdownMenuItem(value: 'INDICATOR', child: Text(tr('INDICATOR'))),
+              DropdownMenuItem(value: 'MATH', child: Text(tr('MATH'))),
             ],
             onChanged: (val) {
               if (val != null && val != nodeType) {
@@ -343,7 +344,7 @@ class ConditionBlockCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              isUnset ? 'Select Indicator' : indicator.getFriendlyLabel(baseTimeframe),
+              isUnset ? tr('Select Indicator') : indicator.getFriendlyLabel(baseTimeframe),
               style: TextStyle(
                 color: isUnset ? Colors.white38 : Colors.white,
                 fontSize: 13,
@@ -411,7 +412,7 @@ class _ManagedTextFieldState extends State<_ManagedTextField> {
         fillColor: Theme.of(context).cardColor,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide.none),
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: Colors.white.withOpacity(0.2))),
-        hintText: 'Value',
+        hintText: tr('Value'),
         hintStyle: const TextStyle(color: Colors.white24, fontSize: 13),
       ),
       style: const TextStyle(color: Colors.white, fontSize: 13),

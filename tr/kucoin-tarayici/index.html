@@ -179,7 +179,7 @@
                     <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
                     <a href="../../tr/binance-tarayici/">Binance</a>
                     <a href="../../tr/#rehberler">Rehberler</a>
-                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <a href="../../crypto-screener/app.html?lang=tr">Tarayıcıyı dene</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
@@ -228,7 +228,7 @@
             <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Test sonuçları 26 Eylül 2026 tarihlidir. BitLogic bir analiz aracıdır: İşlem açmaz ve API anahtarı istemez. Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=tr" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
                 </a>
                 <a href="#indir" class="ghost-btn">BitLogic'i indirin ↓</a>
@@ -306,26 +306,26 @@
             <p>Bunlar tarama sonuçlarıdır, öneri değildir. Bir eşleşme yalnızca çiftin o anda kuralı sağladığı anlamına gelir.</p>
 
             <h2>KuCoin'de altcoinler için üç kural</h2>
-            <p>Kurallar, uygulamanın İngilizce sürümündeki gibi yazılmıştır. Öğrenmek için örneklerdir, işlem kurulumu değildir.</p>
+            <p>Kurallar, uygulamanın Türkçe sürümündeki (Android ve Windows) sözcüklerle yazılmıştır. Öğrenmek için örneklerdir, işlem kurulumu değildir.</p>
             <h3>1. Hacim patlaması</h3>
-            <pre class="rule-block"><code>IF  Volume [15m, Last Closed]
-    Is Greater Than
-    Volume SMA(20) x 3
-AND Close [15m]
-    Is Greater Than Open [15m]</code></pre>
+            <pre class="rule-block"><code>EĞER Volume [15m, Son kapanan]
+     Büyüktür
+     Volume SMA(20) x 3
+VE   Close [15m]
+     Büyüktür Open [15m]</code></pre>
             <p>Olağan hacminin üç katıyla yeşil bir mum: küçük bir coinin hareketlenmeye başladığının tipik ilk işareti.</p>
             <h3>2. Dar bir aralıktan kırılım</h3>
-            <pre class="rule-block"><code>IF  Close [1h, Last Closed]
-    Crosses Above
-    Bollinger upper (20, 2)
-AND RSI(14) [1h]
-    Is Between 55 and 75</code></pre>
+            <pre class="rule-block"><code>EĞER Close [1h, Son kapanan]
+     Yukarı keser
+     Bollinger upper (20, 2)
+VE   RSI(14) [1h]
+     Arasında: 55 ve 75</code></pre>
             <p>Arkasında momentum olan ama aşırı ısınmamış bir bant kırılımını yakalar.</p>
             <h3>3. Kısa vadeli trend dönüşü</h3>
-            <pre class="rule-block"><code>IF  EMA(9) [1h, Last Closed]
-    Crosses Above EMA(21) [1h]
-AND Close [1h]
-    Is Greater Than EMA(50) [1h]</code></pre>
+            <pre class="rule-block"><code>EĞER EMA(9) [1h, Son kapanan]
+     Yukarı keser EMA(21) [1h]
+VE   Close [1h]
+     Büyüktür EMA(50) [1h]</code></pre>
             <p>Hızlı bir kesişim, ancak fiyat orta vadeli ortalamasının da üzerindeyse sayılır.</p>
 
             <h2>BitLogic'te KuCoin zaman dilimleri</h2>
@@ -378,7 +378,7 @@ AND Close [1h]
             <p>KuCoin, bir insanın izleyebileceğinden fazla coin sunar. Bir tarayıcıyla bunun yerine kurulumları izlersiniz. Likit olmayan çiftleri eleyin, bir momentum veya hacim kuralı seçin ve siz başka işlerle uğraşırken KuCoin'i BitLogic'e bırakın.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=tr" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
                 </a>
                 <a href="../kraken-tarayici/" class="ghost-btn">Kraken tarayıcı →</a>

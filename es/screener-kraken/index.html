@@ -174,7 +174,7 @@
                     <a href="../../es/alternativa-tradingview-gratis/">Alternativa a TradingView</a>
                     <a href="../../es/backtester/">Backtester</a>
                     <a href="../../es/#guias">Guías</a>
-                    <a href="../../crypto-screener/#screener">Probar el screener</a>
+                    <a href="../../crypto-screener/app.html?lang=es">Probar el screener</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ES</span> ▾</a>
@@ -223,7 +223,7 @@
             <p class="post-disclaimer">Escrito por el equipo de BitLogic. Publicado el 5 de diciembre de 2026. Funciones y resultados de la prueba revisados el 26 de septiembre de 2026. BitLogic es una herramienta de análisis: no ejecuta operaciones ni pide claves API. Nada de lo que lees aquí es asesoría financiera.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="#descargar" class="ghost-btn">Descargar BitLogic ↓</a>
@@ -270,17 +270,17 @@
                 <figcaption>Una regla de tres condiciones: todas deben cumplirse para que un par coincida.</figcaption>
             </figure>
 
-            <p>Cada indicador tiene sus propios ajustes: periodo, fuente y qué vela leer. <strong>Last Closed</strong> lee la vela que acaba de cerrar, así la señal no desaparece antes del cierre.</p>
+            <p>Cada indicador tiene sus propios ajustes: periodo, fuente y qué vela leer. <strong>Última cerrada</strong> lee la vela que acaba de cerrar, así la señal no desaparece antes del cierre.</p>
             <h3>Paso 3: define las salidas</h3>
             <p>Cada coincidencia trae una entrada, un take profit y un stop loss calculados con los porcentajes que eliges.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Ajustes de riesgo con un take profit de 3.5% y un stop loss de 1.5%" width="540" height="1205" loading="lazy">
-                <figcaption>Un take profit de 3.5% y un stop loss de 1.5%.</figcaption>
+                <img src="../images/app-builder.webp" alt="Constructor de estrategias de BitLogic en español con una condición de volumen, un take profit de 3.5% y un stop loss de 1.5%" width="540" height="1081" loading="lazy">
+                <figcaption>El constructor en español: la condición de volumen de EMA Cross Momentum (mayor que su promedio de 20 velas) y, abajo, el take profit (3.5%) y el stop loss (1.5%).</figcaption>
             </figure>
 
             <h3>Paso 4: escanea</h3>
-            <p>Toca <strong>Scan Market Now</strong>. Este es un escaneo real en Kraken:</p>
+            <p>Toca <strong>Escanear el mercado</strong>. Este es un escaneo real en Kraken:</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/kraken-crypto-screener/images/05-kraken-results.webp" alt="Resultados del escaneo de Kraken en BitLogic: 8 coincidencias en 104 segundos, entre ellas ENAUSD con entrada, objetivo y stop" width="540" height="1205" loading="lazy">
@@ -288,7 +288,7 @@
             </figure>
 
             <h3>Paso 5: convierte el escaneo en una alerta</h3>
-            <p>El monitoreo en vivo (Live Monitoring) repite la misma estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas o una vez al día) y te avisa cuando un par nuevo coincide, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las mismas alertas llegan también a Telegram.</p>
+            <p>El monitoreo en vivo repite la misma estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas o una vez al día) y te avisa cuando un par nuevo coincide, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las mismas alertas llegan también a Telegram.</p>
 
             <h2>Qué encontró un escaneo en Kraken</h2>
             <p>Ejecutamos la misma regla dos veces en Kraken Spot, con velas de 1 hora, el 26 de septiembre de 2026:</p>
@@ -309,22 +309,22 @@
 
             <h2>Tres reglas para Kraken</h2>
             <h3>1. Retroceso dentro de la tendencia</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Is Less Than 40
-AND Close [1h] Is Greater Than
+            <pre class="rule-block"><code>SI  RSI(14) [1h, Última cerrada]
+    Es menor que 40
+Y   Close [1h] Es mayor que
     EMA(200) [1h]</code></pre>
             <p>Encuentra pares que se enfriaron en el corto plazo mientras la tendencia de largo plazo sigue al alza.</p>
             <h3>2. Ruptura con volumen</h3>
-            <pre class="rule-block"><code>IF  Close [4h, Last Closed]
-    Crosses Above
+            <pre class="rule-block"><code>SI  Close [4h, Última cerrada]
+    Cruza por encima
     Bollinger Upper (20, 2)
-AND Volume [4h] Is Greater Than
+Y   Volume [4h] Es mayor que
     Volume SMA(20) x 1.5</code></pre>
             <p>Un cierre sobre la banda superior solo cuenta si el volumen lo confirma.</p>
             <h3>3. Vela de giro en sobreventa</h3>
-            <pre class="rule-block"><code>IF  Hammer [4h, Last Closed]
-    Is Bullish
-AND RSI(14) [4h] Is Less Than 35</code></pre>
+            <pre class="rule-block"><code>SI  Hammer [4h, Última cerrada]
+    Es alcista
+Y   RSI(14) [4h] Es menor que 35</code></pre>
             <p>Detecta una vela de giro que se forma cuando el impulso ya está estirado. Si quieres que cualquiera de dos patrones dispare la misma alerta, agrega una segunda regla Long: BitLogic revisa cada regla por separado y avisa si alguna coincide.</p>
 
             <h2>Temporalidades de Kraken en BitLogic</h2>
@@ -383,7 +383,7 @@ AND RSI(14) [4h] Is Less Than 35</code></pre>
             <p>Kraken Pro te avisa cuando se alcanza un precio. No puede decirte cuál de sus cientos de pares acaba de formar tu patrón; un screener sí. Escribe la regla una vez, filtra los pares poco líquidos y deja que el monitoreo en vivo vigile Kraken por ti.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="../alertas-coinbase/" class="ghost-btn">Alertas para Coinbase →</a>

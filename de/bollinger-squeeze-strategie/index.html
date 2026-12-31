@@ -182,7 +182,7 @@
                     <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
                     <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
                     <a href="../../de/#ratgeber">Ratgeber</a>
-                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <a href="../../crypto-screener/app.html?lang=de">Screener testen</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
@@ -231,7 +231,7 @@
             <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Dies ist eine vorgefertigte Vorlage der BitLogic-App. Bildungsinhalt, keine Anlageberatung und keine Handelsempfehlung.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
@@ -258,29 +258,31 @@
             </div>
 
             <h3>Das Kaufsignal: Ausbruch nach oben</h3>
-            <pre class="rule-block"><code>IF  BB_WIDTH(20,2) [1h]
-    Is Less Than
-    BB_WIDTH_AVG(20) [1h]
-AND Close [1h, Last Closed]
-    Crosses Above
-    BB_UPPER(20,2) [1h]
-AND Volume [1h] Is Greater Than
-    AVG_VOL(20) [1h] x 1.5</code></pre>
+            <pre class="rule-block"><code>WENN BB_WIDTH(20,2) [1h]
+     Ist kleiner als
+     BB_WIDTH_AVG(20) [1h]
+UND  Close [1h,
+     Letzte geschlossene]
+     Kreuzt nach oben
+     BB_UPPER(20,2) [1h]
+UND  Volume [1h] Ist größer als
+     AVG_VOL(20) [1h] x 1.5</code></pre>
             <ul>
                 <li><strong>Die Kompression:</strong> Die aktuelle Bandbreite liegt unter ihrem Durchschnitt. Das bestätigt, dass der Markt ruhig war.</li>
                 <li><strong>Der Auslöser:</strong> Der Schluss überschreitet das obere Band. Das zeigt Stärke.</li>
                 <li><strong>Das Volumen:</strong> mindestens 50 % mehr als der 20-Kerzen-Durchschnitt. Ein Ausbruch mit wenig Volumen ist oft falsch, vor allem bei wenig liquiden Paaren.</li>
             </ul>
             <h3>Das Verkaufssignal: Durchbruch nach unten</h3>
-            <pre class="rule-block"><code>IF  BB_WIDTH(20,2) [1h]
-    Is Less Than
-    BB_WIDTH_AVG(20) [1h]
-AND Close [1h, Last Closed]
-    Crosses Below
-    BB_LOWER(20,2) [1h]
-AND Volume [1h] Is Greater Than
-    AVG_VOL(20) [1h] x 1.5</code></pre>
-            <p>Dieselbe Kompression, aber der Schluss durchbricht das untere Band bei hohem Verkaufsvolumen. Die Regeln stehen hier wie in der englischen Version der App; die genauen Indikatornamen können im Menü leicht abweichen.</p>
+            <pre class="rule-block"><code>WENN BB_WIDTH(20,2) [1h]
+     Ist kleiner als
+     BB_WIDTH_AVG(20) [1h]
+UND  Close [1h,
+     Letzte geschlossene]
+     Kreuzt nach unten
+     BB_LOWER(20,2) [1h]
+UND  Volume [1h] Ist größer als
+     AVG_VOL(20) [1h] x 1.5</code></pre>
+            <p>Dieselbe Kompression, aber der Schluss durchbricht das untere Band bei hohem Verkaufsvolumen. Die Regeln stehen hier wie in der deutschen App (Android und Windows); die genauen Indikatornamen können im Menü leicht abweichen.</p>
 
             <h2>Trefferquote und Risikomanagement</h2>
             <p>Das sind die Werte der Vorlage. Jeder Treffer zeigt einen Einstieg, einen Take-Profit und einen Stop-Loss, die damit berechnet sind, und du kannst sie vor dem Scan ändern.</p>
@@ -303,8 +305,8 @@ AND Volume [1h] Is Greater Than
             <p>Bei 1:2,5 bringt ein Gewinner etwa das 2,5-Fache dessen, was ein Verlierer kostet; die Strategie erreicht die Gewinnschwelle, wenn etwa 29 % der Trades das Ziel vor dem Stop erreichen (vor Gebühren und Slippage): 1 ÷ (1 + 2,5) ≈ 29 %. Nimm diese Werte als Ausgangspunkt und beobachte, wie sich die Signale bei deinen eigenen Paaren verhalten.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risikoeinstellungen in BitLogic: Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1205" loading="lazy">
-                <figcaption>Im Risikobereich legst du Take-Profit und Stop-Loss jeder Strategie fest (hier ein anderes Beispiel: 3,5 % und 1,5 %). Der Screenshot zeigt die englische Version.</figcaption>
+                <img src="../images/app-builder.webp" alt="Strategie-Baukasten von BitLogic auf Deutsch mit einer Volumenbedingung, Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Der Baukasten auf Deutsch: die Volumenbedingung von EMA Cross Momentum (größer als der Durchschnitt aus 20 Kerzen), darunter Take-Profit (3,5 %) und Stop-Loss (1,5 %).</figcaption>
             </figure>
 
 
@@ -312,7 +314,7 @@ AND Volume [1h] Is Greater Than
             <ol>
                 <li>Lade BitLogic für Android, iPhone oder Windows herunter.</li>
                 <li>Erstelle ein kostenloses Konto oder melde dich an. Vorgefertigte Vorlagen brauchen ein Konto; als Gast kannst du mit eigenen Regeln scannen (3 Scans alle 24 Stunden).</li>
-                <li>Öffne den Strategie-Baukasten (Strategy Builder) und tippe auf <strong>Prebuilt</strong>.</li>
+                <li>Öffne den Strategie-Baukasten und tippe auf <strong>Vorlagen</strong>.</li>
                 <li>Wähle die Vorlage <strong>04 Bollinger Band Squeeze</strong>.</li>
                 <li>Wähle Börse und Markt und starte den Scan. Füge einen Filter für Mindestvolumen hinzu, um Ausbrüche bei illiquiden Paaren zu vermeiden.</li>
                 <li>Schalte die Live-Überwachung ein, damit BitLogic den Scan im Hintergrund wiederholt und sich meldet, wenn ein neuer Ausbruch auftaucht.</li>
@@ -373,7 +375,7 @@ AND Volume [1h] Is Greater Than
             <p>Der Bollinger-Squeeze sagt dir, dass der Markt komprimiert ist; der Ausbruch mit Volumen sagt dir, wohin es ging. BitLogic überwacht die drei Bedingungen auf den 200 meistgehandelten Paaren der Börse und meldet sich, sobald sie erfüllt sind, damit du das Setup prüfen kannst, während es sich noch bildet.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="../rsi-rebound-strategie/" class="ghost-btn">RSI-Rebound-Strategie →</a>

@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../models/prebuilt_strategy.dart';
 import '../providers/strategy_provider.dart';
 import '../widgets/app_toast.dart';
+import '../l10n/tr.dart';
 
 class PrebuiltStrategiesModal extends StatefulWidget {
   const PrebuiltStrategiesModal({super.key});
@@ -43,7 +44,7 @@ class _PrebuiltStrategiesModalState extends State<PrebuiltStrategiesModal> {
   void _selectStrategy(PrebuiltStrategy prebuilt) {
     final provider = context.read<StrategyProvider>();
     provider.loadStrategyFromModel(prebuilt.strategy);
-    AppToast.show(context, 'Strategy "${prebuilt.shortName}" loaded successfully!');
+    AppToast.show(context, tr('Strategy "{name}" loaded successfully!', {'name': prebuilt.shortName}));
     Navigator.pop(context, prebuilt.strategy);
   }
 
@@ -73,8 +74,8 @@ class _PrebuiltStrategiesModalState extends State<PrebuiltStrategiesModal> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Prebuilt Strategies',
+                Text(
+                  tr('Prebuilt Strategies'),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 20,
@@ -104,8 +105,8 @@ class _PrebuiltStrategiesModalState extends State<PrebuiltStrategiesModal> {
                 const Icon(Icons.info_outline, color: Colors.amber, size: 20),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: const Text(
-                    'These strategies are based on backtested historical data and are provided for educational purposes only. Past performance does not guarantee future results.',
+                  child: Text(
+                    tr('These strategies are based on backtested historical data and are provided for educational purposes only. Past performance does not guarantee future results.'),
                     style: TextStyle(color: Colors.amber, fontSize: 12, height: 1.4),
                   ),
                 ),
@@ -118,7 +119,7 @@ class _PrebuiltStrategiesModalState extends State<PrebuiltStrategiesModal> {
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator())
                 : _strategies.isEmpty
-                    ? const Center(child: Text('No strategies found.', style: TextStyle(color: Colors.white54)))
+                    ? Center(child: Text(tr('No strategies found.'), style: TextStyle(color: Colors.white54)))
                     : ListView.builder(
                         padding: const EdgeInsets.only(bottom: 40),
                         itemCount: _strategies.length,
@@ -171,7 +172,7 @@ class _PrebuiltStrategiesModalState extends State<PrebuiltStrategiesModal> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        s.type,
+                        tr(s.type),
                         style: const TextStyle(color: Colors.blueAccent, fontSize: 12, fontWeight: FontWeight.w600),
                       ),
                     ),
@@ -179,16 +180,16 @@ class _PrebuiltStrategiesModalState extends State<PrebuiltStrategiesModal> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  s.description,
+                  tr(s.description),
                   style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _buildStat('Win Rate', s.winRate, Colors.greenAccent),
+                    _buildStat(tr('Win Rate'), s.winRate, Colors.greenAccent),
                     _buildStat('R:R', s.riskReward, Colors.amberAccent),
-                    _buildStat('Timeframe', s.strategy.baseTimeframe.toUpperCase(), Colors.white),
+                    _buildStat(tr('Timeframe'), s.strategy.baseTimeframe.toUpperCase(), Colors.white),
                   ],
                 ),
               ],

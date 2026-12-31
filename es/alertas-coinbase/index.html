@@ -180,7 +180,7 @@
                     <a href="../../es/alternativa-tradingview-gratis/">Alternativa a TradingView</a>
                     <a href="../../es/backtester/">Backtester</a>
                     <a href="../../es/#guias">Guías</a>
-                    <a href="../../crypto-screener/#screener">Probar el screener</a>
+                    <a href="../../crypto-screener/app.html?lang=es">Probar el screener</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ES</span> ▾</a>
@@ -227,7 +227,7 @@
             <p class="post-disclaimer">Escrito por el equipo de BitLogic. Publicado el 5 de diciembre de 2026. Funciones y resultados de la prueba revisados el 26 de septiembre de 2026. BitLogic no está afiliado a Coinbase, no ejecuta operaciones y no pide acceso a tu cuenta. Nada de lo que lees aquí es asesoría financiera.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="#descargar" class="ghost-btn">Descargar BitLogic ↓</a>
@@ -278,8 +278,8 @@
             <p>Elige un indicador, una comparación y un valor desde los menús. Si agregas más condiciones, todas deben cumplirse:</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Constructor de reglas con EMA 9 sobre EMA 21, EMA 21 sobre EMA 200 y volumen sobre su promedio de 20 periodos" width="540" height="1205" loading="lazy">
-                <figcaption>Una regla de tres condiciones: todas deben cumplirse para que un par coincida.</figcaption>
+                <img src="../images/app-builder.webp" alt="Constructor de estrategias de BitLogic en español con una condición de volumen, un take profit de 3.5% y un stop loss de 1.5%" width="540" height="1081" loading="lazy">
+                <figcaption>El constructor en español: la condición de volumen de EMA Cross Momentum (mayor que su promedio de 20 velas) y, abajo, el take profit (3.5%) y el stop loss (1.5%).</figcaption>
             </figure>
 
             <h3>Paso 3: escanea Coinbase</h3>
@@ -291,7 +291,7 @@
 
             <p>Cada coincidencia muestra una entrada, un take profit y un stop loss calculados con los porcentajes que eliges.</p>
             <h3>Paso 4: activa la alerta</h3>
-            <p>El monitoreo en vivo (Live Monitoring) repite la misma estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas o una vez al día) y te avisa cuando un par nuevo coincide, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las mismas alertas llegan también a Telegram: tocas Connect Telegram, pulsas Start en el bot y listo.</p>
+            <p>El monitoreo en vivo repite la misma estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas o una vez al día) y te avisa cuando un par nuevo coincide, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las mismas alertas llegan también a Telegram: tocas Conectar Telegram, pulsas Start en el bot y listo.</p>
 
             <h2>La prueba: Coinbase Spot, 26 de septiembre de 2026</h2>
 
@@ -315,18 +315,18 @@
 
             <h2>Tres alertas personalizadas para Coinbase</h2>
             <h3>1. RSI en sobreventa, en todos los pares escaneados</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Is Less Than 30</code></pre>
+            <pre class="rule-block"><code>SI  RSI(14) [1h, Última cerrada]
+    Es menor que 30</code></pre>
             <p>Una sola condición para todos los pares del escaneo: la alerta que Coinbase no puede crear. Si salta demasiado, agrega un filtro de tendencia como en la <a href="../estrategia-rsi-rebote-criptomonedas/">estrategia RSI de rebote</a>.</p>
             <h3>2. Cruce de medias móviles</h3>
-            <pre class="rule-block"><code>IF  EMA(50) [1d, Last Closed]
-    Crosses Above EMA(200) [1d]</code></pre>
+            <pre class="rule-block"><code>SI  EMA(50) [1d, Última cerrada]
+    Cruza por encima EMA(200) [1d]</code></pre>
             <p>El "cruce dorado" diario. Es poco frecuente, lento y vale una notificación.</p>
             <h3>3. Pico de volumen con vela verde</h3>
-            <pre class="rule-block"><code>IF  Volume [1h, Last Closed]
-    Is Greater Than
+            <pre class="rule-block"><code>SI  Volume [1h, Última cerrada]
+    Es mayor que
     Volume SMA(20) x 3
-AND Close [1h] Is Greater Than
+Y   Close [1h] Es mayor que
     Open [1h]</code></pre>
             <p>Detecta una moneda que de pronto negocia el triple de su volumen habitual mientras los compradores tienen el control.</p>
 
@@ -381,7 +381,7 @@ AND Close [1h] Is Greater Than
             <p>Las alertas de Coinbase te dicen cuándo se mueve un precio. Las alertas personalizadas te dicen cuándo aparece tu patrón, en cualquier moneda del escaneo. Escribe la regla una vez, activa el monitoreo en vivo y deja que vigile Coinbase por ti.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="../screener-kraken/" class="ghost-btn">Screener de Kraken →</a>

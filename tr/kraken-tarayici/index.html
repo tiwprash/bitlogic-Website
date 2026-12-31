@@ -175,7 +175,7 @@
                     <a href="../../tr/ucretsiz-tradingview-alternatifi/">TradingView Alternatifi</a>
                     <a href="../../tr/binance-tarayici/">Binance</a>
                     <a href="../../tr/#rehberler">Rehberler</a>
-                    <a href="../../crypto-screener/#screener">Tarayıcıyı dene</a>
+                    <a href="../../crypto-screener/app.html?lang=tr">Tarayıcıyı dene</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>TR</span> ▾</a>
@@ -224,7 +224,7 @@
             <p class="post-disclaimer">BitLogic ekibi tarafından yazıldı. Yayın tarihi: 16 Aralık 2026. Özellikler ve test sonuçları 26 Eylül 2026'da kontrol edildi. BitLogic bir analiz aracıdır: İşlem açmaz ve API anahtarı istemez. Bu sayfadaki hiçbir şey yatırım tavsiyesi değildir.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=tr" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
                 </a>
                 <a href="#indir" class="ghost-btn">BitLogic'i indirin ↓</a>
@@ -255,7 +255,7 @@
 
             <h2 id="nasil-taranir">BitLogic'te Kraken nasıl taranır?</h2>
             <h3>Adım 1: Kraken'i ve piyasayı seçin</h3>
-            <p>Strateji sekmesini açın, Kraken'i ve ardından Spot ya da Futures'ı seçin. Spot, USD ve USDT çiftlerini kapsar; Futures, Kraken'in perpetual kontratlarını okur. Ekran görüntüleri uygulamanın İngilizce sürümündendir.</p>
+            <p>Strateji sekmesini açın, Kraken'i ve ardından Spot ya da Futures'ı seçin. Spot, USD ve USDT çiftlerini kapsar; Futures, Kraken'in perpetual kontratlarını okur. Ekran görüntülerinin bir kısmı uygulamanın İngilizce sürümündendir.</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/kraken-crypto-screener/images/01-kraken-setup.webp" alt="BitLogic strateji oluşturucu: Kraken Spot, EMA Cross Momentum şablonu ve 2 milyonluk minimum hacim filtresi" width="540" height="1205" loading="lazy">
@@ -271,17 +271,17 @@
                 <figcaption>Üç koşullu bir kural: Bir çiftin eşleşmesi için hepsi sağlanmalıdır.</figcaption>
             </figure>
 
-            <p>Her indikatörün kendi ayarları vardır: periyot, kaynak ve hangi mumun okunacağı. <strong>Last Closed</strong> az önce kapanan mumu okur; böylece sinyal mum kapanmadan kaybolmaz.</p>
+            <p>Her indikatörün kendi ayarları vardır: periyot, kaynak ve hangi mumun okunacağı. <strong>Son kapanan</strong> az önce kapanan mumu okur; böylece sinyal mum kapanmadan kaybolmaz.</p>
             <h3>Adım 3: Çıkışları belirleyin</h3>
             <p>Her eşleşme, seçtiğiniz yüzdelere göre hesaplanmış bir giriş, kâr al ve zarar durdur seviyesiyle gelir.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risk ayarları: %3,5 kâr al ve %1,5 zarar durdur" width="540" height="1205" loading="lazy">
-                <figcaption>%3,5 kâr al ve %1,5 zarar durdur.</figcaption>
+                <img src="../images/app-builder.webp" alt="BitLogic&#x27;in Türkçe strateji oluşturucusu: hacim koşulu, %3,5 kâr al ve %1,5 zarar durdur" width="540" height="1081" loading="lazy">
+                <figcaption>Türkçe strateji oluşturucu: EMA Cross Momentum'un hacim koşulu (20 mumluk ortalamadan büyük) ve altında kâr al (%3,5) ile zarar durdur (%1,5).</figcaption>
             </figure>
 
             <h3>Adım 4: Tarayın</h3>
-            <p><strong>Scan Market Now</strong>'a dokunun. Bu, Kraken'de yapılmış gerçek bir taramadır:</p>
+            <p><strong>Piyasayı şimdi tara</strong> düğmesine dokunun. Bu, Kraken'de yapılmış gerçek bir taramadır:</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/kraken-crypto-screener/images/05-kraken-results.webp" alt="BitLogic Kraken tarama sonuçları: 104 saniyede 8 eşleşme, aralarında giriş, hedef ve stop ile ENAUSD" width="540" height="1205" loading="lazy">
@@ -289,7 +289,7 @@
             </figure>
 
             <h3>Adım 5: Taramayı bir alarma dönüştürün</h3>
-            <p>Canlı izleme (Live Monitoring), aynı stratejiyi arka planda tekrarlar (5, 15 veya 30 dakikada bir, saatte bir, 4 saatte bir ya da günde bir kez) ve uygulama kapalı olsa bile yeni bir çift eşleştiğinde haber verir. Ücretsiz hesapta aynı anda bir canlı monitör çalışır, Pro ile beşe kadar. Pro ile aynı alarmlar Telegram'a da gelir.</p>
+            <p>Canlı izleme, aynı stratejiyi arka planda tekrarlar (5, 15 veya 30 dakikada bir, saatte bir, 4 saatte bir ya da günde bir kez) ve uygulama kapalı olsa bile yeni bir çift eşleştiğinde haber verir. Ücretsiz hesapta aynı anda bir canlı monitör çalışır, Pro ile beşe kadar. Pro ile aynı alarmlar Telegram'a da gelir.</p>
 
             <h2>Kraken'de bir tarama ne buldu?</h2>
             <p>Aynı kuralı 26 Eylül 2026'da Kraken Spot'ta, 1 saatlik mumlarla iki kez çalıştırdık:</p>
@@ -309,24 +309,24 @@
             <p>Ders bu farktadır. Filtre olmadan liste, çok az işlem gören tokenlarla doldu. Filtreyle aralarında ENA, XPL ve PUMP'ın da bulunduğu sekiz likit çift kaldı: giriş fiyatını gerçekten alabileceğiniz çiftler. Bunlar tarama sonuçlarıdır, öneri değildir: Bir eşleşme yalnızca çiftin o anda kuralı sağladığı anlamına gelir.</p>
 
             <h2>Kraken için üç kural</h2>
-            <p>Kurallar, uygulamanın İngilizce sürümündeki gibi yazılmıştır. Öğrenmek için örneklerdir, işlem kurulumu değildir.</p>
+            <p>Kurallar, uygulamanın Türkçe sürümündeki (Android ve Windows) sözcüklerle yazılmıştır. Öğrenmek için örneklerdir, işlem kurulumu değildir.</p>
             <h3>1. Trend içinde geri çekilme</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Is Less Than 40
-AND Close [1h] Is Greater Than
-    EMA(200) [1h]</code></pre>
+            <pre class="rule-block"><code>EĞER RSI(14) [1h, Son kapanan]
+     Küçüktür 40
+VE   Close [1h] Büyüktür
+     EMA(200) [1h]</code></pre>
             <p>Uzun vadeli trend yukarı bakarken kısa vadede soğumuş çiftleri bulur.</p>
             <h3>2. Hacimli kırılım</h3>
-            <pre class="rule-block"><code>IF  Close [4h, Last Closed]
-    Crosses Above
-    Bollinger Upper (20, 2)
-AND Volume [4h] Is Greater Than
-    Volume SMA(20) x 1.5</code></pre>
+            <pre class="rule-block"><code>EĞER Close [4h, Son kapanan]
+     Yukarı keser
+     Bollinger Upper (20, 2)
+VE   Volume [4h] Büyüktür
+     Volume SMA(20) x 1.5</code></pre>
             <p>Üst bandın üzerinde bir kapanış, ancak hacim onaylarsa sayılır.</p>
             <h3>3. Aşırı satımda dönüş mumu</h3>
-            <pre class="rule-block"><code>IF  Hammer [4h, Last Closed]
-    Is Bullish
-AND RSI(14) [4h] Is Less Than 35</code></pre>
+            <pre class="rule-block"><code>EĞER Hammer [4h, Son kapanan]
+     Yükseliş yönlü
+VE   RSI(14) [4h] Küçüktür 35</code></pre>
             <p>Momentum zaten gerilmişken oluşan bir dönüş mumunu yakalar. İki formasyondan herhangi birinin aynı alarmı tetiklemesini istiyorsanız ikinci bir Long kuralı ekleyin: BitLogic her kuralı ayrı kontrol eder ve biri eşleşirse haber verir.</p>
 
             <h2>BitLogic'te Kraken zaman dilimleri</h2>
@@ -387,7 +387,7 @@ AND RSI(14) [4h] Is Less Than 35</code></pre>
             <p>Kraken Pro, bir fiyata ulaşıldığında haber verir. Yüzlerce çiftinden hangisinin az önce formasyonunuzu oluşturduğunu söyleyemez; bir tarayıcı söyler. Kuralı bir kez yazın, likit olmayan çiftleri eleyin ve Kraken'i canlı izlemeye bırakın.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=tr" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Ücretsiz · Kayıt yok · Web üzerinden</span><span class="btn-large">Tarayıcıyı Ücretsiz Deneyin</span></div>
                 </a>
                 <a href="../okx-tarayici/" class="ghost-btn">OKX tarayıcı →</a>

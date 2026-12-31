@@ -172,7 +172,7 @@
                     <a href="../../es/alternativa-tradingview-gratis/">Alternativa a TradingView</a>
                     <a href="../../es/backtester/">Backtester</a>
                     <a href="../../es/#guias">Guías</a>
-                    <a href="../../crypto-screener/#screener">Probar el screener</a>
+                    <a href="../../crypto-screener/app.html?lang=es">Probar el screener</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ES</span> ▾</a>
@@ -219,7 +219,7 @@
             <p class="post-disclaimer">Escrito por el equipo de BitLogic. Publicado el 5 de diciembre de 2026. Funciones y resultados de la prueba revisados el 26 de septiembre de 2026. BitLogic es una herramienta de análisis: no ejecuta operaciones ni pide claves API. Nada de lo que lees aquí es asesoría financiera.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="#descargar" class="ghost-btn">Descargar BitLogic ↓</a>
@@ -262,7 +262,7 @@
             </figure>
 
             <h3>Paso 4: sigue vigilando</h3>
-            <p>El monitoreo en vivo (Live Monitoring) repite la misma estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas o una vez al día) y te avisa cuando un mercado nuevo coincide, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las mismas alertas llegan también a Telegram, algo útil cuando las horas más activas de Corea caen en tu noche.</p>
+            <p>El monitoreo en vivo repite la misma estrategia en segundo plano (cada 5, 15 o 30 minutos, cada 1 o 4 horas o una vez al día) y te avisa cuando un mercado nuevo coincide, aunque la app esté cerrada. Con la cuenta gratis funciona un monitor a la vez; con Pro, hasta cinco. Con Pro, las mismas alertas llegan también a Telegram, algo útil cuando las horas más activas de Corea caen en tu noche.</p>
 
             <h2>La prueba: Upbit, 26 de septiembre de 2026</h2>
 
@@ -285,20 +285,20 @@
 
             <h2>Tres reglas para vigilar Corea</h2>
             <h3>1. Salto de volumen en KRW</h3>
-            <pre class="rule-block"><code>IF  Volume [15m, Last Closed]
-    Is Greater Than
+            <pre class="rule-block"><code>SI  Volume [15m, Última cerrada]
+    Es mayor que
     Volume SMA(20) x 3
-AND Close [15m] Is Greater Than
+Y   Close [15m] Es mayor que
     Open [15m]</code></pre>
             <p>Salta con una vela verde de 15 minutos con el triple del volumen habitual, el tipo de estallido que ocurre cuando el minorista coreano descubre una moneda.</p>
             <h3>2. Salto brusco</h3>
-            <pre class="rule-block"><code>IF  Close [15m, Last Closed]
-    Increased by % 4</code></pre>
-            <p>"Increased by %" compara la última vela cerrada con la anterior. En Upbit, un salto del 4% en una sola vela de 15 minutos vale la pena conocerlo.</p>
+            <pre class="rule-block"><code>SI  Close [15m, Última cerrada]
+    Sube un % 4</code></pre>
+            <p>"Sube un %" compara la última vela cerrada con la anterior. En Upbit, un salto del 4% en una sola vela de 15 minutos vale la pena conocerlo.</p>
             <h3>3. Impulso confirmado en 1 hora</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Crosses Above 60
-AND EMA(9) [1h] Is Greater Than
+            <pre class="rule-block"><code>SI  RSI(14) [1h, Última cerrada]
+    Cruza por encima 60
+Y   EMA(9) [1h] Es mayor que
     EMA(21) [1h]</code></pre>
             <p>Filtra el ruido de 15 minutos al pedir impulso horario y una tendencia corta al alza a la vez.</p>
 
@@ -360,7 +360,7 @@ AND EMA(9) [1h] Is Greater Than
             <p>Probablemente no puedas operar en Upbit desde fuera de Corea, pero sí puedes ver qué hace el mayor mercado cripto coreano, en tiempo real y con tus propias reglas. Cuando el volumen en KRW se dispare, te enterarás sin mirar la pantalla.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=es" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Gratis · Sin registro · En tu navegador</span><span class="btn-large">Probar el Screener Gratis</span></div>
                 </a>
                 <a href="../screener-kucoin/" class="ghost-btn">Screener de KuCoin →</a>

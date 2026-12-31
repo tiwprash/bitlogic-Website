@@ -182,7 +182,7 @@
                     <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
                     <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
                     <a href="../../de/#ratgeber">Ratgeber</a>
-                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <a href="../../crypto-screener/app.html?lang=de">Screener testen</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
@@ -231,7 +231,7 @@
             <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Dies ist eine vorgefertigte Vorlage der BitLogic-App. Bildungsinhalt, keine Anlageberatung und keine Handelsempfehlung.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
@@ -258,19 +258,19 @@
             </div>
 
             <h3>Das Kaufsignal: frühe Wende nach oben</h3>
-            <pre class="rule-block"><code>IF  MACD(12,26,9)
-    Crosses Above
-    MACD Signal(9)
-AND MACD Histogram
-    Is Less Than 0</code></pre>
+            <pre class="rule-block"><code>WENN MACD(12,26,9)
+     Kreuzt nach oben
+     MACD Signal(9)
+UND  MACD Histogram
+     Ist kleiner als 0</code></pre>
             <p>Das bullische Kreuz entsteht, während das übergeordnete Momentum noch negativ ist. Das passiert oft, wenn sich der Kurs nach einem Rückgang stabilisiert und der Verkaufsdruck nachlässt. Setzt sich die Wende fort, kreuzt der MACD irgendwann über null, und der Einstieg ist schon erfolgt.</p>
             <h3>Das Verkaufssignal: frühe Wende nach unten</h3>
-            <pre class="rule-block"><code>IF  MACD(12,26,9)
-    Crosses Below
-    MACD Signal(9)
-AND MACD Histogram
-    Is Greater Than 0</code></pre>
-            <p>Der umgekehrte Fall: Der MACD kreuzt unter seine Signallinie, während das Histogramm noch positiv ist, ein Zeichen, dass der Anstieg erlahmt. Die Regeln stehen hier wie in der englischen Version der App; die genauen Indikatornamen können im Menü leicht abweichen.</p>
+            <pre class="rule-block"><code>WENN MACD(12,26,9)
+     Kreuzt nach unten
+     MACD Signal(9)
+UND  MACD Histogram
+     Ist größer als 0</code></pre>
+            <p>Der umgekehrte Fall: Der MACD kreuzt unter seine Signallinie, während das Histogramm noch positiv ist, ein Zeichen, dass der Anstieg erlahmt. Die Regeln stehen hier wie in der deutschen App (Android und Windows); die genauen Indikatornamen können im Menü leicht abweichen.</p>
 
             <h2>Trefferquote und Risikomanagement</h2>
             <p>Das sind die Werte der Vorlage. Jeder Treffer zeigt einen Einstieg, einen Take-Profit und einen Stop-Loss, die damit berechnet sind, und du kannst sie vor dem Scan ändern.</p>
@@ -293,8 +293,8 @@ AND MACD Histogram
             <p>Bei 1:2,4 bringt ein Gewinner etwa das 2,4-Fache dessen, was ein Verlierer kostet; die Strategie erreicht die Gewinnschwelle, wenn etwa 29 % der Trades das Ziel vor dem Stop erreichen (vor Gebühren und Slippage): 1 ÷ (1 + 2,4) ≈ 29 %. Nimm diese Werte als Ausgangspunkt und beobachte, wie sich die Signale bei deinen eigenen Paaren verhalten.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risikoeinstellungen in BitLogic: Take-Profit und Stop-Loss einer Strategie" width="540" height="1205" loading="lazy">
-                <figcaption>Im Risikobereich legst du Take-Profit und Stop-Loss jeder Strategie fest (hier ein anderes Beispiel: 3,5 % und 1,5 %). Der Screenshot zeigt die englische Version.</figcaption>
+                <img src="../images/app-builder.webp" alt="Strategie-Baukasten von BitLogic auf Deutsch mit einer Volumenbedingung, Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Der Baukasten auf Deutsch: die Volumenbedingung von EMA Cross Momentum (größer als der Durchschnitt aus 20 Kerzen), darunter Take-Profit (3,5 %) und Stop-Loss (1,5 %).</figcaption>
             </figure>
 
 
@@ -302,7 +302,7 @@ AND MACD Histogram
             <ol>
                 <li>Lade BitLogic für Android, iPhone oder Windows herunter.</li>
                 <li>Erstelle ein kostenloses Konto oder melde dich an. Vorgefertigte Vorlagen brauchen ein Konto; als Gast kannst du mit eigenen Regeln scannen (3 Scans alle 24 Stunden).</li>
-                <li>Öffne den Strategie-Baukasten (Strategy Builder) und tippe auf <strong>Prebuilt</strong>.</li>
+                <li>Öffne den Strategie-Baukasten und tippe auf <strong>Vorlagen</strong>.</li>
                 <li>Wähle die Vorlage <strong>03 MACD Zero Cross</strong>.</li>
                 <li>Wähle Börse und Markt und starte den Scan.</li>
                 <li>Schalte die Live-Überwachung ein, damit BitLogic den Scan im Hintergrund wiederholt (frühestens alle 5 Minuten) und sich meldet, wenn ein neues Kreuz auftaucht.</li>
@@ -363,7 +363,7 @@ AND MACD Histogram
             <p>Das MACD-Kreuz nahe der Nulllinie will am Anfang der Bewegung dabei sein, nicht in der Mitte. Dafür führen manche Signale ins Leere; deshalb sind Stop und Backtest so wichtig wie der Einstieg. BitLogic überwacht das Kreuz auf den 200 meistgehandelten Paaren der Börse und meldet sich, wenn es auftaucht.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="../triple-ema-strategie/" class="ghost-btn">Triple-EMA-Strategie →</a>

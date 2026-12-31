@@ -183,7 +183,7 @@
                     <a href="../../de/tradingview-alternative-kostenlos/">TradingView-Alternative</a>
                     <a href="../../de/krypto-backtesting-ohne-code/">Backtesting</a>
                     <a href="../../de/#ratgeber">Ratgeber</a>
-                    <a href="../../crypto-screener/#screener">Screener testen</a>
+                    <a href="../../crypto-screener/app.html?lang=de">Screener testen</a>
                     <!-- lang-menu -->
                     <div class="nav-lang">
                         <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span> ▾</a>
@@ -232,7 +232,7 @@
             <p class="post-disclaimer">Vom BitLogic-Team. Veröffentlicht am 16. Dezember 2026. Funktionen und Testergebnisse geprüft am 26. September 2026. BitLogic ist ein Analysewerkzeug: Es führt keine Trades aus und fragt nicht nach API-Schlüsseln. Nichts auf dieser Seite ist Anlageberatung.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
@@ -263,7 +263,7 @@
 
             <h2 id="so-scannst-du">So scannst du Kraken mit BitLogic</h2>
             <h3>Schritt 1: Kraken und den Markt wählen</h3>
-            <p>Öffne den Strategie-Tab, wähle Kraken und dann Spot oder Futures. Spot deckt die Paare in USD und USDT ab; Futures liest die Perpetual-Kontrakte von Kraken. Die Screenshots zeigen die englische Version der App.</p>
+            <p>Öffne den Strategie-Tab, wähle Kraken und dann Spot oder Futures. Spot deckt die Paare in USD und USDT ab; Futures liest die Perpetual-Kontrakte von Kraken. Ein Teil der Screenshots zeigt die englische Version der App.</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/kraken-crypto-screener/images/01-kraken-setup.webp" alt="Strategie-Baukasten von BitLogic mit Kraken Spot, der Vorlage EMA Cross Momentum und einem Mindestvolumen von 2 Millionen" width="540" height="1205" loading="lazy">
@@ -279,17 +279,17 @@
                 <figcaption>Eine Regel mit drei Bedingungen: Alle müssen erfüllt sein, damit ein Paar passt.</figcaption>
             </figure>
 
-            <p>Jeder Indikator hat eigene Einstellungen: Periode, Quelle und welche Kerze gelesen wird. <strong>Last Closed</strong> liest die gerade geschlossene Kerze, damit das Signal nicht vor dem Schluss wieder verschwindet.</p>
+            <p>Jeder Indikator hat eigene Einstellungen: Periode, Quelle und welche Kerze gelesen wird. <strong>Letzte geschlossene</strong> liest die gerade geschlossene Kerze, damit das Signal nicht vor dem Schluss wieder verschwindet.</p>
             <h3>Schritt 3: Ausstiege festlegen</h3>
             <p>Jeder Treffer kommt mit Einstieg, Take-Profit und Stop-Loss, berechnet aus den Prozentwerten, die du wählst.</p>
 
             <figure class="blog-shot">
-                <img src="../../blog/kraken-crypto-screener/images/04-risk-settings.webp" alt="Risiko-Einstellungen mit 3,5 % Take-Profit und 1,5 % Stop-Loss" width="540" height="1205" loading="lazy">
-                <figcaption>3,5 % Take-Profit und 1,5 % Stop-Loss.</figcaption>
+                <img src="../images/app-builder.webp" alt="Strategie-Baukasten von BitLogic auf Deutsch mit einer Volumenbedingung, Take-Profit 3,5 % und Stop-Loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Der Baukasten auf Deutsch: die Volumenbedingung von EMA Cross Momentum (größer als der Durchschnitt aus 20 Kerzen), darunter Take-Profit (3,5 %) und Stop-Loss (1,5 %).</figcaption>
             </figure>
 
             <h3>Schritt 4: Scannen</h3>
-            <p>Tippe auf <strong>Scan Market Now</strong>. Das ist ein echter Scan auf Kraken:</p>
+            <p>Tippe auf <strong>Markt jetzt scannen</strong>. Das ist ein echter Scan auf Kraken:</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/kraken-crypto-screener/images/05-kraken-results.webp" alt="Kraken-Scan-Ergebnisse in BitLogic: 8 Treffer in 104 Sekunden, darunter ENAUSD mit Einstieg, Ziel und Stop" width="540" height="1205" loading="lazy">
@@ -297,7 +297,7 @@
             </figure>
 
             <h3>Schritt 5: Aus dem Scan einen Alarm machen</h3>
-            <p>Die Live-Überwachung (Live Monitoring) wiederholt dieselbe Strategie im Hintergrund (alle 5, 15 oder 30 Minuten, jede Stunde, alle 4 Stunden oder einmal am Tag) und meldet sich, wenn ein neues Paar passt, auch bei geschlossener App. Kostenlos läuft eine Live-Überwachung, mit Pro bis zu fünf. Mit Pro kommen dieselben Alarme auch per Telegram.</p>
+            <p>Die Live-Überwachung wiederholt dieselbe Strategie im Hintergrund (alle 5, 15 oder 30 Minuten, jede Stunde, alle 4 Stunden oder einmal am Tag) und meldet sich, wenn ein neues Paar passt, auch bei geschlossener App. Kostenlos läuft eine Live-Überwachung, mit Pro bis zu fünf. Mit Pro kommen dieselben Alarme auch per Telegram.</p>
 
             <h2>Was ein Scan auf Kraken gefunden hat</h2>
             <p>Wir haben dieselbe Regel am 26. September 2026 zweimal auf Kraken Spot ausgeführt, mit 1-Stunden-Kerzen:</p>
@@ -317,24 +317,28 @@
             <p>Der Unterschied ist die Lektion. Ohne Filter füllte sich die Liste mit Token, die kaum gehandelt werden. Mit Filter blieben acht liquide Paare übrig, darunter ENA, XPL und PUMP: Paare, bei denen du den Einstiegspreis auch wirklich bekommen könntest. Das sind Scan-Ergebnisse, keine Empfehlungen: Ein Treffer heißt nur, dass das Paar die Regel in diesem Moment erfüllt hat.</p>
 
             <h2>Drei Regeln für Kraken</h2>
-            <p>Die Regeln stehen hier wie in der englischen Version der App. Es sind Lernbeispiele, keine Handels-Setups.</p>
+            <p>Die Regeln stehen hier wie in der deutschen App (Android und Windows). Es sind Lernbeispiele, keine Handels-Setups.</p>
             <h3>1. Rücksetzer im Trend</h3>
-            <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
-    Is Less Than 40
-AND Close [1h] Is Greater Than
-    EMA(200) [1h]</code></pre>
+            <pre class="rule-block"><code>WENN RSI(14) [1h,
+     Letzte geschlossene]
+     Ist kleiner als 40
+UND  Close [1h] Ist größer als
+     EMA(200) [1h]</code></pre>
             <p>Findet Paare, die kurzfristig abgekühlt sind, während der langfristige Trend weiter nach oben zeigt.</p>
             <h3>2. Ausbruch mit Volumen</h3>
-            <pre class="rule-block"><code>IF  Close [4h, Last Closed]
-    Crosses Above
-    Bollinger Upper (20, 2)
-AND Volume [4h] Is Greater Than
-    Volume SMA(20) x 1.5</code></pre>
+            <pre class="rule-block"><code>WENN Close [4h,
+     Letzte geschlossene]
+     Kreuzt nach oben
+     Bollinger Upper (20, 2)
+UND  Volume [4h] Ist größer als
+     Volume SMA(20) x 1.5</code></pre>
             <p>Ein Schluss über dem oberen Band zählt nur, wenn das Volumen ihn bestätigt.</p>
             <h3>3. Umkehrkerze im überverkauften Bereich</h3>
-            <pre class="rule-block"><code>IF  Hammer [4h, Last Closed]
-    Is Bullish
-AND RSI(14) [4h] Is Less Than 35</code></pre>
+            <pre class="rule-block"><code>WENN Hammer [4h,
+     Letzte geschlossene]
+     Ist bullisch
+UND  RSI(14) [4h]
+     Ist kleiner als 35</code></pre>
             <p>Erkennt eine Umkehrkerze, die sich bildet, wenn das Momentum schon überdehnt ist. Soll eines von zwei Mustern denselben Alarm auslösen, füge eine zweite Long-Regel hinzu: BitLogic prüft jede Regel einzeln und meldet sich, wenn eine davon passt.</p>
 
             <h2>Kraken-Zeiteinheiten in BitLogic</h2>
@@ -397,7 +401,7 @@ AND RSI(14) [4h] Is Less Than 35</code></pre>
             <p>Kraken Pro meldet sich, wenn ein Preis erreicht ist. Welches seiner Hunderte Paare gerade dein Muster gebildet hat, kann es dir nicht sagen; ein Screener schon. Schreib die Regel einmal, filtere illiquide Paare heraus und lass die Live-Überwachung Kraken für dich beobachten.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
-                <a href="../../crypto-screener/#screener" class="download-btn primary-download">
+                <a href="../../crypto-screener/app.html?lang=de" class="download-btn primary-download">
                     <div class="btn-text"><span class="btn-small">Kostenlos · Ohne Anmeldung · Im Browser</span><span class="btn-large">Screener kostenlos testen</span></div>
                 </a>
                 <a href="../okx-screener/" class="ghost-btn">OKX-Screener →</a>
