@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Bybit-futuresscreener: finn pumper og trender | BitLogic</title>
+    <meta name="description" content="Sjekk alle Bybit-perpetuals med dine egne regler: pumper, volumtopper, utbrudd og trender. Varsler på mobilen eller via Telegram, uten kode.">
+    <link rel="canonical" href="https://bitlogic.info/no/bybit-futures-screener/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/bybit-futures-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-futuros-bybit/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/screener-futuros-bybit/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/screener-futures-bybit/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/bybit-futures-screener/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/bybit-futures-screener/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/bybit-futures-screener/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/bybit-futures-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/bybit-vadeli-tarayici/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/bybit-futures-screener/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/bybit-futures-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="Bybit-futuresscreener: finn pumper og trender | BitLogic">
+    <meta property="og:description" content="Sjekk alle Bybit-perpetuals med dine egne regler: pumper, volumtopper, utbrudd og trender. Varsler på mobilen eller via Telegram, uten kode.">
+    <meta property="og:url" content="https://bitlogic.info/no/bybit-futures-screener/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bybit-futuresscreener: finn pumper og trender | BitLogic">
+    <meta name="twitter:description" content="Sjekk alle Bybit-perpetuals med dine egne regler: pumper, volumtopper, utbrudd og trender. Varsler på mobilen eller via Telegram, uten kode.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Bybit-futuresscreener: finn pumper, utbrudd og trender",
+      "description": "Sjekk alle Bybit-perpetuals med dine egne regler: pumper, volumtopper, utbrudd og trender. Varsler på mobilen eller via Telegram, uten kode.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/bybit-futures-screener/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Bybit"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hvilken kryptoscreener passer til Bybit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det avhenger av hva du handler. Vil du ha varsler på dine egne regler for alle Bybit-perpetuals på mobilen eller via Telegram, skanner BitLogic opptil 400 kontrakter om gangen og kan gjenta sjekken med få minutters mellomrom."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor utløses ikke Bybit-kursvarslene mine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De utløses bare på kursnivået til coinen du satte dem opp for. De reagerer ikke på indikatorer, volum eller andre coins. Til det trenger du en screener med regelbaserte varsler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan BitLogic oppdage pumper på Bybit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. En regel som «sluttkurs 3 % høyere på 15-minutterslyset OG volum over det dobbelte av snittet for 20 lys» markerer enhver Bybit-perpetual med den bevegelsen, og liveovervåkingen sjekker det av seg selv."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg bruke Bybit i mitt land?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det avhenger av hvor du bor og av produktet, og det kan endre seg med reguleringen. BitLogic leser bare offentlige data og kontrollerer ikke om du kan opprette konto. Sjekk den offisielle nettsiden til Bybit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Trenger BitLogic API-nøkkelen min til Bybit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. BitLogic leser bare offentlige markedsdata fra Bybit og utfører aldri handler."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bybit-screener",
+          "item": "https://bitlogic.info/no/bybit-futures-screener/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/bybit-futures-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-futuros-bybit/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/screener-futuros-bybit/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/screener-futures-bybit/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/bybit-futures-screener/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/bybit-futures-screener/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/bybit-futures-screener/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/bybit-futures-screener/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/bybit-vadeli-tarayici/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/bybit-futures-screener/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Bybit-screener</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Børsguide</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>Bybit-futuresscreener: finn pumper, utbrudd og trender</h1>
+
+            <p><strong>Kort fortalt:</strong> Kursvarslene på Bybit følger én coin om gangen og reagerer bare på prisen. En <strong>Bybit-futuresscreener</strong> sjekker alle perpetual-kontrakter med regelen din (en trend, en volumtopp, et hopp på 15 minutter) og viser hvilke som oppfyller den. I en test 26. september 2026 skannet BitLogic 400 Bybit-perpetuals på 73 sekunder og fant 39 med en trendregel.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Testresultater fra 26. september 2026. BitLogic er et analyseverktøy: Det utfører ingen handler og ber ikke om API-nøkler. Ingenting på denne siden er finansiell rådgivning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Last ned BitLogic ↓</a>
+            </div>
+
+            <p>BitLogic er en kryptoscreener uten kode, med varsler til iPhone, Android og Windows og en gratis screener i nettleseren. Den sjekker opptil 400 par på en børs med reglene du bygger, og sender treff som push-varsel og med Pro også via Telegram.</p>
+            <h2>Hvorfor kursvarslene på Bybit ikke er nok</h2>
+            <p>Når et Bybit-varsel «ikke virker», er det ofte ikke ødelagt: Det er bare ikke laget for det traderen trenger.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Behov</th><th>Kursvarsel i Bybit</th><th>Regel i BitLogic</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>«Si fra når SOL når X»</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>«Si fra når en perpetual stiger 3 % på 15 minutter»</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>«RSI er over 30 igjen, og kursen er fortsatt over EMA 50»</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>«Volumet er dobbelt så høyt som snittet»</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>Short-oppsett i tillegg til long</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>Varsel via Telegram</td><td>✗</td><td>✓ (Pro)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Kan du bruke Bybit i landet ditt?</h2>
+            <div class="post-callout"><strong>Viktig:</strong> Å skanne offentlige markedsdata fra Bybit er noe annet enn å handle på Bybit. Hvilke tjenester som tilbys, særlig derivater, avhenger av landet og endrer seg med reguleringen. Sjekk på den offisielle nettsiden til Bybit om børsen er tilgjengelig der du bor, og med hvilke produkter, før du oppretter konto eller setter inn penger.</div>
+            <p>Et praktisk tips: BitLogic leser det globale markedet på Bybit. Bruker du en regional Bybit-plattform, kan noen av parene i resultatene mangle der.</p>
+            <h2 id="slik-gjor-du">Slik skanner du Bybit-futures</h2>
+            <h3>Trinn 1: Velg Bybit og futures</h3>
+            <p>Velg Bybit og deretter futures for USDT-perpetuals, eller spot. Sett et minstevolum så illikvide kontrakter faller bort; testen brukte 5 millioner dollar om dagen. Skjermbildene viser den engelske versjonen av appen.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/bybit-futures-screener/images/01-bybit-setup.webp" alt="Strategibyggeren i BitLogic med Bybit Futures og et minstevolum på 5 millioner om dagen" width="540" height="1205" loading="lazy">
+                <figcaption>Bybit Futures med et minstevolum på 5 millioner dollar om dagen.</figcaption>
+            </figure>
+
+            <h3>Trinn 2: Bygg eller last inn en regel</h3>
+            <p>Alle betingelsene må være oppfylt før en kontrakt dukker opp. Bygg din egen, eller begynn med en mal:</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="Strategibyggeren i BitLogic på norsk: volum større enn snittet av 20 lys, take profit 3,5 % og stop loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Strategibyggeren på norsk: volumbetingelsen fra EMA Cross Momentum, med take profit på 3,5 % og stop loss på 1,5 %.</figcaption>
+            </figure>
+
+            <h3>Trinn 3: Skann</h3>
+
+            <figure class="blog-shot">
+                <img src="../../blog/bybit-futures-screener/images/02-bybit-results.webp" alt="Skanneresultater fra BitLogic for Bybit-perpetuals: 39 på 73 sekunder, blant andre SOLUSDT, ONDOUSDT og TAOUSDT" width="540" height="1205" loading="lazy">
+                <figcaption>39 treff blant 400 perpetuals på 73 sekunder.</figcaption>
+            </figure>
+
+            <h3>Trinn 4: Automatiser</h3>
+            <p>Liveovervåking gjentar strategien i bakgrunnen (hvert 5., 15. eller 30. minutt, hver time, hver 4. time eller én gang om dagen) på de 200 mest handlede parene og sier fra når et nytt par dukker opp, også når appen er lukket. Gratis kjører én overvåking; med Pro opptil fem, og da kommer varslene også via Telegram.</p>
+            <h2>To tester på Bybit, to svært ulike svar</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Regel</th><th>Lys</th><th>Kontrakter</th><th>Varighet</th><th>Resultat</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Trend: EMA 9 > 21 > 200, volum over snittet</td><td>1h</td><td>400</td><td>73 s</td><td>39</td></tr>
+                        <tr><td>RSI krysser over 30 igjen, kurs over EMA 50</td><td>15m</td><td>400</td><td>23 s</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Null er et ekte resultat, ikke en feil. Den andre regelen krever en sjelden kombinasjon: momentum som snur ut av oversolgt mens kursen fortsatt ligger over snittet sitt. På de fleste 15-minutterslys oppfyller ingen Bybit-kontrakt det.</p>
+            <p>Slik bør varsler oppføre seg. En løs regel utløses hele tiden, og til slutt slår du den av. En streng regel er stille til noe uvanlig skjer, og det er nettopp da du vil vite det.</p>
+            <p>Dette er skanneresultater, ikke anbefalinger. Et par på listen betyr bare at det oppfylte regelen i det øyeblikket.</p>
+            <h2>Tre regler for Bybit</h2>
+            <p>Reglene står som i den norske appen. Det er eksempler til læring, ikke oppsett for handel.</p>
+            <h3>1. Pumpedetektor</h3>
+            <pre class="rule-block"><code>HVIS Close [15m, Sist lukkede]
+     Øker med % 3
+OG   Volume [15m]
+     Er større enn
+     Volume SMA(20) x 2</code></pre>
+            <p>«Øker med %» sammenligner det sist lukkede lyset med det forrige. Regelen markerer enhver perpetual som har steget 3 % eller mer på ett 15-minutterslys, med dobbelt så høyt volum som normalt.</p>
+            <h3>2. Dumpdetektor (short-regel)</h3>
+            <pre class="rule-block"><code>HVIS Close [15m, Sist lukkede]
+     Synker med % 3
+OG   Volume [15m]
+     Er større enn
+     Volume SMA(20) x 2</code></pre>
+            <p>Samme logikk motsatt vei. Legg den til som short-regel i samme strategi, så dekker ett varsel begge retninger.</p>
+            <h3>3. Inngang ved en korreksjon i trenden</h3>
+            <pre class="rule-block"><code>HVIS RSI(14) [1h,
+     Sist lukkede]
+     Mellom 35 og 45
+OG   EMA(50) [1h]
+     Er større enn
+     EMA(200) [1h]</code></pre>
+            <p>Finner en RSI som har kjølnet i en etablert stigende trend: en korreksjon, ikke et brudd ned.</p>
+            <h2>Legg til varsler for hele markedet</h2>
+            <p>Den som handler perpetuals, følger med på mer enn kursen. BitLogic har også ferdige varsler for funding, open interest, volumtopper og prisavvik, samt en likvidasjonsmonitor for Binance. Hver har sin egen terskel. Les om <a href="../../blog/funding-rate-alerts-explained/" hreflang="en" lang="en">funding rate-varsler</a> og <a href="../../blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">likvidasjonsvarsler</a>.</p>
+            <h2>Bybit-tidsrammer i BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Marked</th><th>Tidsrammer</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Spot og futures</td><td>1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Skann Bybit gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Før du handler: test regelen på historiske data</h2>
+            <p>Screeneren viser hvilke par på Bybit som oppfyller regelen i dag. Den sier ikke om regelen har fungert de siste årene. Finn det ut først med en backtest som tar med gebyrer og slippage. Begynn med guiden om <a href="../../blog/no-code-crypto-backtesting/" hreflang="en" lang="en">backtesting uten kode</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Hvilken kryptoscreener passer til Bybit?</h3>
+            <p>Det avhenger av hva du handler. Vil du ha varsler på dine egne regler for alle Bybit-perpetuals på mobilen eller via Telegram, skanner BitLogic opptil 400 kontrakter om gangen og kan gjenta sjekken med få minutters mellomrom.</p>
+            <h3 class="faq-q">Hvorfor utløses ikke Bybit-kursvarslene mine?</h3>
+            <p>De utløses bare på kursnivået til coinen du satte dem opp for. De reagerer ikke på indikatorer, volum eller andre coins. Til det trenger du en screener med regelbaserte varsler.</p>
+            <h3 class="faq-q">Kan BitLogic oppdage pumper på Bybit?</h3>
+            <p>Ja. En regel som «sluttkurs 3 % høyere på 15-minutterslyset OG volum over det dobbelte av snittet for 20 lys» markerer enhver Bybit-perpetual med den bevegelsen, og liveovervåkingen sjekker det av seg selv.</p>
+            <h3 class="faq-q">Kan jeg bruke Bybit i mitt land?</h3>
+            <p>Det avhenger av hvor du bor og av produktet, og det kan endre seg med reguleringen. BitLogic leser bare offentlige data og kontrollerer ikke om du kan opprette konto. Sjekk den offisielle nettsiden til Bybit.</p>
+            <h3 class="faq-q">Trenger BitLogic API-nøkkelen min til Bybit?</h3>
+            <p>Nei. BitLogic leser bare offentlige markedsdata fra Bybit og utfører aldri handler.</p>
+
+            <h2>Konklusjon</h2>
+            <p>Bybit-varsler er laget for én coin og én pris. I perpetuals skjer det noe overalt samtidig. En screener som sjekker 400 kontrakter med regelen din og er stille til noe reelt skjer, er det riktige verktøyet.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="../binance-screener/" class="ghost-btn">Binance-screener →</a>
+            </div>
+
+            <p class="post-disclaimer">Ingenting på denne siden er finansiell rådgivning. Derivater er giret og svært risikable, og tilgjengeligheten til børsene endrer seg: Sjekk vilkårene til Bybit for ditt land. BitLogic er ikke tilknyttet Bybit. Vil du heller lese på engelsk? Se <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit futures screener</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../binance-screener/" class="related-card">
+                        <h4>Binance-screener</h4>
+                        <p>Varsler på RSI, EMA og volum for opptil 400 spot- eller futurespar.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/binance-screener/">Binance-screener</a>
+                        <a href="../../no/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../no/okx-screener/">OKX-screener</a>
+                        <a href="../../no/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../no/kraken-screener/">Kraken-screener</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

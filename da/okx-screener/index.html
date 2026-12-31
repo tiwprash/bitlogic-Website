@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>OKX-screener: spot og perpetuals med alarmer | BitLogic</title>
+    <meta name="description" content="Tjek op til 400 spotpar eller perpetuals på OKX med egne regler for EMA, RSI og volumen, og få alarmer på mobilen eller via Telegram. Gratis.">
+    <link rel="canonical" href="https://bitlogic.info/da/okx-screener/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/okx-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-okx/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/screener-okx/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/screener-okx/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/okx-screener/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/okx-screener/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/okx-screener/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/okx-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/okx-tarayici/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/okx-screener/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/okx-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="da_DK">
+    <meta property="og:title" content="OKX-screener: spot og perpetuals med alarmer | BitLogic">
+    <meta property="og:description" content="Tjek op til 400 spotpar eller perpetuals på OKX med egne regler for EMA, RSI og volumen, og få alarmer på mobilen eller via Telegram. Gratis.">
+    <meta property="og:url" content="https://bitlogic.info/da/okx-screener/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OKX-screener: spot og perpetuals med alarmer | BitLogic">
+    <meta name="twitter:description" content="Tjek op til 400 spotpar eller perpetuals på OKX med egne regler for EMA, RSI og volumen, og få alarmer på mobilen eller via Telegram. Gratis.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "OKX-screener: scan spot og perpetuals med dine egne alarmer",
+      "description": "Tjek op til 400 spotpar eller perpetuals på OKX med egne regler for EMA, RSI og volumen, og få alarmer på mobilen eller via Telegram. Gratis.",
+      "inLanguage": "da",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/da/okx-screener/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "OKX"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "da",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Har OKX en kryptoscreener?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OKX har markedslister og kursalarmer, men ingen screener, der filtrerer alle par med din egen tekniske regel. BitLogic scanner op til 400 perpetuals eller spotpar på OKX ad gangen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan BitLogic scanne perpetuals på OKX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Vælg OKX og futuresmarkedet for perpetuals med USDT-margin, eller spot for spotparrene."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Må jeg bruge OKX i mit land?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det afhænger af, hvor du bor, og af produktet, og det kan ændre sig med reguleringen. BitLogic læser kun offentlige data og kontrollerer ikke, om du må oprette en konto. Tjek den officielle hjemmeside for OKX."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Skal BitLogic bruge min API-nøgle til OKX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. BitLogic læser kun offentlige markedsdata fra OKX og udfører aldrig handler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg få alarmer fra OKX på Telegram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. BitLogic Pro sender hvert match fra liveovervågningen til Telegram. Du forbinder med ét tryk og trykker på Start i botten."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/da/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "OKX-screener",
+          "item": "https://bitlogic.info/da/okx-screener/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til indholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../da/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åbn menuen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../da/gratis-krypto-screener/">Screener</a>
+                    <a href="../../da/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                    <a href="../../da/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=da">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprog: Dansk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DA</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/okx-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-okx/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/screener-okx/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/screener-okx/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/okx-screener/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/okx-screener/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/okx-screener/" hreflang="da" lang="da" aria-current="page">Dansk</a>
+                            <a href="/no/okx-screener/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/okx-tarayici/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/okx-screener/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Hent gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødkrummesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">OKX-screener</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Børsguide</span>
+                <span>Af <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Udgivet <time datetime="2026-12-31">31. december 2026</time></span>
+                <span>Opdateret <time datetime="2026-12-31">31. december 2026</time></span>
+            </div>
+
+            <h1>OKX-screener: scan spot og perpetuals med dine egne alarmer</h1>
+
+            <p><strong>Kort fortalt:</strong> Kursalarmerne på OKX følger én coin ad gangen og reagerer kun på prisen. Vil du vide, hvilke af de hundredvis af par der opfylder en teknisk opsætning, skal du bruge en <strong>OKX-screener</strong>. BitLogic tjekker op til 400 af de mest handlede perpetuals eller spotpar med de regler, du bygger. I en test den 26. september 2026 var scanningen færdig på 62 sekunder med 25 match.</p>
+            <p class="post-disclaimer">Af BitLogic-teamet. Udgivet den 31. december 2026. Testresultater fra den 26. september 2026. BitLogic er et analyseværktøj: Det udfører ingen handler og beder ikke om API-nøgler. Intet på denne side er finansiel rådgivning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=da" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uden konto · I browseren</span><span class="btn-large">Prøv den gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Hent BitLogic ↓</a>
+            </div>
+
+            <p>BitLogic er en kryptoscreener uden kode med alarmer til iPhone, Android og Windows og en gratis screener i browseren. Den tjekker op til 400 par på en børs med de regler, du bygger, og sender match som push-besked og med Pro også via Telegram.</p>
+            <h2>Hvad OKX-alarmer kan, og hvad de ikke kan</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>Kursalarmer på OKX</th><th>Regler i BitLogic</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Følger</td><td>Én coin, du vælger</td><td>Op til 400 par på én gang</td></tr>
+                        <tr><td>Udløses af</td><td>Et kursniveau eller en ændring i %</td><td>Enhver kombination af indikatorer, kurs og volumen</td></tr>
+                        <tr><td>Forstår RSI, EMA, MACD</td><td>Nej</td><td>Ja</td></tr>
+                        <tr><td>Short-signaler</td><td>Nej</td><td>Ja, med en egen short-regel</td></tr>
+                        <tr><td>Kommer via</td><td>OKX-appen</td><td>Push-besked og med Pro også Telegram</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>OKX-alarmer er fine til »sig til, når BTC når X«. De svarer ikke på »hvilke perpetuals har netop krydset EMA 200 med stigende volumen?«. Det er en screeners opgave.</p>
+            <h2>Må du bruge OKX i dit land?</h2>
+            <div class="post-callout"><strong>Vigtigt:</strong> At scanne offentlige markedsdata fra OKX er noget andet end at handle på OKX. Hvilke tjenester der tilbydes, især derivater, afhænger af landet og ændrer sig med reguleringen. I EU skal kryptoudbydere have en tilladelse efter MiCA. Tjek på den officielle hjemmeside for OKX, om børsen er tilgængelig, hvor du bor, og med hvilke produkter, før du opretter en konto eller indsætter penge.</div>
+            <p>BitLogic læser det globale marked på OKX. Bruger du en regional platform, kan du måske ikke handle alle par fra resultaterne dér. Er derivater ikke tilgængelige for dig, så scan spotmarkedet.</p>
+            <h2 id="saadan-goer-du">Sådan scanner du OKX med BitLogic</h2>
+            <h3>Trin 1: Vælg OKX og et marked</h3>
+            <p>Vælg OKX og derefter futures (perpetuals med USDT-margin) eller spot. En minimumsvolumen holder illikvide kontrakter ude; testen brugte 5 mio. dollar om dagen. Skærmbillederne viser den engelske version af appen.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/okx-crypto-screener/images/01-okx-setup.webp" alt="BitLogics strategibygger med OKX Futures og en minimumsvolumen på 5 mio. om dagen" width="540" height="1205" loading="lazy">
+                <figcaption>OKX Futures med en minimumsvolumen på 5 mio. dollar om dagen.</figcaption>
+            </figure>
+
+            <h3>Trin 2: Byg eller indlæs en regel</h3>
+            <p>Testen brugte stablede EMA’er: EMA 9 over 21, 21 over 200 og volumen over gennemsnittet af 20 lys. Alle betingelser skal være opfyldt.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="BitLogics strategibygger på dansk: volumen større end gennemsnittet af 20 lys, take profit 3,5 % og stop loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Strategibyggeren på dansk: volumenbetingelsen fra EMA Cross Momentum med en take profit på 3,5 % og et stop loss på 1,5 %.</figcaption>
+            </figure>
+
+            <h3>Trin 3: Scan</h3>
+
+            <figure class="blog-shot">
+                <img src="../../blog/okx-crypto-screener/images/02-okx-results.webp" alt="Scanningsresultater fra BitLogic for OKX-perpetuals: 25 på 62 sekunder med indgang, mål og stop" width="540" height="1205" loading="lazy">
+                <figcaption>25 match blandt 400 OKX-perpetuals på 62 sekunder.</figcaption>
+            </figure>
+
+            <p>Hvert match viser retningen, en indgang, en take profit, et stop loss og det forhold mellem risiko og afkast, der følger af dem.</p>
+            <h3>Trin 4: Automatisér</h3>
+            <p>Liveovervågning gentager strategien i baggrunden (hvert 5., 15. eller 30. minut, hver time, hver 4. time eller én gang om dagen) på de 200 mest handlede par og giver besked, når et nyt par dukker op, også når appen er lukket. Gratis kører én overvågning; med Pro op til fem, og så kommer alarmerne også via Telegram.</p>
+            <h2>Testen: OKX-perpetuals den 26. september 2026</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Indstilling</th><th>Værdi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Marked</td><td>USDT-perpetuals på OKX, lys på 1 time</td></tr>
+                        <tr><td>Regel</td><td>EMA 9 > EMA 21 > EMA 200, volumen over gennemsnittet</td></tr>
+                        <tr><td>Filter</td><td>5 mio. dollar i døgnvolumen</td></tr>
+                        <tr><td>Par</td><td>400</td></tr>
+                        <tr><td>Varighed</td><td>62 sekunder</td></tr>
+                        <tr><td>Resultat</td><td>25 match</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>25 af 400 er godt 6 %. For en trendregel er det et godt tegn: bred nok til at finde noget i næsten ethvert marked og stram nok til, at du kan se på hvert resultat.</p>
+            <p>Det er scanningsresultater, ikke anbefalinger. Et par på listen betyder kun, at det opfyldte reglen i det øjeblik.</p>
+            <h2>Tre regler til OKX-perpetuals</h2>
+            <p>Reglerne står, som de gør i den danske app. Det er eksempler til læring, ikke opsætninger til handel.</p>
+            <h3>1. Fortsat momentum</h3>
+            <pre class="rule-block"><code>HVIS EMA(9) [1h,
+     Senest lukkede]
+     Er større end
+     EMA(21) [1h]
+OG   EMA(21) [1h]
+     Er større end
+     EMA(200) [1h]
+OG   RSI(14) [1h]
+     Mellem 50 og 70</code></pre>
+            <p>Leder efter trends med plads opad. RSI-intervallet udelader coins, der allerede er løbet for langt.</p>
+            <h3>2. Short efter en mislykket optur (short-regel)</h3>
+            <pre class="rule-block"><code>HVIS RSI(14) [15m,
+     Senest lukkede]
+     Krydser ned under 70
+OG   Close [15m]
+     Er mindre end
+     EMA(50) [15m]</code></pre>
+            <p>Perpetuals kan handles i begge retninger, og BitLogic tjekker short-regler på samme måde som long-regler.</p>
+            <h3>3. Kraftig bevægelse med høj volumen</h3>
+            <pre class="rule-block"><code>HVIS Close [15m,
+     Senest lukkede]
+     Stiger med % 2
+OG   Volume [15m]
+     Er større end
+     Volume SMA(20) x 2</code></pre>
+            <p>»Stiger med %« sammenligner det senest lukkede lys med det forrige. Reglen markerer kontrakter, der er steget 2 % eller mere på ét 15-minutters lys med dobbelt så høj volumen som normalt: ofte det første tegn på, at noget er i gang.</p>
+            <h2>OKX-tidsrammer i BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Marked</th><th>Tidsrammer</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Spot og perpetuals</td><td>1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Kombinér med funding- og likvidationsalarmer</h2>
+            <p>BitLogics markedsalarmer dækker funding, open interest, volumenspring og prisanomalier samt store likvidationer på Binance. Hver har sin egen grænse og kører ved siden af dine regler. Læs om <a href="../../blog/funding-rate-alerts-explained/" hreflang="en" lang="en">funding rate-alarmer</a> og <a href="../../blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">likvidationsalarmer</a>.</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Scan OKX gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT PÅ</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT I</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT I</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Før du handler: test reglen på historiske data</h2>
+            <p>Screeneren viser, hvilke par på OKX der opfylder reglen i dag. Den siger ikke, om reglen har virket de seneste år. Find ud af det først med en backtest, der regner gebyrer og slippage med. Begynd med guiden om <a href="../../blog/no-code-crypto-backtesting/" hreflang="en" lang="en">backtesting uden kode</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtests · Windows</span><span class="btn-large">Hent BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+            <h2>Ofte stillede spørgsmål</h2>
+            <h3 class="faq-q">Har OKX en kryptoscreener?</h3>
+            <p>OKX har markedslister og kursalarmer, men ingen screener, der filtrerer alle par med din egen tekniske regel. BitLogic scanner op til 400 perpetuals eller spotpar på OKX ad gangen.</p>
+            <h3 class="faq-q">Kan BitLogic scanne perpetuals på OKX?</h3>
+            <p>Ja. Vælg OKX og futuresmarkedet for perpetuals med USDT-margin, eller spot for spotparrene.</p>
+            <h3 class="faq-q">Må jeg bruge OKX i mit land?</h3>
+            <p>Det afhænger af, hvor du bor, og af produktet, og det kan ændre sig med reguleringen. BitLogic læser kun offentlige data og kontrollerer ikke, om du må oprette en konto. Tjek den officielle hjemmeside for OKX.</p>
+            <h3 class="faq-q">Skal BitLogic bruge min API-nøgle til OKX?</h3>
+            <p>Nej. BitLogic læser kun offentlige markedsdata fra OKX og udfører aldrig handler.</p>
+            <h3 class="faq-q">Kan jeg få alarmer fra OKX på Telegram?</h3>
+            <p>Ja. BitLogic Pro sender hvert match fra liveovervågningen til Telegram. Du forbinder med ét tryk og trykker på Start i botten.</p>
+
+            <h2>Konklusion</h2>
+            <p>OKX-alarmer holder øje med en pris. En screener holder øje med en opsætning på alle kontrakter på én gang. Sortér illikvide markeder fra, skriv reglen, og lad liveovervågningen give besked, når OKX opfylder den.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=da" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uden konto · I browseren</span><span class="btn-large">Prøv den gratis screener</span></div>
+                </a>
+                <a href="../kucoin-screener/" class="ghost-btn">KuCoin-screener →</a>
+            </div>
+
+            <p class="post-disclaimer">Intet på denne side er finansiel rådgivning. Derivater er gearede og meget risikable, og børsernes tilgængelighed ændrer sig: Tjek vilkårene hos OKX for dit land. BitLogic er ikke tilknyttet OKX. Vil du hellere læse på engelsk? Se <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX crypto screener</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Læs videre</h3>
+                <div class="related-grid">
+                    <a href="../bybit-futures-screener/" class="related-card">
+                        <h4>Bybit-futuresscreener</h4>
+                        <p>Pumps, volumenspring, udbrud og trends i perpetuals.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                    <a href="../binance-screener/" class="related-card">
+                        <h4>Binance-screener</h4>
+                        <p>Alarmer på RSI, EMA og volumen for op til 400 spot- eller futurespar.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                    <a href="../kucoin-screener/" class="related-card">
+                        <h4>KuCoin-screener</h4>
+                        <p>Altcoin-udbrud blandt de 400 mest handlede par.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med alarmer og strategier uden kode til iPhone, Android, Windows og browseren.</p>
+                    <p class="disclaimer">
+                        <strong>Bemærk:</strong> BitLogic er et værktøj til teknisk analyse og en markedsscanner. Det har ingen tilknytning til de børser, der nævnes på siden, giver ikke finansiel rådgivning og handler ikke for dig. Undersøg altid tingene selv, før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På dansk</h4>
+                    <div class="footer-links">
+                        <a href="../../da/">Forside</a>
+                        <a href="../../da/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../da/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                        <a href="../../da/binance-screener/">Binance-screener</a>
+                        <a href="../../da/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../da/okx-screener/">OKX-screener</a>
+                        <a href="../../da/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../da/kraken-screener/">Kraken-screener</a>
+                        <a href="../../da/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../da/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../da/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../da/tre-ema-strategi/">Strategi med tre EMA’er</a>
+                        <a href="../../da/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../da/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../da/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Virksomhed og jura (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privatlivspolitik</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletning af data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

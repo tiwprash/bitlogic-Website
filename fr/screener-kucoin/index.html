@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Screener KuCoin : repérer les cassures d’altcoins | BitLogic</title>
+    <meta name="description" content="KuCoin liste plus de 800 paires. Vérifiez les 400 plus échangées avec vos règles de volume et de momentum, et recevez des alertes sur mobile ou Telegram.">
+    <link rel="canonical" href="https://bitlogic.info/fr/screener-kucoin/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/kucoin-altcoin-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-kucoin/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/screener-kucoin/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/screener-kucoin/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/kucoin-screener/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/kucoin-screener/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/kucoin-screener/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/kucoin-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kucoin-tarayici/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/kucoin-screener/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/kucoin-altcoin-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Screener KuCoin : repérer les cassures d’altcoins | BitLogic">
+    <meta property="og:description" content="KuCoin liste plus de 800 paires. Vérifiez les 400 plus échangées avec vos règles de volume et de momentum, et recevez des alertes sur mobile ou Telegram.">
+    <meta property="og:url" content="https://bitlogic.info/fr/screener-kucoin/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Screener KuCoin : repérer les cassures d’altcoins | BitLogic">
+    <meta name="twitter:description" content="KuCoin liste plus de 800 paires. Vérifiez les 400 plus échangées avec vos règles de volume et de momentum, et recevez des alertes sur mobile ou Telegram.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Screener KuCoin : repérer les cassures d’altcoins parmi plus de 800 paires",
+      "description": "KuCoin liste plus de 800 paires. Vérifiez les 400 plus échangées avec vos règles de volume et de momentum, et recevez des alertes sur mobile ou Telegram.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/screener-kucoin/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "KuCoin"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "KuCoin a-t-il un screener ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KuCoin propose des listes de marchés, des classements et des alertes de prix, mais pas de screener qui vérifie toutes les paires avec votre propre règle technique. BitLogic analyse jusqu’à 400 des paires les plus échangées."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment trouver des cassures d’altcoins sur KuCoin ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Utilisez un filtre de volume pour écarter les paires illiquides, puis une règle qui associe un pic de volume à une confirmation du prix, par exemple un volume supérieur au triple de sa moyenne sur 20 bougies avec une bougie haussière. Laissez la surveillance en direct la répéter toutes les quelques minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je utiliser KuCoin dans mon pays ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cela dépend de votre lieu de résidence et du produit, et peut changer avec la réglementation. BitLogic lit seulement des données publiques et ne vérifie pas si vous pouvez ouvrir un compte. Consultez le site officiel de KuCoin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je recevoir les alertes KuCoin sur Telegram ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. BitLogic Pro envoie chaque résultat de la surveillance en direct sur Telegram. Vous vous connectez d’une pression, puis vous appuyez sur Démarrer dans le bot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic a-t-il besoin de ma clé API KuCoin ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. BitLogic lit uniquement les données de marché publiques de KuCoin et ne passe jamais d’ordre."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Screener KuCoin",
+          "item": "https://bitlogic.info/fr/screener-kucoin/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/kucoin-altcoin-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-kucoin/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/screener-kucoin/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/screener-kucoin/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/kucoin-screener/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/kucoin-screener/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/kucoin-screener/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/kucoin-screener/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/kucoin-tarayici/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/kucoin-screener/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Screener KuCoin</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Guide de plateforme</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>Screener KuCoin : repérer les cassures d’altcoins parmi plus de 800 paires</h1>
+
+            <p><strong>En bref :</strong> KuCoin liste plus de 800 paires spot en USDT. C’est pour cela que les traders d’altcoins l’utilisent, et pour cela que personne ne peut la suivre à la main. Les alertes de prix couvrent une crypto à la fois ; un <strong>screener KuCoin</strong> vérifie les 400 paires les plus échangées en moins d’une minute avec votre règle de momentum ou de volume. Lors d’un test du 26 septembre 2026, BitLogic a mis 52 secondes et renvoyé trois signaux : deux à l’achat et un à la vente.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. Résultats des tests du 26 septembre 2026. BitLogic est un outil d’analyse : il ne passe aucun ordre et ne demande pas de clé API. Rien sur cette page n’est un conseil financier.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Télécharger BitLogic ↓</a>
+            </div>
+
+            <p>BitLogic est un screener crypto sans code, avec des alertes pour iPhone, Android et Windows et un screener gratuit dans le navigateur. Il vérifie jusqu’à 400 paires d’une plateforme avec les règles que vous créez et vous envoie les résultats en notification push et, avec Pro, aussi sur Telegram.</p>
+            <h2>Pouvez-vous utiliser KuCoin dans votre pays ?</h2>
+            <div class="post-callout"><strong>Important :</strong> analyser les données publiques de KuCoin n’est pas la même chose que trader sur KuCoin. Les services proposés, surtout les produits dérivés, dépendent du pays et évoluent avec la réglementation. Dans l’Union européenne, les prestataires crypto doivent être agréés selon le règlement MiCA. Avant d’ouvrir un compte ou de déposer des fonds, vérifiez sur le site officiel de KuCoin si la plateforme est disponible là où vous vivez, et avec quels produits.</div>
+            <p>La situation réglementaire de KuCoin varie plus que celle de la plupart des plateformes. Si elle n’est pas disponible pour vous, la même méthode fonctionne sur d’autres plateformes analysées par BitLogic, comme <a href="../screener-okx/">OKX</a>, <a href="../screener-kraken/">Kraken</a>, <a href="../screener-binance/">Binance</a> ou <a href="../screener-futures-bybit/">Bybit</a>, selon ce que vous pouvez utiliser là où vous vivez.</p>
+            <h2>Pourquoi KuCoin a plus besoin d’un screener que d’autres</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>KuCoin</th><th>Une grande plateforme type</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Paires spot en USDT</td><td>Plus de 800</td><td>Entre 200 et 400</td></tr>
+                        <tr><td>Part des petites et moyennes cryptos</td><td>Élevée</td><td>Plus faible</td></tr>
+                        <tr><td>Peut-on regarder chaque graphique tous les jours ?</td><td>Non</td><td>Difficilement</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>La force de KuCoin, c’est le choix : beaucoup de cryptos y apparaissent avant d’être listées ailleurs. Ce même choix rend le suivi manuel impossible : quand vous arrivez à la crypto qui bouge, elle a déjà bougé.</p>
+            <p>Un screener inverse la démarche. Vous décrivez le mouvement recherché et il vous dit lesquelles des 400 paires les plus échangées sont en train de le faire.</p>
+            <h2 id="mode-d-emploi">Analyser KuCoin avec BitLogic</h2>
+            <h3>Étape 1 : choisir KuCoin</h3>
+            <p>Sélectionnez KuCoin, puis spot ou futures. Ici, le volume minimum est essentiel : beaucoup de paires sont à peine échangées, et un signal sur une paire où vous ne pouvez pas exécuter ne vaut rien. Ce test utilisait 1 million de dollars par jour. Les captures montrent la version anglaise de l’application.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kucoin-altcoin-screener/images/01-kucoin-setup.webp" alt="Éditeur de stratégies BitLogic avec KuCoin Spot, bougies de 15 minutes et volume minimum de 1 million par jour" width="540" height="1205" loading="lazy">
+                <figcaption>KuCoin Spot, bougies de 15 minutes, volume minimum de 1 million de dollars par jour.</figcaption>
+            </figure>
+
+            <h3>Étape 2 : charger ou créer une règle</h3>
+            <p>Le test utilisait le modèle StochRSI Cross, une règle de momentum rapide adaptée aux mouvements brusques des altcoins (<a href="../strategie-rsi-stochastique/">voir le guide</a>) :</p>
+            <ul>
+                <li><strong>Long :</strong> la %K du StochRSI croise au-dessus de la %D alors qu’elle est sous 20.</li>
+                <li><strong>Short :</strong> la %K croise sous la %D alors qu’elle est au-dessus de 80.</li>
+            </ul>
+            <h3>Étape 3 : lancer l’analyse</h3>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kucoin-altcoin-screener/images/02-kucoin-results.webp" alt="Résultats de BitLogic sur KuCoin : trois signaux parmi 400 paires en 52 secondes" width="540" height="1205" loading="lazy">
+                <figcaption>Trois signaux parmi 400 paires en 52 secondes.</figcaption>
+            </figure>
+
+            <h3>Étape 4 : automatiser</h3>
+            <p>La surveillance en direct répète la stratégie en arrière-plan (toutes les 5, 15 ou 30 minutes, toutes les heures, toutes les 4 heures ou une fois par jour) sur les 200 paires les plus échangées et vous prévient quand une nouvelle paire apparaît, même application fermée. La version gratuite permet une surveillance ; Pro en permet jusqu’à cinq et envoie aussi les alertes sur Telegram.</p>
+            <h2>Le test : KuCoin Spot, 26 septembre 2026</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Réglage</th><th>Valeur</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Marché</td><td>Spot USDT de KuCoin, bougies de 15 minutes</td></tr>
+                        <tr><td>Règle</td><td>StochRSI Cross (Long et Short)</td></tr>
+                        <tr><td>Filtre</td><td>1 million de dollars de volume quotidien</td></tr>
+                        <tr><td>Paires</td><td>400 sur plus de 800</td></tr>
+                        <tr><td>Durée</td><td>52 secondes</td></tr>
+                        <tr><td>Résultat</td><td>3 : SUI (achat), XLM (achat), WLD (vente)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Trois signaux pour 400 paires, c’est le bon ordre de grandeur pour une règle de momentum en 15 minutes. Chaque résultat mérite un coup d’œil, et vous ne prenez pas l’habitude d’ignorer les alertes.</p>
+            <p>Ce sont des résultats d’analyse, pas des recommandations. Une paire dans la liste signifie seulement qu’elle remplissait la règle à ce moment-là.</p>
+            <h2>Trois règles altcoins pour KuCoin</h2>
+            <p>Les règles sont écrites comme dans l’application en français. Ce sont des exemples pour apprendre, pas des setups à trader.</p>
+            <h3>1. Le volume s’emballe</h3>
+            <pre class="rule-block"><code>SI Volume [15m,
+   Dernière clôturée]
+   Est supérieur à
+   Volume SMA(20) x 3
+ET Close [15m]
+   Est supérieur à Open [15m]</code></pre>
+            <p>Une bougie haussière avec trois fois le volume habituel : le premier signe typique qu’une petite crypto se met en mouvement.</p>
+            <h3>2. Sortie d’une fourchette étroite</h3>
+            <pre class="rule-block"><code>SI Close [1h,
+   Dernière clôturée]
+   Croise à la hausse
+   Bollinger upper (20,2)
+ET RSI(14) [1h] Entre 55 et 75</code></pre>
+            <p>Repère une cassure au-dessus de la bande portée par le momentum, mais sans excès.</p>
+            <h3>3. Retournement de court terme</h3>
+            <pre class="rule-block"><code>SI EMA(9) [1h,
+   Dernière clôturée]
+   Croise à la hausse
+   EMA(21) [1h]
+ET Close [1h]
+   Est supérieur à
+   EMA(50) [1h]</code></pre>
+            <p>Un croisement rapide ne compte que si le prix est aussi au-dessus de sa moyenne de moyen terme.</p>
+            <h2>Unités de temps KuCoin dans BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Marché</th><th>Unités de temps</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Spot et futures</td><td>1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Analyser KuCoin gratuitement</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONIBLE SUR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">TÉLÉCHARGER SUR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">OBTENIR SUR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Avant de trader : testez la règle sur des données historiques</h2>
+            <p>Le screener montre quelles paires de KuCoin remplissent la règle aujourd’hui. Il ne dit pas si elle a fonctionné ces dernières années. Vérifiez-le d’abord avec un backtest qui tient compte des frais et du slippage. Commencez par le guide du <a href="../../blog/no-code-crypto-backtesting/" hreflang="en" lang="en">backtesting sans coder</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">KuCoin a-t-il un screener ?</h3>
+            <p>KuCoin propose des listes de marchés, des classements et des alertes de prix, mais pas de screener qui vérifie toutes les paires avec votre propre règle technique. BitLogic analyse jusqu’à 400 des paires les plus échangées.</p>
+            <h3 class="faq-q">Comment trouver des cassures d’altcoins sur KuCoin ?</h3>
+            <p>Utilisez un filtre de volume pour écarter les paires illiquides, puis une règle qui associe un pic de volume à une confirmation du prix, par exemple un volume supérieur au triple de sa moyenne sur 20 bougies avec une bougie haussière. Laissez la surveillance en direct la répéter toutes les quelques minutes.</p>
+            <h3 class="faq-q">Puis-je utiliser KuCoin dans mon pays ?</h3>
+            <p>Cela dépend de votre lieu de résidence et du produit, et peut changer avec la réglementation. BitLogic lit seulement des données publiques et ne vérifie pas si vous pouvez ouvrir un compte. Consultez le site officiel de KuCoin.</p>
+            <h3 class="faq-q">Puis-je recevoir les alertes KuCoin sur Telegram ?</h3>
+            <p>Oui. BitLogic Pro envoie chaque résultat de la surveillance en direct sur Telegram. Vous vous connectez d’une pression, puis vous appuyez sur Démarrer dans le bot.</p>
+            <h3 class="faq-q">BitLogic a-t-il besoin de ma clé API KuCoin ?</h3>
+            <p>Non. BitLogic lit uniquement les données de marché publiques de KuCoin et ne passe jamais d’ordre.</p>
+
+            <h2>Conclusion</h2>
+            <p>KuCoin propose plus de cryptos qu’une personne ne peut en suivre. Avec un screener, vous suivez les setups. Écartez les paires illiquides, choisissez une règle de momentum ou de volume et laissez BitLogic vérifier KuCoin pendant que vous faites autre chose.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="../screener-kraken/" class="ghost-btn">Screener Kraken →</a>
+            </div>
+
+            <p class="post-disclaimer">Rien sur cette page n’est un conseil financier. Les produits dérivés utilisent un effet de levier et sont très risqués, et la disponibilité des plateformes évolue : vérifiez les conditions de KuCoin pour votre pays. BitLogic n’est pas affilié à KuCoin. Vous préférez l’anglais ? Lisez <a href="../../blog/kucoin-altcoin-screener/" hreflang="en" lang="en">KuCoin altcoin screener</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../screener-okx/" class="related-card">
+                        <h4>Screener OKX</h4>
+                        <p>Jusqu’à 400 paires spot ou perpétuelles avec vos propres règles.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../strategie-rsi-stochastique/" class="related-card">
+                        <h4>Stratégie RSI stochastique</h4>
+                        <p>Retournements rapides en zone extrême : %K croise %D sous 20 ou au-dessus de 80.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../strategie-bollinger-squeeze/" class="related-card">
+                        <h4>Bollinger Squeeze</h4>
+                        <p>Les cassures après une compression des bandes de Bollinger.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/screener-binance/">Screener Binance</a>
+                        <a href="../../fr/screener-futures-bybit/">Screener futures Bybit</a>
+                        <a href="../../fr/screener-okx/">Screener OKX</a>
+                        <a href="../../fr/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../fr/screener-kraken/">Screener Kraken</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

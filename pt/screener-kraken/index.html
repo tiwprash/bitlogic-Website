@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Screener Kraken: alertas de RSI, EMA e volume | BitLogic</title>
+    <meta name="description" content="O Kraken Pro não tem screener técnico. Verifique os 400 pares mais negociados da Kraken com as suas regras e receba alertas, sem chave de API.">
+    <link rel="canonical" href="https://bitlogic.info/pt/screener-kraken/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/kraken-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-kraken/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/screener-kraken/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/screener-kraken/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/kraken-screener/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/kraken-screener/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/kraken-screener/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/kraken-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kraken-tarayici/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/kraken-screener/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/kraken-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Screener Kraken: alertas de RSI, EMA e volume | BitLogic">
+    <meta property="og:description" content="O Kraken Pro não tem screener técnico. Verifique os 400 pares mais negociados da Kraken com as suas regras e receba alertas, sem chave de API.">
+    <meta property="og:url" content="https://bitlogic.info/pt/screener-kraken/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Screener Kraken: alertas de RSI, EMA e volume | BitLogic">
+    <meta name="twitter:description" content="O Kraken Pro não tem screener técnico. Verifique os 400 pares mais negociados da Kraken com as suas regras e receba alertas, sem chave de API.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Screener Kraken: como verificar 400 pares da Kraken em busca de sinais",
+      "description": "O Kraken Pro não tem screener técnico. Verifique os 400 pares mais negociados da Kraken com as suas regras e receba alertas, sem chave de API.",
+      "inLanguage": "pt-BR",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/pt/screener-kraken/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Equipe do BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Kraken"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "pt",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O Kraken Pro tem um screener?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Ele oferece alertas de preço, volatilidade e watchlist, mas não um screener que filtre pares por indicadores técnicos. O BitLogic faz isso em até 400 pares da Kraken com as regras que você monta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso receber alertas de RSI para a Kraken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, com o BitLogic. Monte uma regra como RSI(14) abaixo de 30 em candles de 1 hora, ative o monitoramento ao vivo e o app avisa quando algum par da Kraken a cumprir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto custa o BitLogic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Análises, editor de regras, monitoramento ao vivo e alertas push são grátis. Visitantes têm 3 análises a cada 24 horas; uma conta grátis remove esse limite. O Pro acrescenta Telegram, app sem anúncios e suporte prioritário por US$ 4,99 ao mês ou US$ 49,99 ao ano, com 7 dias de teste. As lojas mostram o preço na sua moeda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usar a Kraken no meu país?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de onde você mora e do produto, e pode mudar com a regulação. O BitLogic só lê dados públicos e não verifica se você pode abrir uma conta. Confira no site oficial da Kraken."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O BitLogic precisa da minha chave de API da Kraken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O BitLogic lê apenas os dados públicos de mercado da Kraken e nunca executa operações."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://bitlogic.info/pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Screener Kraken",
+          "item": "https://bitlogic.info/pt/screener-kraken/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Pular para o conteúdo</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../pt/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logotipo do BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Abrir o menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../pt/screener-criptomoedas-gratis/">Screener</a>
+                    <a href="../../pt/alternativa-tradingview-gratis/">Alternativa ao TradingView</a>
+                    <a href="../../pt/o-que-e-bitlogic/">O que é o BitLogic</a>
+                    <a href="../../pt/#guias">Guias</a>
+                    <a href="../../crypto-screener/app.html?lang=pt">Testar o screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Português"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>PT</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/kraken-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-kraken/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/screener-kraken/" hreflang="pt" lang="pt" aria-current="page">Português</a>
+                            <a href="/fr/screener-kraken/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/kraken-screener/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/kraken-screener/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/kraken-screener/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/kraken-screener/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/kraken-tarayici/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/kraken-screener/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Baixar grátis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone e iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Trilha de navegação" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Início</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Screener Kraken</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Guia de corretora</span>
+                <span>Pela <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">equipe do BitLogic</a></span>
+                <span>Publicado em <time datetime="2026-12-31">31 de dezembro de 2026</time></span>
+                <span>Atualizado em <time datetime="2026-12-31">31 de dezembro de 2026</time></span>
+            </div>
+
+            <h1>Screener Kraken: como verificar 400 pares da Kraken em busca de sinais</h1>
+
+            <p><strong>Resumo:</strong> o Kraken Pro tem alertas de preço, de volatilidade e de lista de favoritos, mas não um screener técnico. Ele não diz quais pares estão com RSI abaixo de 30 ou acabaram de cruzar médias. Um <strong>screener da Kraken</strong> como o BitLogic verifica os 400 pares mais negociados com as regras que você monta e avisa quando algum as cumpre. Num teste de 26 de setembro de 2026, com volume mínimo, encontrou 8 resultados em 104 segundos.</p>
+            <p class="post-disclaimer">Pela equipe do BitLogic. Publicado em 31 de dezembro de 2026. Resultados dos testes de 26 de setembro de 2026. O BitLogic é uma ferramenta de análise: não executa operações nem pede chaves de API. Nada nesta página é recomendação de investimento.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=pt" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Grátis · Sem cadastro · No navegador</span><span class="btn-large">Testar o screener grátis</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Baixar o BitLogic ↓</a>
+            </div>
+
+            <p>O BitLogic é um screener de criptomoedas sem código, com alertas para iPhone, Android e Windows e um screener grátis no navegador. Ele verifica até 400 pares de uma corretora com as regras que você monta e envia os resultados por notificação push e, com o Pro, também pelo Telegram.</p>
+            <h2>O Kraken Pro tem um screener?</h2>
+            <p>Técnico, não. Os alertas dele se baseiam no preço:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Alerta no Kraken Pro</th><th>O que acompanha</th><th>Limite</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Alertas de preço</td><td>Se um mercado chega ao preço que você define</td><td>Um nível e um mercado por vez</td></tr>
+                        <tr><td>Alertas de volatilidade</td><td>Grandes movimentos nos mercados favoritos</td><td>Só favoritos, sem lógica de indicadores</td></tr>
+                        <tr><td>Alertas de watchlist</td><td>Grandes variações em 24 horas na sua lista</td><td>Só movimento de preço</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Nenhum deles expressa “RSI abaixo de 30 em 1 hora”, “a EMA 9 cruzou acima da 21” ou “volume no dobro da média de 20 candles”, e nenhum olha pares fora da sua lista. Essa é a tarefa de um screener: você descreve o padrão uma vez e ele verifica centenas de pares. (Fonte, em inglês: ajuda da Kraken sobre <a href="https://support.kraken.com/articles/price-alerts" target="_blank" rel="noopener">alertas de preço</a> e <a href="https://support.kraken.com/articles/watchlist-alerts-on-kraken" target="_blank" rel="noopener">alertas de watchlist</a>.)</p>
+            <h2>Você pode usar a Kraken no seu país?</h2>
+            <div class="post-callout"><strong>Importante:</strong> analisar os dados públicos da Kraken é diferente de operar na Kraken. Os serviços oferecidos, principalmente derivativos, dependem do país e mudam com a regulação. Antes de abrir uma conta ou depositar, verifique no site oficial da Kraken se a corretora está disponível onde você mora e com quais produtos.</div>
+            <p>A própria Kraken mantém uma <a href="https://support.kraken.com/articles/where-is-kraken-licensed-or-regulated" target="_blank" rel="noopener">página sobre licenças e países</a> (em inglês).</p>
+            <h2 id="como-usar">Como analisar a Kraken com o BitLogic</h2>
+            <h3>Passo 1: escolha Kraken e o mercado</h3>
+            <p>Spot cobre os pares em USD e USDT; futuros lê os contratos perpétuos da Kraken. O filtro de volume importa: a Kraken lista mais de 700 pares em USD e USDT, e muitos quase não são negociados. Um mínimo de US$ 2 milhões por dia deixa só os que você conseguiria operar. As capturas mostram a versão em inglês do app.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/01-kraken-setup.webp" alt="Editor de estratégias do BitLogic com Kraken Spot, a estratégia EMA Cross Momentum e volume mínimo de 2 milhões" width="540" height="1205" loading="lazy">
+                <figcaption>Kraken Spot com volume mínimo de US$ 2 milhões por dia.</figcaption>
+            </figure>
+
+            <h3>Passo 2: monte a regra</h3>
+            <p>Uma regra é uma sequência de condições, e todas precisam ser cumpridas. Esta procura uma tendência curta dentro de uma tendência longa, com volume crescente. <strong>Último fechado</strong> lê o candle que acabou de fechar, para o sinal não sumir antes do fechamento.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/02-rule-builder.webp" alt="Editor de regras: EMA 9 acima da EMA 21, EMA 21 acima da EMA 200 e volume acima da média de 20 períodos" width="540" height="1205" loading="lazy">
+                <figcaption>Uma regra com três condições: todas precisam ser cumpridas.</figcaption>
+            </figure>
+
+            <h3>Passo 3: defina as saídas</h3>
+            <p>Cada resultado vem com entrada, take profit e stop loss, calculados com as porcentagens que você escolhe.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="Editor de estratégias do BitLogic em português: volume maior que a média de 20 candles, take profit de 3,5% e stop loss de 1,5%" width="540" height="1081" loading="lazy">
+                <figcaption>O editor de estratégias em português: a condição de volume da estratégia EMA Cross Momentum, com take profit de 3,5% e stop loss de 1,5%.</figcaption>
+            </figure>
+
+            <h3>Passo 4: analise</h3>
+
+            <figure class="blog-shot">
+                <img src="../../blog/kraken-crypto-screener/images/05-kraken-results.webp" alt="Resultados do BitLogic na Kraken: 8 em 104 segundos, entre eles ENAUSD, com entrada, alvo e stop" width="540" height="1205" loading="lazy">
+                <figcaption>8 resultados em 104 segundos, cada um com entrada, alvo e stop.</figcaption>
+            </figure>
+
+            <h3>Passo 5: transforme a análise em alerta</h3>
+            <p>O monitoramento ao vivo repete a estratégia em segundo plano (a cada 5, 15 ou 30 minutos, a cada hora, a cada 4 horas ou uma vez por dia) nos 200 pares mais negociados e avisa quando aparece um par novo, mesmo com o app fechado. No plano grátis roda um monitoramento; no Pro, até cinco, e os alertas chegam também pelo Telegram.</p>
+            <h2>O que uma análise na Kraken encontrou</h2>
+            <p>Rodamos a mesma regra duas vezes na Kraken Spot em 26 de setembro de 2026, com candles de 1 hora:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Rodada</th><th>Pares</th><th>Duração</th><th>Resultados</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Sem filtro de volume</td><td>400</td><td>64 s</td><td>89</td></tr>
+                        <tr><td>Volume diário de pelo menos US$ 2 milhões</td><td>400</td><td>104 s</td><td>8</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>A diferença é a lição. Sem filtro, a lista se encheu de tokens que quase não são negociados. Com filtro, sobraram oito pares líquidos, entre eles ENA, XPL e PUMP, em que você poderia de fato conseguir o preço de entrada.</p>
+            <p>Estes são resultados de uma análise, não recomendações. Um par na lista só significa que ele cumpria a regra naquele momento.</p>
+            <h2>Três regras para a Kraken</h2>
+            <p>As regras aparecem como no app em português. São exemplos para estudo, não setups de operação.</p>
+            <h3>1. Correção dentro da tendência</h3>
+            <pre class="rule-block"><code>SE RSI(14) [1h,
+   Último fechado]
+   É menor que 40
+E  Close [1h]
+   É maior que EMA(200) [1h]</code></pre>
+            <p>Encontra pares que esfriaram no curto prazo enquanto a tendência longa continua para cima.</p>
+            <h3>2. Rompimento com volume</h3>
+            <pre class="rule-block"><code>SE Close [4h, Último fechado]
+   Cruza para cima
+   Bollinger upper (20,2)
+E  Volume [4h]
+   É maior que
+   Volume SMA(20) x 1.5</code></pre>
+            <p>Um fechamento acima da banda superior só conta quando o volume confirma.</p>
+            <h3>3. Candle de reversão em sobrevenda</h3>
+            <pre class="rule-block"><code>SE Hammer [4h, Último fechado]
+   É de alta
+E  RSI(14) [4h] É menor que 35</code></pre>
+            <p>Reconhece um candle de reversão que se forma quando o momentum já está esticado. Para dois padrões no mesmo alerta, acrescente uma segunda regra Long.</p>
+            <h2>Tempos gráficos da Kraken no BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Mercado</th><th>Tempos gráficos</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kraken Spot e futuros</td><td>1m, 5m, 15m, 30m, 1h, 4h, 12h, 1d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>A Kraken não publica candles de 2 ou 6 horas, por isso eles não aparecem aqui.</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Analisar a Kraken grátis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONÍVEL NO</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">BAIXAR NA</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">BAIXAR NA</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Antes de operar: teste a regra com dados históricos</h2>
+            <p>O screener mostra quais pares da Kraken cumprem a regra hoje. Ele não diz se a regra funcionou nos últimos anos. Descubra isso antes, com um backtest que inclua taxas e slippage. Comece pelo guia de <a href="../../blog/no-code-crypto-backtesting/" hreflang="en" lang="en">backtesting sem programar</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests grátis · Windows</span><span class="btn-large">Baixar o BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+            <h2>Perguntas frequentes</h2>
+            <h3 class="faq-q">O Kraken Pro tem um screener?</h3>
+            <p>Não. Ele oferece alertas de preço, volatilidade e watchlist, mas não um screener que filtre pares por indicadores técnicos. O BitLogic faz isso em até 400 pares da Kraken com as regras que você monta.</p>
+            <h3 class="faq-q">Posso receber alertas de RSI para a Kraken?</h3>
+            <p>Sim, com o BitLogic. Monte uma regra como RSI(14) abaixo de 30 em candles de 1 hora, ative o monitoramento ao vivo e o app avisa quando algum par da Kraken a cumprir.</p>
+            <h3 class="faq-q">Quanto custa o BitLogic?</h3>
+            <p>Análises, editor de regras, monitoramento ao vivo e alertas push são grátis. Visitantes têm 3 análises a cada 24 horas; uma conta grátis remove esse limite. O Pro acrescenta Telegram, app sem anúncios e suporte prioritário por US$ 4,99 ao mês ou US$ 49,99 ao ano, com 7 dias de teste. As lojas mostram o preço na sua moeda.</p>
+            <h3 class="faq-q">Posso usar a Kraken no meu país?</h3>
+            <p>Depende de onde você mora e do produto, e pode mudar com a regulação. O BitLogic só lê dados públicos e não verifica se você pode abrir uma conta. Confira no site oficial da Kraken.</p>
+            <h3 class="faq-q">O BitLogic precisa da minha chave de API da Kraken?</h3>
+            <p>Não. O BitLogic lê apenas os dados públicos de mercado da Kraken e nunca executa operações.</p>
+
+            <h2>Conclusão</h2>
+            <p>O Kraken Pro avisa quando um preço é atingido. Qual das centenas de pares acabou de formar o seu padrão ele não sabe dizer; um screener, sim. Escreva a regra uma vez, tire os pares sem liquidez e deixe o monitoramento ao vivo acompanhar a Kraken por você.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=pt" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Grátis · Sem cadastro · No navegador</span><span class="btn-large">Testar o screener grátis</span></div>
+                </a>
+                <a href="../screener-okx/" class="ghost-btn">Screener OKX →</a>
+            </div>
+
+            <p class="post-disclaimer">Nada nesta página é recomendação de investimento. Derivativos são alavancados e de alto risco, e a disponibilidade das corretoras muda: confira as condições da Kraken para o seu país. O BitLogic não tem vínculo com a Kraken. Prefere em inglês? Leia <a href="../../blog/kraken-crypto-screener/" hreflang="en" lang="en">Kraken crypto screener</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Continue lendo</h3>
+                <div class="related-grid">
+                    <a href="../screener-binance/" class="related-card">
+                        <h4>Screener Binance</h4>
+                        <p>Alertas de RSI, EMA e volume em até 400 pares spot ou futuros.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                    <a href="../alternativa-tradingview-gratis/" class="related-card">
+                        <h4>Alternativa gratuita ao TradingView</h4>
+                        <p>Alertas com as suas próprias regras para centenas de pares, sem Pine Script.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                    <a href="../estrategia-rsi-recuperacao/" class="related-card">
+                        <h4>Estratégia de recuperação do RSI</h4>
+                        <p>Comprar sobrevenda só acima da EMA de 50 e com volume.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logotipo do BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener de criptomoedas com alertas e estratégias sem programar para iPhone, Android, Windows e web.</p>
+                    <p class="disclaimer">
+                        <strong>Aviso:</strong> O BitLogic é uma ferramenta de análise técnica e um scanner de mercado. Não tem vínculo com nenhuma das corretoras citadas neste site, não oferece consultoria financeira e não executa operações por você. Faça sempre a sua própria pesquisa antes de operar criptomoedas.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Em português</h4>
+                    <div class="footer-links">
+                        <a href="../../pt/">Início</a>
+                        <a href="../../pt/screener-criptomoedas-gratis/">Screener de criptomoedas grátis</a>
+                        <a href="../../pt/alternativa-tradingview-gratis/">Alternativa gratuita ao TradingView</a>
+                        <a href="../../pt/o-que-e-bitlogic/">O que é o BitLogic?</a>
+                        <a href="../../pt/screener-binance/">Screener Binance</a>
+                        <a href="../../pt/screener-futuros-bybit/">Screener de futuros Bybit</a>
+                        <a href="../../pt/screener-okx/">Screener OKX</a>
+                        <a href="../../pt/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../pt/screener-kraken/">Screener Kraken</a>
+                        <a href="../../pt/estrategia-rsi-recuperacao/">Estratégia de recuperação do RSI</a>
+                        <a href="../../pt/estrategia-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../pt/estrategia-supertrend-rsi/">Estratégia SuperTrend com RSI</a>
+                        <a href="../../pt/estrategia-tres-emas/">Estratégia de três EMAs</a>
+                        <a href="../../pt/estrategia-macd-cruzamento-zero/">Estratégia MACD na linha zero</a>
+                        <a href="../../pt/estrategia-vwap-pullback/">Estratégia VWAP Pullback</a>
+                        <a href="../../pt/estrategia-rsi-estocastico/">Estratégia RSI estocástico</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Empresa e termos (em inglês)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Sobre o BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Política de privacidade</a>
+                        <a href="../../terms.html" hreflang="en">Termos e condições</a>
+                        <a href="../../data-deletion.html" hreflang="en">Exclusão de dados</a>
+                        <a href="../../support.html" hreflang="en">Suporte</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

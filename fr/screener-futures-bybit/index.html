@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Screener futures Bybit : pumps et tendances | BitLogic</title>
+    <meta name="description" content="Vérifiez tous les perpétuels Bybit avec vos règles : pumps, pics de volume, cassures et tendances. Alertes sur mobile ou Telegram, sans coder.">
+    <link rel="canonical" href="https://bitlogic.info/fr/screener-futures-bybit/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/bybit-futures-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/screener-futuros-bybit/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/screener-futuros-bybit/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/screener-futures-bybit/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/bybit-futures-screener/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/bybit-futures-screener/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/bybit-futures-screener/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/bybit-futures-screener/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/bybit-vadeli-tarayici/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/bybit-futures-screener/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/bybit-futures-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Screener futures Bybit : pumps et tendances | BitLogic">
+    <meta property="og:description" content="Vérifiez tous les perpétuels Bybit avec vos règles : pumps, pics de volume, cassures et tendances. Alertes sur mobile ou Telegram, sans coder.">
+    <meta property="og:url" content="https://bitlogic.info/fr/screener-futures-bybit/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Screener futures Bybit : pumps et tendances | BitLogic">
+    <meta name="twitter:description" content="Vérifiez tous les perpétuels Bybit avec vos règles : pumps, pics de volume, cassures et tendances. Alertes sur mobile ou Telegram, sans coder.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Screener futures Bybit : repérer pumps, cassures et tendances",
+      "description": "Vérifiez tous les perpétuels Bybit avec vos règles : pumps, pics de volume, cassures et tendances. Alertes sur mobile ou Telegram, sans coder.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/screener-futures-bybit/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Bybit"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel screener crypto choisir pour Bybit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tout dépend de ce que vous tradez. Pour des alertes sur vos propres règles dans tous les perpétuels Bybit, sur mobile ou Telegram, BitLogic analyse jusqu’à 400 contrats à la fois et peut répéter la vérification toutes les quelques minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi mes alertes de prix Bybit ne se déclenchent-elles pas ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elles ne se déclenchent qu’au niveau de prix de la crypto choisie. Elles ne réagissent ni aux indicateurs, ni au volume, ni aux mouvements des autres cryptos. Pour cela, il faut un screener avec des alertes par règle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic détecte-t-il les pumps sur Bybit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Une règle comme « clôture en hausse de 3 % sur la bougie de 15 minutes ET volume supérieur au double de sa moyenne sur 20 bougies » signale tout perpétuel Bybit concerné, et la surveillance en direct le vérifie toute seule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je utiliser Bybit dans mon pays ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cela dépend de votre lieu de résidence et du produit, et peut changer avec la réglementation. BitLogic lit seulement des données publiques et ne vérifie pas si vous pouvez ouvrir un compte. Consultez le site officiel de Bybit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic a-t-il besoin de ma clé API Bybit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. BitLogic lit uniquement les données de marché publiques de Bybit et ne passe jamais d’ordre."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Screener Bybit",
+          "item": "https://bitlogic.info/fr/screener-futures-bybit/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/bybit-futures-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/screener-futuros-bybit/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/screener-futuros-bybit/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/screener-futures-bybit/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/bybit-futures-screener/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/bybit-futures-screener/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/bybit-futures-screener/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/bybit-futures-screener/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/bybit-vadeli-tarayici/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/bybit-futures-screener/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Screener Bybit</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Guide de plateforme</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>Screener futures Bybit : repérer pumps, cassures et tendances</h1>
+
+            <p><strong>En bref :</strong> les alertes de prix de Bybit suivent une crypto à la fois et ne réagissent qu’au prix. Un <strong>screener futures Bybit</strong> vérifie tous les contrats perpétuels avec votre règle (une tendance, un pic de volume, un saut en 15 minutes) et montre lesquels la remplissent. Lors d’un test du 26 septembre 2026, BitLogic a analysé 400 perpétuels Bybit en 73 secondes et en a trouvé 39 avec une règle de tendance.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. Résultats des tests du 26 septembre 2026. BitLogic est un outil d’analyse : il ne passe aucun ordre et ne demande pas de clé API. Rien sur cette page n’est un conseil financier.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Télécharger BitLogic ↓</a>
+            </div>
+
+            <p>BitLogic est un screener crypto sans code, avec des alertes pour iPhone, Android et Windows et un screener gratuit dans le navigateur. Il vérifie jusqu’à 400 paires d’une plateforme avec les règles que vous créez et vous envoie les résultats en notification push et, avec Pro, aussi sur Telegram.</p>
+            <h2>Pourquoi les alertes de prix de Bybit ne suffisent pas</h2>
+            <p>Quand une alerte Bybit « ne marche pas », elle n’est souvent pas en panne : elle n’est simplement pas faite pour ce dont le trader a besoin.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Besoin</th><th>Alerte de prix Bybit</th><th>Règle dans BitLogic</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>« Préviens-moi quand SOL atteint X »</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>« Préviens-moi quand un perpétuel prend 3 % en 15 minutes »</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>« Le RSI repasse au-dessus de 30 et le prix reste au-dessus de l’EMA 50 »</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>« Le volume est le double de sa moyenne »</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>Des setups à la vente en plus de l’achat</td><td>✗</td><td>✓</td></tr>
+                        <tr><td>Alerte sur Telegram</td><td>✗</td><td>✓ (Pro)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Pouvez-vous utiliser Bybit dans votre pays ?</h2>
+            <div class="post-callout"><strong>Important :</strong> analyser les données publiques de Bybit n’est pas la même chose que trader sur Bybit. Les services proposés, surtout les produits dérivés, dépendent du pays et évoluent avec la réglementation. Dans l’Union européenne, les prestataires crypto doivent être agréés selon le règlement MiCA. Avant d’ouvrir un compte ou de déposer des fonds, vérifiez sur le site officiel de Bybit si la plateforme est disponible là où vous vivez, et avec quels produits.</div>
+            <p>Un détail pratique : BitLogic lit le marché mondial de Bybit. Si vous utilisez une plateforme régionale de Bybit, certaines paires des résultats peuvent ne pas y être listées.</p>
+            <h2 id="mode-d-emploi">Analyser les futures Bybit</h2>
+            <h3>Étape 1 : choisir Bybit et futures</h3>
+            <p>Sélectionnez Bybit, puis futures pour les perpétuels en USDT, ou spot. Fixez un volume minimum pour écarter les contrats illiquides ; ce test utilisait 5 millions de dollars par jour. Les captures montrent la version anglaise de l’application.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/bybit-futures-screener/images/01-bybit-setup.webp" alt="Éditeur de stratégies BitLogic avec Bybit Futures et un volume minimum de 5 millions par jour" width="540" height="1205" loading="lazy">
+                <figcaption>Bybit Futures avec un volume minimum de 5 millions de dollars par jour.</figcaption>
+            </figure>
+
+            <h3>Étape 2 : créer ou charger une règle</h3>
+            <p>Toutes les conditions doivent être remplies pour qu’un contrat apparaisse. Créez la vôtre ou partez d’un modèle :</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="Éditeur de stratégies de BitLogic en français : volume supérieur à la moyenne sur 20 bougies, take profit de 3,5 % et stop loss de 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>L’éditeur de stratégies en français : la condition de volume de la stratégie EMA Cross Momentum, avec un take profit de 3,5 % et un stop loss de 1,5 %.</figcaption>
+            </figure>
+
+            <h3>Étape 3 : lancer l’analyse</h3>
+
+            <figure class="blog-shot">
+                <img src="../../blog/bybit-futures-screener/images/02-bybit-results.webp" alt="Résultats de BitLogic sur les perpétuels Bybit : 39 en 73 secondes, dont SOLUSDT, ONDOUSDT et TAOUSDT" width="540" height="1205" loading="lazy">
+                <figcaption>39 résultats sur 400 perpétuels en 73 secondes.</figcaption>
+            </figure>
+
+            <h3>Étape 4 : automatiser</h3>
+            <p>La surveillance en direct répète la stratégie en arrière-plan (toutes les 5, 15 ou 30 minutes, toutes les heures, toutes les 4 heures ou une fois par jour) sur les 200 paires les plus échangées et vous prévient quand une nouvelle paire apparaît, même application fermée. La version gratuite permet une surveillance ; Pro en permet jusqu’à cinq et envoie aussi les alertes sur Telegram.</p>
+            <h2>Deux tests sur Bybit, deux réponses très différentes</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Règle</th><th>Bougies</th><th>Contrats</th><th>Durée</th><th>Résultat</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Tendance : EMA 9 > 21 > 200, volume au-dessus de la moyenne</td><td>1h</td><td>400</td><td>73 s</td><td>39</td></tr>
+                        <tr><td>Le RSI repasse au-dessus de 30, prix au-dessus de l’EMA 50</td><td>15m</td><td>400</td><td>23 s</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Zéro est un vrai résultat, pas une erreur. La deuxième règle demande une combinaison rare : un momentum qui sort de la survente alors que le prix est encore au-dessus de sa moyenne. Sur la plupart des bougies de 15 minutes, aucun contrat Bybit ne la remplit.</p>
+            <p>C’est ainsi que des alertes doivent se comporter. Une règle trop large se déclenche sans arrêt et vous finissez par la couper. Une règle stricte reste muette jusqu’à ce qu’il se passe quelque chose d’inhabituel, et c’est là que vous voulez le savoir.</p>
+            <p>Ce sont des résultats d’analyse, pas des recommandations. Une paire dans la liste signifie seulement qu’elle remplissait la règle à ce moment-là.</p>
+            <h2>Trois règles pour Bybit</h2>
+            <p>Les règles sont écrites comme dans l’application en français. Ce sont des exemples pour apprendre, pas des setups à trader.</p>
+            <h3>1. Détecteur de pump</h3>
+            <pre class="rule-block"><code>SI Close [15m,
+   Dernière clôturée]
+   Augmente de % 3
+ET Volume [15m]
+   Est supérieur à
+   Volume SMA(20) x 2</code></pre>
+            <p>« Augmente de % » compare la dernière bougie clôturée à la précédente. La règle signale tout perpétuel qui a pris 3 % ou plus en une seule bougie de 15 minutes, avec deux fois le volume habituel.</p>
+            <h3>2. Détecteur de chute (règle Short)</h3>
+            <pre class="rule-block"><code>SI Close [15m,
+   Dernière clôturée]
+   Diminue de % 3
+ET Volume [15m]
+   Est supérieur à
+   Volume SMA(20) x 2</code></pre>
+            <p>La même logique à l’envers. Ajoutez-la comme règle Short de la même stratégie et une seule alerte couvre les deux sens.</p>
+            <h3>3. Entrée sur repli dans la tendance</h3>
+            <pre class="rule-block"><code>SI RSI(14) [1h,
+   Dernière clôturée]
+   Entre 35 et 45
+ET EMA(50) [1h]
+   Est supérieur à
+   EMA(200) [1h]</code></pre>
+            <p>Repère un RSI qui s’est calmé dans une tendance haussière établie : un repli, pas une cassure à la baisse.</p>
+            <h2>Ajouter les alertes de tout le marché</h2>
+            <p>Qui trade des perpétuels regarde plus que le prix. BitLogic propose aussi des alertes prêtes à l’emploi sur le funding, l’intérêt ouvert, les pics de volume et les anomalies de prix, ainsi qu’un suivi des liquidations de Binance. Chacune a son propre seuil. Voir les <a href="../../blog/funding-rate-alerts-explained/" hreflang="en" lang="en">alertes de funding rate</a> et les <a href="../../blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">alertes de liquidation</a>.</p>
+            <h2>Unités de temps Bybit dans BitLogic</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Marché</th><th>Unités de temps</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Spot et futures</td><td>1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d, 1w</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Analyser Bybit gratuitement</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONIBLE SUR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">TÉLÉCHARGER SUR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">OBTENIR SUR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Avant de trader : testez la règle sur des données historiques</h2>
+            <p>Le screener montre quelles paires de Bybit remplissent la règle aujourd’hui. Il ne dit pas si elle a fonctionné ces dernières années. Vérifiez-le d’abord avec un backtest qui tient compte des frais et du slippage. Commencez par le guide du <a href="../../blog/no-code-crypto-backtesting/" hreflang="en" lang="en">backtesting sans coder</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">Quel screener crypto choisir pour Bybit ?</h3>
+            <p>Tout dépend de ce que vous tradez. Pour des alertes sur vos propres règles dans tous les perpétuels Bybit, sur mobile ou Telegram, BitLogic analyse jusqu’à 400 contrats à la fois et peut répéter la vérification toutes les quelques minutes.</p>
+            <h3 class="faq-q">Pourquoi mes alertes de prix Bybit ne se déclenchent-elles pas ?</h3>
+            <p>Elles ne se déclenchent qu’au niveau de prix de la crypto choisie. Elles ne réagissent ni aux indicateurs, ni au volume, ni aux mouvements des autres cryptos. Pour cela, il faut un screener avec des alertes par règle.</p>
+            <h3 class="faq-q">BitLogic détecte-t-il les pumps sur Bybit ?</h3>
+            <p>Oui. Une règle comme « clôture en hausse de 3 % sur la bougie de 15 minutes ET volume supérieur au double de sa moyenne sur 20 bougies » signale tout perpétuel Bybit concerné, et la surveillance en direct le vérifie toute seule.</p>
+            <h3 class="faq-q">Puis-je utiliser Bybit dans mon pays ?</h3>
+            <p>Cela dépend de votre lieu de résidence et du produit, et peut changer avec la réglementation. BitLogic lit seulement des données publiques et ne vérifie pas si vous pouvez ouvrir un compte. Consultez le site officiel de Bybit.</p>
+            <h3 class="faq-q">BitLogic a-t-il besoin de ma clé API Bybit ?</h3>
+            <p>Non. BitLogic lit uniquement les données de marché publiques de Bybit et ne passe jamais d’ordre.</p>
+
+            <h2>Conclusion</h2>
+            <p>Les alertes Bybit sont faites pour une crypto et un prix. Sur les perpétuels, les mouvements ont lieu partout à la fois. Un screener qui vérifie 400 contrats avec votre règle et se tait tant qu’il ne se passe rien est l’outil adapté.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="../screener-binance/" class="ghost-btn">Screener Binance →</a>
+            </div>
+
+            <p class="post-disclaimer">Rien sur cette page n’est un conseil financier. Les produits dérivés utilisent un effet de levier et sont très risqués, et la disponibilité des plateformes évolue : vérifiez les conditions de Bybit pour votre pays. BitLogic n’est pas affilié à Bybit. Vous préférez l’anglais ? Lisez <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit futures screener</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../screener-binance/" class="related-card">
+                        <h4>Screener Binance</h4>
+                        <p>Alertes RSI, EMA et volume sur jusqu’à 400 paires spot ou futures.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/screener-binance/">Screener Binance</a>
+                        <a href="../../fr/screener-futures-bybit/">Screener futures Bybit</a>
+                        <a href="../../fr/screener-okx/">Screener OKX</a>
+                        <a href="../../fr/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../fr/screener-kraken/">Screener Kraken</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
