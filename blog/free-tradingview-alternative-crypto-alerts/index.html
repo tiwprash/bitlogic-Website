@@ -65,12 +65,12 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "What is a good free TradingView alternative for crypto alerts?", "acceptedAnswer": { "@type": "Answer", "text": "It depends what you use TradingView for. If you mainly need alerts rather than charts, a rules-based crypto screener with alerts fits better. BitLogic's free tier includes the full rule builder, whole-exchange scans, one live monitor (up to five with Pro) and five market-wide alert feeds. Guests get 3 scans per 24 hours, and a free account removes the limit." } },
-        { "@type": "Question", "name": "Is BitLogic really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The rule builder, whole-exchange scans, one live monitor, the five market feeds and push notifications are free. The free app is supported by ads. Pro (US$4.99/month or US$49.99/year, Rs 480/4,800 in India, with a 7-day free trial) adds Telegram delivery, an ad-free experience, live monitors without an ad and priority support." } },
+        { "@type": "Question", "name": "What is a good free TradingView alternative for crypto alerts?", "acceptedAnswer": { "@type": "Answer", "text": "It depends what you use TradingView for. If you mainly need alerts rather than charts, a rules-based crypto screener with alerts fits better. BitLogic's free tier includes the full rule builder, scans of up to 400 pairs, one live monitor (up to five with Pro) and five market-wide alert feeds. Guests get 3 scans per 24 hours, and a free account removes the limit." } },
+        { "@type": "Question", "name": "Is BitLogic really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The rule builder, scans of up to 400 pairs, one live monitor, the five market feeds and push notifications are free. The free app is supported by ads. Pro (US$4.99/month or US$49.99/year, Rs 480/4,800 in India, with a 7-day free trial) adds Telegram delivery, an ad-free experience, live monitors without an ad and priority support." } },
         { "@type": "Question", "name": "Can I get crypto alerts on Telegram without TradingView webhooks?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. BitLogic Pro sends alerts straight to Telegram. Tap Connect Telegram, press Start in the bot, and alerts begin arriving. No webhook server or third-party relay is needed." } },
         { "@type": "Question", "name": "Do I need to know Pine Script to build custom crypto alerts?", "acceptedAnswer": { "@type": "Answer", "text": "No. Rules are built by choosing an indicator, a comparison and a value from menus. You can still combine conditions with AND/OR, mix timeframes and compare one indicator against another." } },
         { "@type": "Question", "name": "Does BitLogic need my exchange API keys?", "acceptedAnswer": { "@type": "Answer", "text": "No. It reads public market data only and never places trades, so there is no key to share or leak." } },
-        { "@type": "Question", "name": "Can I use BitLogic and TradingView together?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, and it is a sensible pairing. Let BitLogic watch the whole exchange and alert you, then open TradingView to study the chart before you decide." } }
+        { "@type": "Question", "name": "Can I use BitLogic and TradingView together?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, and it is a sensible pairing. Let BitLogic watch the exchange's most-traded pairs and alert you, then open TradingView to study the chart before you decide." } }
       ]
     },
     {
@@ -154,7 +154,7 @@
 
             <h1>The Free TradingView Alternative for Crypto Alerts: Your Rules, Not Another Dashboard</h1>
 
-            <p class="post-callout"><strong>Short answer:</strong> BitLogic is a better fit when you want to scan whole exchanges for RSI, EMA, MACD, volume or candlestick setups, not just watch individual charts. <a href="../../crypto-screener/">Try BitLogic&#x27;s free crypto screener</a>.</p>
+            <p class="post-callout"><strong>Short answer:</strong> BitLogic is a better fit when you want to scan hundreds of pairs at once for RSI, EMA, MACD, volume or candlestick setups, not just watch individual charts. <a href="../../crypto-screener/">Try BitLogic&#x27;s free crypto screener</a>.</p>
 
             <p>TradingView is the best charting platform in crypto. Nobody serious disputes that.</p>
 
@@ -203,7 +203,7 @@
                     </thead>
                     <tbody>
                         <tr><td>You…</td><td>Open it and look</td><td>Describe the setup once</td></tr>
-                        <tr><td>It watches…</td><td>Whatever is on screen</td><td>Every pair on the exchange</td></tr>
+                        <tr><td>It watches…</td><td>Whatever is on screen</td><td>The 200 most-traded pairs</td></tr>
                         <tr><td>You find out…</td><td>When you next check</td><td>The moment it matches</td></tr>
                         <tr><td>Limited by…</td><td>Your attention</td><td>How well you wrote the rule</td></tr>
                         <tr><td>Fails by…</td><td>Missing setups</td><td>Noisy alerts, if the rule is loose</td></tr>
@@ -245,7 +245,7 @@
                 <figcaption>The finished rule reads back in plain language.</figcaption>
             </figure>
 
-            <h3>Step 3: Scan the whole exchange</h3>
+            <h3>Step 3: Scan the market</h3>
             <p>Run the strategy once to see what matches right now. In this test it checked 400 CoinDCX spot pairs in 17 seconds and returned three matches, each with an entry, target and stop:</p>
             <figure class="blog-shot">
                 <img src="../how-to-screen-crypto-on-coindcx/images/06-scan-results.webp" alt="CoinDCX scan results in BitLogic showing three matched pairs with entry, target and stop loss levels" width="540" height="1200" loading="lazy">
@@ -319,7 +319,7 @@ AND  Volume   [1h]  Is Greater Than  Volume SMA(20) [1h] × 2</code></pre>
             <pre class="rule-block"><code>IF   Hammer   [4h, Last Closed]  Is Bullish
 AND  RSI(14)  [4h]               Is Less Than  35</code></pre>
             <p>Hammers are everywhere. A hammer when momentum is already stretched is the one worth a look.</p>
-            <p>Each of these watches every pair on the exchange as one alert: the job that would take hundreds of single-symbol alerts on a chart-first platform.</p>
+            <p>Each of these watches the 200 most-traded pairs on the exchange as one alert: the job that would take hundreds of single-symbol alerts on a chart-first platform.</p>
 
             <h2>Market-Wide Alerts Without Writing a Rule</h2>
             <p>Some events are hard to express as an indicator rule, so BitLogic also has five ready-made feeds, each with a single threshold:</p>
@@ -345,7 +345,7 @@ AND  RSI(14)  [4h]               Is Less Than  35</code></pre>
                     <tbody>
                         <tr><td>Price</td><td>₹0</td><td>₹0</td><td>US$4.99/month or US$49.99/year (₹480/₹4,800 in India), 7-day free trial</td></tr>
                         <tr><td>Alerts on indicators</td><td>None</td><td>Yes: full no-code rule builder</td><td>Yes</td></tr>
-                        <tr><td>One alert watches</td><td>One symbol</td><td>Every pair on the exchange</td><td>Every pair on the exchange</td></tr>
+                        <tr><td>One alert watches</td><td>One symbol</td><td>The 200 most-traded pairs</td><td>The 200 most-traded pairs</td></tr>
                         <tr><td>Background alerts</td><td>3 price alerts</td><td>1 live strategy + 5 market feeds</td><td>Up to 5 live strategies + 5 market feeds</td></tr>
                         <tr><td>Scans</td><td>Not applicable</td><td>Guests: 3 per 24 hours; unlimited with a free account</td><td>Unlimited</td></tr>
                         <tr><td>Telegram delivery</td><td>No</td><td>No (push notifications only)</td><td>Yes</td></tr>
@@ -353,7 +353,7 @@ AND  RSI(14)  [4h]               Is Less Than  35</code></pre>
                     </tbody>
                 </table>
             </div>
-            <p>In short: the rule builder, whole-exchange scanning, live monitoring and push alerts are all free. Pro is for Telegram delivery, no ads, live monitors without an ad and priority support, and you do not need it to follow anything in this guide.</p>
+            <p>In short: the rule builder, scans of up to 400 pairs, live monitoring and push alerts are all free. Pro is for Telegram delivery, no ads, live monitors without an ad and priority support, and you do not need it to follow anything in this guide.</p>
 
             <h2>TradingView vs BitLogic for Alerts and Screening</h2>
             <div class="req-table-wrap">
@@ -363,7 +363,7 @@ AND  RSI(14)  [4h]               Is Less Than  35</code></pre>
                     </thead>
                     <tbody>
                         <tr><td>Built around</td><td>Charts and analysis</td><td>Rules and alerts</td></tr>
-                        <tr><td>One alert covers</td><td>One symbol (watchlist alerts from Premium)</td><td>Every pair on the exchange</td></tr>
+                        <tr><td>One alert covers</td><td>One symbol (watchlist alerts from Premium)</td><td>The 200 most-traded pairs</td></tr>
                         <tr><td>Free alerts</td><td>3 price alerts (no technical alerts)</td><td>1 live strategy + 5 market feeds</td></tr>
                         <tr><td>Custom logic</td><td>Pine Script (code)</td><td>No-code builder: AND/OR, mixed timeframes, maths</td></tr>
                         <tr><td>Telegram delivery</td><td>Via webhooks on paid plans</td><td>Built in (Pro)</td></tr>
@@ -389,10 +389,10 @@ AND  RSI(14)  [4h]               Is Less Than  35</code></pre>
             <h2>FAQ</h2>
 
             <h3 class="faq-q">What is a good free TradingView alternative for crypto alerts?</h3>
-            <p>It depends what you use TradingView for. If you mainly need alerts rather than charts, a rules-based crypto screener with alerts fits better. BitLogic's free tier includes the full rule builder, whole-exchange scans, one live monitor (up to five with Pro) and five market-wide alert feeds. Guests get 3 scans per 24 hours, and a free account removes the limit.</p>
+            <p>It depends what you use TradingView for. If you mainly need alerts rather than charts, a rules-based crypto screener with alerts fits better. BitLogic's free tier includes the full rule builder, scans of up to 400 pairs, one live monitor (up to five with Pro) and five market-wide alert feeds. Guests get 3 scans per 24 hours, and a free account removes the limit.</p>
 
             <h3 class="faq-q">Is BitLogic really free?</h3>
-            <p>Yes. The rule builder, whole-exchange scans, one live monitor, the five market feeds and push notifications are free. The free app is supported by ads. Pro (US$4.99/month or US$49.99/year, ₹480/₹4,800 in India, with a 7-day free trial) adds Telegram delivery, an ad-free experience, live monitors without an ad and priority support.</p>
+            <p>Yes. The rule builder, scans of up to 400 pairs, one live monitor, the five market feeds and push notifications are free. The free app is supported by ads. Pro (US$4.99/month or US$49.99/year, ₹480/₹4,800 in India, with a 7-day free trial) adds Telegram delivery, an ad-free experience, live monitors without an ad and priority support.</p>
 
             <h3 class="faq-q">Can I get crypto alerts on Telegram without TradingView webhooks?</h3>
             <p>Yes. BitLogic Pro sends alerts straight to Telegram. Tap Connect Telegram, press Start in the bot, and alerts begin arriving. No webhook server or third-party relay is needed.</p>
@@ -404,13 +404,13 @@ AND  RSI(14)  [4h]               Is Less Than  35</code></pre>
             <p>No. It reads public market data only and never places trades, so there is no key to share or leak.</p>
 
             <h3 class="faq-q">Can I use BitLogic and TradingView together?</h3>
-            <p>Yes, and it is a sensible pairing. Let BitLogic watch the whole exchange and alert you, then open TradingView to study the chart before you decide.</p>
+            <p>Yes, and it is a sensible pairing. Let BitLogic watch the exchange's most-traded pairs and alert you, then open TradingView to study the chart before you decide.</p>
 
             <p><strong>Find it live, then check it historically.</strong> Want to find this setup live? Use the <a href="../../crypto-screener/">free crypto screener</a> to scan multiple exchanges. Want to see how it performed historically? Test it in the <a href="../../backtester/">BitLogic Backtester</a>. New to testing? Start with <a href="../what-is-backtesting-without-coding/">what backtesting is and how to do it without code</a>. Comparing backtesters too? See our <a href="../tradingview-strategy-tester-alternative/">TradingView strategy tester alternative</a>.</p>
 
             <h2>The Bottom Line</h2>
             <p>TradingView is where you look at the market. BitLogic is how the market tells you when to look.</p>
-            <p>If your alert list is outgrowing your plan, or you want one rule to cover every pair on the exchange, you need a rules tool rather than a bigger dashboard. For traders who work from their phone, that makes BitLogic a practical free TradingView alternative for crypto alerts. Write the rule once, for free, and let it do the watching.</p>
+            <p>If your alert list is outgrowing your plan, or you want one rule to cover hundreds of pairs, you need a rules tool rather than a bigger dashboard. For traders who work from their phone, that makes BitLogic a practical free TradingView alternative for crypto alerts. Write the rule once, for free, and let it do the watching.</p>
             <p><a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Download BitLogic free on Google Play</a>, build your first rule free in a couple of minutes, and only start the 7-day Pro trial if you want your alerts in Telegram.</p>
             <p class="post-disclaimer">Educational content only, not financial advice. Example rules show what the builder can express, not setups to trade. TradingView is a trademark of its owner and is referenced here for comparison only.</p>
 
@@ -442,7 +442,7 @@ AND  RSI(14)  [4h]               Is Less Than  35</code></pre>
                     </a>
                     <a href="../how-to-screen-crypto-on-coindcx/" class="related-card">
                         <h4>How to Screen Crypto on CoinDCX</h4>
-                        <p>Build a strategy, scan every pair, and get alerts.</p>
+                        <p>Build a strategy, scan up to 400 pairs, and get alerts.</p>
                         <div class="read-more">Read the Guide &rarr;</div>
                     </a>
                     <a href="../crypto-liquidation-alerts-explained/" class="related-card">

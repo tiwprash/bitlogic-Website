@@ -140,7 +140,7 @@
           "name": "Wie richte ich RSI-Alarme für Binance ein?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Baue in BitLogic eine Regel wie „RSI(14) unter 30 auf der 1-Stunden-Kerze“, wähle Binance und schalte die Live-Überwachung ein. BitLogic prüft alle Paare automatisch erneut und meldet sich, sobald eines die Regel erfüllt."
+            "text": "Baue in BitLogic eine Regel wie „RSI(14) unter 30 auf der 1-Stunden-Kerze“, wähle Binance und schalte die Live-Überwachung ein. BitLogic prüft die 200 meistgehandelten Paare automatisch erneut und meldet sich, sobald eines die Regel erfüllt."
           }
         },
         {
@@ -272,7 +272,7 @@
                 <a href="#download" class="ghost-btn">BitLogic herunterladen ↓</a>
             </div>
 
-            <p>BitLogic ist ein Krypto-Screener ohne Code mit Alarmen für iPhone, Android und Windows, dazu gibt es einen kostenlosen Web-Screener. Er prüft alle Paare einer Börse mit den Regeln, die du baust, und schickt dir Treffer als Push-Benachrichtigung, mit Pro auch per Telegram.</p>
+            <p>BitLogic ist ein Krypto-Screener ohne Code mit Alarmen für iPhone, Android und Windows, dazu gibt es einen kostenlosen Web-Screener. Er prüft bis zu 400 Paare einer Börse mit den Regeln, die du baust, und schickt dir Treffer als Push-Benachrichtigung, mit Pro auch per Telegram.</p>
 
             <h2>Vorab: Darfst du Binance dort nutzen, wo du lebst?</h2>
             <div class="post-callout"><strong>Wichtig:</strong> Die öffentlichen Marktdaten von Binance zu scannen ist etwas anderes, als auf Binance zu handeln. Welche Binance-Dienste, vor allem Futures, du nutzen darfst, hängt von deinem Land ab und ändert sich mit der Regulierung. In der EU brauchen Krypto-Anbieter eine Zulassung nach MiCA; ob ein Anbieter zugelassen ist, siehst du im <a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica" target="_blank" rel="noopener">Register der nach MiCA zugelassenen Anbieter</a> der ESMA. Prüfe vor einer Kontoeröffnung oder Einzahlung auf der offiziellen Website von Binance, ob und über welche Gesellschaft der Dienst in deinem Land angeboten wird.</div>
@@ -351,10 +351,10 @@
 
             <h2>Regeln für RSI-, EMA- und Volumen-Alarme auf Binance</h2>
             <p>Die Regeln stehen hier wie in der englischen Version der App. Es sind Lernbeispiele, keine Handels-Setups.</p>
-            <h3>1. Der klassische RSI-Alarm, auf allen Paaren</h3>
+            <h3>1. Der klassische RSI-Alarm, auf Hunderten Paaren</h3>
             <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
     Is Less Than 30</code></pre>
-            <p>Eine einzige Bedingung, und sie deckt die ganze Börse ab. Es ist der meistgewünschte Binance-Alarm, und die Binance-App kann ihn nicht.</p>
+            <p>Eine einzige Bedingung, und sie deckt Hunderte Paare ab. Es ist der meistgewünschte Binance-Alarm, und die Binance-App kann ihn nicht.</p>
             <h3>2. Überverkauft, aber nur im Aufwärtstrend</h3>
             <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
     Is Less Than 35
@@ -411,7 +411,7 @@ AND Volume [1h] Is Greater Than
             <h3 class="faq-q">Hat Binance einen Screener?</h3>
             <p>Binance hat Marktlisten und Kursalarme, aber keinen Screener, der alle Paare mit deiner eigenen technischen Regel prüft. BitLogic ergänzt das: Es scannt bis zu 400 Spot- oder Perpetual-Paare von Binance pro Durchlauf.</p>
             <h3 class="faq-q">Wie richte ich RSI-Alarme für Binance ein?</h3>
-            <p>Baue in BitLogic eine Regel wie „RSI(14) unter 30 auf der 1-Stunden-Kerze“, wähle Binance und schalte die Live-Überwachung ein. BitLogic prüft alle Paare automatisch erneut und meldet sich, sobald eines die Regel erfüllt.</p>
+            <p>Baue in BitLogic eine Regel wie „RSI(14) unter 30 auf der 1-Stunden-Kerze“, wähle Binance und schalte die Live-Überwachung ein. BitLogic prüft die 200 meistgehandelten Paare automatisch erneut und meldet sich, sobald eines die Regel erfüllt.</p>
             <h3 class="faq-q">Kann ich Binance-Alarme per Telegram bekommen?</h3>
             <p>Ja. BitLogic Pro schickt jeden Treffer der Live-Überwachung an Telegram. Du verbindest dich mit einem Tippen und drückst im Bot auf Start.</p>
             <h3 class="faq-q">Darf ich Binance in Deutschland nutzen?</h3>
@@ -422,7 +422,7 @@ AND Volume [1h] Is Greater Than
             <p>Ja, unter Android und Windows. Deine Sprache wählst du beim ersten Start oder später in den Einstellungen. Auf dem iPhone ist die App noch auf Englisch; Deutsch kommt dort mit dem nächsten Update. Indikatoren, Coins und Börsen behalten ihre üblichen Namen (RSI, EMA, MACD, Bollinger).</p>
 
             <h2>Fazit</h2>
-            <p>Binance hat die meisten Paare und das meiste Volumen, und genau deshalb kannst du es nicht von Hand beobachten. Ein Screener prüft jedes Paar mit deiner Regel, und die Live-Überwachung prüft weiter, während du etwas anderes machst. Aber kläre zuerst, ob Binance für dich überhaupt verfügbar ist.</p>
+            <p>Binance hat die meisten Paare und das meiste Volumen, und genau deshalb kannst du es nicht von Hand beobachten. Ein Screener prüft Hunderte Paare mit deiner Regel, und die Live-Überwachung prüft weiter, während du etwas anderes machst. Aber kläre zuerst, ob Binance für dich überhaupt verfügbar ist.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
                 <a href="../../crypto-screener/#screener" class="download-btn primary-download">
@@ -443,7 +443,7 @@ AND Volume [1h] Is Greater Than
                     </a>
                     <a href="../tradingview-alternative-kostenlos/" class="related-card">
                         <h4>Kostenlose TradingView-Alternative</h4>
-                        <p>Alarme auf deine eigenen Regeln für die ganze Börse, ohne Pine Script.</p>
+                        <p>Alarme auf deine eigenen Regeln für Hunderte Paare, ohne Pine Script.</p>
                         <div class="read-more">Zum Ratgeber &rarr;</div>
                     </a>
                     <a href="../krypto-screener-kostenlos/" class="related-card">

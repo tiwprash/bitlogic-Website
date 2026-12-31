@@ -97,7 +97,7 @@
           "name": "How do I set RSI alerts on Binance?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Build a rule in BitLogic such as RSI(14) below 30 on the 1-hour candle, select Binance, and turn on Live Monitoring. BitLogic re-checks every pair automatically and notifies you when one matches."
+            "text": "Build a rule in BitLogic such as RSI(14) below 30 on the 1-hour candle, select Binance, and turn on Live Monitoring. BitLogic re-checks the 200 most-traded pairs automatically and notifies you when one matches."
           }
         },
         {
@@ -222,7 +222,7 @@
 
             <div class="post-callout"><strong>Screen Binance free:</strong> <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">download BitLogic on Google Play</a>, get the <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows app</a>, or try the <a href="../../crypto-screener/">free web screener</a> first. No card needed.</div>
             <p><strong>Quick answer:</strong> Binance's app alerts react to price. They can't tell you which of Binance's hundreds of pairs just hit RSI 30, crossed a moving average or doubled their volume. A Binance screener can. BitLogic checked 400 Binance perpetuals against a trend rule in 121 seconds on 26 September 2026 and found 53 matches, each with an entry, target and stop.</p>
-            <p>BitLogic is a no-code crypto screener and alert app for iOS, Android and Windows, with a free web screener. It scans every pair on an exchange against rules you build and sends matches as push notifications, or as Telegram messages on Pro.</p>
+            <p>BitLogic is a no-code crypto screener and alert app for iOS, Android and Windows, with a free web screener. It scans up to 400 pairs on an exchange against rules you build and sends matches as push notifications, or as Telegram messages on Pro.</p>
             <p class="post-disclaimer">Features, availability and test results checked 26 September 2026.</p>
 
             <h2>First: Can You Use Binance Where You Live?</h2>
@@ -303,9 +303,9 @@
             <p>53 of 400 is a 13% hit rate. On a strongly trending day, a trend rule catches a lot. If that's more than you want to read, tighten it: raise the volume filter or add an RSI band.</p>
             <p>These are scan results, not recommendations. A match means a pair met the rule at that moment, nothing more.</p>
             <h2>Binance Rules for RSI, EMA and Volume Alerts</h2>
-            <h3>1. The classic RSI alert, across every pair</h3>
+            <h3>1. The classic RSI alert, across hundreds of pairs</h3>
             <pre class="rule-block"><code>IF   RSI(14)  [1h, Last Closed]  Is Less Than  30</code></pre>
-            <p>One condition, and it covers the whole exchange. It is the most-requested Binance alert, and Binance's app can't do it.</p>
+            <p>One condition, and it covers hundreds of pairs. It is the most-requested Binance alert, and Binance's app can't do it.</p>
             <h3>2. Oversold, but only in an uptrend</h3>
             <pre class="rule-block"><code>IF   RSI(14)  [1h, Last Closed]  Is Less Than     35
 AND  Close    [4h]               Is Greater Than  EMA(200) [4h]</code></pre>
@@ -336,7 +336,7 @@ AND  Volume   [1h]               Is Greater Than  Volume SMA(20) × 2</code></pr
             <p>Binance has market lists and price alerts, but no screener that checks every pair against your own technical rule. BitLogic adds that by scanning up to 400 Binance spot pairs or perpetuals.</p>
 
             <h3 class="faq-q">How do I set RSI alerts on Binance?</h3>
-            <p>Build a rule in BitLogic such as RSI(14) below 30 on the 1-hour candle, select Binance, and turn on Live Monitoring. BitLogic re-checks every pair automatically and notifies you when one matches.</p>
+            <p>Build a rule in BitLogic such as RSI(14) below 30 on the 1-hour candle, select Binance, and turn on Live Monitoring. BitLogic re-checks the 200 most-traded pairs automatically and notifies you when one matches.</p>
 
             <h3 class="faq-q">Can I get Binance alerts on Telegram?</h3>
             <p>Yes. BitLogic Pro sends every Live Monitoring match to Telegram. Connect with one tap and press Start in the bot.</p>
@@ -349,14 +349,14 @@ AND  Volume   [1h]               Is Greater Than  Volume SMA(20) × 2</code></pr
 
             <h2>Related Tools and Guides</h2>
             <ul>
-                <li><strong>Scan live:</strong> the <a href="../../crypto-screener/">BitLogic crypto screener</a> checks every Binance pair (and 10 other exchanges) against your rules.</li>
+                <li><strong>Scan live:</strong> the <a href="../../crypto-screener/">BitLogic crypto screener</a> checks up to 400 Binance pairs (and 10 other exchanges) against your rules.</li>
                 <li><strong>Comparing tools?</strong> See why traders use BitLogic as a <a href="../free-tradingview-alternative-crypto-alerts/">free TradingView alternative for crypto alerts</a>.</li>
                 <li><strong>In the US?</strong> Binance.com isn&#x27;t available there; use the <a href="../binance-us-screener/">Binance.US screener guide</a> instead.</li>
                 <li><strong>Test it first:</strong> check how a Binance setup would have performed on years of data in the <a href="../../backtester/">BitLogic Backtester</a>.</li>
             </ul>
 
             <h2>The Bottom Line</h2>
-            <p>Binance has the most pairs and the most volume, which is exactly why you can't watch it by hand. A screener checks every pair against your rule, and Live Monitoring keeps checking while you do something else. Just make sure Binance is legally available to you first.</p>
+            <p>Binance has the most pairs and the most volume, which is exactly why you can't watch it by hand. A screener checks hundreds of pairs against your rule, and Live Monitoring keeps checking while you do something else. Just make sure Binance is legally available to you first.</p>
             <p><a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Download BitLogic free on Google Play</a> and run your first Binance scan.</p>
             <p class="post-disclaimer">Nothing here is financial advice. Derivatives are leveraged and high-risk, and exchange availability changes, so check Binance's terms for your country.</p>
 
@@ -388,7 +388,7 @@ AND  Volume   [1h]               Is Greater Than  Volume SMA(20) × 2</code></pr
                     </a>
                     <a href="../kraken-crypto-screener/" class="related-card">
                         <h4>Kraken Crypto Screener</h4>
-                        <p>Scan every Kraken pair for setups. Licensed in the US, UK, CA, AU and EU.</p>
+                        <p>Scan the 400 most-traded Kraken pairs for setups. Licensed in the US, UK, CA, AU and EU.</p>
                         <div class="read-more">Read the Guide &rarr;</div>
                     </a>
                     <a href="../crypto-liquidation-alerts-explained/" class="related-card">

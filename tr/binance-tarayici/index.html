@@ -140,7 +140,7 @@
           "name": "Binance'te RSI alarmı nasıl kurulur?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "BitLogic'te \"1 saatlik mumda RSI(14) 30'un altında\" gibi bir kural oluşturun, Binance'i seçin ve canlı izlemeyi açın. BitLogic tüm çiftleri otomatik olarak yeniden kontrol eder ve biri kuralı sağladığında size haber verir."
+            "text": "BitLogic'te \"1 saatlik mumda RSI(14) 30'un altında\" gibi bir kural oluşturun, Binance'i seçin ve canlı izlemeyi açın. BitLogic en çok işlem gören 200 çifti otomatik olarak yeniden kontrol eder ve biri kuralı sağladığında size haber verir."
           }
         },
         {
@@ -272,7 +272,7 @@
                 <a href="#indir" class="ghost-btn">BitLogic'i indirin ↓</a>
             </div>
 
-            <p>BitLogic; iPhone, Android ve Windows için alarmlı, kodsuz bir kripto tarayıcıdır ve ücretsiz bir web sürümü de vardır. Bir borsadaki tüm çiftleri sizin kurduğunuz kurallarla kontrol eder ve eşleşmeleri anlık bildirim olarak, Pro ile de Telegram üzerinden gönderir.</p>
+            <p>BitLogic; iPhone, Android ve Windows için alarmlı, kodsuz bir kripto tarayıcıdır ve ücretsiz bir web sürümü de vardır. Bir borsadaki 400'e kadar çifti sizin kurduğunuz kurallarla kontrol eder ve eşleşmeleri anlık bildirim olarak, Pro ile de Telegram üzerinden gönderir.</p>
 
             <h2>Başlamadan önce: Binance'i bulunduğunuz yerde kullanabilir misiniz?</h2>
             <div class="post-callout"><strong>Önemli:</strong> Binance'in herkese açık verilerini taramak, Binance'te işlem yapabilmekle aynı şey değildir. Binance'in ve özellikle vadeli işlemlerinin erişilebilirliği ülkeye göre değişir ve düzenlemelerle birlikte farklılaşabilir. Hesap açmadan veya para yatırmadan önce, <strong>Binance'in bulunduğunuz yerde hizmet verip vermediğini ve hangi şirket aracılığıyla verdiğini Binance'in resmî sitesinden kontrol edin</strong>.</div>
@@ -351,10 +351,10 @@
 
             <h2>Binance'te RSI, EMA ve hacim alarmları için kurallar</h2>
             <p>Kurallar, uygulamanın İngilizce sürümündeki gibi yazılmıştır. Öğrenmek için örneklerdir, işlem kurulumu değildir.</p>
-            <h3>1. Klasik RSI alarmı, tüm çiftlerde</h3>
+            <h3>1. Klasik RSI alarmı, yüzlerce çiftte</h3>
             <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
     Is Less Than 30</code></pre>
-            <p>Tek bir koşul ve tüm borsayı kapsar. En çok istenen Binance alarmıdır ve Binance uygulaması bunu yapamaz.</p>
+            <p>Tek bir koşul ve yüzlerce çifti kapsar. En çok istenen Binance alarmıdır ve Binance uygulaması bunu yapamaz.</p>
             <h3>2. Aşırı satım, ama yalnızca yükseliş trendinde</h3>
             <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
     Is Less Than 35
@@ -411,7 +411,7 @@ AND Volume [1h] Is Greater Than
             <h3 class="faq-q">Binance'in bir tarayıcısı (screener) var mı?</h3>
             <p>Binance'te piyasa listeleri ve fiyat alarmları vardır, ancak tüm çiftleri sizin teknik kuralınızla kontrol eden bir tarayıcı yoktur. BitLogic bunu ekler: Her çalıştırmada 400'e kadar Binance spot veya perpetual çiftini tarar.</p>
             <h3 class="faq-q">Binance'te RSI alarmı nasıl kurulur?</h3>
-            <p>BitLogic'te "1 saatlik mumda RSI(14) 30'un altında" gibi bir kural oluşturun, Binance'i seçin ve canlı izlemeyi açın. BitLogic tüm çiftleri otomatik olarak yeniden kontrol eder ve biri kuralı sağladığında size haber verir.</p>
+            <p>BitLogic'te "1 saatlik mumda RSI(14) 30'un altında" gibi bir kural oluşturun, Binance'i seçin ve canlı izlemeyi açın. BitLogic en çok işlem gören 200 çifti otomatik olarak yeniden kontrol eder ve biri kuralı sağladığında size haber verir.</p>
             <h3 class="faq-q">Binance alarmlarını Telegram'dan alabilir miyim?</h3>
             <p>Evet. BitLogic Pro, canlı izlemedeki her eşleşmeyi Telegram'a gönderir. Tek dokunuşla bağlanır ve botta Start'a basarsınız.</p>
             <h3 class="faq-q">Binance'i bulunduğum ülkeden kullanabilir miyim?</h3>
@@ -422,7 +422,7 @@ AND Volume [1h] Is Greater Than
             <p>Evet, Android ve Windows sürümleri Türkçedir. Dili uygulamayı ilk açtığınızda veya daha sonra Ayarlar bölümünden seçersiniz. iPhone sürümü şimdilik İngilizcedir; Türkçe bir sonraki güncellemeyle geliyor. İndikatör, coin ve borsa adları her dilde aynı kalır (RSI, EMA, MACD, Bollinger).</p>
 
             <h2>Sonuç</h2>
-            <p>Binance en fazla çifte ve hacme sahiptir; tam da bu yüzden onu elle izleyemezsiniz. Bir tarayıcı her çifti kuralınızla kontrol eder, canlı izleme de siz başka işlerle uğraşırken kontrol etmeye devam eder. Ama önce Binance'in sizin için erişilebilir olduğunu doğrulayın.</p>
+            <p>Binance en fazla çifte ve hacme sahiptir; tam da bu yüzden onu elle izleyemezsiniz. Bir tarayıcı yüzlerce çifti kuralınızla kontrol eder, canlı izleme de siz başka işlerle uğraşırken kontrol etmeye devam eder. Ama önce Binance'in sizin için erişilebilir olduğunu doğrulayın.</p>
 
             <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
                 <a href="../../crypto-screener/#screener" class="download-btn primary-download">
@@ -448,7 +448,7 @@ AND Volume [1h] Is Greater Than
                     </a>
                     <a href="../ucretsiz-tradingview-alternatifi/" class="related-card">
                         <h4>Ücretsiz TradingView alternatifi</h4>
-                        <p>Pine Script olmadan, tüm borsada kendi kurallarınıza alarm.</p>
+                        <p>Pine Script olmadan, yüzlerce çiftte kendi kurallarınıza alarm.</p>
                         <div class="read-more">Rehberi oku &rarr;</div>
                     </a>
                 </div>
