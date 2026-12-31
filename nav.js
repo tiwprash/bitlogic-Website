@@ -86,6 +86,8 @@ function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
     if (path === '/' || /^\/(?:es|pt|fr|de|nl|da|no|tr|zh)\/$/.test(path)) return 'homepage';
     if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic)|pt\/(?:screener-criptomoedas-gratis|o-que-e-bitlogic)|fr\/(?:screener-crypto-gratuit|qu-est-ce-que-bitlogic)|de\/(?:krypto-screener-kostenlos|backtester|was-ist-bitlogic)|nl\/(?:gratis-crypto-screener|wat-is-bitlogic)|(?:da|no)\/(?:gratis-krypto-screener|hvad-er-bitlogic|hva-er-bitlogic)|zh\/(?:crypto-screener|what-is-bitlogic)|(?:pt|fr|nl|da|no|zh)\/backtester|tr\/(?:ucretsiz-kripto-tarayici|backtester|bitlogic-nedir))\//.test(path)) return 'product_page';
+    // About and Support in the other languages (the English ones are 'other' too)
+    if (/^\/[a-z]{2}\/(?:a-propos|about|assistance|bitlogic-hakkinda|destek|om-bitlogic|over-bitlogic|sobre-bitlogic|soporte|suporte|support|ueber-bitlogic)\/$/.test(path)) return 'other';
     var m = path.match(/^\/(?:blog|es|pt|fr|de|nl|da|no|tr|zh)\/([^\/]+)\//);
     if (!m) return 'other';
     var slug = m[1];

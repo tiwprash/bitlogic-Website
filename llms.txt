@@ -104,6 +104,8 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Screener de Binance.US](https://bitlogic.info/es/screener-binance-us/): Binance.com frente a Binance.US, cómo escanear los pares en USDT y USD de Binance.US y tres reglas para spot
 - [Screener de Upbit](https://bitlogic.info/es/screener-upbit/): seguir el mercado coreano en KRW desde fuera de Corea, con una prueba real (23 señales en 400 mercados) y tres reglas de volumen e impulso
 - [Optimizador de estrategias cripto](https://bitlogic.info/es/optimizador-estrategias-cripto/): qué parámetros optimizar y cuáles no, por qué el mejor resultado histórico engaña y cómo validar con walk-forward
+- [Sobre BitLogic](https://bitlogic.info/es/sobre-bitlogic/): Qué es BitLogic, el screener y la app de alertas cripto sin código: nuestra misión, cómo trabajamos y por qué nunca opera por ti ni te pide tus claves
+- [Soporte de BitLogic](https://bitlogic.info/es/soporte/): Ayuda con BitLogic: contacta con soporte, arregla las notificaciones que no llegan, gestiona o restaura tu suscripción y elimina tu cuenta
 
 ## Em português (Portuguese)
 - [BitLogic em português](https://bitlogic.info/pt/): página inicial com screener, alertas, corretoras, recursos e perguntas frequentes
@@ -141,6 +143,8 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Screener Binance.US](https://bitlogic.info/pt/screener-binance-us/): Para quem mora nos EUA: pares spot em USDT e USD
 - [Screener Upbit](https://bitlogic.info/pt/screener-upbit/): Volume e momentum no mercado em won, visto de fora da Coreia
 - [Alertas cripto nos EUA](https://bitlogic.info/pt/alertas-cripto-eua/): Coinbase, Kraken, Bitstamp e Binance.US para quem vive nos EUA
+- [Sobre o BitLogic](https://bitlogic.info/pt/sobre-bitlogic/): O que é o BitLogic, o screener e app de alertas cripto sem programar: nossa missão, como trabalhamos e por que ele nunca opera por você nem pede chaves
+- [Suporte do BitLogic](https://bitlogic.info/pt/suporte/): Ajuda com o BitLogic: fale com o suporte, resolva notificações que não chegam, gerencie ou restaure a sua assinatura e exclua a sua conta
 
 ## En français (French)
 - [BitLogic en français](https://bitlogic.info/fr/): page d'accueil avec screener, alertes, plateformes, fonctions et questions fréquentes
@@ -178,6 +182,8 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Screener Binance.US](https://bitlogic.info/fr/screener-binance-us/): Pour les résidents américains : paires au comptant en USDT et USD
 - [Screener Upbit](https://bitlogic.info/fr/screener-upbit/): Volume et momentum du marché en won, vus de l’étranger
 - [Alertes crypto aux États-Unis](https://bitlogic.info/fr/alertes-crypto-etats-unis/): Coinbase, Kraken, Bitstamp et Binance.US pour ceux qui y vivent
+- [À propos de BitLogic](https://bitlogic.info/fr/a-propos/): BitLogic, le screener crypto avec alertes et sans code : notre mission, notre façon de travailler et pourquoi l’application ne trade jamais à votre place
+- [Assistance BitLogic](https://bitlogic.info/fr/assistance/): Aide pour BitLogic : contacter l’assistance, régler les notifications qui n’arrivent pas, gérer ou restaurer un abonnement et supprimer votre compte
 
 ## Auf Deutsch (German)
 - [BitLogic auf Deutsch](https://bitlogic.info/de/): deutsche Startseite mit Screener, Alarmen, Börsen, Backtester und allen deutschen Ratgebern
@@ -216,6 +222,8 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Binance.US-Screener](https://bitlogic.info/de/binance-us-screener/): Für alle, die in den USA leben: Spot-Paare in USDT und USD
 - [Upbit-Screener](https://bitlogic.info/de/upbit-screener/): Volumen und Momentum im Won-Markt, von außerhalb Koreas gesehen
 - [Krypto-Alarme in den USA](https://bitlogic.info/de/krypto-alarme-usa/): Coinbase, Kraken, Bitstamp und Binance.US für alle, die dort leben
+- [Über BitLogic](https://bitlogic.info/de/ueber-bitlogic/): Über BitLogic, den Krypto-Screener mit Alarmen ohne Code: unsere Mission, wie wir arbeiten und warum die App nie für dich handelt oder Schlüssel verlangt
+- [BitLogic Support](https://bitlogic.info/de/support/): Hilfe zu BitLogic: Support kontaktieren, fehlende Benachrichtigungen beheben, Abo verwalten oder wiederherstellen und das Konto löschen
 
 ## Türkçe (Turkish)
 - [BitLogic Türkçe](https://bitlogic.info/tr/): tarayıcı, alarmlar, borsalar, Backtester ve tüm Türkçe rehberlerle Türkçe ana sayfa
@@ -253,6 +261,8 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Binance.US tarayıcı](https://bitlogic.info/tr/binance-us-tarayici/): ABD'de yaşayanlar için: USDT ve USD spot çiftleri
 - [Upbit tarayıcı](https://bitlogic.info/tr/upbit-tarayici/): Kore dışından won piyasasında hacim ve momentum
 - [ABD'de kripto alarmları](https://bitlogic.info/tr/abd-kripto-alarmlari/): ABD'de yaşayanlar için Coinbase, Kraken, Bitstamp ve Binance.US
+- [BitLogic hakkında](https://bitlogic.info/tr/bitlogic-hakkinda/): Kodsuz kripto tarayıcı ve alarm uygulaması BitLogic hakkında: misyonumuz, nasıl çalıştığımız ve neden sizin adınıza işlem yapmayıp anahtar istemediğimiz
+- [BitLogic Destek](https://bitlogic.info/tr/destek/): BitLogic yardım sayfası: destek ekibine ulaşın, gelmeyen bildirimleri düzeltin, aboneliğinizi yönetin veya geri yükleyin, hesabınızı silin
 
 ## Optional
 - [About](https://bitlogic.info/about.html)
@@ -294,6 +304,8 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Binance.US-screener](https://bitlogic.info/nl/binance-us-screener/): Voor wie in de VS woont: spotparen in USDT en USD
 - [Upbit-screener](https://bitlogic.info/nl/upbit-screener/): Volume en momentum op de wonmarkt, gezien van buiten Korea
 - [Crypto-alerts in de VS](https://bitlogic.info/nl/crypto-alerts-vs/): Coinbase, Kraken, Bitstamp en Binance.US voor wie in de VS woont
+- [Over BitLogic](https://bitlogic.info/nl/over-bitlogic/): Over BitLogic, de crypto-screener met meldingen zonder code: onze missie, hoe we werken en waarom de app nooit voor je handelt of om je sleutels vraagt
+- [BitLogic-support](https://bitlogic.info/nl/support/): Hulp bij BitLogic: neem contact op met support, los ontbrekende meldingen op, beheer of herstel je abonnement en verwijder je account
 
 ## På dansk (Danish)
 - [BitLogic på dansk](https://bitlogic.info/da/): forside med screener, alarmer, børser, funktioner og ofte stillede spørgsmål
@@ -331,6 +343,8 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Binance.US-screener](https://bitlogic.info/da/binance-us-screener/): Til dig, der bor i USA: spotpar i USDT og USD
 - [Upbit-screener](https://bitlogic.info/da/upbit-screener/): Volumen og momentum på wonmarkedet, set uden for Korea
 - [Kryptoalarmer i USA](https://bitlogic.info/da/kryptoalarmer-usa/): Coinbase, Kraken, Bitstamp og Binance.US til dig, der bor i USA
+- [Om BitLogic](https://bitlogic.info/da/om-bitlogic/): Om BitLogic, krypto screeneren med alarmer uden kode: vores mission, hvordan vi arbejder, og hvorfor appen aldrig handler for dig eller beder om nøgler
+- [BitLogic support](https://bitlogic.info/da/support/): Hjælp til BitLogic: kontakt support, få notifikationerne til at virke, administrer eller gendan dit abonnement, og slet din konto
 
 ## På norsk (Norwegian)
 - [BitLogic på norsk](https://bitlogic.info/no/): forside med screener, varsler, børser, funksjoner og vanlige spørsmål
@@ -368,6 +382,8 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Binance.US-screener](https://bitlogic.info/no/binance-us-screener/): For deg som bor i USA: spotpar i USDT og USD
 - [Upbit-screener](https://bitlogic.info/no/upbit-screener/): Volum og momentum på wonmarkedet, sett utenfor Korea
 - [Kryptovarsler i USA](https://bitlogic.info/no/kryptovarsler-usa/): Coinbase, Kraken, Bitstamp og Binance.US for deg som bor i USA
+- [Om BitLogic](https://bitlogic.info/no/om-bitlogic/): Om BitLogic, krypto screeneren med varsler uten koding: målet vårt, hvordan vi jobber, og hvorfor appen aldri handler for deg eller ber om nøkler
+- [BitLogic brukerstøtte](https://bitlogic.info/no/support/): Hjelp med BitLogic: kontakt brukerstøtte, få varslene til å virke, administrer eller gjenopprett abonnementet og slett kontoen din
 
 ## 简体中文 (Simplified Chinese)
 - [BitLogic 中文版](https://bitlogic.info/zh/): 首页，包含筛选器、提醒、交易所、功能和常见问题
@@ -405,3 +421,5 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Binance.US 筛选器](https://bitlogic.info/zh/binance-us-screener/): 面向美国居民：USDT 和 USD 现货交易对
 - [Upbit 筛选器](https://bitlogic.info/zh/upbit-screener/): 在韩国境外观察韩元市场的成交量和动量
 - [在美国使用的加密货币提醒](https://bitlogic.info/zh/us-crypto-alerts/): 面向美国居民：Coinbase、Kraken、Bitstamp 和 Binance.US
+- [关于 BitLogic](https://bitlogic.info/zh/about/): 了解 BitLogic：无需编程的加密货币筛选与提醒应用。介绍我们的使命、工作方式，以及为什么它从不代您交易，也不索要密钥
+- [BitLogic 支持](https://bitlogic.info/zh/support/): BitLogic 帮助页面：联系支持团队，解决收不到通知的问题，管理或恢复订阅，以及删除账号
