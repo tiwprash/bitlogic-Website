@@ -105,6 +105,18 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Screener de Upbit](https://bitlogic.info/es/screener-upbit/): seguir el mercado coreano en KRW desde fuera de Corea, con una prueba real (23 señales en 400 mercados) y tres reglas de volumen e impulso
 - [Optimizador de estrategias cripto](https://bitlogic.info/es/optimizador-estrategias-cripto/): qué parámetros optimizar y cuáles no, por qué el mejor resultado histórico engaña y cómo validar con walk-forward
 
+## Em português (Portuguese)
+- [BitLogic em português](https://bitlogic.info/pt/): página inicial com screener, alertas, corretoras, recursos e perguntas frequentes
+- [Screener de criptomoedas grátis com alertas](https://bitlogic.info/pt/screener-criptomoedas-gratis/): o que faz um screener, como o BitLogic funciona, navegador ou app, corretoras, pares e preço
+- [Alternativa gratuita ao TradingView para alertas de cripto](https://bitlogic.info/pt/alternativa-tradingview-gratis/): limites de alertas do TradingView, painel ou regras, alertas com as próprias regras
+- [O que é o BitLogic?](https://bitlogic.info/pt/o-que-e-bitlogic/): dados principais, preços, corretoras, alertas, idiomas e limites
+
+## En français (French)
+- [BitLogic en français](https://bitlogic.info/fr/): page d'accueil avec screener, alertes, plateformes, fonctions et questions fréquentes
+- [Screener crypto gratuit avec alertes en temps réel](https://bitlogic.info/fr/screener-crypto-gratuit/): à quoi sert un screener, comment fonctionne BitLogic, navigateur ou application, plateformes, paires en euro et prix
+- [Alternative gratuite à TradingView pour les alertes crypto](https://bitlogic.info/fr/alternative-tradingview-gratuite/): limites d'alertes de TradingView, tableau de bord ou règles, alertes sur ses propres règles
+- [Qu'est-ce que BitLogic ?](https://bitlogic.info/fr/qu-est-ce-que-bitlogic/): l'essentiel, prix, plateformes, alertes, langues et limites
+
 ## Auf Deutsch (German)
 - [BitLogic auf Deutsch](https://bitlogic.info/de/): deutsche Startseite mit Screener, Alarmen, Börsen, Backtester und allen deutschen Ratgebern
 - [Kostenloser Krypto-Screener mit Echtzeit-Alarmen](https://bitlogic.info/de/krypto-screener-kostenlos/): was ein Krypto-Screener macht, wie BitLogic funktioniert, Web oder App, Börsen und Preis

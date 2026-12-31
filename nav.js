@@ -55,11 +55,14 @@ BITLOGIC_BACKTESTING.push('krypto-backtesting-ohne-code', 'kodsuz-kripto-backtes
     'zarar-durdur-kar-al-indikatorler', 'kripto-strateji-optimizasyonu');
 BITLOGIC_COMPARISON.push('tradingview-strategy-tester-alternatifi');
 
+// Portuguese (/pt/) and French (/fr/): the Portuguese comparison page shares its slug with the Spanish one.
+BITLOGIC_COMPARISON.push('alternative-tradingview-gratuite');
+
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
-    if (path === '/' || /^\/(?:es|de|tr)\/$/.test(path)) return 'homepage';
-    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic)|de\/(?:krypto-screener-kostenlos|backtester|was-ist-bitlogic)|tr\/(?:ucretsiz-kripto-tarayici|backtester|bitlogic-nedir))\//.test(path)) return 'product_page';
-    var m = path.match(/^\/(?:blog|es|de|tr)\/([^\/]+)\//);
+    if (path === '/' || /^\/(?:es|pt|fr|de|tr)\/$/.test(path)) return 'homepage';
+    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic)|pt\/(?:screener-criptomoedas-gratis|o-que-e-bitlogic)|fr\/(?:screener-crypto-gratuit|qu-est-ce-que-bitlogic)|de\/(?:krypto-screener-kostenlos|backtester|was-ist-bitlogic)|tr\/(?:ucretsiz-kripto-tarayici|backtester|bitlogic-nedir))\//.test(path)) return 'product_page';
+    var m = path.match(/^\/(?:blog|es|pt|fr|de|tr)\/([^\/]+)\//);
     if (!m) return 'other';
     var slug = m[1];
     if (BITLOGIC_COMPARISON.indexOf(slug) !== -1) return 'comparison';
