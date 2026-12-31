@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Alertes de liquidation crypto : bien les lire | BitLogic</title>
+    <meta name="description" content="Ce qu’est une liquidation, comment lire longs et shorts liquidés, quel seuil choisir et comment recevoir les liquidations de Binance sur mobile ou Telegram.">
+    <link rel="canonical" href="https://bitlogic.info/fr/alertes-liquidation-crypto/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-liquidaciones-cripto/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alertas-liquidacao-cripto/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alertes-liquidation-crypto/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/krypto-liquidationen-alarme/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/crypto-liquidatie-alerts/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/krypto-likvidationsalarmer/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/krypto-likvidasjonsvarsler/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kripto-likidasyon-alarmlari/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/crypto-liquidation-alerts/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Alertes de liquidation crypto : bien les lire | BitLogic">
+    <meta property="og:description" content="Ce qu’est une liquidation, comment lire longs et shorts liquidés, quel seuil choisir et comment recevoir les liquidations de Binance sur mobile ou Telegram.">
+    <meta property="og:url" content="https://bitlogic.info/fr/alertes-liquidation-crypto/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alertes de liquidation crypto : bien les lire | BitLogic">
+    <meta name="twitter:description" content="Ce qu’est une liquidation, comment lire longs et shorts liquidés, quel seuil choisir et comment recevoir les liquidations de Binance sur mobile ou Telegram.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Alertes de liquidation crypto : définition, lecture et choix du seuil",
+      "description": "Ce qu’est une liquidation, comment lire longs et shorts liquidés, quel seuil choisir et comment recevoir les liquidations de Binance sur mobile ou Telegram.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/alertes-liquidation-crypto/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Liquidation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Perpetual futures"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel seuil de liquidation choisir ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Commencez à 100 000 $ US et ajustez après une semaine d’usage réel. Les day traders se situent souvent entre 10 000 et 50 000 $ US, les traders de position à 500 000 $ US ou plus. Choisissez selon la fréquence à laquelle vous voulez regarder votre téléphone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un long liquidé veut-il dire que le prix va baisser ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il signifie qu’une vente forcée vient d’entrer sur le marché, donc une pression baissière à cet instant. Il ne prédit pas la suite, et comme la vente a été forcée et non choisie, les mouvements violents de liquidation se rattrapent souvent en partie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle plateforme les alertes couvrent-elles ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le suivi de BitLogic lit le flux public des liquidations de Binance en temps réel. Aucun compte Binance n’est nécessaire ; si vous voulez y trader, vérifiez que la plateforme est disponible dans votre pays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je recevoir les alertes d’une seule crypto ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Dans les réglages du suivi des liquidations, vous pouvez filtrer certaines cryptos au lieu de suivre tout le marché."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’application doit-elle rester ouverte ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Les alertes arrivent en notification push même quand l’application est fermée et, avec Pro, aussi sur Telegram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les alertes de liquidation sont-elles gratuites ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les notifications push du suivi des liquidations sont gratuites. L’envoi sur Telegram fait partie de BitLogic Pro, avec 7 jours d’essai gratuit."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alertes de liquidation",
+          "item": "https://bitlogic.info/fr/alertes-liquidation-crypto/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-liquidaciones-cripto/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alertas-liquidacao-cripto/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/alertes-liquidation-crypto/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/krypto-liquidationen-alarme/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/crypto-liquidatie-alerts/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/krypto-likvidationsalarmer/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/krypto-likvidasjonsvarsler/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/kripto-likidasyon-alarmlari/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/crypto-liquidation-alerts/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Alertes de liquidation</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Alertes futures</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>Alertes de liquidation crypto : définition, lecture et choix du seuil</h1>
+
+            <p><strong>En bref :</strong> une <strong>liquidation</strong> est la fermeture forcée d’une position à effet de levier quand la marge ne couvre plus la perte. Un <strong>long</strong> liquidé est une vente forcée ; un <strong>short</strong> liquidé, un achat forcé. Les <strong>alertes de liquidation</strong> vous disent quand de grosses liquidations ont lieu, sur quelle crypto et dans quel sens, pour savoir si un mouvement brutal a été choisi par le marché ou subi. Le suivi des liquidations de BitLogic lit le flux public de Binance en temps réel.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. Contenu éducatif, pas un conseil financier.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Télécharger BitLogic ↓</a>
+            </div>
+
+            <h2>Qu’est-ce qu’une liquidation ?</h2>
+            <p>L’effet de levier, c’est de l’argent emprunté. Si vous ouvrez un long à 10×, la plus grande partie de la position n’est pas à vous, et la plateforme ne vous laissera pas perdre sa part. Quand le prix évolue contre vous au point que la marge ne couvre plus la perte, elle ferme la position à votre place. Cette fermeture forcée est la liquidation.</p>
+            <p>Chez Binance, par exemple, la liquidation est déclenchée par le Mark Price et non par le dernier prix échangé, et le moteur essaie d’abord de réduire la position avec des ordres au marché avant l’intervention du fonds d’assurance (voir la <a href="https://www.binance.com/en/support/faq/liquidation-protocols-of-binance-futures-360033525271" target="_blank" rel="noopener">documentation de Binance sur les liquidations</a>, en anglais). Deux conséquences importantes :</p>
+            <ul>
+                <li><strong>Une liquidation agit comme un ordre au marché.</strong> Elle prend le prix que donne le carnet d’ordres, sans attendre. Taille plus urgence égale slippage.</li>
+                <li><strong>Les liquidations se suivent.</strong> Les traders à levier ont souvent des niveaux proches, donc une liquidation pousse le prix vers le groupe suivant. C’est une cascade de liquidations, celle qui dessine les longues mèches du graphique.</li>
+            </ul>
+            <h2>Longs et shorts liquidés : lire le sens</h2>
+            <p>Chaque alerte a un sens, et c’est ce que l’on comprend le plus souvent de travers :</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>L’alerte dit</th><th>Ce qui s’est passé</th><th>Pression sur le marché</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>LONG liquidé</td><td>Un acheteur à levier a été vendu de force</td><td>Vente</td></tr>
+                        <tr><td>SHORT liquidé</td><td>Un vendeur à levier a été racheté de force</td><td>Achat</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Un écran rempli de longs liquidés signifie que le prix a assez baissé pour éjecter des acheteurs, et cette vague de ventes forcées le pousse encore plus bas. Un écran rempli de shorts liquidés est le carburant d’un <em>short squeeze</em> à la hausse.</p>
+            <p>Le point intéressant : une cascade est un flux forcé, pas une conviction. Personne n’y a décidé de vendre à ce prix. Une fois les ordres forcés passés, la pression qui a créé le mouvement disparaît, et c’est pourquoi beaucoup de ces mèches se rattrapent en partie. Beaucoup, pas toutes.</p>
+            <h2>Ce que suit BitLogic</h2>
+            <p>Il lit le flux en direct des ordres forcés que publie Binance : des données de la plateforme elle-même, pas une estimation. Chaque événement a un prix et une quantité ; leur produit donne la valeur en dollars de la position liquidée. Si elle dépasse votre seuil, vous recevez une alerte avec le symbole, le sens et la taille. Voyez-y une bonne lecture de la pression forcée, pas un registre audité de toutes les liquidations du marché.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/01-liquidation-monitor-settings.webp" alt="Réglages du suivi des liquidations de BitLogic avec un seuil de 10 000 dollars, un filtre de cryptos et l’unité de temps" width="540" height="725" loading="lazy">
+                <figcaption>Réglages du suivi : seuil, cryptos, unité de temps et plateforme. La capture montre la version anglaise.</figcaption>
+            </figure>
+
+            <p>Vous pouvez suivre tout le marché ou seulement certaines cryptos, et recevoir les alertes en notification push, sur Telegram ou les deux.</p>
+            <h2>Choisir un seuil qui ne soit pas du bruit</h2>
+            <p>Ce réglage décide si les alertes seront utiles ou insupportables.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Seuil</th><th>Ce que vous voyez</th><th>Pour qui</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 $ US</td><td>Presque chaque liquidation</td><td>Personne : une lance à incendie</td></tr>
+                        <tr><td>10 000 $ US</td><td>Un flux constant sur les grandes cryptos et les altcoins</td><td>Day traders actifs</td></tr>
+                        <tr><td>50 000 $ US</td><td>Les positions individuelles notables</td><td>Swing traders</td></tr>
+                        <tr><td>100 000 $ US</td><td>Seulement les événements marquants</td><td>La plupart des traders</td></tr>
+                        <tr><td>500 000 $ US</td><td>De gros acteurs liquidés</td><td>Traders de position</td></tr>
+                        <tr><td>1 000 000 $ US</td><td>Des événements qui font bouger le marché</td><td>Ceux qui veulent un téléphone calme</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Une règle simple : commencez haut et baissez lentement. Essayez 100 000 $ US pendant une semaine et ne descendez que si vous vouliez vraiment en voir plus. Commencer à 1 $ US apprend à balayer les alertes sans les lire, soit l’inverse du but recherché.</p>
+            <ul>
+                <li><strong>Adaptez le seuil à la crypto.</strong> 50 000 $ US sont banals sur le BTC et remarquables sur un petit altcoin. Pour les altcoins, un seuil plus bas avec un filtre de cryptos fonctionne mieux qu’un seuil élevé sur tout le marché.</li>
+                <li><strong>La volatilité déplace l’échelle.</strong> Ce qui était rare le mois dernier peut arriver sans cesse pendant une semaine agitée. Revoyez le chiffre de temps en temps.</li>
+            </ul>
+            <h2>Lire une vraie alerte</h2>
+            <p>Une alerte arrive : <strong>BTCUSDT · LONG · 2 450 000 $ US</strong>. Une position acheteuse à levier de 2,45 millions de dollars vient d’être fermée de force, vendue au prix que donnait le carnet. Aucun trader n’a décidé de sortir : la plateforme a soldé la position. Les questions utiles :</p>
+            <ul>
+                <li><strong>Est-elle isolée ou est-ce la cinquième en deux minutes ?</strong> Une grosse liquidation est un événement ; cinq de suite sont une cascade, et les cascades s’alimentent elles-mêmes.</li>
+                <li><strong>Quel sens domine ?</strong> Une série de LONG, c’est de la vente forcée ; une série de SHORT, de l’achat forcé. Des sens mélangés indiquent en général une simple volatilité.</li>
+                <li><strong>Est-elle grosse pour cette crypto ?</strong> 2,45 millions de dollars sur le BTC, c’est notable mais normal. La même somme sur un altcoin moyen peut représenter une bonne part de la liquidité réelle du jour.</li>
+            </ul>
+            <p>Le suivi montre chaque événement séparément, pas un total par heure. Vous voyez donc l’ordre et le rythme : c’est ce qui distingue une cascade d’une seule baleine sortie de sa position.</p>
+            <h2>À quoi elles servent (et ne servent pas)</h2>
+            <p>Les données de liquidation sont un contexte, pas un signal à elles seules. Trois usages honnêtes :</p>
+            <ol>
+                <li><strong>Expliquer un mouvement que vous voyez déjà.</strong> Le prix perd 3 % et vous ne savez pas pourquoi. Un groupe de longs liquidés répond : vente forcée, pas une nouvelle. Cela ne se trade pas de la même façon.</li>
+            </ol>
+            <p>2. <strong>Repérer l’épuisement.</strong> Les cascades s’arrêtent. Si les liquidations se raréfient et que le prix ne fait plus de nouveaux plus bas, le flux forcé se termine. C’est une information sur l’offre, pas un signal d’achat.</p>
+            <p>3. <strong>Évaluer votre propre risque.</strong> De grosses liquidations répétées sur une crypto que vous détenez montrent combien de levier s’y trouve. Une bonne raison de vérifier le vôtre.</p>
+            <p>Ce que ces alertes ne font pas : vous dire où va le prix. L’autre moitié de l’histoire est le funding, qui montre le levier s’accumuler, quand les liquidations le montrent se défaire (voir les <a href="../alertes-funding-rate/">alertes de funding rate</a>).</p>
+            <h2>Des alertes sans être submergé</h2>
+            <ul>
+                <li><strong>Des seuils par palier.</strong> Vous vous abonnez à une taille : une liquidation de 12 000 $ US n’arrive jamais chez quelqu’un qui voulait les événements de 500 000 $ US.</li>
+                <li><strong>Pas de doublons.</strong> Chaque alerte a un identifiant fixe ; le même événement n’arrive pas deux fois.</li>
+                <li><strong>Un canal que vous lisez vraiment.</strong> Les notifications push sont en concurrence avec tout le reste du téléphone. Avec Pro, les alertes arrivent aussi sur Telegram, donc également sur votre ordinateur.</li>
+            </ul>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/02-telegram.webp" alt="Intégration de BitLogic avec Telegram pour des alertes instantanées" width="540" height="1200" loading="lazy">
+                <figcaption>L’envoi sur Telegram est une fonction de BitLogic Pro.</figcaption>
+            </figure>
+
+            <p>L’envoi sur Telegram fait partie de BitLogic Pro (4,99 $ US par mois ou 49,99 $ US par an), avec 7 jours d’essai gratuit.</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Télécharger BitLogic gratuitement</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONIBLE SUR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">TÉLÉCHARGER SUR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">OBTENIR SUR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">Quel seuil de liquidation choisir ?</h3>
+            <p>Commencez à 100 000 $ US et ajustez après une semaine d’usage réel. Les day traders se situent souvent entre 10 000 et 50 000 $ US, les traders de position à 500 000 $ US ou plus. Choisissez selon la fréquence à laquelle vous voulez regarder votre téléphone.</p>
+            <h3 class="faq-q">Un long liquidé veut-il dire que le prix va baisser ?</h3>
+            <p>Il signifie qu’une vente forcée vient d’entrer sur le marché, donc une pression baissière à cet instant. Il ne prédit pas la suite, et comme la vente a été forcée et non choisie, les mouvements violents de liquidation se rattrapent souvent en partie.</p>
+            <h3 class="faq-q">Quelle plateforme les alertes couvrent-elles ?</h3>
+            <p>Le suivi de BitLogic lit le flux public des liquidations de Binance en temps réel. Aucun compte Binance n’est nécessaire ; si vous voulez y trader, vérifiez que la plateforme est disponible dans votre pays.</p>
+            <h3 class="faq-q">Puis-je recevoir les alertes d’une seule crypto ?</h3>
+            <p>Oui. Dans les réglages du suivi des liquidations, vous pouvez filtrer certaines cryptos au lieu de suivre tout le marché.</p>
+            <h3 class="faq-q">L’application doit-elle rester ouverte ?</h3>
+            <p>Non. Les alertes arrivent en notification push même quand l’application est fermée et, avec Pro, aussi sur Telegram.</p>
+            <h3 class="faq-q">Les alertes de liquidation sont-elles gratuites ?</h3>
+            <p>Les notifications push du suivi des liquidations sont gratuites. L’envoi sur Telegram fait partie de BitLogic Pro, avec 7 jours d’essai gratuit.</p>
+
+            <h2>Conclusion</h2>
+            <p>Les alertes de liquidation répondent à une question que le graphique laisse ouverte : ce mouvement a-t-il été choisi ou forcé ? Fixez un seuil assez haut pour que chaque alerte en vaille la peine, regardez le sens autant que la taille, et traitez les cascades comme une information sur la pression, pas comme une prévision.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="../alertes-funding-rate/" class="ghost-btn">Alertes de funding rate →</a>
+            </div>
+
+            <p class="post-disclaimer">Contenu éducatif, pas un conseil financier. L’effet de levier est la façon la plus rapide de perdre de l’argent en trading. BitLogic n’exécute aucun trade et ne demande pas de clés API. Vous préférez l’anglais ? Lisez <a href="../../blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">Crypto liquidation alerts</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../alertes-funding-rate/" class="related-card">
+                        <h4>Alertes de funding rate</h4>
+                        <p>Voir quand longs ou shorts sont trop nombreux, et ce que cela coûte.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../screener-binance/" class="related-card">
+                        <h4>Screener Binance</h4>
+                        <p>Alertes RSI, EMA et volume sur jusqu’à 400 paires spot ou futures.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../screener-futures-bybit/" class="related-card">
+                        <h4>Screener futures Bybit</h4>
+                        <p>Pumps, pics de volume, cassures et tendances sur les perpétuels.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../fr/alertes-liquidation-crypto/">Alertes de liquidation</a>
+                        <a href="../../fr/alertes-funding-rate/">Alertes de funding rate</a>
+                        <a href="../../fr/screener-binance/">Screener Binance</a>
+                        <a href="../../fr/screener-futures-bybit/">Screener futures Bybit</a>
+                        <a href="../../fr/screener-okx/">Screener OKX</a>
+                        <a href="../../fr/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../fr/screener-kraken/">Screener Kraken</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

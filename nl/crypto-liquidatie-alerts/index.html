@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Crypto-liquidaties: alerts lezen en instellen | BitLogic</title>
+    <meta name="description" content="Wat een liquidatie is, hoe je geliquideerde longs en shorts leest, welke drempel past en hoe je liquidaties van Binance op je telefoon of Telegram krijgt.">
+    <link rel="canonical" href="https://bitlogic.info/nl/crypto-liquidatie-alerts/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-liquidaciones-cripto/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alertas-liquidacao-cripto/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alertes-liquidation-crypto/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/krypto-liquidationen-alarme/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/crypto-liquidatie-alerts/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/krypto-likvidationsalarmer/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/krypto-likvidasjonsvarsler/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kripto-likidasyon-alarmlari/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/crypto-liquidation-alerts/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Crypto-liquidaties: alerts lezen en instellen | BitLogic">
+    <meta property="og:description" content="Wat een liquidatie is, hoe je geliquideerde longs en shorts leest, welke drempel past en hoe je liquidaties van Binance op je telefoon of Telegram krijgt.">
+    <meta property="og:url" content="https://bitlogic.info/nl/crypto-liquidatie-alerts/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Crypto-liquidaties: alerts lezen en instellen | BitLogic">
+    <meta name="twitter:description" content="Wat een liquidatie is, hoe je geliquideerde longs en shorts leest, welke drempel past en hoe je liquidaties van Binance op je telefoon of Telegram krijgt.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Crypto-liquidatie-alerts: wat ze zijn, hoe je ze leest en welke drempel past",
+      "description": "Wat een liquidatie is, hoe je geliquideerde longs en shorts leest, welke drempel past en hoe je liquidaties van Binance op je telefoon of Telegram krijgt.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/crypto-liquidatie-alerts/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Liquidation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Perpetual futures"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Welke drempel voor liquidaties is verstandig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Begin met US$ 100.000 en pas die aan na een week echt gebruik. Daytraders zitten vaak tussen US$ 10.000 en US$ 50.000, positietraders op US$ 500.000 of meer. Kies op basis van hoe vaak je op je telefoon wilt kijken."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Betekent een geliquideerde long dat de koers daalt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Het betekent dat er net een gedwongen verkoop op de markt kwam, dus neerwaartse druk op dat moment. Het voorspelt de volgende beweging niet, en omdat de verkoop gedwongen was en niet gekozen, herstellen heftige liquidatiebewegingen vaak gedeeltelijk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welke exchange dekken de alerts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De monitor van BitLogic leest de openbare liquidatiefeed van Binance in realtime. Je hebt er geen Binance-account voor nodig; wil je daar handelen, controleer dan of de exchange in jouw land beschikbaar is."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan ik alerts voor één coin krijgen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. In de instellingen van de liquidatiemonitor kun je op bepaalde coins filteren in plaats van de hele markt te volgen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Moet de app open zijn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. De alerts komen als pushmelding binnen, ook als de app dicht is, en met Pro ook via Telegram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Zijn liquidatie-alerts gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De pushmeldingen van de liquidatiemonitor zijn gratis. Bezorging via Telegram hoort bij BitLogic Pro, dat je 7 dagen gratis kunt proberen."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Liquidatie-alerts",
+          "item": "https://bitlogic.info/nl/crypto-liquidatie-alerts/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-liquidaciones-cripto/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alertas-liquidacao-cripto/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/alertes-liquidation-crypto/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/krypto-liquidationen-alarme/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/crypto-liquidatie-alerts/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/krypto-likvidationsalarmer/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/krypto-likvidasjonsvarsler/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/kripto-likidasyon-alarmlari/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/crypto-liquidation-alerts/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Liquidatie-alerts</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Futures-alerts</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>Crypto-liquidatie-alerts: wat ze zijn, hoe je ze leest en welke drempel past</h1>
+
+            <p><strong>Kort gezegd:</strong> een <strong>liquidatie</strong> is de gedwongen sluiting van een positie met hefboom als de marge het verlies niet meer dekt. Een geliquideerde <strong>long</strong> is een gedwongen verkoop, een geliquideerde <strong>short</strong> een gedwongen aankoop. <strong>Liquidatie-alerts</strong> vertellen je wanneer er grote liquidaties zijn, in welke coin en in welke richting, zodat je ziet of een heftige beweging door de markt is gekozen of afgedwongen. De liquidatiemonitor van BitLogic leest de openbare feed van Binance in realtime.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. Educatieve inhoud, geen financieel advies.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">BitLogic downloaden ↓</a>
+            </div>
+
+            <h2>Wat is een liquidatie?</h2>
+            <p>Een hefboom is geleend geld. Open je een long met 10×, dan is het grootste deel van de positie niet van jou, en de exchange laat je haar deel niet verliezen. Beweegt de koers zo ver tegen je in dat je marge het verlies niet meer dekt, dan sluit de exchange de positie voor je. Die gedwongen sluiting is de liquidatie.</p>
+            <p>Bij Binance wordt een liquidatie bijvoorbeeld geactiveerd door de Mark Price, niet door de laatst verhandelde koers, en het systeem probeert de positie eerst met marktorders af te bouwen voordat het verzekeringsfonds bijspringt (zie de <a href="https://www.binance.com/en/support/faq/liquidation-protocols-of-binance-futures-360033525271" target="_blank" rel="noopener">documentatie van Binance over liquidaties</a>, in het Engels). Daar volgen twee belangrijke dingen uit:</p>
+            <ul>
+                <li><strong>Een liquidatie werkt als een marktorder.</strong> Ze neemt de prijs die het orderboek geeft, zonder te wachten. Omvang plus haast geeft slippage.</li>
+                <li><strong>Liquidaties komen in groepen.</strong> Traders met een hefboom hebben vaak vergelijkbare niveaus, dus de ene liquidatie duwt de koers naar de volgende groep. Dat is een liquidatiecascade, en die tekent de lange lonten in de grafiek.</li>
+            </ul>
+            <h2>Geliquideerde longs en shorts: de richting lezen</h2>
+            <p>Elke alert heeft een richting, en juist die wordt het vaakst verkeerd begrepen:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>De alert zegt</th><th>Wat er gebeurde</th><th>Druk op de markt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>LONG geliquideerd</td><td>Een koper met hefboom is gedwongen verkocht</td><td>Verkoopdruk</td></tr>
+                        <tr><td>SHORT geliquideerd</td><td>Een verkoper met hefboom is gedwongen teruggekocht</td><td>Koopdruk</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Een scherm vol geliquideerde longs betekent dat de koers genoeg is gedaald om kopers eruit te drukken, en die golf van gedwongen verkopen duwt hem verder omlaag. Een scherm vol geliquideerde shorts is de brandstof voor een <em>short squeeze</em> omhoog.</p>
+            <p>Het interessante: een cascade is een gedwongen stroom, geen overtuiging. Niemand daarin koos ervoor om op die prijs te verkopen. Zijn de gedwongen orders voorbij, dan valt de druk weg die de beweging maakte, en daarom herstellen veel van die lonten gedeeltelijk. Veel, niet alle.</p>
+            <h2>Wat de liquidatiemonitor van BitLogic volgt</h2>
+            <p>Hij leest de live feed van gedwongen orders die Binance publiceert: data van de exchange zelf, geen schatting. Elke gebeurtenis heeft een prijs en een hoeveelheid; samen geven ze de dollarwaarde van de geliquideerde positie. Ligt die boven je drempel, dan krijg je een alert met symbool, richting en omvang. Zie het als een goede maat voor de gedwongen druk, niet als een gecontroleerd register van alle liquidaties in de markt.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/01-liquidation-monitor-settings.webp" alt="Instellingen van de liquidatiemonitor van BitLogic met een drempel van 10.000 dollar, een coinfilter en het tijdframe" width="540" height="725" loading="lazy">
+                <figcaption>Instellingen van de liquidatiemonitor: drempel, coins, tijdframe en exchange. De screenshot toont de Engelse versie.</figcaption>
+            </figure>
+
+            <p>Je kunt de hele markt volgen of alleen bepaalde coins, en de alerts als pushmelding, via Telegram of allebei krijgen.</p>
+            <h2>Kies een drempel die geen ruis is</h2>
+            <p>Deze instelling bepaalt of de alerts nuttig of ondraaglijk zijn.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Drempel</th><th>Wat je ziet</th><th>Voor wie</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>US$ 1</td><td>Bijna elke liquidatie</td><td>Niemand: een open brandslang</td></tr>
+                        <tr><td>US$ 10.000</td><td>Een vaste stroom bij grote coins en altcoins</td><td>Actieve daytraders</td></tr>
+                        <tr><td>US$ 50.000</td><td>Relevante losse posities</td><td>Swingtraders</td></tr>
+                        <tr><td>US$ 100.000</td><td>Alleen opvallende gebeurtenissen</td><td>De meeste traders</td></tr>
+                        <tr><td>US$ 500.000</td><td>Grote spelers die worden geliquideerd</td><td>Positietraders</td></tr>
+                        <tr><td>US$ 1.000.000</td><td>Gebeurtenissen die de markt bewegen</td><td>Wie een rustige telefoon wil</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Een vuistregel: begin hoog en verlaag langzaam. Gebruik een week lang US$ 100.000 en ga pas omlaag als je echt meer wilde zien. Wie bij US$ 1 begint, leert alerts ongelezen weg te vegen, precies het omgekeerde van wat je wilt.</p>
+            <ul>
+                <li><strong>Stem de drempel af op de coin.</strong> US$ 50.000 is bij BTC routine en bij een kleine altcoin opvallend. Voor altcoins werkt een lagere waarde met een coinfilter beter dan een hoge voor de hele markt.</li>
+                <li><strong>Volatiliteit verschuift de schaal.</strong> Wat vorige maand zeldzaam was, kan in een onrustige week voortdurend gebeuren. Bekijk het getal af en toe opnieuw.</li>
+            </ul>
+            <h2>Een echte alert lezen</h2>
+            <p>Er komt een alert binnen: <strong>BTCUSDT · LONG · US$ 2.450.000</strong>. Een longpositie met hefboom van 2,45 miljoen dollar is gedwongen gesloten en verkocht voor de prijs die het orderboek gaf. Geen trader besloot eruit te stappen: de exchange wikkelde de positie af. De nuttige vragen zijn:</p>
+            <ul>
+                <li><strong>Staat ze op zichzelf of is het de vijfde in twee minuten?</strong> Eén grote liquidatie is een gebeurtenis; vijf achter elkaar zijn een cascade, en cascades voeden zichzelf.</li>
+                <li><strong>Welke richting overheerst?</strong> Een reeks LONGs is gedwongen verkoop, een reeks SHORTs gedwongen aankoop. Gemengde richtingen wijzen meestal alleen op volatiliteit.</li>
+                <li><strong>Hoe groot is ze voor deze coin?</strong> 2,45 miljoen dollar is bij BTC relevant, maar normaal. Bij een middelgrote altcoin kan hetzelfde bedrag een groot deel van de echte dagliquiditeit zijn.</li>
+            </ul>
+            <p>De monitor toont elke gebeurtenis apart, geen uurtotaal, dus je ziet de volgorde en het tempo: precies wat een cascade onderscheidt van één whale die eruit is gestopt.</p>
+            <h2>Waarvoor ze nuttig zijn (en waarvoor niet)</h2>
+            <p>Liquidatiedata is context, geen signaal op zich. Drie eerlijke toepassingen:</p>
+            <ol>
+                <li><strong>Een beweging verklaren die je al ziet.</strong> De koers daalt 3% en je weet niet waarom. Een groep geliquideerde longs zegt: gedwongen verkoop, geen nieuws. Dat handel je anders.</li>
+            </ol>
+            <p>2. <strong>Uitputting herkennen.</strong> Cascades lopen af. Worden de liquidaties zeldzamer en maakt de koers geen nieuwe dieptepunten meer, dan eindigt de gedwongen stroom. Dat is informatie over het aanbod, geen koopsignaal.</p>
+            <p>3. <strong>Je eigen risico inschatten.</strong> Herhaalde grote liquidaties in een coin die je bezit laten zien hoeveel hefboom erin zit. Een goede reden om die van jezelf te controleren.</p>
+            <p>Wat deze alerts niet doen: vertellen waar de koers heen gaat. De andere helft van het verhaal is de funding: die laat zien hoe hefboom zich opbouwt, liquidaties hoe die wordt afgebouwd (zie <a href="../funding-rate-alerts/">funding-rate-alerts</a>).</p>
+            <h2>Alerts zonder bedolven te worden</h2>
+            <ul>
+                <li><strong>Drempels per niveau.</strong> Je abonneert je op een omvang, dus een liquidatie van US$ 12.000 komt nooit bij iemand die gebeurtenissen van US$ 500.000 wilde.</li>
+                <li><strong>Geen dubbele alerts.</strong> Elke alert heeft een vast kenmerk; dezelfde gebeurtenis komt niet twee keer.</li>
+                <li><strong>Een kanaal dat je echt leest.</strong> Pushmeldingen concurreren met al het andere op je telefoon. Met Pro komen de alerts ook via Telegram binnen, dus ook op je computer.</li>
+            </ul>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/02-telegram.webp" alt="Telegram-koppeling van BitLogic voor directe alerts" width="540" height="1200" loading="lazy">
+                <figcaption>Bezorging via Telegram is een functie van BitLogic Pro.</figcaption>
+            </figure>
+
+            <p>Bezorging via Telegram hoort bij BitLogic Pro (US$ 4,99 per maand of US$ 49,99 per jaar), met 7 dagen gratis proberen.</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">BitLogic gratis downloaden</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">ONTDEK HET OP</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Welke drempel voor liquidaties is verstandig?</h3>
+            <p>Begin met US$ 100.000 en pas die aan na een week echt gebruik. Daytraders zitten vaak tussen US$ 10.000 en US$ 50.000, positietraders op US$ 500.000 of meer. Kies op basis van hoe vaak je op je telefoon wilt kijken.</p>
+            <h3 class="faq-q">Betekent een geliquideerde long dat de koers daalt?</h3>
+            <p>Het betekent dat er net een gedwongen verkoop op de markt kwam, dus neerwaartse druk op dat moment. Het voorspelt de volgende beweging niet, en omdat de verkoop gedwongen was en niet gekozen, herstellen heftige liquidatiebewegingen vaak gedeeltelijk.</p>
+            <h3 class="faq-q">Welke exchange dekken de alerts?</h3>
+            <p>De monitor van BitLogic leest de openbare liquidatiefeed van Binance in realtime. Je hebt er geen Binance-account voor nodig; wil je daar handelen, controleer dan of de exchange in jouw land beschikbaar is.</p>
+            <h3 class="faq-q">Kan ik alerts voor één coin krijgen?</h3>
+            <p>Ja. In de instellingen van de liquidatiemonitor kun je op bepaalde coins filteren in plaats van de hele markt te volgen.</p>
+            <h3 class="faq-q">Moet de app open zijn?</h3>
+            <p>Nee. De alerts komen als pushmelding binnen, ook als de app dicht is, en met Pro ook via Telegram.</p>
+            <h3 class="faq-q">Zijn liquidatie-alerts gratis?</h3>
+            <p>De pushmeldingen van de liquidatiemonitor zijn gratis. Bezorging via Telegram hoort bij BitLogic Pro, dat je 7 dagen gratis kunt proberen.</p>
+
+            <h2>Conclusie</h2>
+            <p>Liquidatie-alerts beantwoorden een vraag die de grafiek openlaat: was deze beweging gekozen of afgedwongen? Zet de drempel hoog genoeg dat elke alert de moeite waard is, let naast de omvang op de richting en behandel cascades als informatie over druk, niet als voorspelling.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="../funding-rate-alerts/" class="ghost-btn">Funding-rate-alerts →</a>
+            </div>
+
+            <p class="post-disclaimer">Educatieve inhoud, geen financieel advies. Een hefboom is de snelste manier om met traden geld te verliezen. BitLogic voert geen trades uit en vraagt niet om API-sleutels. Liever in het Engels? Lees <a href="../../blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">Crypto liquidation alerts</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../funding-rate-alerts/" class="related-card">
+                        <h4>Funding-rate-alerts</h4>
+                        <p>Zie wanneer longs of shorts te vol zitten en wat dat kost.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../binance-screener/" class="related-card">
+                        <h4>Binance-screener</h4>
+                        <p>Alerts op RSI, EMA en volume voor tot 400 spot- of futuresparen.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../bybit-futures-screener/" class="related-card">
+                        <h4>Bybit-futuresscreener</h4>
+                        <p>Pumps, volumepieken, uitbraken en trends in de perpetuals.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../nl/crypto-liquidatie-alerts/">Liquidatie-alerts</a>
+                        <a href="../../nl/funding-rate-alerts/">Funding-rate-alerts</a>
+                        <a href="../../nl/binance-screener/">Binance-screener</a>
+                        <a href="../../nl/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../nl/okx-screener/">OKX-screener</a>
+                        <a href="../../nl/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../nl/kraken-screener/">Kraken-screener</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

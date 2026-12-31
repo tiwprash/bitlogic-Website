@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>加密货币爆仓提醒：如何解读和设置 | BitLogic</title>
+    <meta name="description" content="什么是爆仓，如何解读多头和空头爆仓，应该选择多大的阈值，以及如何在手机或 Telegram 上接收币安爆仓提醒。附阈值对照表和真实提醒示例。">
+    <link rel="canonical" href="https://bitlogic.info/zh/crypto-liquidation-alerts/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-liquidaciones-cripto/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alertas-liquidacao-cripto/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alertes-liquidation-crypto/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/krypto-liquidationen-alarme/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/crypto-liquidatie-alerts/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/krypto-likvidationsalarmer/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/krypto-likvidasjonsvarsler/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kripto-likidasyon-alarmlari/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/crypto-liquidation-alerts/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="加密货币爆仓提醒：如何解读和设置 | BitLogic">
+    <meta property="og:description" content="什么是爆仓，如何解读多头和空头爆仓，应该选择多大的阈值，以及如何在手机或 Telegram 上接收币安爆仓提醒。附阈值对照表和真实提醒示例。">
+    <meta property="og:url" content="https://bitlogic.info/zh/crypto-liquidation-alerts/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="加密货币爆仓提醒：如何解读和设置 | BitLogic">
+    <meta name="twitter:description" content="什么是爆仓，如何解读多头和空头爆仓，应该选择多大的阈值，以及如何在手机或 Telegram 上接收币安爆仓提醒。附阈值对照表和真实提醒示例。">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "加密货币爆仓提醒：是什么、怎么看、阈值设多少",
+      "description": "什么是爆仓，如何解读多头和空头爆仓，应该选择多大的阈值，以及如何在手机或 Telegram 上接收币安爆仓提醒。附阈值对照表和真实提醒示例。",
+      "inLanguage": "zh-Hans",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/zh/crypto-liquidation-alerts/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic 团队",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Liquidation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Perpetual futures"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "爆仓阈值设多少合适？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先从 10 万美元开始，实际使用一周后再调整。日内交易者通常在 1 万到 5 万美元之间，长线交易者在 50 万美元以上。根据您想多久看一次手机来选择。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "多头爆仓意味着价格会下跌吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它表示刚有一笔被迫卖出进入市场，也就是当时的下行压力。它并不预测下一步走势；由于卖出是被迫而非主动选择，剧烈的爆仓行情常常会部分收回。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "提醒覆盖哪家交易所？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BitLogic 的爆仓监控实时读取币安的公开爆仓数据流，您不需要币安账户。如果想在那里交易，请先确认该交易所在您所在的国家或地区是否可用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以只接收一个币的提醒吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。在爆仓监控的设置中，您可以筛选特定币种，而不是关注整个市场。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要一直打开应用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。即使应用已关闭，提醒也会以推送通知送达；使用 Pro 还会发送到 Telegram。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "爆仓提醒免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "爆仓监控的推送通知免费。Telegram 推送属于 BitLogic Pro，可免费试用 7 天。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://bitlogic.info/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "爆仓提醒",
+          "item": "https://bitlogic.info/zh/crypto-liquidation-alerts/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">跳到正文</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../zh/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../zh/crypto-screener/">筛选器</a>
+                    <a href="../../zh/tradingview-alternative/">TradingView 替代方案</a>
+                    <a href="../../zh/what-is-bitlogic/">BitLogic 是什么</a>
+                    <a href="../../zh/#zhinan">指南</a>
+                    <a href="../../crypto-screener/app.html?lang=zh">试用筛选器</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ZH</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-liquidaciones-cripto/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alertas-liquidacao-cripto/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/alertes-liquidation-crypto/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/krypto-liquidationen-alarme/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/crypto-liquidatie-alerts/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/krypto-likvidationsalarmer/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/krypto-likvidasjonsvarsler/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/kripto-likidasyon-alarmlari/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/crypto-liquidation-alerts/" hreflang="zh" lang="zh" aria-current="page">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">免费下载 ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone 和 iPad（App Store）</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android（Google Play）</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows（Microsoft Store）</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester（Windows）</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="当前位置" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">首页</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">爆仓提醒</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">合约提醒</span>
+                <span>作者： <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic 团队</a></span>
+                <span>发布于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+                <span>更新于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+            </div>
+
+            <h1>加密货币爆仓提醒：是什么、怎么看、阈值设多少</h1>
+
+            <p><strong>简单来说：</strong><strong>爆仓</strong>（强制平仓）是指保证金不足以覆盖亏损时，杠杆仓位被强制关闭。<strong>多头</strong>爆仓是被迫卖出，<strong>空头</strong>爆仓是被迫买入。<strong>爆仓提醒</strong>会告诉您大额爆仓何时发生、涉及哪个币、方向如何，让您判断一次剧烈波动是市场的选择还是被迫的结果。BitLogic 的爆仓监控实时读取币安的公开数据流。</p>
+            <p class="post-disclaimer">作者：BitLogic 团队。发布于 2026 年 12 月 31 日。本文仅供学习，不构成投资建议。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=zh" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">免费 · 无需注册 · 浏览器中使用</span><span class="btn-large">免费试用筛选器</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">下载 BitLogic ↓</a>
+            </div>
+
+            <h2>什么是爆仓？</h2>
+            <p>杠杆就是借来的钱。如果您用 10 倍杠杆做多，仓位的大部分并不属于您，交易所也不会让您亏掉它的那一份。当价格对您不利，保证金不足以覆盖亏损时，交易所会替您关闭仓位。这种强制关闭就是爆仓。</p>
+            <p>以币安为例，爆仓由标记价格（Mark Price）触发，而不是最新成交价；系统会先用市价单减少仓位，之后才由保险基金介入（见<a href="https://www.binance.com/en/support/faq/liquidation-protocols-of-binance-futures-360033525271" target="_blank" rel="noopener">币安关于强平的说明</a>，英文）。由此有两个重要结果：</p>
+            <ul>
+                <li><strong>爆仓的作用等同于市价单。</strong>它接受订单簿给出的价格，不会等待。数量大又着急，就会产生滑点。</li>
+                <li><strong>爆仓往往成串出现。</strong>杠杆交易者的价位常常接近，一次爆仓会把价格推向下一批人。这就是连环爆仓，也是图表上长影线的来源。</li>
+            </ul>
+            <h2>多头与空头爆仓：读懂方向</h2>
+            <p>每条提醒都有方向，而这正是最常被误解的地方：</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>提醒内容</th><th>发生了什么</th><th>市场压力</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>多头（LONG）爆仓</td><td>一位杠杆买家被强制卖出</td><td>卖压</td></tr>
+                        <tr><td>空头（SHORT）爆仓</td><td>一位杠杆卖家被强制买回</td><td>买压</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>满屏的多头爆仓，说明价格跌得足以把买家挤出去，而这波被迫卖出又把价格推得更低。满屏的空头爆仓，则是向上<em>轧空</em>的燃料。</p>
+            <p>有意思的是：连环爆仓是被迫的资金流，不是信念。其中没有人选择在那个价格卖出。强制订单结束后，造成波动的压力随之消失，因此很多这样的影线会部分收回。是很多，不是全部。</p>
+            <h2>BitLogic 爆仓监控看什么</h2>
+            <p>它读取币安公布的强制平仓实时数据流：来自交易所本身的数据，不是估算。每个事件都有价格和数量，两者相乘就是被平仓位的美元价值。超过您的阈值，您就会收到包含交易对、方向和规模的提醒。请把它当作衡量被迫压力的良好参考，而不是全市场爆仓的审计记录。</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/01-liquidation-monitor-settings.webp" alt="BitLogic 爆仓监控设置：阈值 1 万美元、币种过滤和时间周期" width="540" height="725" loading="lazy">
+                <figcaption>爆仓监控设置：阈值、币种、时间周期和交易所。截图为英文版。</figcaption>
+            </figure>
+
+            <p>您可以关注整个市场，也可以只看某些币种，并通过推送通知、Telegram 或两者同时接收提醒。</p>
+            <h2>选择一个不会变成噪音的阈值</h2>
+            <p>这个设置决定提醒是有用，还是让人受不了。</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>阈值</th><th>您会看到</th><th>适合谁</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 美元</td><td>几乎每一次爆仓</td><td>没有人：就像打开的消防水管</td></tr>
+                        <tr><td>1 万美元</td><td>大币种和山寨币的持续信息流</td><td>活跃的日内交易者</td></tr>
+                        <tr><td>5 万美元</td><td>值得注意的单个仓位</td><td>波段交易者</td></tr>
+                        <tr><td>10 万美元</td><td>只有显眼的事件</td><td>大多数人</td></tr>
+                        <tr><td>50 万美元</td><td>大户被爆仓</td><td>长线交易者</td></tr>
+                        <tr><td>100 万美元</td><td>能撼动市场的事件</td><td>想让手机安静的人</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>一个简单的原则：从高处开始，慢慢往下调。先用 10 万美元运行一周，确实想看更多时再降低。从 1 美元开始的人，只会学会不看就划掉提醒，正好与目的相反。</p>
+            <ul>
+                <li><strong>让阈值适应币种。</strong>5 万美元在 BTC 上很平常，在小型山寨币上则很显眼。对山寨币来说，较低的阈值加币种过滤，比全市场使用高阈值更有效。</li>
+                <li><strong>波动率会改变尺度。</strong>上个月罕见的情况，在动荡的一周里可能不断发生。请不时重新检查这个数字。</li>
+            </ul>
+            <h2>解读一条真实提醒</h2>
+            <p>收到一条提醒：<strong>BTCUSDT · LONG · 2,450,000 美元</strong>。意思是一个价值 245 万美元的杠杆多头仓位被强制平仓，以订单簿给出的价格卖出。没有交易者决定离场，是交易所清算了仓位。有用的问题是：</p>
+            <ul>
+                <li><strong>它是单独出现，还是两分钟内的第五次？</strong>一次大额爆仓是一个事件，连续五次就是连环爆仓，而连环爆仓会自我强化。</li>
+                <li><strong>哪个方向占多数？</strong>一连串 LONG 是被迫卖出，一连串 SHORT 是被迫买入。方向混杂通常只说明波动大。</li>
+                <li><strong>对这个币来说算大吗？</strong>245 万美元在 BTC 上值得注意，但很正常。同样的金额放在中型山寨币上，可能占当天真实流动性的很大一部分。</li>
+            </ul>
+            <p>监控会逐条显示事件，而不是按小时汇总，因此您能看到顺序和节奏：这正是区分连环爆仓和单个巨鲸止损的关键。</p>
+            <h2>适合做什么，不适合做什么</h2>
+            <p>爆仓数据是背景信息，本身不是信号。三种诚实的用法：</p>
+            <ol>
+                <li><strong>解释您已经看到的波动。</strong>价格下跌 3%，而您不知道原因。一批多头爆仓给出答案：是被迫卖出，不是消息面。两者的交易方式不同。</li>
+            </ol>
+            <p>2. <strong>识别衰竭。</strong>连环爆仓会结束。如果爆仓越来越少，价格也不再创新低，说明被迫的资金流正在结束。这是关于供给的信息，不是买入信号。</p>
+            <p>3. <strong>评估自己的风险。</strong>您持有的币反复出现大额爆仓，说明其中杠杆很多。这是检查自己杠杆的好理由。</p>
+            <p>这些提醒做不到的，是告诉您价格会往哪走。故事的另一半是资金费率：它显示杠杆如何累积，爆仓显示杠杆如何被清除（见<a href="../funding-rate-alerts/">资金费率提醒</a>）。</p>
+            <h2>收提醒，但不被淹没</h2>
+            <ul>
+                <li><strong>分级阈值。</strong>您订阅的是一个规模，因此 1.2 万美元的爆仓绝不会发给只想看 50 万美元事件的人。</li>
+                <li><strong>没有重复。</strong>每条提醒都有固定标识，同一事件不会发送两次。</li>
+                <li><strong>一个您真正会看的渠道。</strong>推送通知要和手机上的一切竞争。使用 Pro，提醒也会发送到 Telegram，在电脑上同样能看到。</li>
+            </ul>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/02-telegram.webp" alt="BitLogic 的 Telegram 集成，用于即时提醒" width="540" height="1200" loading="lazy">
+                <figcaption>Telegram 推送是 BitLogic Pro 的功能。</figcaption>
+            </figure>
+
+            <p>Telegram 推送属于 BitLogic Pro（每月 4.99 美元或每年 49.99 美元），含 7 天免费试用。</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">免费下载 BitLogic</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">下载应用</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">下载应用</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">下载应用</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+
+            <h2>常见问题</h2>
+            <h3 class="faq-q">爆仓阈值设多少合适？</h3>
+            <p>先从 10 万美元开始，实际使用一周后再调整。日内交易者通常在 1 万到 5 万美元之间，长线交易者在 50 万美元以上。根据您想多久看一次手机来选择。</p>
+            <h3 class="faq-q">多头爆仓意味着价格会下跌吗？</h3>
+            <p>它表示刚有一笔被迫卖出进入市场，也就是当时的下行压力。它并不预测下一步走势；由于卖出是被迫而非主动选择，剧烈的爆仓行情常常会部分收回。</p>
+            <h3 class="faq-q">提醒覆盖哪家交易所？</h3>
+            <p>BitLogic 的爆仓监控实时读取币安的公开爆仓数据流，您不需要币安账户。如果想在那里交易，请先确认该交易所在您所在的国家或地区是否可用。</p>
+            <h3 class="faq-q">可以只接收一个币的提醒吗？</h3>
+            <p>可以。在爆仓监控的设置中，您可以筛选特定币种，而不是关注整个市场。</p>
+            <h3 class="faq-q">需要一直打开应用吗？</h3>
+            <p>不需要。即使应用已关闭，提醒也会以推送通知送达；使用 Pro 还会发送到 Telegram。</p>
+            <h3 class="faq-q">爆仓提醒免费吗？</h3>
+            <p>爆仓监控的推送通知免费。Telegram 推送属于 BitLogic Pro，可免费试用 7 天。</p>
+
+            <h2>结论</h2>
+            <p>爆仓提醒回答了图表无法回答的问题：这次波动是主动的，还是被迫的？把阈值设得足够高，让每条提醒都有价值；除了规模，也要看方向；把连环爆仓当作关于压力的信息，而不是预测。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=zh" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">免费 · 无需注册 · 浏览器中使用</span><span class="btn-large">免费试用筛选器</span></div>
+                </a>
+                <a href="../funding-rate-alerts/" class="ghost-btn">资金费率提醒 →</a>
+            </div>
+
+            <p class="post-disclaimer">本文仅供学习，不构成投资建议。杠杆是交易中亏钱最快的方式。BitLogic 不会下单，也不会索要 API 密钥。 想看英文版？请阅读<a href="../../blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">Crypto liquidation alerts</a>。</p>
+
+            <div class="related-strategies">
+                <h3>继续阅读</h3>
+                <div class="related-grid">
+                    <a href="../funding-rate-alerts/" class="related-card">
+                        <h4>资金费率提醒</h4>
+                        <p>看清多头或空头何时过于拥挤，以及代价是多少。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../binance-screener/" class="related-card">
+                        <h4>币安（Binance）筛选器</h4>
+                        <p>对最多 400 个现货或合约交易对设置 RSI、EMA 和成交量提醒。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../bybit-futures-screener/" class="related-card">
+                        <h4>Bybit 合约筛选器</h4>
+                        <p>永续合约中的拉升、成交量激增、突破和趋势。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">带提醒和无代码策略的加密货币筛选器，适用于 iPhone、Android、Windows 和网页。</p>
+                    <p class="disclaimer">
+                        <strong>提示：</strong> BitLogic 是技术分析工具和市场扫描器，与本网站提到的任何交易所均无关联，不提供财务建议，也不代您执行交易。部分国家和地区限制或禁止加密货币交易，请先了解并遵守当地法律，并自行研究后再做决定。
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>简体中文</h4>
+                    <div class="footer-links">
+                        <a href="../../zh/">首页</a>
+                        <a href="../../zh/crypto-screener/">免费加密货币筛选器</a>
+                        <a href="../../zh/tradingview-alternative/">TradingView 免费替代方案</a>
+                        <a href="../../zh/what-is-bitlogic/">BitLogic 是什么？</a>
+                        <a href="../../zh/bitlogic-vs-tradingview-vs-3commas/">BitLogic、TradingView 和 3Commas 对比</a>
+                        <a href="../../zh/crypto-liquidation-alerts/">爆仓提醒</a>
+                        <a href="../../zh/funding-rate-alerts/">资金费率提醒</a>
+                        <a href="../../zh/binance-screener/">币安（Binance）筛选器</a>
+                        <a href="../../zh/bybit-futures-screener/">Bybit 合约筛选器</a>
+                        <a href="../../zh/okx-screener/">OKX 筛选器</a>
+                        <a href="../../zh/kucoin-screener/">KuCoin 筛选器</a>
+                        <a href="../../zh/kraken-screener/">Kraken 筛选器</a>
+                        <a href="../../zh/rsi-reversal-strategy/">RSI 反转反弹策略</a>
+                        <a href="../../zh/bollinger-squeeze-strategy/">布林带收口突破策略</a>
+                        <a href="../../zh/supertrend-rsi-strategy/">SuperTrend 加 RSI 策略</a>
+                        <a href="../../zh/triple-ema-strategy/">三均线（EMA）策略</a>
+                        <a href="../../zh/macd-zero-line-strategy/">MACD 零轴交叉策略</a>
+                        <a href="../../zh/vwap-pullback-strategy/">VWAP 回调策略</a>
+                        <a href="../../zh/stochastic-rsi-strategy/">随机 RSI（StochRSI）策略</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>公司与法律信息（英文）</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">关于 BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">隐私政策</a>
+                        <a href="../../terms.html" hreflang="en">条款与条件</a>
+                        <a href="../../data-deletion.html" hreflang="en">数据删除</a>
+                        <a href="../../support.html" hreflang="en">支持</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic。保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

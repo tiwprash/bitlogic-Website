@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic vs TradingView vs 3Commas: hva trenger du?</title>
+    <meta name="description" content="BitLogic, TradingView og 3Commas løser ulike oppgaver: varsler, grafer og boter. Hva hver av dem gjør, koster, krever av API-nøkler, og hvor de taper.">
+    <link rel="canonical" href="https://bitlogic.info/no/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/bitlogic-vs-tradingview-vs-3commas/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="BitLogic vs TradingView vs 3Commas: hva trenger du?">
+    <meta property="og:description" content="BitLogic, TradingView og 3Commas løser ulike oppgaver: varsler, grafer og boter. Hva hver av dem gjør, koster, krever av API-nøkler, og hvor de taper.">
+    <meta property="og:url" content="https://bitlogic.info/no/bitlogic-vs-tradingview-vs-3commas/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic vs TradingView vs 3Commas: hva trenger du?">
+    <meta name="twitter:description" content="BitLogic, TradingView og 3Commas løser ulike oppgaver: varsler, grafer og boter. Hva hver av dem gjør, koster, krever av API-nøkler, og hvor de taper.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "BitLogic vs TradingView vs 3Commas: hva trenger du?",
+      "description": "BitLogic, TradingView og 3Commas løser ulike oppgaver: varsler, grafer og boter. Hva hver av dem gjør, koster, krever av API-nøkler, og hvor de taper.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/bitlogic-vs-tradingview-vs-3commas/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TradingView"
+        },
+        {
+          "@type": "Thing",
+          "name": "3Commas"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Er BitLogic et alternativ til TradingView?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Delvis. For å skanne en børs og få varsler på mobilen, ja: Gratisabonnementet til TradingView har bare 3 kursvarsler og ingen tekniske, mens varselfeedene i BitLogic er gratis. For grafer, tegning og Pine Script er TradingView fortsatt bedre, og mange tradere bruker begge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er BitLogic et alternativ til 3Commas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei, og det bør sies tydelig. 3Commas legger inn handler med API-nøklene til børsen din; BitLogic legger aldri inn handler og ber aldri om nøkler. Vil du ha boter som utfører ordrer, gjør 3Commas noe BitLogic ikke gjør."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hva er billigst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Screeneren og varslene i BitLogic er gratis, og Pro er ett abonnement til 4,99 US$ i måneden eller 49,99 US$ i året, med 7 dagers prøveperiode. TradingView har et begrenset gratisabonnement og flere betalte. 3Commas har ikke noe gratisabonnement utover prøveperioden. Sjekk gjeldende priser på hver nettside."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er det trygt å gi en bot API-nøklene mine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det er en risikobeslutning. En nøkkel med handelsrett lar en tredjepart legge inn ordrer på kontoen din. Bruker du en bot, bør du lage nøkler uten uttaksrett og begrense IP-adressene hvis børsen tillater det. BitLogic trenger ingen nøkler, fordi den ikke handler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Trenger jeg alle tre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det gjør svært få. Velg etter oppgaven: grafer (TradingView), finne oppsett og få varsler (BitLogic), automatisk utførelse (3Commas)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BitLogic vs TradingView vs 3Commas",
+          "item": "https://bitlogic.info/no/bitlogic-vs-tradingview-vs-3commas/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/bitlogic-vs-tradingview-vs-3commas/" hreflang="en" lang="en">English</a>
+                            <a href="/es/bitlogic-vs-tradingview-vs-3commas/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/bitlogic-vs-tradingview-vs-3commas/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/bitlogic-vs-tradingview-vs-3commas/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/bitlogic-vs-tradingview-vs-3commas/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/bitlogic-vs-tradingview-vs-3commas/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/bitlogic-vs-tradingview-vs-3commas/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/bitlogic-vs-tradingview-vs-3commas/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/bitlogic-vs-tradingview-vs-3commas/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/bitlogic-vs-tradingview-vs-3commas/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">BitLogic vs TradingView vs 3Commas</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Sammenligning</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>BitLogic vs TradingView vs 3Commas: hva trenger du?</h1>
+
+            <p><strong>Kort fortalt:</strong> BitLogic, TradingView og 3Commas konkurrerer ikke om samme oppgave. <strong>TradingView</strong> er en plattform for grafer og analyse. <strong>3Commas</strong> er en bottjeneste som utfører handler med API-nøklene dine. <strong>BitLogic</strong> er en screener med varsler for iPhone, Android og Windows som sjekker opptil 400 par på en børs med reglene dine og sier fra på mobilen. Mange tradere bruker to av dem, eller alle tre.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Konkurrentenes abonnementer ble sjekket 19. september 2026 på <a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">prissiden til TradingView</a>, <a href="https://3commas.io/pricing" target="_blank" rel="noopener">prissiden til 3Commas</a> og <a href="https://3commas.io/exchanges" target="_blank" rel="noopener">børssiden til 3Commas</a> (på engelsk). Abonnementer endrer seg: Sjekk gjeldende priser på nettsiden til hver leverandør før du betaler. BitLogic er ikke tilknyttet verken TradingView eller 3Commas. Ingenting her er finansiell rådgivning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Last ned BitLogic ↓</a>
+            </div>
+
+            <h2>Det korte svaret</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Hvis du vil …</th><th>Bruk</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>tegne på grafer, studere oppsett og publisere ideer</td><td>TradingView</td></tr>
+                        <tr><td>la en bot handle for deg</td><td>3Commas</td></tr>
+                        <tr><td>finne oppsett i hundrevis av par og få beskjed på mobilen</td><td>BitLogic</td></tr>
+                        <tr><td>handle automatisk uten å røre telefonen</td><td>3Commas</td></tr>
+                        <tr><td>ikke bruke penger</td><td>BitLogic eller gratisabonnementet til TradingView</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Hva hvert verktøy faktisk gjør</h2>
+            <h3>TradingView: analyseplassen</h3>
+            <p>TradingView er standarden for grafer: hundrevis av indikatorer, tegneverktøy, flere grafer samtidig, Pine Script for egne studier og et stort fellesskap som publiserer skript og ideer.</p>
+            <p>Screeneren og varslene er gode, men antallet varsler avhenger av abonnementet, og gratisversjonen er bevisst stram: 1 graf per fane, 2 indikatorer per graf og 3 kursvarsler, uten tekniske varsler. De tekniske begynner med Essential, som har 20 kursvarsler og 20 tekniske. For seriøse varsler trenger du et betalt abonnement.</p>
+            <p>Hva det ikke er: TradingView forvalter ikke posisjonene dine. Det viser grafer og sier fra når varslene dine utløses; handelen skjer et annet sted (eller via en tilkoblet megler).</p>
+            <h3>3Commas: automatiseringslaget</h3>
+            <p>3Commas kjører boter som legger inn ekte ordrer for deg: DCA-boter, grid-boter og signalboter, pluss en demokonto og utførelse via webhooks.</p>
+            <p>Til det kreves <strong>API-nøkler til børskontoen din</strong>. Det er kjernen i enhver bottjeneste: ekte automatisering mot at en tredjepart får lov til å handle med pengene dine.</p>
+            <p>Listen har ifølge deres egen side ni børser: Binance, Hyperliquid, Bybit, OKX, Bitget, Gate, Kraken, KuCoin og Coinbase. Er ikke børsen din på listen, kan ikke botene handle der.</p>
+            <h3>BitLogic: screeneren i lommen</h3>
+            <p>BitLogic svarer godt på ett spørsmål: Hvilke par på denne børsen oppfyller oppsettet mitt akkurat nå?</p>
+            <p>Du bygger en regel, for eksempel RSI(14) under 30 på 1-timeslys, og sjekker den på opptil 400 par. Hvert treff kommer med inngang, mål og stopp. Den fungerer med 11 børser, blant andre Coinbase, Kraken, Binance, Bybit, OKX, KuCoin og Bitstamp. Om en børs er tilgjengelig for deg, avhenger av landet ditt; sjekk det hos børsen selv.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/scan.webp" alt="Skanneresultat i BitLogic med inngang, mål og stopp for hvert par" width="540" height="1081" loading="lazy">
+                <figcaption>En ekte skanning med strategien EMA Cross Momentum: hvert treff med inngang, mål og stopp.</figcaption>
+            </figure>
+
+            <p>Varslene kommer på to måter. Først via fem markedsfeeder (likvidasjoner, volumtopper, kursbevegelser, funding og open interest), hver med terskelen du velger:</p>
+
+            <figure class="blog-shot">
+                <img src="../images/feeds.webp" alt="Smarte varsler i BitLogic med fem feeder: likvidasjoner, volum, pris, funding og open interest" width="540" height="1081" loading="lazy">
+                <figcaption>De fem markedsfeedene i appen, hver med sin egen terskel.</figcaption>
+            </figure>
+
+            <p>Deretter via liveovervåkingen, som gjentar din egen strategi i bakgrunnen (fra hvert 5. minutt) og sier fra når et par oppfyller den, også når appen er lukket. Med Pro kommer de samme signalene også i Telegram.</p>
+            <p>Som TradingView legger den ikke inn handler. I motsetning til 3Commas ber den aldri om API-nøkler: Den leser bare offentlige markedsdata, så det finnes ingen nøkkel som kan lekke.</p>
+            <h2>Funksjoner sammenlignet</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>BitLogic</th><th>TradingView</th><th>3Commas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Hovedoppgave</td><td>Screener + varsler</td><td>Grafer + analyse</td><td>Utførelse med boter</td></tr>
+                        <tr><td>Sjekker hundrevis av par samtidig</td><td>Ja</td><td>Ja (kryptoscreener)</td><td>Nei</td></tr>
+                        <tr><td>Legger inn handler</td><td>Nei</td><td>Med tilkoblet megler</td><td>Ja</td></tr>
+                        <tr><td>Krever API-nøkler</td><td>Nei</td><td>Nei</td><td>Ja</td></tr>
+                        <tr><td>Varsler når appen er lukket</td><td>Ja</td><td>Ja (på serveren)</td><td>Ja</td></tr>
+                        <tr><td>Levering via Telegram</td><td>Ja (Pro)</td><td>Via webhooks eller integrasjoner</td><td>Ja (varsler)</td></tr>
+                        <tr><td>Egne skript</td><td>Nei (regelbygger)</td><td>Ja (Pine Script)</td><td>Kjører Pine Script (fra Pro)</td></tr>
+                        <tr><td>Plattformer</td><td>iPhone, Android, Windows og en enkel nettscreener</td><td>Nett, datamaskin og mobil</td><td>Nett</td></tr>
+                        <tr><td>Gratisabonnement</td><td>Ja</td><td>Ja (begrenset)</td><td>Bare prøveperiode</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Priser sammenlignet</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Abonnement</th><th>BitLogic</th><th>TradingView</th><th>3Commas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Gratis</td><td>Screener, varsler og liveovervåking (med skannegrense for gjester)</td><td>1 graf per fane, 2 indikatorer per graf, 3 kursvarsler</td><td>Bare prøveperiode</td></tr>
+                        <tr><td>Betalt</td><td>Pro: 4,99 US$ i måneden eller 49,99 US$ i året, ett abonnement</td><td>Flere trinn (Essential, Plus, Premium og Ultimate), dyrere for hvert trinn</td><td>Flere trinn (Starter, Pro og Expert)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Prisene til TradingView og 3Commas avhenger av land, valuta og betalingsmåte; se de gjeldende på <a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">siden til TradingView</a> og <a href="https://3commas.io/pricing" target="_blank" rel="noopener">siden til 3Commas</a>. BitLogic Pro er ett abonnement: varsler i sanntid i Telegram, ingen reklame, overvåkinger som starter uten annonse, synkronisering mellom enheter og prioritert støtte. Det begynner med 7 gratis dager, og årsabonnementet sparer to måneder. Det finnes ikke noe dyrere abonnement å dytte deg mot.</p>
+            <h2>Hvor hvert verktøy taper</h2>
+            <p>En ærlig sammenligning må også nevne argumentene mot hvert verktøy.</p>
+            <h3>Hvor BitLogic taper</h3>
+            <ul>
+                <li><strong>Ingen grafplass.</strong> Til tegning, flere grafer og dyp analyse er TradingView mye bedre. BitLogic viser treff, ikke et lerret.</li>
+                <li><strong>Utfører ingen handler.</strong> Den åpner og lukker ikke posisjoner. Vil du ha automatisering som handler mens du sover, er det jobben til 3Commas.</li>
+                <li><strong>Ingen skript.</strong> Regler bygges fra et fast bibliotek av indikatorer, ikke med Pine Script.</li>
+                <li><strong>Hele opplevelsen er i appen.</strong> Overvåking i bakgrunnen og push-varsler finnes i appene for iPhone, Android og Windows; nettscreeneren er en enkel, manuell versjon.</li>
+            </ul>
+            <h3>Hvor TradingView taper</h3>
+            <ul>
+                <li><strong>Varslene er rasjonert etter abonnement.</strong> De 3 gratis kursvarslene holder ikke til en watchlist, og antallet varsler er en hovedgrunn til å betale.</li>
+                <li><strong>Det er et analyseverktøy, ikke en overvåking.</strong> Å sjekke en hel børs om og om igjen og sende deg resultatene er ikke det det er bygget for.</li>
+                <li><strong>Prisen stiger raskt hvis du bare ville ha varsler.</strong> De øverste abonnementene er dyre hvis det er alt du betaler for (se det <a href="../gratis-tradingview-alternativ/">gratis alternativet til TradingView</a>).</li>
+            </ul>
+            <h3>Hvor 3Commas taper</h3>
+            <ul>
+                <li><strong>API-nøkler.</strong> Du må gi handelstilgang til kontoen din. Mange tradere setter grensen her, og det er et fornuftig sted.</li>
+                <li><strong>Ikke noe gratisabonnement.</strong> Etter prøveperioden er det et betalt produkt.</li>
+                <li><strong>Bare ni børser.</strong> Er ikke din på listen, kan du ikke automatisere noe der.</li>
+                <li><strong>Å automatisere er ikke å analysere.</strong> En bot utfører regler; den hjelper deg ikke med å finne eller vurdere oppsett.</li>
+            </ul>
+            <h2>Hvilken kombinasjon gir mening</h2>
+            <p>De fleste valg mellom BitLogic, TradingView og 3Commas ender med to verktøy, ikke ett.</p>
+            <ul>
+                <li><strong>Analyse + varsler:</strong> TradingView til å studere, BitLogic til å skanne hundrevis av par og få varsler på mobilen. En ferdig strategi som <a href="../rsi-vendingsstrategi/">RSI-vendingen</a> er et godt sted å begynne.</li>
+                <li><strong>Analyse + automatisering:</strong> TradingView til å studere og 3Commas til å utføre, hvis du er komfortabel med API-nøkler og børsen din er på listen.</li>
+                <li><strong>Bare gratis:</strong> Gratisabonnementene til BitLogic og TradingView holder til sammen til å finne og studere oppsett uten kostnad.</li>
+            </ul>
+            <p>Spørsmålet er ikke hvilket produkt som er best, men hvilken oppgave du vil løse i dag. Og før du handler et oppsett, kan du med <a href="../../backtester/" hreflang="en" lang="en">BitLogic Backtester</a> se hvordan det gjorde det tidligere (er det nytt for deg, kan du lese <a href="../../blog/what-is-backtesting-without-coding/" hreflang="en" lang="en">hva backtesting er</a>).</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Last ned BitLogic gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Er BitLogic et alternativ til TradingView?</h3>
+            <p>Delvis. For å skanne en børs og få varsler på mobilen, ja: Gratisabonnementet til TradingView har bare 3 kursvarsler og ingen tekniske, mens varselfeedene i BitLogic er gratis. For grafer, tegning og Pine Script er TradingView fortsatt bedre, og mange tradere bruker begge.</p>
+            <h3 class="faq-q">Er BitLogic et alternativ til 3Commas?</h3>
+            <p>Nei, og det bør sies tydelig. 3Commas legger inn handler med API-nøklene til børsen din; BitLogic legger aldri inn handler og ber aldri om nøkler. Vil du ha boter som utfører ordrer, gjør 3Commas noe BitLogic ikke gjør.</p>
+            <h3 class="faq-q">Hva er billigst?</h3>
+            <p>Screeneren og varslene i BitLogic er gratis, og Pro er ett abonnement til 4,99 US$ i måneden eller 49,99 US$ i året, med 7 dagers prøveperiode. TradingView har et begrenset gratisabonnement og flere betalte. 3Commas har ikke noe gratisabonnement utover prøveperioden. Sjekk gjeldende priser på hver nettside.</p>
+            <h3 class="faq-q">Er det trygt å gi en bot API-nøklene mine?</h3>
+            <p>Det er en risikobeslutning. En nøkkel med handelsrett lar en tredjepart legge inn ordrer på kontoen din. Bruker du en bot, bør du lage nøkler uten uttaksrett og begrense IP-adressene hvis børsen tillater det. BitLogic trenger ingen nøkler, fordi den ikke handler.</p>
+            <h3 class="faq-q">Trenger jeg alle tre?</h3>
+            <p>Det gjør svært få. Velg etter oppgaven: grafer (TradingView), finne oppsett og få varsler (BitLogic), automatisk utførelse (3Commas).</p>
+
+            <h2>Konklusjon</h2>
+            <p>Tre verktøy, tre oppgaver. TradingView vinner på grafer. 3Commas vinner på utførelse. BitLogic vinner på å finne oppsett i hundrevis av par og si fra så snart de dukker opp, uten API-nøkler og uten å betale for å komme i gang. Er problemet ditt «jeg kan ikke følge med på 400 par samtidig», er den bygget for nettopp det.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="../gratis-tradingview-alternativ/" class="ghost-btn">Gratis alternativ til TradingView →</a>
+            </div>
+
+            <p class="post-disclaimer">Opplæringsinnhold, ikke finansiell rådgivning. Ingen verktøy fjerner risikoen ved trading. TradingView og 3Commas er varemerker som tilhører sine respektive eiere, og nevnes bare til sammenligning. Vil du heller lese på engelsk? Se <a href="../../blog/bitlogic-vs-tradingview-vs-3commas/" hreflang="en" lang="en">BitLogic vs TradingView vs 3Commas</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../gratis-tradingview-alternativ/" class="related-card">
+                        <h4>Gratis alternativ til TradingView</h4>
+                        <p>Varsler med dine egne regler for hundrevis av par, uten Pine Script.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../gratis-krypto-screener/" class="related-card">
+                        <h4>Gratis krypto screener</h4>
+                        <p>Hva en screener gjør, hvordan BitLogic fungerer, og når du bør bruke nettleseren eller appen.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../binance-screener/" class="related-card">
+                        <h4>Binance-screener</h4>
+                        <p>Varsler på RSI, EMA og volum for opptil 400 spot- eller futurespar.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../no/krypto-likvidasjonsvarsler/">Likvidasjonsvarsler</a>
+                        <a href="../../no/funding-rate-varsler/">Funding rate-varsler</a>
+                        <a href="../../no/binance-screener/">Binance-screener</a>
+                        <a href="../../no/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../no/okx-screener/">OKX-screener</a>
+                        <a href="../../no/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../no/kraken-screener/">Kraken-screener</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

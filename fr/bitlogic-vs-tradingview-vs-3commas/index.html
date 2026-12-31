@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic, TradingView ou 3Commas : lequel choisir ?</title>
+    <meta name="description" content="BitLogic, TradingView et 3Commas font des choses différentes : alertes, graphiques, bots. Rôle, prix, clés API et points faibles de chacun.">
+    <link rel="canonical" href="https://bitlogic.info/fr/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/bitlogic-vs-tradingview-vs-3commas/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="BitLogic, TradingView ou 3Commas : lequel choisir ?">
+    <meta property="og:description" content="BitLogic, TradingView et 3Commas font des choses différentes : alertes, graphiques, bots. Rôle, prix, clés API et points faibles de chacun.">
+    <meta property="og:url" content="https://bitlogic.info/fr/bitlogic-vs-tradingview-vs-3commas/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic, TradingView ou 3Commas : lequel choisir ?">
+    <meta name="twitter:description" content="BitLogic, TradingView et 3Commas font des choses différentes : alertes, graphiques, bots. Rôle, prix, clés API et points faibles de chacun.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "BitLogic vs TradingView vs 3Commas : lequel vous faut-il ?",
+      "description": "BitLogic, TradingView et 3Commas font des choses différentes : alertes, graphiques, bots. Rôle, prix, clés API et points faibles de chacun.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/bitlogic-vs-tradingview-vs-3commas/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TradingView"
+        },
+        {
+          "@type": "Thing",
+          "name": "3Commas"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BitLogic est-il une alternative à TradingView ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En partie. Pour analyser une plateforme et recevoir des alertes sur mobile, oui : l’offre gratuite de TradingView n’a que 3 alertes de prix et aucune technique, alors que les flux d’alertes de BitLogic sont gratuits. Pour les graphiques, le dessin et Pine Script, TradingView reste meilleur, et beaucoup de traders utilisent les deux."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic est-il une alternative à 3Commas ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, autant le dire clairement. 3Commas passe des trades avec les clés API de votre plateforme ; BitLogic n’en passe jamais et ne demande jamais de clés. Si vous voulez des bots qui exécutent des ordres, 3Commas fait quelque chose que BitLogic ne fait pas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lequel est le moins cher ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le screener et les alertes de BitLogic sont gratuits, et Pro est une offre unique à 4,99 $ US par mois ou 49,99 $ US par an, avec 7 jours d’essai. TradingView a une offre gratuite limitée et plusieurs payantes. 3Commas n’a pas d’offre gratuite en dehors de l’essai. Vérifiez les prix actuels sur chaque site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Est-il sûr de donner mes clés API à un bot ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "C’est une décision de risque. Une clé avec droit de trading permet à un tiers de passer des ordres sur votre compte. Si vous utilisez un bot, créez des clés sans droit de retrait et limitez les adresses IP quand la plateforme le permet. BitLogic n’a pas besoin de clés, car il ne trade pas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ai-je besoin des trois ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Très peu de gens en ont besoin. Choisissez selon la tâche : graphiques (TradingView), trouver des setups et être alerté (BitLogic), exécution automatique (3Commas)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BitLogic vs TradingView vs 3Commas",
+          "item": "https://bitlogic.info/fr/bitlogic-vs-tradingview-vs-3commas/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/bitlogic-vs-tradingview-vs-3commas/" hreflang="en" lang="en">English</a>
+                            <a href="/es/bitlogic-vs-tradingview-vs-3commas/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/bitlogic-vs-tradingview-vs-3commas/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/bitlogic-vs-tradingview-vs-3commas/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/bitlogic-vs-tradingview-vs-3commas/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/bitlogic-vs-tradingview-vs-3commas/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/bitlogic-vs-tradingview-vs-3commas/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/bitlogic-vs-tradingview-vs-3commas/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/bitlogic-vs-tradingview-vs-3commas/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/bitlogic-vs-tradingview-vs-3commas/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">BitLogic vs TradingView vs 3Commas</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Comparatif</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>BitLogic vs TradingView vs 3Commas : lequel vous faut-il ?</h1>
+
+            <p><strong>En bref :</strong> BitLogic, TradingView et 3Commas ne visent pas la même tâche. <strong>TradingView</strong> est une plateforme de graphiques et d’analyse. <strong>3Commas</strong> est un service de bots qui exécute des trades avec vos clés API. <strong>BitLogic</strong> est un screener avec alertes pour iPhone, Android et Windows : il vérifie jusqu’à 400 paires d’une plateforme avec vos règles et vous prévient sur votre téléphone. Beaucoup de traders en utilisent deux, voire les trois.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. Les offres concurrentes ont été vérifiées le 19 septembre 2026 sur la <a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">page de prix de TradingView</a>, la <a href="https://3commas.io/pricing" target="_blank" rel="noopener">page de prix de 3Commas</a> et la <a href="https://3commas.io/exchanges" target="_blank" rel="noopener">page des plateformes de 3Commas</a> (en anglais). Les offres changent : vérifiez les prix actuels sur le site de chaque éditeur avant de payer. BitLogic n’est affilié ni à TradingView ni à 3Commas. Rien ici n’est un conseil financier.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Télécharger BitLogic ↓</a>
+            </div>
+
+            <h2>La réponse courte</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Si vous voulez…</th><th>Utilisez</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>dessiner sur des graphiques, étudier des setups et publier des idées</td><td>TradingView</td></tr>
+                        <tr><td>un bot qui trade pour vous</td><td>3Commas</td></tr>
+                        <tr><td>trouver des setups sur des centaines de paires et être prévenu sur mobile</td><td>BitLogic</td></tr>
+                        <tr><td>trader automatiquement sans toucher au téléphone</td><td>3Commas</td></tr>
+                        <tr><td>ne rien dépenser</td><td>BitLogic ou l’offre gratuite de TradingView</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Ce que fait vraiment chaque outil</h2>
+            <h3>TradingView : le poste d’analyse</h3>
+            <p>TradingView est la référence des graphiques : des centaines d’indicateurs, des outils de dessin, plusieurs graphiques à la fois, Pine Script pour vos propres études et une grande communauté qui publie scripts et idées.</p>
+            <p>Le screener et les alertes sont bons, mais le nombre d’alertes dépend de l’offre, et la version gratuite est volontairement limitée : 1 graphique par onglet, 2 indicateurs par graphique et 3 alertes de prix, sans alertes techniques. Celles-ci commencent avec l’offre Essential, qui comprend 20 alertes de prix et 20 alertes techniques. Pour des alertes sérieuses, il faut une offre payante.</p>
+            <p>Ce qu’il n’est pas : TradingView ne gère pas vos positions. Il affiche des graphiques et vous prévient quand vos alertes se déclenchent ; le trade a lieu ailleurs (ou par un courtier connecté).</p>
+            <h3>3Commas : la couche d’automatisation</h3>
+            <p>3Commas fait tourner des bots qui passent de vrais ordres pour vous : bots DCA, grid et signaux, avec un compte de démonstration et une exécution par webhooks.</p>
+            <p>Il lui faut pour cela les <strong>clés API de votre compte sur la plateforme</strong>. C’est l’échange central de tout service de bots : une vraie automatisation contre l’autorisation donnée à un tiers de trader avec votre argent.</p>
+            <p>Sa liste compte neuf plateformes d’après sa propre page : Binance, Hyperliquid, Bybit, OKX, Bitget, Gate, Kraken, KuCoin et Coinbase. Si la vôtre n’y figure pas, les bots ne peuvent pas y trader.</p>
+            <h3>BitLogic : le screener dans la poche</h3>
+            <p>BitLogic répond bien à une question : quelles paires de cette plateforme remplissent mon setup en ce moment ?</p>
+            <p>Vous créez une règle, par exemple RSI(14) sous 30 en bougies d’une heure, et vous la vérifiez sur jusqu’à 400 paires. Chaque résultat arrive avec entrée, objectif et stop. Il fonctionne avec 11 plateformes, dont Coinbase, Kraken, Binance, Bybit, OKX, KuCoin et Bitstamp. La disponibilité d’une plateforme dépend de votre pays ; vérifiez auprès d’elle.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/scan.webp" alt="Résultat d’une analyse dans BitLogic, avec entrée, objectif et stop pour chaque paire" width="540" height="1081" loading="lazy">
+                <figcaption>Une vraie analyse avec la stratégie EMA Cross Momentum : chaque résultat a une entrée, un objectif et un stop.</figcaption>
+            </figure>
+
+            <p>Les alertes arrivent de deux façons. D’abord par cinq flux de marché (liquidations, pics de volume, mouvements de prix, funding et intérêt ouvert), chacun avec le seuil que vous choisissez :</p>
+
+            <figure class="blog-shot">
+                <img src="../images/feeds.webp" alt="Alertes intelligentes de BitLogic avec cinq flux : liquidations, volume, prix, funding et intérêt ouvert" width="540" height="1081" loading="lazy">
+                <figcaption>Les cinq flux de marché de l’application, chacun avec son propre seuil.</figcaption>
+            </figure>
+
+            <p>Ensuite par la surveillance en direct, qui répète votre propre stratégie en arrière-plan (à partir de toutes les 5 minutes) et vous prévient quand une paire la remplit, même application fermée. Avec Pro, les mêmes signaux arrivent sur Telegram.</p>
+            <p>Comme TradingView, il ne passe aucun trade. Contrairement à 3Commas, il ne demande jamais de clés API : il ne lit que des données de marché publiques, donc aucune clé ne peut fuiter.</p>
+            <h2>Comparaison des fonctions</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>BitLogic</th><th>TradingView</th><th>3Commas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Tâche principale</td><td>Screener + alertes</td><td>Graphiques + analyse</td><td>Exécution par bots</td></tr>
+                        <tr><td>Vérifie des centaines de paires à la fois</td><td>Oui</td><td>Oui (screener crypto)</td><td>Non</td></tr>
+                        <tr><td>Passe des trades</td><td>Non</td><td>Avec un courtier connecté</td><td>Oui</td></tr>
+                        <tr><td>Nécessite des clés API</td><td>Non</td><td>Non</td><td>Oui</td></tr>
+                        <tr><td>Alertes application fermée</td><td>Oui</td><td>Oui (sur le serveur)</td><td>Oui</td></tr>
+                        <tr><td>Envoi sur Telegram</td><td>Oui (Pro)</td><td>Par webhooks ou intégrations</td><td>Oui (notifications)</td></tr>
+                        <tr><td>Scripts personnels</td><td>Non (éditeur de règles)</td><td>Oui (Pine Script)</td><td>Exécute du Pine Script (dès l’offre Pro)</td></tr>
+                        <tr><td>Plateformes</td><td>iPhone, Android, Windows et un screener web simple</td><td>Web, ordinateur et mobile</td><td>Web</td></tr>
+                        <tr><td>Offre gratuite</td><td>Oui</td><td>Oui (limitée)</td><td>Essai seulement</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Comparaison des prix</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Offre</th><th>BitLogic</th><th>TradingView</th><th>3Commas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Gratuite</td><td>Screener, alertes et surveillance en direct (analyses limitées pour les invités)</td><td>1 graphique par onglet, 2 indicateurs par graphique, 3 alertes de prix</td><td>Essai seulement</td></tr>
+                        <tr><td>Payante</td><td>Pro : 4,99 $ US par mois ou 49,99 $ US par an, une seule offre</td><td>Plusieurs niveaux (Essential, Plus, Premium et Ultimate), de plus en plus chers</td><td>Plusieurs niveaux (Starter, Pro et Expert)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Les prix de TradingView et de 3Commas dépendent du pays, de la monnaie et du mode de paiement ; consultez la <a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">page de TradingView</a> et <a href="https://3commas.io/pricing" target="_blank" rel="noopener">celle de 3Commas</a>. BitLogic Pro est une offre unique : alertes en temps réel sur Telegram, pas de publicité, surveillances lancées sans annonce, synchronisation entre appareils et support prioritaire. Il commence par 7 jours gratuits, et l’abonnement annuel fait gagner deux mois. Aucune offre supérieure vers laquelle vous pousser.</p>
+            <h2>Là où chaque outil perd</h2>
+            <p>Une comparaison honnête doit aussi donner les arguments contre chacun.</p>
+            <h3>Là où BitLogic perd</h3>
+            <ul>
+                <li><strong>Ce n’est pas un poste de graphiques.</strong> Pour dessiner, ouvrir plusieurs graphiques et analyser en profondeur, TradingView est bien meilleur. BitLogic montre des résultats, pas une toile.</li>
+                <li><strong>Il n’exécute pas de trades.</strong> Il n’ouvre ni ne ferme de positions. Si vous voulez une automatisation qui trade pendant votre sommeil, c’est le rôle de 3Commas.</li>
+                <li><strong>Pas de scripts.</strong> Les règles viennent d’une bibliothèque fixe d’indicateurs, pas de Pine Script.</li>
+                <li><strong>L’expérience complète est dans l’application.</strong> La surveillance en arrière-plan et les alertes push existent dans les applications iPhone, Android et Windows ; le screener web est une version simple et manuelle.</li>
+            </ul>
+            <h3>Là où TradingView perd</h3>
+            <ul>
+                <li><strong>Les alertes sont rationnées par offre.</strong> Les 3 alertes de prix gratuites ne suffisent pas pour une liste de suivi, et le nombre d’alertes est l’une des principales raisons de payer.</li>
+                <li><strong>C’est un outil d’analyse, pas de surveillance.</strong> Vérifier toute une plateforme en boucle et vous envoyer les résultats n’est pas sa vocation.</li>
+                <li><strong>Le coût grimpe vite si vous ne vouliez que des alertes.</strong> Les offres hautes sont chères si vous ne payez que pour cela (voir l’<a href="../alternative-tradingview-gratuite/">alternative gratuite à TradingView</a>).</li>
+            </ul>
+            <h3>Là où 3Commas perd</h3>
+            <ul>
+                <li><strong>Les clés API.</strong> Vous devez donner un accès de trading à votre compte. Beaucoup de traders s’arrêtent là, et c’est une limite raisonnable.</li>
+                <li><strong>Pas d’offre gratuite.</strong> Après l’essai, c’est un produit payant.</li>
+                <li><strong>Neuf plateformes seulement.</strong> Si la vôtre n’est pas dans la liste, vous ne pouvez rien y automatiser.</li>
+                <li><strong>Automatiser n’est pas analyser.</strong> Un bot exécute des règles ; il ne vous aide pas à trouver ni à évaluer des setups.</li>
+            </ul>
+            <h2>Quelle combinaison a du sens</h2>
+            <p>La plupart des choix entre BitLogic, TradingView et 3Commas se terminent avec deux outils, pas un.</p>
+            <ul>
+                <li><strong>Analyse + alertes :</strong> TradingView pour étudier, BitLogic pour analyser des centaines de paires et être prévenu sur mobile. Une stratégie prête à l’emploi comme le <a href="../strategie-rsi-rebond/">rebond du RSI</a> est un bon départ.</li>
+                <li><strong>Analyse + automatisation :</strong> TradingView pour étudier et 3Commas pour exécuter, si les clés API vous conviennent et que votre plateforme est dans la liste.</li>
+                <li><strong>Gratuit seulement :</strong> les offres gratuites de BitLogic et de TradingView suffisent pour trouver et étudier des setups sans rien payer.</li>
+            </ul>
+            <p>La question n’est pas de savoir quel produit est le meilleur, mais quelle tâche vous voulez régler aujourd’hui. Et avant de trader un setup, regardez avec <a href="../../backtester/" hreflang="en" lang="en">BitLogic Backtester</a> comment il se serait comporté dans le passé (si c’est nouveau pour vous, lisez <a href="../../blog/what-is-backtesting-without-coding/" hreflang="en" lang="en">qu’est-ce que le backtesting</a>).</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Télécharger BitLogic gratuitement</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONIBLE SUR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">TÉLÉCHARGER SUR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">OBTENIR SUR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">BitLogic est-il une alternative à TradingView ?</h3>
+            <p>En partie. Pour analyser une plateforme et recevoir des alertes sur mobile, oui : l’offre gratuite de TradingView n’a que 3 alertes de prix et aucune technique, alors que les flux d’alertes de BitLogic sont gratuits. Pour les graphiques, le dessin et Pine Script, TradingView reste meilleur, et beaucoup de traders utilisent les deux.</p>
+            <h3 class="faq-q">BitLogic est-il une alternative à 3Commas ?</h3>
+            <p>Non, autant le dire clairement. 3Commas passe des trades avec les clés API de votre plateforme ; BitLogic n’en passe jamais et ne demande jamais de clés. Si vous voulez des bots qui exécutent des ordres, 3Commas fait quelque chose que BitLogic ne fait pas.</p>
+            <h3 class="faq-q">Lequel est le moins cher ?</h3>
+            <p>Le screener et les alertes de BitLogic sont gratuits, et Pro est une offre unique à 4,99 $ US par mois ou 49,99 $ US par an, avec 7 jours d’essai. TradingView a une offre gratuite limitée et plusieurs payantes. 3Commas n’a pas d’offre gratuite en dehors de l’essai. Vérifiez les prix actuels sur chaque site.</p>
+            <h3 class="faq-q">Est-il sûr de donner mes clés API à un bot ?</h3>
+            <p>C’est une décision de risque. Une clé avec droit de trading permet à un tiers de passer des ordres sur votre compte. Si vous utilisez un bot, créez des clés sans droit de retrait et limitez les adresses IP quand la plateforme le permet. BitLogic n’a pas besoin de clés, car il ne trade pas.</p>
+            <h3 class="faq-q">Ai-je besoin des trois ?</h3>
+            <p>Très peu de gens en ont besoin. Choisissez selon la tâche : graphiques (TradingView), trouver des setups et être alerté (BitLogic), exécution automatique (3Commas).</p>
+
+            <h2>Conclusion</h2>
+            <p>Trois outils, trois tâches. TradingView gagne sur les graphiques. 3Commas gagne sur l’exécution. BitLogic gagne pour trouver des setups sur des centaines de paires et vous prévenir dès qu’ils apparaissent, sans clés API et sans payer pour commencer. Si votre problème est « je ne peux pas regarder 400 paires à la fois », il est fait pour ça.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="../alternative-tradingview-gratuite/" class="ghost-btn">Alternative gratuite à TradingView →</a>
+            </div>
+
+            <p class="post-disclaimer">Contenu éducatif, pas un conseil financier. Aucun outil ne supprime le risque du trading. TradingView et 3Commas sont des marques de leurs propriétaires respectifs, citées uniquement à titre de comparaison. Vous préférez l’anglais ? Lisez <a href="../../blog/bitlogic-vs-tradingview-vs-3commas/" hreflang="en" lang="en">BitLogic vs TradingView vs 3Commas</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../alternative-tradingview-gratuite/" class="related-card">
+                        <h4>Alternative gratuite à TradingView</h4>
+                        <p>Des alertes sur vos propres règles pour des centaines de paires, sans Pine Script.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../screener-crypto-gratuit/" class="related-card">
+                        <h4>Screener crypto gratuit</h4>
+                        <p>Ce que fait un screener, comment fonctionne BitLogic et quand choisir le navigateur ou l’application.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../screener-binance/" class="related-card">
+                        <h4>Screener Binance</h4>
+                        <p>Alertes RSI, EMA et volume sur jusqu’à 400 paires spot ou futures.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../fr/alertes-liquidation-crypto/">Alertes de liquidation</a>
+                        <a href="../../fr/alertes-funding-rate/">Alertes de funding rate</a>
+                        <a href="../../fr/screener-binance/">Screener Binance</a>
+                        <a href="../../fr/screener-futures-bybit/">Screener futures Bybit</a>
+                        <a href="../../fr/screener-okx/">Screener OKX</a>
+                        <a href="../../fr/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../fr/screener-kraken/">Screener Kraken</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Krypto-likvidasjoner: les og still inn varsler | BitLogic</title>
+    <meta name="description" content="Hva en likvidasjon er, hvordan du leser likviderte longer og shorter, hvilken terskel som passer, og hvordan du får Binance-likvidasjoner på mobilen.">
+    <link rel="canonical" href="https://bitlogic.info/no/krypto-likvidasjonsvarsler/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-liquidaciones-cripto/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alertas-liquidacao-cripto/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alertes-liquidation-crypto/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/krypto-liquidationen-alarme/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/crypto-liquidatie-alerts/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/krypto-likvidationsalarmer/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/krypto-likvidasjonsvarsler/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kripto-likidasyon-alarmlari/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/crypto-liquidation-alerts/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/crypto-liquidation-alerts-explained/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="Krypto-likvidasjoner: les og still inn varsler | BitLogic">
+    <meta property="og:description" content="Hva en likvidasjon er, hvordan du leser likviderte longer og shorter, hvilken terskel som passer, og hvordan du får Binance-likvidasjoner på mobilen.">
+    <meta property="og:url" content="https://bitlogic.info/no/krypto-likvidasjonsvarsler/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Krypto-likvidasjoner: les og still inn varsler | BitLogic">
+    <meta name="twitter:description" content="Hva en likvidasjon er, hvordan du leser likviderte longer og shorter, hvilken terskel som passer, og hvordan du får Binance-likvidasjoner på mobilen.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Krypto-likvidasjonsvarsler: hva de er, hvordan du leser dem, og hvilken terskel som passer",
+      "description": "Hva en likvidasjon er, hvordan du leser likviderte longer og shorter, hvilken terskel som passer, og hvordan du får Binance-likvidasjoner på mobilen.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/krypto-likvidasjonsvarsler/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Liquidation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Perpetual futures"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hvilken terskel for likvidasjoner er fornuftig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Begynn med 100 000 US$, og juster etter en uke med reell bruk. Daytradere ligger ofte mellom 10 000 og 50 000 US$, posisjonstradere på 500 000 US$ eller mer. Velg etter hvor ofte du vil se på telefonen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Betyr en likvidert long at kursen faller?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det betyr at et tvangssalg nettopp gikk inn i markedet, altså et press nedover i det øyeblikket. Det forutsier ikke neste bevegelse, og fordi salget var tvunget og ikke valgt, hentes voldsomme likvidasjonsbevegelser ofte delvis inn igjen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilken børs dekker varslene?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monitoren i BitLogic leser den offentlige likvidasjonsfeeden til Binance i sanntid. Du trenger ingen Binance-konto; vil du handle der, må du sjekke om børsen er tilgjengelig i landet ditt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg få varsler for én enkelt coin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. I innstillingene for likvidasjonsmonitoren kan du filtrere på bestemte coins i stedet for å følge hele markedet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Må appen være åpen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Varslene kommer som push-varsel også når appen er lukket, og med Pro også via Telegram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er likvidasjonsvarsler gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Push-varslene fra likvidasjonsmonitoren er gratis. Levering via Telegram hører til BitLogic Pro, som du kan prøve gratis i 7 dager."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Likvidasjonsvarsler",
+          "item": "https://bitlogic.info/no/krypto-likvidasjonsvarsler/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-liquidaciones-cripto/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alertas-liquidacao-cripto/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/alertes-liquidation-crypto/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/krypto-liquidationen-alarme/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/crypto-liquidatie-alerts/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/krypto-likvidationsalarmer/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/krypto-likvidasjonsvarsler/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/kripto-likidasyon-alarmlari/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/crypto-liquidation-alerts/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Likvidasjonsvarsler</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Futures-varsler</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>Krypto-likvidasjonsvarsler: hva de er, hvordan du leser dem, og hvilken terskel som passer</h1>
+
+            <p><strong>Kort fortalt:</strong> En <strong>likvidasjon</strong> er tvangslukkingen av en giret posisjon når marginen ikke lenger dekker tapet. En likvidert <strong>long</strong> er et tvangssalg, en likvidert <strong>short</strong> et tvangskjøp. <strong>Likvidasjonsvarsler</strong> forteller når det skjer store likvidasjoner, i hvilken coin og i hvilken retning, så du ser om en voldsom bevegelse var valgt av markedet eller tvunget fram. Likvidasjonsmonitoren i BitLogic leser den offentlige feeden til Binance i sanntid.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Opplæringsinnhold, ikke finansiell rådgivning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Last ned BitLogic ↓</a>
+            </div>
+
+            <h2>Hva er en likvidasjon?</h2>
+            <p>Giring er lånte penger. Åpner du en long med 10×, er det meste av posisjonen ikke ditt, og børsen lar deg ikke tape sin andel. Går kursen så langt imot deg at marginen ikke lenger dekker tapet, lukker børsen posisjonen for deg. Den tvangslukkingen er likvidasjonen.</p>
+            <p>På Binance utløses likvidasjonen for eksempel av Mark Price og ikke av siste handlede kurs, og systemet prøver først å redusere posisjonen med markedsordrer før forsikringsfondet trer inn (se <a href="https://www.binance.com/en/support/faq/liquidation-protocols-of-binance-futures-360033525271" target="_blank" rel="noopener">Binances dokumentasjon om likvidasjoner</a>, på engelsk). Det har to viktige følger:</p>
+            <ul>
+                <li><strong>En likvidasjon virker som en markedsordre.</strong> Den tar prisen ordreboken gir, uten å vente. Størrelse pluss hast gir slippage.</li>
+                <li><strong>Likvidasjoner kommer i klynger.</strong> Girede tradere har ofte nivåer tett på hverandre, så én likvidasjon skyver kursen mot neste gruppe. Det er en likvidasjonskaskade, og den tegner de lange vekene på grafen.</li>
+            </ul>
+            <h2>Likviderte longer og shorter: les retningen</h2>
+            <p>Hvert varsel har en retning, og det er den som oftest blir misforstått:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Varselet sier</th><th>Dette skjedde</th><th>Press i markedet</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>LONG likvidert</td><td>En giret kjøper ble tvangssolgt</td><td>Salgspress</td></tr>
+                        <tr><td>SHORT likvidert</td><td>En giret selger ble tvunget til å kjøpe tilbake</td><td>Kjøpspress</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>En skjerm full av likviderte longer betyr at kursen har falt nok til å presse ut kjøpere, og den bølgen av tvangssalg trykker den enda lenger ned. En skjerm full av likviderte shorter er drivstoffet til et <em>short squeeze</em> oppover.</p>
+            <p>Det interessante er at en kaskade er en tvungen strøm, ikke en overbevisning. Ingen i den valgte å selge til den prisen. Når tvangsordrene er over, forsvinner presset som skapte bevegelsen, og derfor hentes mange av disse vekene delvis inn igjen. Mange, ikke alle.</p>
+            <h2>Hva likvidasjonsmonitoren i BitLogic følger</h2>
+            <p>Den leser direktefeeden av tvangsordrer som Binance publiserer: data fra børsen selv, ikke et anslag. Hver hendelse har en pris og en mengde; ganget sammen gir de dollarverdien av den likviderte posisjonen. Er den over terskelen din, får du et varsel med symbol, retning og størrelse. Se det som et godt mål på det tvungne presset, ikke som et revidert register over alle likvidasjoner i markedet.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/01-liquidation-monitor-settings.webp" alt="Innstillinger for likvidasjonsmonitoren i BitLogic med en terskel på 10 000 dollar, et coinfilter og tidsrammen" width="540" height="725" loading="lazy">
+                <figcaption>Innstillinger for likvidasjonsmonitoren: terskel, coins, tidsramme og børs. Skjermbildet viser den engelske versjonen.</figcaption>
+            </figure>
+
+            <p>Du kan følge hele markedet eller bare bestemte coins, og få varslene som push-varsel, via Telegram eller begge deler.</p>
+            <h2>Velg en terskel som ikke er støy</h2>
+            <p>Denne innstillingen avgjør om varslene blir nyttige eller uutholdelige.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Terskel</th><th>Dette ser du</th><th>For hvem</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 US$</td><td>Nesten hver likvidasjon</td><td>Ingen: en åpen brannslange</td></tr>
+                        <tr><td>10 000 US$</td><td>En jevn strøm i store coins og altcoins</td><td>Aktive daytradere</td></tr>
+                        <tr><td>50 000 US$</td><td>Relevante enkeltposisjoner</td><td>Swingtradere</td></tr>
+                        <tr><td>100 000 US$</td><td>Bare hendelser som skiller seg ut</td><td>De fleste</td></tr>
+                        <tr><td>500 000 US$</td><td>Store aktører som blir likvidert</td><td>Posisjonstradere</td></tr>
+                        <tr><td>1 000 000 US$</td><td>Hendelser som flytter markedet</td><td>Den som vil ha en rolig telefon</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>En tommelfingerregel: Begynn høyt, og senk langsomt. Bruk 100 000 US$ i en uke, og gå bare ned hvis du virkelig ville se mer. Den som begynner på 1 US$, lærer å sveipe bort varsler uten å lese dem, og det er det motsatte av poenget.</p>
+            <ul>
+                <li><strong>Tilpass terskelen til coinen.</strong> 50 000 US$ er rutine i BTC og skiller seg ut i en liten altcoin. For altcoins fungerer en lavere verdi med coinfilter bedre enn en høy for hele markedet.</li>
+                <li><strong>Volatilitet flytter målestokken.</strong> Det som var sjeldent forrige måned, kan skje hele tiden i en urolig uke. Se på tallet igjen av og til.</li>
+            </ul>
+            <h2>Les et ekte varsel</h2>
+            <p>Det kommer et varsel: <strong>BTCUSDT · LONG · 2 450 000 US$</strong>. En giret long-posisjon på 2,45 millioner dollar er tvangslukket og solgt til prisen ordreboken ga. Ingen trader bestemte seg for å gå ut: Børsen avviklet posisjonen. De nyttige spørsmålene er:</p>
+            <ul>
+                <li><strong>Står den alene, eller er det den femte på to minutter?</strong> Én stor likvidasjon er en hendelse; fem på rad er en kaskade, og kaskader gir næring til seg selv.</li>
+                <li><strong>Hvilken retning dominerer?</strong> En rekke LONG er tvangssalg, en rekke SHORT tvangskjøp. Blandede retninger tyder som regel bare på volatilitet.</li>
+                <li><strong>Hvor stor er den for denne coinen?</strong> 2,45 millioner dollar i BTC er relevant, men normalt. Samme beløp i en mellomstor altcoin kan være en stor del av dagens reelle likviditet.</li>
+            </ul>
+            <p>Monitoren viser hver hendelse for seg, ikke en sum per time, så du ser rekkefølgen og tempoet: nettopp det som skiller en kaskade fra en enkelt hval som ble stoppet ut.</p>
+            <h2>Hva de er gode til (og ikke er)</h2>
+            <p>Likvidasjonsdata er kontekst, ikke et signal alene. Tre ærlige bruksområder:</p>
+            <ol>
+                <li><strong>Forklare en bevegelse du allerede ser.</strong> Kursen faller 3 %, og du vet ikke hvorfor. En gruppe likviderte longer svarer: tvangssalg, ikke en nyhet. Det handler man annerledes.</li>
+            </ol>
+            <p>2. <strong>Oppdage utmattelse.</strong> Kaskader tar slutt. Blir likvidasjonene sjeldnere og kursen ikke lager nye bunner, er den tvungne strømmen i ferd med å ta slutt. Det er informasjon om tilbudet, ikke et kjøpssignal.</p>
+            <p>3. <strong>Vurdere din egen risiko.</strong> Gjentatte store likvidasjoner i en coin du eier, viser hvor mye giring som ligger i den. En god grunn til å sjekke din egen.</p>
+            <p>Det varslene ikke gjør, er å fortelle hvor kursen skal. Den andre halvdelen av historien er funding: Den viser giringen bygge seg opp, likvidasjoner viser den bli avviklet (se <a href="../funding-rate-varsler/">funding rate-varsler</a>).</p>
+            <h2>Varsler uten å drukne</h2>
+            <ul>
+                <li><strong>Terskler i trinn.</strong> Du abonnerer på en størrelse, så en likvidasjon på 12 000 US$ havner aldri hos en som ville ha hendelser på 500 000 US$.</li>
+                <li><strong>Ingen duplikater.</strong> Hvert varsel har en fast id, og samme hendelse kommer ikke to ganger.</li>
+                <li><strong>En kanal du faktisk leser.</strong> Push-varsler konkurrerer med alt annet på telefonen. Med Pro kommer varslene også via Telegram, altså også på datamaskinen.</li>
+            </ul>
+
+            <figure class="blog-shot">
+                <img src="../../blog/crypto-liquidation-alerts-explained/images/02-telegram.webp" alt="Telegram-integrasjonen i BitLogic for umiddelbare varsler" width="540" height="1200" loading="lazy">
+                <figcaption>Levering via Telegram er en funksjon i BitLogic Pro.</figcaption>
+            </figure>
+
+            <p>Levering via Telegram hører til BitLogic Pro (4,99 US$ i måneden eller 49,99 US$ i året), med 7 dagers gratis prøveperiode.</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Last ned BitLogic gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Hvilken terskel for likvidasjoner er fornuftig?</h3>
+            <p>Begynn med 100 000 US$, og juster etter en uke med reell bruk. Daytradere ligger ofte mellom 10 000 og 50 000 US$, posisjonstradere på 500 000 US$ eller mer. Velg etter hvor ofte du vil se på telefonen.</p>
+            <h3 class="faq-q">Betyr en likvidert long at kursen faller?</h3>
+            <p>Det betyr at et tvangssalg nettopp gikk inn i markedet, altså et press nedover i det øyeblikket. Det forutsier ikke neste bevegelse, og fordi salget var tvunget og ikke valgt, hentes voldsomme likvidasjonsbevegelser ofte delvis inn igjen.</p>
+            <h3 class="faq-q">Hvilken børs dekker varslene?</h3>
+            <p>Monitoren i BitLogic leser den offentlige likvidasjonsfeeden til Binance i sanntid. Du trenger ingen Binance-konto; vil du handle der, må du sjekke om børsen er tilgjengelig i landet ditt.</p>
+            <h3 class="faq-q">Kan jeg få varsler for én enkelt coin?</h3>
+            <p>Ja. I innstillingene for likvidasjonsmonitoren kan du filtrere på bestemte coins i stedet for å følge hele markedet.</p>
+            <h3 class="faq-q">Må appen være åpen?</h3>
+            <p>Nei. Varslene kommer som push-varsel også når appen er lukket, og med Pro også via Telegram.</p>
+            <h3 class="faq-q">Er likvidasjonsvarsler gratis?</h3>
+            <p>Push-varslene fra likvidasjonsmonitoren er gratis. Levering via Telegram hører til BitLogic Pro, som du kan prøve gratis i 7 dager.</p>
+
+            <h2>Konklusjon</h2>
+            <p>Likvidasjonsvarsler svarer på et spørsmål grafen lar stå åpent: Var denne bevegelsen valgt eller tvunget fram? Sett terskelen høyt nok til at hvert varsel er verdt det, se på retningen i tillegg til størrelsen, og behandle kaskader som informasjon om press, ikke som en spådom.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="../funding-rate-varsler/" class="ghost-btn">Funding rate-varsler →</a>
+            </div>
+
+            <p class="post-disclaimer">Opplæringsinnhold, ikke finansiell rådgivning. Giring er den raskeste måten å tape penger på i trading. BitLogic utfører ingen handler og ber ikke om API-nøkler. Vil du heller lese på engelsk? Se <a href="../../blog/crypto-liquidation-alerts-explained/" hreflang="en" lang="en">Crypto liquidation alerts</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../funding-rate-varsler/" class="related-card">
+                        <h4>Funding rate-varsler</h4>
+                        <p>Se når longer eller shorter er overfylt, og hva det koster.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../binance-screener/" class="related-card">
+                        <h4>Binance-screener</h4>
+                        <p>Varsler på RSI, EMA og volum for opptil 400 spot- eller futurespar.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../bybit-futures-screener/" class="related-card">
+                        <h4>Bybit-futuresscreener</h4>
+                        <p>Pumper, volumtopper, utbrudd og trender i perpetuals.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../no/krypto-likvidasjonsvarsler/">Likvidasjonsvarsler</a>
+                        <a href="../../no/funding-rate-varsler/">Funding rate-varsler</a>
+                        <a href="../../no/binance-screener/">Binance-screener</a>
+                        <a href="../../no/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../no/okx-screener/">OKX-screener</a>
+                        <a href="../../no/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../no/kraken-screener/">Kraken-screener</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

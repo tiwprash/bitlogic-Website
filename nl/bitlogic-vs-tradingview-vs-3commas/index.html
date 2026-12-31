@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic vs TradingView vs 3Commas: wat heb je nodig?</title>
+    <meta name="description" content="BitLogic, TradingView en 3Commas doen verschillend werk: alerts, grafieken en bots. Wat elk doet, wat het kost, wie API-sleutels vraagt en waar elk verliest.">
+    <link rel="canonical" href="https://bitlogic.info/nl/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/bitlogic-vs-tradingview-vs-3commas/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/bitlogic-vs-tradingview-vs-3commas/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="BitLogic vs TradingView vs 3Commas: wat heb je nodig?">
+    <meta property="og:description" content="BitLogic, TradingView en 3Commas doen verschillend werk: alerts, grafieken en bots. Wat elk doet, wat het kost, wie API-sleutels vraagt en waar elk verliest.">
+    <meta property="og:url" content="https://bitlogic.info/nl/bitlogic-vs-tradingview-vs-3commas/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic vs TradingView vs 3Commas: wat heb je nodig?">
+    <meta name="twitter:description" content="BitLogic, TradingView en 3Commas doen verschillend werk: alerts, grafieken en bots. Wat elk doet, wat het kost, wie API-sleutels vraagt en waar elk verliest.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "BitLogic vs TradingView vs 3Commas: wat heb je nodig?",
+      "description": "BitLogic, TradingView en 3Commas doen verschillend werk: alerts, grafieken en bots. Wat elk doet, wat het kost, wie API-sleutels vraagt en waar elk verliest.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/bitlogic-vs-tradingview-vs-3commas/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TradingView"
+        },
+        {
+          "@type": "Thing",
+          "name": "3Commas"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is BitLogic een alternatief voor TradingView?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gedeeltelijk. Om een exchange te scannen en alerts op je telefoon te krijgen wel: het gratis abonnement van TradingView heeft maar 3 koersalerts en geen technische, terwijl de alertfeeds van BitLogic gratis zijn. Voor grafieken, tekenen en Pine Script blijft TradingView beter, en veel traders gebruiken beide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BitLogic een alternatief voor 3Commas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee, en dat mag duidelijk gezegd worden. 3Commas plaatst trades met de API-sleutels van je exchange; BitLogic plaatst nooit trades en vraagt nooit om sleutels. Wil je bots die orders uitvoeren, dan doet 3Commas iets wat BitLogic niet doet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat is het goedkoopst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De screener en alerts van BitLogic zijn gratis, en Pro is één abonnement van US$ 4,99 per maand of US$ 49,99 per jaar, met 7 dagen proeftijd. TradingView heeft een beperkt gratis abonnement en meerdere betaalde. 3Commas heeft naast de proefperiode geen gratis abonnement. Controleer de actuele prijzen op elke website."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is het veilig om een bot mijn API-sleutels te geven?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dat is een risicoafweging. Een sleutel met handelsrecht laat een derde orders op je account plaatsen. Gebruik je een bot, maak dan sleutels zonder opnamerecht en beperk de IP-adressen als de exchange dat toelaat. BitLogic heeft geen sleutels nodig, omdat het niet handelt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heb ik ze alle drie nodig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bijna niemand. Kies op basis van de taak: grafieken (TradingView), setups vinden en alerts krijgen (BitLogic), automatische uitvoering (3Commas)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BitLogic vs TradingView vs 3Commas",
+          "item": "https://bitlogic.info/nl/bitlogic-vs-tradingview-vs-3commas/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/bitlogic-vs-tradingview-vs-3commas/" hreflang="en" lang="en">English</a>
+                            <a href="/es/bitlogic-vs-tradingview-vs-3commas/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/bitlogic-vs-tradingview-vs-3commas/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/bitlogic-vs-tradingview-vs-3commas/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/bitlogic-vs-tradingview-vs-3commas/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/bitlogic-vs-tradingview-vs-3commas/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/bitlogic-vs-tradingview-vs-3commas/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/bitlogic-vs-tradingview-vs-3commas/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/bitlogic-vs-tradingview-vs-3commas/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/bitlogic-vs-tradingview-vs-3commas/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">BitLogic vs TradingView vs 3Commas</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Vergelijking</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>BitLogic vs TradingView vs 3Commas: wat heb je nodig?</h1>
+
+            <p><strong>Kort gezegd:</strong> BitLogic, TradingView en 3Commas concurreren niet om dezelfde taak. <strong>TradingView</strong> is een platform voor grafieken en analyse. <strong>3Commas</strong> is een botdienst die met jouw API-sleutels trades uitvoert. <strong>BitLogic</strong> is een screener met alerts voor iPhone, Android en Windows die tot 400 paren van een exchange met jouw regels controleert en je op je telefoon waarschuwt. Veel traders gebruiken er twee, of alle drie.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. De abonnementen van de concurrenten zijn op 19 september 2026 gecontroleerd op de <a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">prijspagina van TradingView</a>, de <a href="https://3commas.io/pricing" target="_blank" rel="noopener">prijspagina van 3Commas</a> en de <a href="https://3commas.io/exchanges" target="_blank" rel="noopener">exchangepagina van 3Commas</a> (in het Engels). Abonnementen veranderen: controleer de actuele prijzen op de website van elke aanbieder voordat je betaalt. BitLogic is niet verbonden aan TradingView of 3Commas. Niets hier is financieel advies.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">BitLogic downloaden ↓</a>
+            </div>
+
+            <h2>Het korte antwoord</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Als je…</th><th>Gebruik</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>in grafieken wilt tekenen, setups bestuderen en ideeën publiceren</td><td>TradingView</td></tr>
+                        <tr><td>een bot voor je wilt laten handelen</td><td>3Commas</td></tr>
+                        <tr><td>setups in honderden paren wilt vinden en op je telefoon gemeld krijgen</td><td>BitLogic</td></tr>
+                        <tr><td>automatisch wilt handelen zonder je telefoon aan te raken</td><td>3Commas</td></tr>
+                        <tr><td>niets wilt uitgeven</td><td>BitLogic of het gratis abonnement van TradingView</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Wat elke tool echt doet</h2>
+            <h3>TradingView: de analysewerkplek</h3>
+            <p>TradingView is de standaard voor grafieken: honderden indicatoren, tekengereedschap, meerdere grafieken tegelijk, Pine Script voor eigen studies en een grote community die scripts en ideeën publiceert.</p>
+            <p>De screener en de alerts zijn goed, maar het aantal alerts hangt van je abonnement af, en het gratis abonnement is bewust krap: 1 grafiek per tabblad, 2 indicatoren per grafiek en 3 koersalerts, zonder technische alerts. Die beginnen bij Essential, met 20 koersalerts en 20 technische alerts. Voor serieuze alerts heb je een betaald abonnement nodig.</p>
+            <p>Wat het niet is: TradingView beheert geen posities. Het toont grafieken en waarschuwt als je alerts afgaan; de trade gebeurt ergens anders (of via een gekoppelde broker).</p>
+            <h3>3Commas: de automatiseringslaag</h3>
+            <p>3Commas draait bots die echte orders voor je plaatsen: DCA-bots, gridbots en signaalbots, plus een demoaccount en uitvoering via webhooks.</p>
+            <p>Daarvoor zijn <strong>API-sleutels van je exchange-account</strong> nodig. Dat is de kern van elke botdienst: echte automatisering in ruil voor toestemming aan een derde om met jouw geld te handelen.</p>
+            <p>De lijst telt volgens de eigen pagina negen exchanges: Binance, Hyperliquid, Bybit, OKX, Bitget, Gate, Kraken, KuCoin en Coinbase. Staat jouw exchange er niet bij, dan kunnen de bots daar niet handelen.</p>
+            <h3>BitLogic: de screener op zak</h3>
+            <p>BitLogic beantwoordt één vraag goed: welke paren van deze exchange voldoen nu aan mijn setup?</p>
+            <p>Je bouwt een regel, bijvoorbeeld RSI(14) onder 30 op candles van 1 uur, en controleert die op tot 400 paren. Elke match komt met instap, doel en stop. Het werkt met 11 exchanges, waaronder Coinbase, Kraken, Binance, Bybit, OKX, KuCoin en Bitstamp. Of een exchange voor jou beschikbaar is, hangt van je land af; controleer dat bij de exchange zelf.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/scan.webp" alt="Scanresultaat in BitLogic met instap, doel en stop per paar" width="540" height="1081" loading="lazy">
+                <figcaption>Een echte scan met de strategie EMA Cross Momentum: elke match met instap, doel en stop.</figcaption>
+            </figure>
+
+            <p>Alerts komen op twee manieren. Eerst via vijf marktfeeds (liquidaties, volumepieken, koersbewegingen, funding en open interest), elk met de drempel die jij kiest:</p>
+
+            <figure class="blog-shot">
+                <img src="../images/feeds.webp" alt="Slimme alerts in BitLogic met vijf feeds: liquidaties, volume, prijs, funding en open interest" width="540" height="1081" loading="lazy">
+                <figcaption>De vijf marktfeeds van de app, elk met een eigen drempel.</figcaption>
+            </figure>
+
+            <p>Daarna via live monitoring, die je eigen strategie op de achtergrond herhaalt (vanaf elke 5 minuten) en je waarschuwt als een paar eraan voldoet, ook als de app dicht is. Met Pro komen dezelfde signalen ook in Telegram.</p>
+            <p>Net als TradingView plaatst het geen trades. Anders dan 3Commas vraagt het nooit om API-sleutels: het leest alleen openbare marktdata, dus er is geen sleutel die kan uitlekken.</p>
+            <h2>Functies vergeleken</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th></th><th>BitLogic</th><th>TradingView</th><th>3Commas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Hoofdtaak</td><td>Screener + alerts</td><td>Grafieken + analyse</td><td>Uitvoering met bots</td></tr>
+                        <tr><td>Controleert honderden paren tegelijk</td><td>Ja</td><td>Ja (cryptoscreener)</td><td>Nee</td></tr>
+                        <tr><td>Plaatst trades</td><td>Nee</td><td>Met gekoppelde broker</td><td>Ja</td></tr>
+                        <tr><td>Heeft API-sleutels nodig</td><td>Nee</td><td>Nee</td><td>Ja</td></tr>
+                        <tr><td>Alerts als de app dicht is</td><td>Ja</td><td>Ja (op de server)</td><td>Ja</td></tr>
+                        <tr><td>Bezorging via Telegram</td><td>Ja (Pro)</td><td>Via webhooks of integraties</td><td>Ja (meldingen)</td></tr>
+                        <tr><td>Eigen scripts</td><td>Nee (regelbouwer)</td><td>Ja (Pine Script)</td><td>Voert Pine Script uit (vanaf Pro)</td></tr>
+                        <tr><td>Platforms</td><td>iPhone, Android, Windows en een eenvoudige webscreener</td><td>Web, desktop en mobiel</td><td>Web</td></tr>
+                        <tr><td>Gratis abonnement</td><td>Ja</td><td>Ja (beperkt)</td><td>Alleen proefperiode</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Prijzen vergeleken</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Abonnement</th><th>BitLogic</th><th>TradingView</th><th>3Commas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Gratis</td><td>Screener, alerts en live monitoring (met een scanlimiet voor gasten)</td><td>1 grafiek per tabblad, 2 indicatoren per grafiek, 3 koersalerts</td><td>Alleen proefperiode</td></tr>
+                        <tr><td>Betaald</td><td>Pro: US$ 4,99 per maand of US$ 49,99 per jaar, één abonnement</td><td>Meerdere niveaus (Essential, Plus, Premium en Ultimate), steeds duurder</td><td>Meerdere niveaus (Starter, Pro en Expert)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>De prijzen van TradingView en 3Commas hangen af van land, valuta en betaalwijze; bekijk de actuele op de <a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">pagina van TradingView</a> en <a href="https://3commas.io/pricing" target="_blank" rel="noopener">die van 3Commas</a>. BitLogic Pro is één abonnement: realtime alerts in Telegram, geen advertenties, monitors die zonder reclame starten, synchronisatie tussen apparaten en voorrang bij support. Het begint met 7 dagen gratis, en het jaarabonnement scheelt twee maanden. Er is geen duurder abonnement om je naartoe te duwen.</p>
+            <h2>Waar elke tool verliest</h2>
+            <p>Een eerlijke vergelijking noemt ook de argumenten tegen elke tool.</p>
+            <h3>Waar BitLogic verliest</h3>
+            <ul>
+                <li><strong>Geen grafiekwerkplek.</strong> Voor tekenen, meerdere grafieken en diepe analyse is TradingView veel beter. BitLogic toont matches, geen leeg canvas.</li>
+                <li><strong>Voert geen trades uit.</strong> Het opent en sluit geen posities. Wil je automatisering die handelt terwijl je slaapt, dan is dat het werk van 3Commas.</li>
+                <li><strong>Geen scripts.</strong> Regels bouw je uit een vaste bibliotheek van indicatoren, niet met Pine Script.</li>
+                <li><strong>De volledige ervaring zit in de app.</strong> Monitoring op de achtergrond en pushmeldingen zitten in de apps voor iPhone, Android en Windows; de webscreener is een eenvoudige, handmatige versie.</li>
+            </ul>
+            <h3>Waar TradingView verliest</h3>
+            <ul>
+                <li><strong>Alerts zijn per abonnement gerantsoeneerd.</strong> De 3 gratis koersalerts zijn te weinig voor een watchlist, en het aantal alerts is een belangrijke reden om te betalen.</li>
+                <li><strong>Het is een analysetool, geen monitor.</strong> Een hele exchange steeds opnieuw controleren en je de resultaten sturen is niet waarvoor het is gemaakt.</li>
+                <li><strong>De kosten lopen snel op als je alleen alerts wilde.</strong> De hoogste abonnementen zijn duur als je alleen daarvoor betaalt (zie het <a href="../gratis-tradingview-alternatief/">gratis alternatief voor TradingView</a>).</li>
+            </ul>
+            <h3>Waar 3Commas verliest</h3>
+            <ul>
+                <li><strong>API-sleutels.</strong> Je moet handelstoegang tot je account geven. Veel traders trekken hier de grens, en dat is een redelijke plek.</li>
+                <li><strong>Geen gratis abonnement.</strong> Na de proefperiode is het een betaald product.</li>
+                <li><strong>Maar negen exchanges.</strong> Staat de jouwe er niet bij, dan kun je daar niets automatiseren.</li>
+                <li><strong>Automatiseren is geen analyseren.</strong> Een bot voert regels uit; hij helpt je niet om setups te vinden of te beoordelen.</li>
+            </ul>
+            <h2>Welke combinatie logisch is</h2>
+            <p>De meeste keuzes tussen BitLogic, TradingView en 3Commas eindigen met twee tools, niet één.</p>
+            <ul>
+                <li><strong>Analyse + alerts:</strong> TradingView om te bestuderen, BitLogic om honderden paren te scannen en alerts op je telefoon te krijgen. Een kant-en-klare strategie zoals de <a href="../rsi-herstelstrategie/">RSI-omkeer</a> is een goed begin.</li>
+                <li><strong>Analyse + automatisering:</strong> TradingView om te bestuderen en 3Commas om uit te voeren, als je API-sleutels prima vindt en je exchange op de lijst staat.</li>
+                <li><strong>Alleen gratis:</strong> de gratis abonnementen van BitLogic en TradingView samen zijn genoeg om zonder kosten setups te vinden en te bestuderen.</li>
+            </ul>
+            <p>De vraag is niet welk product beter is, maar welke taak je vandaag wilt oplossen. En voordat je een setup verhandelt, kun je met <a href="../../backtester/" hreflang="en" lang="en">BitLogic Backtester</a> zien hoe die het in het verleden deed (is dat nieuw voor je, lees dan <a href="../../blog/what-is-backtesting-without-coding/" hreflang="en" lang="en">wat backtesten is</a>).</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">BitLogic gratis downloaden</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">ONTDEK HET OP</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Is BitLogic een alternatief voor TradingView?</h3>
+            <p>Gedeeltelijk. Om een exchange te scannen en alerts op je telefoon te krijgen wel: het gratis abonnement van TradingView heeft maar 3 koersalerts en geen technische, terwijl de alertfeeds van BitLogic gratis zijn. Voor grafieken, tekenen en Pine Script blijft TradingView beter, en veel traders gebruiken beide.</p>
+            <h3 class="faq-q">Is BitLogic een alternatief voor 3Commas?</h3>
+            <p>Nee, en dat mag duidelijk gezegd worden. 3Commas plaatst trades met de API-sleutels van je exchange; BitLogic plaatst nooit trades en vraagt nooit om sleutels. Wil je bots die orders uitvoeren, dan doet 3Commas iets wat BitLogic niet doet.</p>
+            <h3 class="faq-q">Wat is het goedkoopst?</h3>
+            <p>De screener en alerts van BitLogic zijn gratis, en Pro is één abonnement van US$ 4,99 per maand of US$ 49,99 per jaar, met 7 dagen proeftijd. TradingView heeft een beperkt gratis abonnement en meerdere betaalde. 3Commas heeft naast de proefperiode geen gratis abonnement. Controleer de actuele prijzen op elke website.</p>
+            <h3 class="faq-q">Is het veilig om een bot mijn API-sleutels te geven?</h3>
+            <p>Dat is een risicoafweging. Een sleutel met handelsrecht laat een derde orders op je account plaatsen. Gebruik je een bot, maak dan sleutels zonder opnamerecht en beperk de IP-adressen als de exchange dat toelaat. BitLogic heeft geen sleutels nodig, omdat het niet handelt.</p>
+            <h3 class="faq-q">Heb ik ze alle drie nodig?</h3>
+            <p>Bijna niemand. Kies op basis van de taak: grafieken (TradingView), setups vinden en alerts krijgen (BitLogic), automatische uitvoering (3Commas).</p>
+
+            <h2>Conclusie</h2>
+            <p>Drie tools, drie taken. TradingView wint bij grafieken. 3Commas wint bij uitvoering. BitLogic wint bij het vinden van setups in honderden paren en waarschuwt je zodra ze verschijnen, zonder API-sleutels en zonder te betalen om te beginnen. Is je probleem ‘ik kan geen 400 paren tegelijk bekijken’, dan is het daarvoor gemaakt.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="../gratis-tradingview-alternatief/" class="ghost-btn">Gratis TradingView-alternatief →</a>
+            </div>
+
+            <p class="post-disclaimer">Educatieve inhoud, geen financieel advies. Geen enkele tool neemt het risico van traden weg. TradingView en 3Commas zijn merken van hun respectieve eigenaren en worden alleen ter vergelijking genoemd. Liever in het Engels? Lees <a href="../../blog/bitlogic-vs-tradingview-vs-3commas/" hreflang="en" lang="en">BitLogic vs TradingView vs 3Commas</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../gratis-tradingview-alternatief/" class="related-card">
+                        <h4>Gratis TradingView-alternatief</h4>
+                        <p>Alerts met je eigen regels voor honderden paren, zonder Pine Script.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../gratis-crypto-screener/" class="related-card">
+                        <h4>Gratis crypto screener</h4>
+                        <p>Wat een screener doet, hoe BitLogic werkt en wanneer je de browser of de app gebruikt.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../binance-screener/" class="related-card">
+                        <h4>Binance-screener</h4>
+                        <p>Alerts op RSI, EMA en volume voor tot 400 spot- of futuresparen.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../nl/crypto-liquidatie-alerts/">Liquidatie-alerts</a>
+                        <a href="../../nl/funding-rate-alerts/">Funding-rate-alerts</a>
+                        <a href="../../nl/binance-screener/">Binance-screener</a>
+                        <a href="../../nl/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../nl/okx-screener/">OKX-screener</a>
+                        <a href="../../nl/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../nl/kraken-screener/">Kraken-screener</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

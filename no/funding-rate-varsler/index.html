@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Funding rate i krypto: forklaring og varsler | BitLogic</title>
+    <meta name="description" content="Hva funding rate i perpetual futures er, hvem som betaler, når den er ekstrem, hva den koster i ekte penger, og hvordan du får varsler om et overfylt marked.">
+    <link rel="canonical" href="https://bitlogic.info/no/funding-rate-varsler/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/funding-rate-alerts-explained/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alertas-funding-rate/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alertas-funding-rate/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alertes-funding-rate/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/funding-rate-alarme/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/funding-rate-alerts/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/funding-rate-alarmer/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/funding-rate-varsler/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/fonlama-orani-alarmlari/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/funding-rate-alerts/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/funding-rate-alerts-explained/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="Funding rate i krypto: forklaring og varsler | BitLogic">
+    <meta property="og:description" content="Hva funding rate i perpetual futures er, hvem som betaler, når den er ekstrem, hva den koster i ekte penger, og hvordan du får varsler om et overfylt marked.">
+    <meta property="og:url" content="https://bitlogic.info/no/funding-rate-varsler/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Funding rate i krypto: forklaring og varsler | BitLogic">
+    <meta name="twitter:description" content="Hva funding rate i perpetual futures er, hvem som betaler, når den er ekstrem, hva den koster i ekte penger, og hvordan du får varsler om et overfylt marked.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Funding rate i krypto: hva det er, hvordan du leser det, og hvordan varsler hjelper",
+      "description": "Hva funding rate i perpetual futures er, hvem som betaler, når den er ekstrem, hva den koster i ekte penger, og hvordan du får varsler om et overfylt marked.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/funding-rate-varsler/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Funding rate"
+        },
+        {
+          "@type": "Thing",
+          "name": "Perpetual futures"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hva er en normal funding rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rundt 0,01 % per 8-timersintervall er det vanlige nivået, omtrent 11 % i året. Vedvarende verdier over 0,05 % viser at markedet blir skjevt; fra 0,20 % er det svært overfylt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Betyr negativ funding at kursen stiger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Det betyr at shorter betaler longer, altså at flertallet er short. Det øker risikoen for et short squeeze hvis kursen snur, men funding kan være negativ gjennom en hel fallende trend. Den måler overfylling, ikke retning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvem betaler funding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Den overfylte siden. Er den positiv, betaler longer til shorter; er den negativ, betaler shorter til longer. Betalingen går mellom tradere, ikke til børsen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilken terskel passer for varslene?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For de fleste tradere 0,05 % til 0,10 %. Ta 0,20 % eller mer hvis du bare vil ha ekte ekstremer, og 0,01 % hvis du vil se hele markedet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Må appen være åpen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Varslene kommer som push-varsel også når appen er lukket, og med Pro også via Telegram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Må jeg handle på Binance for å bruke varslene?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Varslene leser bare offentlige fundingdata og krever ingen konto på en børs. Vil du handle futures, må du sjekke om børsen og derivatene er tilgjengelige i landet ditt."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Funding rate-varsler",
+          "item": "https://bitlogic.info/no/funding-rate-varsler/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/funding-rate-alerts-explained/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alertas-funding-rate/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alertas-funding-rate/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/alertes-funding-rate/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/funding-rate-alarme/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/funding-rate-alerts/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/funding-rate-alarmer/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/funding-rate-varsler/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/fonlama-orani-alarmlari/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/funding-rate-alerts/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Funding rate-varsler</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Futures-varsler</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>Funding rate i krypto: hva det er, hvordan du leser det, og hvordan varsler hjelper</h1>
+
+            <p><strong>Kort fortalt:</strong> <strong>Funding rate</strong> er den jevnlige betalingen mellom longer og shorter i perpetual futures. Er den positiv, betaler longer til shorter, og flertallet er long; er den negativ, betaler shorter til longer, og flertallet er short. Ekstrem funding viser et skjevt marked med høyere risiko for et <em>squeeze</em>, men forutsier ikke retningen. <strong>Funding rate-varslene</strong> i BitLogic sier fra når et par passerer terskelen din.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Opplæringsinnhold, ikke finansiell rådgivning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Last ned BitLogic ↓</a>
+            </div>
+
+            <h2>Hva er funding rate?</h2>
+            <p>En perpetual-kontrakt utløper aldri. Uten en utløpsdato som tvinger prisene sammen, hindrer ingenting kontraktsprisen i å gli bort fra spotprisen. Funding er løsningen: Med noen timers mellomrom betaler den ene siden den andre.</p>
+            <ul>
+                <li><strong>Positiv funding:</strong> Perpetualen ligger over spotprisen. Longer betaler shorter. Flertallet er long.</li>
+                <li><strong>Negativ funding:</strong> Perpetualen ligger under spotprisen. Shorter betaler longer. Flertallet er short.</li>
+            </ul>
+            <p>Betalingen gjør det dyrere å holde den overfylte siden og trekker kontrakten tilbake mot spot. På Binance gjøres funding som standard opp hver 8. time (00:00, 08:00 og 16:00 UTC), og noen kontrakter går over til intervaller på 4 eller 1 time når satsen når taket sitt. Betalingen går direkte mellom tradere, ikke til børsen (detaljer i <a href="https://www.binance.com/en/support/faq/introduction-to-binance-futures-funding-rates-360033525031" target="_blank" rel="noopener">Binances dokumentasjon om funding</a>, på engelsk).</p>
+            <ul>
+                <li><strong>Funding er en kostnad ved å holde, ikke et handelsgebyr.</strong> En scalper merker det knapt; den som holder en giret posisjon i dagevis, gjør det.</li>
+                <li><strong>Fortegnet viser konsensus.</strong> Vedvarende positiv funding betyr at markedet betaler en premie for å være long: Det er nettopp en overfylt handel.</li>
+            </ul>
+            <h2>Les tallet</h2>
+            <p>Funding oppgis per intervall, ikke per år, så den ser liten ut til du regner den om. Tabellen går ut fra det vanlige intervallet på 8 timer.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Funding (per 8 t)</th><th>Per dag</th><th>Omtrent per år</th><th>Hva det viser</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,01 % (det «normale» nivået)</td><td>0,03 %</td><td>~11 %</td><td>Marked i balanse</td></tr>
+                        <tr><td>0,05 %</td><td>0,15 %</td><td>~55 %</td><td>Begynner å bli skjevt</td></tr>
+                        <tr><td>0,10 %</td><td>0,30 %</td><td>~110 %</td><td>Overfylt</td></tr>
+                        <tr><td>0,20 %</td><td>0,60 %</td><td>~220 %</td><td>Svært overfylt</td></tr>
+                        <tr><td>0,60 %</td><td>1,80 %</td><td>~657 %</td><td>Ekstremt: sjeldent og forbigående</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Årstallene forutsetter at satsen holder seg, og det gjør den nesten aldri. De viser hvor mye markedet er villig til å betale akkurat nå. Ved 0,20 % per intervall betaler longer omtrent 0,6 % om dagen bare for å holde: Kursen må gå deres vei bare for at de skal ende i null.</p>
+            <h2>Hvorfor ekstrem funding betyr noe</h2>
+            <p>Svært høy funding har tre følger, og bare den første er sikker:</p>
+            <ol>
+                <li><strong>Det koster penger å holde.</strong> Sikkert. Er du på den betalende siden, jobber tiden mot deg.</li>
+            </ol>
+            <p>2. <strong>Posisjonene er skjeve.</strong> Svært sannsynlig. Funding er en pris: Den steg fordi etterspørselen etter den siden steg.</p>
+            <p>3. <strong>Et squeeze blir mer sannsynlig.</strong> Mulig, ikke garantert. Mye giring på samme side er drivstoff for en kaskade hvis kursen snur.</p>
+            <p>Den typiske feilen er å bruke høy funding alene som signal til å gå imot. Den kan være ekstrem gjennom en hel trend og kjøre over alle som satser imot. Se den som drivstoff, ikke som gnisten: Den sier hvor voldsom en bevegelse ville blitt hvis den startet, ikke at den starter.</p>
+            <p>Derfor leses funding sammen med likvidasjoner: Funding viser mengden samle seg, likvidasjoner viser den bli oppløst. Den andre halvdelen av historien står i <a href="../krypto-likvidasjonsvarsler/">likvidasjonsvarsler</a>.</p>
+            <h2>Hva det koster i praksis</h2>
+            <p>Prosenter hver 8. time er vanskelige å kjenne på; penger er ikke det. Ta en posisjon med 5 000 US$ i margin og 10× giring (50 000 US$ i eksponering) på den betalende siden:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Funding</th><th>Per intervall</th><th>Per dag</th><th>Per uke</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,01 %</td><td>5 US$</td><td>15 US$</td><td>105 US$</td></tr>
+                        <tr><td>0,05 %</td><td>25 US$</td><td>75 US$</td><td>525 US$</td></tr>
+                        <tr><td>0,10 %</td><td>50 US$</td><td>150 US$</td><td>1 050 US$</td></tr>
+                        <tr><td>0,20 %</td><td>100 US$</td><td>300 US$</td><td>2 100 US$</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Ved 0,20 % taper posisjonen 300 US$ om dagen på 5 000 US$ egne penger: 6 % av marginen daglig, før kursen i det hele tatt beveger seg. På en uke ville funding alene spist over 40 % av marginen. Derfor er et overfylt marked ustabilt: Det er ikke en mening, men en regning som kommer hver 8. time og tvinger den overfylte siden til å få rett raskt eller gå ut.</p>
+            <h2>Still inn funding rate-varsler</h2>
+            <p>BitLogic henter funding for perpetual futures i hele markedet og sier fra når et symbol passerer terskelen du har valgt.</p>
+
+            <figure class="blog-shot">
+                <img src="../../blog/funding-rate-alerts-explained/images/01-funding-alert-settings.webp" alt="Innstillinger for funding-varsler i BitLogic med en terskel på 0,01 %" width="540" height="565" loading="lazy">
+                <figcaption>Innstillinger for funding-varsler med feltet for terskelen. Skjermbildet viser den engelske versjonen.</figcaption>
+            </figure>
+
+            <p>Standardverdien er 0,01 %, det normale nivået, som er nyttig for et samlet overblikk. De fleste tradere velger høyere:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Terskel</th><th>Sier fra ved</th><th>For hvem</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,005 %</td><td>Nesten alt som ikke er nøytralt</td><td>Research, ikke varsler</td></tr>
+                        <tr><td>0,01 %</td><td>Normalt til forhøyet</td><td>Å følge hele markedet</td></tr>
+                        <tr><td>0,05 %</td><td>Tydelig skjevt</td><td>De fleste</td></tr>
+                        <tr><td>0,10 %</td><td>Overfylt</td><td>Swingtradere</td></tr>
+                        <tr><td>0,20 %</td><td>Svært overfylt</td><td>Den som leter etter squeezer</td></tr>
+                        <tr><td>0,60 %</td><td>Ekstremer</td><td>Bare sjeldne hendelser</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Mellom 0,05 % og 0,10 % ligger det riktige punktet for de fleste: ofte nok til å se reell overfylling og rolig nok til at hvert varsel betyr noe. Varselet oppgir symbolet, satsen og siden som betaler, så du ser med en gang om markedet er overfylt av longer eller shorter.</p>
+            <h2>Hvorfor de ikke drukner deg</h2>
+            <p>Et naivt varsel ville ringt ved hver henting så lenge et symbol er høyt. Varslene i BitLogic er laget for å unngå det:</p>
+            <ul>
+                <li><strong>De sier fra når noe endrer seg, ikke fordi alt er likt.</strong> Et symbol som bare forblir ekstremt, melder seg ikke igjen. Det må nå et høyere trinn, bytte fortegn eller stige videre.</li>
+                <li><strong>Det er en pause mellom varsler.</strong> Etter et varsel venter symbolet i timevis før det kan melde seg igjen, og bare hvis satsen har steget tydelig.</li>
+                <li><strong>Ingen lavine etter en omstart.</strong> Starter serveren på nytt, noterer første runde bare hvor hvert symbol står, uten å sende noe.</li>
+            </ul>
+
+            <figure class="blog-shot">
+                <img src="../images/feeds.webp" alt="Smarte varsler i BitLogic med fem feeder: likvidasjoner, volum, pris, funding og open interest" width="540" height="1081" loading="lazy">
+                <figcaption>De fem markedsfeedene i appen, hver med sin egen terskel.</figcaption>
+            </figure>
+
+            <p>Funding står ved siden av likvidasjoner, volumtopper, prisavvik og open interest, hver med sin egen terskel og mulig å slå på enkeltvis. Push-varsler er gratis; levering via Telegram hører til BitLogic Pro (4,99 US$ i måneden eller 49,99 US$ i året), med 7 dagers gratis prøveperiode.</p>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Last ned BitLogic gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Hva er en normal funding rate?</h3>
+            <p>Rundt 0,01 % per 8-timersintervall er det vanlige nivået, omtrent 11 % i året. Vedvarende verdier over 0,05 % viser at markedet blir skjevt; fra 0,20 % er det svært overfylt.</p>
+            <h3 class="faq-q">Betyr negativ funding at kursen stiger?</h3>
+            <p>Nei. Det betyr at shorter betaler longer, altså at flertallet er short. Det øker risikoen for et short squeeze hvis kursen snur, men funding kan være negativ gjennom en hel fallende trend. Den måler overfylling, ikke retning.</p>
+            <h3 class="faq-q">Hvem betaler funding?</h3>
+            <p>Den overfylte siden. Er den positiv, betaler longer til shorter; er den negativ, betaler shorter til longer. Betalingen går mellom tradere, ikke til børsen.</p>
+            <h3 class="faq-q">Hvilken terskel passer for varslene?</h3>
+            <p>For de fleste tradere 0,05 % til 0,10 %. Ta 0,20 % eller mer hvis du bare vil ha ekte ekstremer, og 0,01 % hvis du vil se hele markedet.</p>
+            <h3 class="faq-q">Må appen være åpen?</h3>
+            <p>Nei. Varslene kommer som push-varsel også når appen er lukket, og med Pro også via Telegram.</p>
+            <h3 class="faq-q">Må jeg handle på Binance for å bruke varslene?</h3>
+            <p>Nei. Varslene leser bare offentlige fundingdata og krever ingen konto på en børs. Vil du handle futures, må du sjekke om børsen og derivatene er tilgjengelige i landet ditt.</p>
+
+            <h2>Konklusjon</h2>
+            <p>Funding rate forteller hvor mye mengden betaler for å holde fast ved meningen sin. Skyter den kostnaden i været, er posisjonene skjeve og markedet skjørt, uansett hvilken vei det bryter ut. Sett terskelen der overfylling blir interessant for deg, se på fortegnet for å finne siden som er fanget, og bruk funding som kontekst sammen med kurs og likvidasjoner, ikke som et enkeltstående signal.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="../krypto-likvidasjonsvarsler/" class="ghost-btn">Likvidasjonsvarsler →</a>
+            </div>
+
+            <p class="post-disclaimer">Opplæringsinnhold, ikke finansiell rådgivning. Funding virker begge veier, og et overfylt marked kan forbli overfylt mye lenger enn en posisjon holder. BitLogic utfører ingen handler og ber ikke om API-nøkler. Vil du heller lese på engelsk? Se <a href="../../blog/funding-rate-alerts-explained/" hreflang="en" lang="en">Funding rate alerts</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../krypto-likvidasjonsvarsler/" class="related-card">
+                        <h4>Likvidasjonsvarsler</h4>
+                        <p>Les likviderte longer og shorter, og velg en terskel uten støy.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../bybit-futures-screener/" class="related-card">
+                        <h4>Bybit-futuresscreener</h4>
+                        <p>Pumper, volumtopper, utbrudd og trender i perpetuals.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../gratis-tradingview-alternativ/" class="related-card">
+                        <h4>Gratis alternativ til TradingView</h4>
+                        <p>Varsler med dine egne regler for hundrevis av par, uten Pine Script.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../no/krypto-likvidasjonsvarsler/">Likvidasjonsvarsler</a>
+                        <a href="../../no/funding-rate-varsler/">Funding rate-varsler</a>
+                        <a href="../../no/binance-screener/">Binance-screener</a>
+                        <a href="../../no/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../no/okx-screener/">OKX-screener</a>
+                        <a href="../../no/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../no/kraken-screener/">Kraken-screener</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
