@@ -172,7 +172,7 @@
           "name": "Ist die App auf Deutsch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die App-Oberfläche ist derzeit auf Englisch. Die Indikatoren haben Standardnamen (RSI, EMA, MACD, Bollinger), deshalb baust du Regeln genauso."
+            "text": "Ja, unter Android und Windows. Deine Sprache wählst du beim ersten Start oder später in den Einstellungen. Auf dem iPhone ist die App noch auf Englisch; Deutsch kommt dort mit dem nächsten Update. Indikatoren, Coins und Börsen behalten ihre üblichen Namen (RSI, EMA, MACD, Bollinger)."
           }
         }
       ]
@@ -297,7 +297,7 @@
 
             <h2 id="so-scannst-du">So scannst du Binance mit BitLogic</h2>
             <h3>Schritt 1: Binance wählen, dann Spot oder Futures</h3>
-            <p>Futures scannt die USDⓈ-M-Perpetual-Kontrakte, Spot den Kassamarkt. Setze ein Mindestvolumen: Binance listet Hunderte Paare, und dieser Test nutzte 10 Millionen US$ Tagesvolumen, um nur liquide Paare zu behalten. Die Screenshots zeigen die App, deren Oberfläche auf Englisch ist.</p>
+            <p>Futures scannt die USDⓈ-M-Perpetual-Kontrakte, Spot den Kassamarkt. Setze ein Mindestvolumen: Binance listet Hunderte Paare, und dieser Test nutzte 10 Millionen US$ Tagesvolumen, um nur liquide Paare zu behalten. Die Screenshots zeigen die englische Version der App.</p>
 
             <figure class="blog-shot">
                 <img src="../../blog/binance-crypto-screener/images/01-binance-setup.webp" alt="Strategie-Baukasten von BitLogic mit Binance Futures und einem Mindestvolumen von 10 Millionen pro Tag" width="540" height="1205" loading="lazy">
@@ -350,7 +350,7 @@
             <p>Das sind Scan-Ergebnisse, keine Empfehlungen. Ein Treffer heißt nur, dass das Paar die Regel in diesem Moment erfüllt hat.</p>
 
             <h2>Regeln für RSI-, EMA- und Volumen-Alarme auf Binance</h2>
-            <p>Die Regeln stehen auf Englisch, weil sie so in der App erscheinen. Es sind Lernbeispiele, keine Handels-Setups.</p>
+            <p>Die Regeln stehen hier wie in der englischen Version der App. Es sind Lernbeispiele, keine Handels-Setups.</p>
             <h3>1. Der klassische RSI-Alarm, auf allen Paaren</h3>
             <pre class="rule-block"><code>IF  RSI(14) [1h, Last Closed]
     Is Less Than 30</code></pre>
@@ -419,7 +419,7 @@ AND Volume [1h] Is Greater Than
             <h3 class="faq-q">Braucht BitLogic meinen Binance-API-Schlüssel?</h3>
             <p>Nein. BitLogic liest die öffentlichen Marktdaten von Binance und führt nie Trades aus.</p>
             <h3 class="faq-q">Ist die App auf Deutsch?</h3>
-            <p>Die App-Oberfläche ist derzeit auf Englisch. Die Indikatoren haben Standardnamen (RSI, EMA, MACD, Bollinger), deshalb baust du Regeln genauso.</p>
+            <p>Ja, unter Android und Windows. Deine Sprache wählst du beim ersten Start oder später in den Einstellungen. Auf dem iPhone ist die App noch auf Englisch; Deutsch kommt dort mit dem nächsten Update. Indikatoren, Coins und Börsen behalten ihre üblichen Namen (RSI, EMA, MACD, Bollinger).</p>
 
             <h2>Fazit</h2>
             <p>Binance hat die meisten Paare und das meiste Volumen, und genau deshalb kannst du es nicht von Hand beobachten. Ein Screener prüft jedes Paar mit deiner Regel, und die Live-Überwachung prüft weiter, während du etwas anderes machst. Aber kläre zuerst, ob Binance für dich überhaupt verfügbar ist.</p>
