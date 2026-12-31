@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Paper trading of backtesten: wat en wanneer? | BitLogic</title>
+    <meta name="description" content="Wat paper trading is, het verschil met backtesten, hoe lang je het doet en wanneer een aandelen- of cryptostrategie klaar is voor echt geld.">
+    <link rel="canonical" href="https://bitlogic.info/nl/paper-trading-of-backtesten/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/paper-trading-o-backtesting/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/paper-trading-ou-backtesting/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/paper-trading-ou-backtesting/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/paper-trading-oder-backtesting/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/paper-trading-of-backtesten/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/paper-trading-eller-backtesting/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/paper-trading-eller-backtesting/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/paper-trading-mi-backtest-mi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/paper-trading-vs-backtesting/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Paper trading of backtesten: wat en wanneer? | BitLogic">
+    <meta property="og:description" content="Wat paper trading is, het verschil met backtesten, hoe lang je het doet en wanneer een aandelen- of cryptostrategie klaar is voor echt geld.">
+    <meta property="og:url" content="https://bitlogic.info/nl/paper-trading-of-backtesten/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Paper trading of backtesten: wat en wanneer? | BitLogic">
+    <meta name="twitter:description" content="Wat paper trading is, het verschil met backtesten, hoe lang je het doet en wanneer een aandelen- of cryptostrategie klaar is voor echt geld.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Paper trading of backtesten: het verschil en wanneer je wat gebruikt",
+      "description": "Wat paper trading is, het verschil met backtesten, hoe lang je het doet en wanneer een aandelen- of cryptostrategie klaar is voor echt geld.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/paper-trading-of-backtesten/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Paper trading"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wat is paper trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Handelen op echte koersen met virtueel geld. De strategie volgt de markt en noteert het resultaat zonder orders te sturen of geld te riskeren. Ook wel forward testing of demohandel genoemd."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat doe ik eerst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De backtest. Die toont in minuten of een idee jarenlang werkte. Doe alleen paper trading met wat daarvan overblijft."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoe lang moet ik paper trading doen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Minstens twee weken en 20 tot 30 gesloten trades. Strategieën op dagcandles kunnen maanden nodig hebben, dus gebruik veel symbolen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heb ik een exchange-account of API-sleutel nodig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Niet bij BitLogic Backtester. Hij gebruikt openbare koersen en verstuurt nooit echte orders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan ik futures met hefboom simuleren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, met funding en liquidatie, allemaal met virtueel geld."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom was papier slechter dan de backtest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bijna altijd door overfitting, slippage, kosten of een veranderde markt. Vergelijk met een backtest van dezelfde candles."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Paper trading",
+          "item": "https://bitlogic.info/nl/paper-trading-of-backtesten/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">English</a>
+                            <a href="/es/paper-trading-o-backtesting/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/paper-trading-ou-backtesting/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/paper-trading-ou-backtesting/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/paper-trading-oder-backtesting/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/paper-trading-of-backtesten/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/paper-trading-eller-backtesting/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/paper-trading-eller-backtesting/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/paper-trading-mi-backtest-mi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/paper-trading-vs-backtesting/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Paper trading</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesten</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>Paper trading of backtesten: het verschil en wanneer je wat gebruikt</h1>
+
+            <p><strong>Kort gezegd:</strong> <strong>backtesten</strong> laat een strategie op historische data draaien om te zien hoe ze zou hebben gewerkt. <strong>Paper trading</strong> laat dezelfde strategie op live koersen draaien, met virtueel geld, om te zien hoe ze nu werkt. Doe beide, in die volgorde: de backtest zeeft ideeën in minuten, paper trading bevestigt wat overblijft, minstens twee weken en 20 tot 30 gesloten trades lang.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. De voorbeelden zijn echte backtests in BitLogic Backtester van november 2026. Educatieve inhoud, geen beleggingsadvies. Resultaten uit het verleden bieden geen garantie voor de toekomst.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../crypto-backtesten-zonder-code/" class="ghost-btn">Crypto backtesten zonder code →</a>
+            </div>
+
+            <h2>Het verschil</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Onderwerp</th><th>Backtesten</th><th>Paper trading</th><th>Echt handelen</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Data</td><td>Historisch</td><td>Live, nieuw</td><td>Live</td></tr>
+                        <tr><td>Geld</td><td>Geen</td><td>Virtueel</td><td>Echt</td></tr>
+                        <tr><td>Snelheid</td><td>Jaren in seconden</td><td>Real time</td><td>Real time</td></tr>
+                        <tr><td>Toont overfitting?</td><td>Alleen met walk-forward</td><td>Ja</td><td>Ja, maar duur</td></tr>
+                        <tr><td>Test je emoties?</td><td>Nee</td><td>Deels</td><td>Ja</td></tr>
+                        <tr><td>Waarvoor</td><td>Ideeën filteren</td><td>Bevestigen wat overblijft</td><td>Geteste strategieën, kleine omvang</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Wat komt eerst?</h2>
+            <p><strong>De backtest.</strong> In minuten zie je hoe een idee het deed in stijgende, dalende en zijwaartse markten. Paper trading zou daar maanden over doen. Alleen de backtest toont hoe de strategie zich gedroeg in de daling van 2022; alleen paper trading test haar op data die nog niet bestonden toen je haar bedacht. Daartussen is een <a href="../walk-forward-test/">walk-forward-test</a> de moeite waard.</p>
+            <h2>Wat paper trading laat zien</h2>
+            <ul>
+                <li><strong>Overfitting:</strong> instellingen die bij het verleden pasten, werken niet meer.</li>
+                <li><strong>Look-ahead-fouten:</strong> signalen die perfect leken, komen later.</li>
+                <li><strong>Echte slippage</strong>, vooral bij kleine munten.</li>
+                <li><strong>Kosten en <a href="../funding-rate-alerts/">funding</a></strong> die het voordeel opeten.</li>
+                <li><strong>Praktische zaken:</strong> hoeveel signalen tegelijk komen en hoe lang trades duren.</li>
+                <li><strong>Of je het volhoudt:</strong> 10 verliezen op rij in real time zien leert je veel.</li>
+            </ul>
+            <p>Het zijn dezelfde oorzaken als bij <a href="../waarom-backtest-live-faalt/">een backtest die live faalt</a>, maar dan gratis ontdekt. Wat het <strong>niet</strong> laat zien: het emotionele gewicht van echt geld, gedeeltelijke uitvoeringen en storingen bij een exchange. Begin dus klein.</p>
+            <h2>Hoe lang?</h2>
+            <p>Tot je genoeg trades hebt: minstens 20 tot 30 gesloten en twee weken.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Tempo</th><th>Trades per symbool</th><th>Aanbevolen periode</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Candles van 5 tot 30 minuten</td><td>Meerdere per week</td><td>2 tot 4 weken</td></tr>
+                        <tr><td>Candles van 1 tot 4 uur</td><td>Enkele per maand</td><td>1 tot 3 maanden, of veel symbolen</td></tr>
+                        <tr><td>Dagcandles</td><td>Enkele per jaar</td><td>3 maanden of meer met 20 tot 200 symbolen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Stap voor stap in BitLogic Backtester</h2>
+            <ol>
+                <li><strong>Doe eerst de backtest</strong> op jaren data (<a href="../crypto-backtesten-zonder-code/">zo werkt het</a>).</li>
+                <li><strong>Klik op Paper trade en kies de markt:</strong> crypto spot of futures, of aandelen uit 8 landen. Dat kan één symbool zijn, je eigen lijst of een kant-en-klare lijst zoals de 200 munten met het meeste volume.</li>
+                <li><strong>Stel het virtuele account in:</strong> startkapitaal en hoeveel trades tegelijk open mogen staan.</li>
+                <li><strong>Laat het draaien.</strong> Regels worden bij het slot van elke candle beoordeeld; stops en koersdoelen volgen live koersen. Sluit je de app, dan werkt de sessie zichzelf bij als je hem weer opent en voert ze gemiste instappen niet te laat uit.</li>
+                <li><strong>Verzamel trades</strong>, minstens twee weken lang.</li>
+                <li><strong>Loop de lijst</strong> “Before going live” na.</li>
+            </ol>
+            <p>Je hebt geen exchange-account en geen API-sleutel nodig, en er wordt nooit een echte order verstuurd. Gratis aandelenkoersen kunnen tot 15 minuten vertraagd zijn, afhankelijk van de beurs.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/paper-trading-live-prices.webp" alt="Paper trading in BitLogic Backtester met live koersen: 23 trades, 39% winstpercentage, profit factor 1,50" width="1280" height="720" loading="lazy">
+                <figcaption>Een echte papersessie op de 200 munten met het meeste volume, candles van 30 minuten: 23 trades, 39% winnaars, profit factor 1,50, maximale drawdown −17,5% en gemiddeld 0,065% slippage.</figcaption>
+            </figure>
+
+            <p>Let op de 39% winnaars bij een profit factor van 1,50: weinig winnaars kan winst geven als de winsten groter zijn dan de verliezen (<a href="../profit-factor-sharpe-drawdown/">uitleg over de cijfers</a>).</p>
+            <h2>Wanneer is een strategie klaar?</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Controle</th><th>Geslaagd als</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Genoeg trades</td><td>20 of meer gesloten</td></tr>
+                        <tr><td>Genoeg tijd</td><td>14 dagen of meer</td></tr>
+                        <tr><td>Winst na kosten</td><td>Resultaat boven 0 en profit factor boven 1</td></tr>
+                        <tr><td>Drawdown</td><td>Ergste daling van 25% of minder</td></tr>
+                        <tr><td>Uitvoering dicht bij het signaal</td><td>Gemiddelde slippage van 0,10% of minder</td></tr>
+                        <tr><td>Kosten en voordeel</td><td>Kosten hoogstens 30% van de winst op winnende trades</td></tr>
+                        <tr><td>Overeenstemming</td><td>Resultaat lijkt op de backtest van dezelfde candles</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Ook als alles klopt, raadt de app aan klein te beginnen.</p>
+            <h2>Veelgemaakte fouten</h2>
+            <ul>
+                <li>De backtest overslaan en maandenlang een ongetest idee volgen.</li>
+                <li>Te vroeg stoppen, na een paar goede of slechte trades.</li>
+                <li>Een onrealistisch virtueel kapitaal gebruiken.</li>
+                <li>Onderweg de regels wijzigen en het geheel beoordelen.</li>
+                <li>Meteen daarna met volle omvang live gaan.</li>
+            </ul>
+            <p>BitLogic Backtester is er voor Windows. Een gratis BitLogic-account bevat <strong>3 backtests en 1 optimalisatie</strong>. Daarna kost de weekpas US$ 3,50 (eenmalig, 7 dagen), en het maandabonnement (US$ 4,99) en jaarabonnement (US$ 49,99) bevatten ook BitLogic Pro. De app is in het Engels.</p>
+            <p>Paper trading zit in de betaalde plannen.</p>
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Wat is paper trading?</h3>
+            <p>Handelen op echte koersen met virtueel geld. De strategie volgt de markt en noteert het resultaat zonder orders te sturen of geld te riskeren. Ook wel forward testing of demohandel genoemd.</p>
+            <h3 class="faq-q">Wat doe ik eerst?</h3>
+            <p>De backtest. Die toont in minuten of een idee jarenlang werkte. Doe alleen paper trading met wat daarvan overblijft.</p>
+            <h3 class="faq-q">Hoe lang moet ik paper trading doen?</h3>
+            <p>Minstens twee weken en 20 tot 30 gesloten trades. Strategieën op dagcandles kunnen maanden nodig hebben, dus gebruik veel symbolen.</p>
+            <h3 class="faq-q">Heb ik een exchange-account of API-sleutel nodig?</h3>
+            <p>Niet bij BitLogic Backtester. Hij gebruikt openbare koersen en verstuurt nooit echte orders.</p>
+            <h3 class="faq-q">Kan ik futures met hefboom simuleren?</h3>
+            <p>Ja, met funding en liquidatie, allemaal met virtueel geld.</p>
+            <h3 class="faq-q">Waarom was papier slechter dan de backtest?</h3>
+            <p>Bijna altijd door overfitting, slippage, kosten of een veranderde markt. Vergelijk met een backtest van dezelfde candles.</p>
+
+            <h2>Conclusie</h2>
+            <p>Backtesten en paper trading zijn twee helften van dezelfde test. Kijk eerst hoe de strategie het over jaren deed, dan of ze werkt op nieuwe koersen, en handel pas daarna echt, met weinig geld.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../waarom-backtest-live-faalt/" class="ghost-btn">Waarom een backtest live faalt →</a>
+            </div>
+
+            <p class="post-disclaimer">Niets op deze pagina is beleggingsadvies. BitLogic Backtester is een analysetool: hij voert geen echte transacties uit. Resultaten uit het verleden bieden geen garantie voor de toekomst. Liever in het Engels? Lees <a href="../../blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">Paper trading vs backtesting</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../waarom-backtest-live-faalt/" class="related-card">
+                        <h4>Waarom een backtest live faalt</h4>
+                        <p>De zes meest voorkomende oorzaken en hoe je ze oplost.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../crypto-backtesten-zonder-code/" class="related-card">
+                        <h4>Crypto backtesten zonder code</h4>
+                        <p>Test regels op historische data, met kosten en funding.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../hoeveel-data-en-trades-backtest/" class="related-card">
+                        <h4>Hoeveel data en trades?</h4>
+                        <p>Historie, foutmarge en de geluktest.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../nl/crypto-liquidatie-alerts/">Liquidatie-alerts</a>
+                        <a href="../../nl/funding-rate-alerts/">Funding-rate-alerts</a>
+                        <a href="../../nl/binance-screener/">Binance-screener</a>
+                        <a href="../../nl/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../nl/okx-screener/">OKX-screener</a>
+                        <a href="../../nl/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../nl/kraken-screener/">Kraken-screener</a>
+                        <a href="../../nl/crypto-backtesten-zonder-code/">Crypto backtesten zonder code</a>
+                        <a href="../../nl/backtester/">BitLogic Backtester</a>
+                        <a href="../../nl/wat-is-backtesten/">Wat is backtesten?</a>
+                        <a href="../../nl/profit-factor-sharpe-drawdown/">Profit factor, Sharpe en drawdown</a>
+                        <a href="../../nl/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../nl/waarom-backtest-live-faalt/">Waarom een backtest live faalt</a>
+                        <a href="../../nl/hoeveel-data-en-trades-backtest/">Hoeveel data en trades?</a>
+                        <a href="../../nl/paper-trading-of-backtesten/">Paper trading of backtesten?</a>
+                        <a href="../../nl/stop-loss-take-profit-indicatoren/">Stop-loss en take-profit</a>
+                        <a href="../../nl/crypto-strategie-optimaliseren/">Cryptostrategie optimaliseren</a>
+                        <a href="../../nl/tradingview-strategy-tester-alternatief/">Alternatief voor de Strategy Tester</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>盈利因子、夏普比率和回撤多少算好？ | BitLogic</title>
+    <meta name="description" content="股票或加密货币回测中，盈利因子、夏普比率、最大回撤和胜率多少才算好？本文提供参考表、计算公式和两个真实测试结果。">
+    <link rel="canonical" href="https://bitlogic.info/zh/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/good-win-rate-profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/good-win-rate-profit-factor-sharpe-drawdown/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="盈利因子、夏普比率和回撤多少算好？ | BitLogic">
+    <meta property="og:description" content="股票或加密货币回测中，盈利因子、夏普比率、最大回撤和胜率多少才算好？本文提供参考表、计算公式和两个真实测试结果。">
+    <meta property="og:url" content="https://bitlogic.info/zh/profit-factor-sharpe-drawdown/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="盈利因子、夏普比率和回撤多少算好？ | BitLogic">
+    <meta name="twitter:description" content="股票或加密货币回测中，盈利因子、夏普比率、最大回撤和胜率多少才算好？本文提供参考表、计算公式和两个真实测试结果。">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "盈利因子、夏普比率、回撤和胜率多少才算好？",
+      "description": "股票或加密货币回测中，盈利因子、夏普比率、最大回撤和胜率多少才算好？本文提供参考表、计算公式和两个真实测试结果。",
+      "inLanguage": "zh-Hans",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/zh/profit-factor-sharpe-drawdown/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic 团队",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Profit factor"
+        },
+        {
+          "@type": "Thing",
+          "name": "Sharpe ratio"
+        },
+        {
+          "@type": "Thing",
+          "name": "Drawdown"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "盈利因子多少算好？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "扣除成本后 1.3 到 2.5。高于 3 往往意味着交易太少或过拟合。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "夏普比率多少算好？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按年化计算，高于 1 为好，高于 2 很好。请与持有同一资产的夏普比率对比。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "胜率低的策略能盈利吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "能。如果平均盈利是平均亏损的三倍，不计成本时约 25% 的胜率就能保本。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "加密货币的回撤多大算正常？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "加密货币策略的回撤通常比股票策略更深。低于 40% 算好；比特币本身在熊市中曾下跌超过 75%。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "哪个指标最重要？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "没有哪一个能单独决定。先看交易次数、与持有的对比和回撤，再看盈利因子、夏普比率和胜率。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester 免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以免费开始：免费的 BitLogic 账户包含 3 次回测和 1 次优化。周卡 3.50 美元（一次性付费），月度方案（4.99 美元）和年度方案（49.99 美元）还包含筛选器应用的 BitLogic Pro。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://bitlogic.info/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "盈利因子与回撤",
+          "item": "https://bitlogic.info/zh/profit-factor-sharpe-drawdown/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">跳到正文</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../zh/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../zh/crypto-screener/">筛选器</a>
+                    <a href="../../zh/tradingview-alternative/">TradingView 替代方案</a>
+                    <a href="../../zh/what-is-bitlogic/">BitLogic 是什么</a>
+                    <a href="../../zh/#zhinan">指南</a>
+                    <a href="../../crypto-screener/app.html?lang=zh">试用筛选器</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ZH</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">English</a>
+                            <a href="/es/profit-factor-sharpe-drawdown/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/profit-factor-sharpe-drawdown/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/profit-factor-sharpe-drawdown/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/profit-factor-sharpe-drawdown/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/profit-factor-sharpe-drawdown/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/profit-factor-sharpe-drawdown/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/profit-factor-sharpe-drawdown/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/profit-factor-sharpe-drawdown/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/profit-factor-sharpe-drawdown/" hreflang="zh" lang="zh" aria-current="page">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">免费下载 ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone 和 iPad（App Store）</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android（Google Play）</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows（Microsoft Store）</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester（Windows）</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="当前位置" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">首页</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">盈利因子与回撤</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">回测</span>
+                <span>作者： <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic 团队</a></span>
+                <span>发布于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+                <span>更新于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+            </div>
+
+            <h1>盈利因子、夏普比率、回撤和胜率多少才算好？</h1>
+
+            <p><strong>简要说明：</strong>扣除成本后，好的<strong>盈利因子</strong>在 1.3 到 2.5 之间，好的<strong>夏普比率</strong>高于 1；可接受的<strong>最大回撤</strong>，股票约在 25% 以内，加密货币约在 40% 以内。单看<strong>胜率</strong>没有好坏之分：趋势策略只有 35% 的胜率也可能赚钱。数值好得过头，通常说明交易太少或过拟合。</p>
+            <p class="post-disclaimer">作者：BitLogic 团队。发布于 2026 年 12 月 31 日。文中示例均为 2026 年 11 月在 BitLogic Backtester 中完成的真实回测。本文仅供学习，不构成投资建议。过往结果不保证未来收益。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 次免费回测 · Windows</span><span class="btn-large">下载 BitLogic Backtester</span></div>
+                </a>
+                <a href="../no-code-crypto-backtesting/" class="ghost-btn">无代码加密货币回测 →</a>
+            </div>
+
+            <h2>速查表：回测中的参考数值</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>指标</th><th>弱</th><th>尚可</th><th>好</th><th>可疑</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>盈利因子</td><td>低于 1.1</td><td>1.1 至 1.3</td><td>1.3 至 2.5</td><td>高于 3</td></tr>
+                        <tr><td>夏普比率（年化）</td><td>低于 0.5</td><td>0.5 至 1</td><td>1 至 2 或更高</td><td>高于 3</td></tr>
+                        <tr><td>回撤，股票</td><td>超过 40%</td><td>25 至 40%</td><td>低于 25%</td><td>接近 0%</td></tr>
+                        <tr><td>回撤，加密货币</td><td>超过 60%</td><td>40 至 60%</td><td>低于 40%</td><td>接近 0%</td></tr>
+                        <tr><td>交易次数</td><td>少于 20</td><td>30 至 100</td><td>100 或更多</td><td>–</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>这些是经验法则，不是定律。只有扣除手续费和滑点、交易足够多，并与持有同一资产对比之后，它们才有意义。</p>
+            <h2>真实示例：比特币与 NVIDIA</h2>
+            <p>同一个策略 Turtle Breakout，日线，2019 年 11 月至 2026 年 11 月，已扣除成本：</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>指标</th><th>比特币</th><th>NVIDIA</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>总收益</td><td>+805.5%</td><td>+481.1%</td></tr>
+                        <tr><td>买入并持有</td><td>+704.1%（跑赢）</td><td>+2,954.0%（未跑赢）</td></tr>
+                        <tr><td>年化收益（CAGR）</td><td>37.1%</td><td>28.6%</td></tr>
+                        <tr><td>盈利因子</td><td>1.67</td><td>1.62</td></tr>
+                        <tr><td>夏普比率</td><td>1.00</td><td>0.92</td></tr>
+                        <tr><td>胜率</td><td>46%（35 笔中 16 笔）</td><td>44%（32 笔中 14 笔）</td></tr>
+                        <tr><td>最大回撤</td><td>−54.2%</td><td>−39.1%</td></tr>
+                        <tr><td>处于前高之下的时间</td><td>861 天</td><td>888 天</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>两者的胜率都不到一半，盈利因子却都不错。一个跑赢了持有，另一个远远落后。所以<strong>没有哪个数字能单独说明问题</strong>。</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp" alt="BitLogic Backtester 中 BTCUSDT 的 Turtle Breakout 结果：+805.5%，买入并持有 +704.1%，最大回撤 54.2%，35 笔交易" width="1280" height="720" loading="lazy">
+                <figcaption>BTCUSDT 日线 Turtle Breakout，2019 年 11 月至 2026 年 11 月：+805.5%，买入并持有为 +704.1%；最大回撤 54.2%，只有 35 笔交易。应用的评价是“Promising, with caveats”（有潜力，但有保留）。</figcaption>
+            </figure>
+
+            <h2>胜率多少算好？</h2>
+            <p>取决于平均盈利与平均亏损的大小。趋势策略的胜率通常为 30% 到 45%，波段策略为 45% 到 60%，均值回归策略为 60% 到 75%。</p>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">保本胜率 = 1 ÷ (1 + R)，R = 平均盈利 ÷ 平均亏损</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>R</th><th>保本胜率</th><th>典型风格</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0.5</td><td>67%</td><td>均值回归、剥头皮</td></tr>
+                        <tr><td>1</td><td>50%</td><td>均衡的波段交易</td></tr>
+                        <tr><td>1.5</td><td>40%</td><td>有目标价的波段交易</td></tr>
+                        <tr><td>2</td><td>33%</td><td>突破</td></tr>
+                        <tr><td>3</td><td>25%</td><td>趋势跟踪</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><strong>示例：</strong>100 笔交易，35 笔各赚 6%，65 笔各亏 2%。盈利 +210%，亏损 −130%，简单相加为 +80%（未计成本），盈利因子为 1.6。</p>
+            <p>胜率低意味着会有很长的连续亏损，难以承受。胜率极高（80% 以上）有时掩盖了很近的目标价和很宽甚至没有的止损。请务必查看最大单笔亏损。</p>
+            <h2>盈利因子多少算好？</h2>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">盈利因子 = 总盈利 ÷ 总亏损</p>
+            <p>盈利因子 1.5 表示每亏 1.00 美元，就赚回 1.50 美元。1.3 到 1.75 尚可，1.75 到 2.5 较强。若只有 1.1，几乎没有余地，因为实盘通常比回测差。</p>
+            <h2>夏普比率多少算好？</h2>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">夏普比率 = 超额收益 ÷ 波动率</p>
+            <p>高于 1 为好，高于 2 很好，低于 0.5 偏弱。请始终与同期持有的夏普比率对比：在强势年份，比特币本身就超过 1。夏普对上涨和下跌一视同仁，索提诺只计算下跌波动。</p>
+            <h2>多大的回撤可以接受？</h2>
+            <p>您真正能承受的程度。跌得越深，恢复越难：</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>跌幅</th><th>回本所需涨幅</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>10%</td><td>11%</td></tr>
+                        <tr><td>20%</td><td>25%</td></tr>
+                        <tr><td>30%</td><td>43%</td></tr>
+                        <tr><td>40%</td><td>67%</td></tr>
+                        <tr><td>50%</td><td>100%</td></tr>
+                        <tr><td>75%</td><td>300%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>作为参照，标普 500 在 2007 至 2009 年下跌约 57%，2020 年下跌约 34%；比特币截至 2018 年下跌约 84%，2021 至 2022 年下跌约 77%。实盘回撤请按回测的 1.5 到 2 倍来准备，并据此调整仓位。</p>
+            <h2>按什么顺序阅读报告</h2>
+            <ol>
+                <li>交易次数：数据够不够？请看<a href="../how-much-data-for-backtesting/">需要多少笔交易</a>。</li>
+                <li>与买入并持有的对比。</li>
+                <li>最大回撤和处于前高之下的时间。</li>
+                <li>盈利因子和胜率，一起看。</li>
+                <li>夏普比率，与资产本身对比。</li>
+                <li>在未见过的数据上的结果，即<a href="../walk-forward-testing/">步进测试</a>。</li>
+            </ol>
+
+            <h2>常见问题</h2>
+            <h3 class="faq-q">盈利因子多少算好？</h3>
+            <p>扣除成本后 1.3 到 2.5。高于 3 往往意味着交易太少或过拟合。</p>
+            <h3 class="faq-q">夏普比率多少算好？</h3>
+            <p>按年化计算，高于 1 为好，高于 2 很好。请与持有同一资产的夏普比率对比。</p>
+            <h3 class="faq-q">胜率低的策略能盈利吗？</h3>
+            <p>能。如果平均盈利是平均亏损的三倍，不计成本时约 25% 的胜率就能保本。</p>
+            <h3 class="faq-q">加密货币的回撤多大算正常？</h3>
+            <p>加密货币策略的回撤通常比股票策略更深。低于 40% 算好；比特币本身在熊市中曾下跌超过 75%。</p>
+            <h3 class="faq-q">哪个指标最重要？</h3>
+            <p>没有哪一个能单独决定。先看交易次数、与持有的对比和回撤，再看盈利因子、夏普比率和胜率。</p>
+            <h3 class="faq-q">BitLogic Backtester 免费吗？</h3>
+            <p>可以免费开始：免费的 BitLogic 账户包含 3 次回测和 1 次优化。周卡 3.50 美元（一次性付费），月度方案（4.99 美元）和年度方案（49.99 美元）还包含筛选器应用的 BitLogic Pro。</p>
+
+            <h2>结论</h2>
+            <p>目标是盈利因子 1.3 到 2.5、夏普比率优于持有，以及即使翻倍您也能承受的回撤。对任何看起来完美的结果保持怀疑。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 次免费回测 · Windows</span><span class="btn-large">下载 BitLogic Backtester</span></div>
+                </a>
+                <a href="../why-backtest-fails-live/" class="ghost-btn">为什么回测在实盘中失效 →</a>
+            </div>
+
+            <p class="post-disclaimer">本页内容不构成投资建议。BitLogic Backtester 是分析工具，不会执行真实交易。过往结果不保证未来收益。 想看英文版？请阅读<a href="../../blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">Profit factor, Sharpe, win rate and drawdown</a>。</p>
+
+            <div class="related-strategies">
+                <h3>继续阅读</h3>
+                <div class="related-grid">
+                    <a href="../how-much-data-for-backtesting/" class="related-card">
+                        <h4>需要多少数据和交易？</h4>
+                        <p>历史长度、误差范围和运气检验。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../why-backtest-fails-live/" class="related-card">
+                        <h4>为什么回测在实盘中失效</h4>
+                        <p>六个最常见的原因及解决方法。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../what-is-backtesting/" class="related-card">
+                        <h4>什么是回测？</h4>
+                        <p>简单解释，以及 6 个步骤的真实测试。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">带提醒和无代码策略的加密货币筛选器，适用于 iPhone、Android、Windows 和网页。</p>
+                    <p class="disclaimer">
+                        <strong>提示：</strong> BitLogic 是技术分析工具和市场扫描器，与本网站提到的任何交易所均无关联，不提供财务建议，也不代您执行交易。部分国家和地区限制或禁止加密货币交易，请先了解并遵守当地法律，并自行研究后再做决定。
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>简体中文</h4>
+                    <div class="footer-links">
+                        <a href="../../zh/">首页</a>
+                        <a href="../../zh/crypto-screener/">免费加密货币筛选器</a>
+                        <a href="../../zh/tradingview-alternative/">TradingView 免费替代方案</a>
+                        <a href="../../zh/what-is-bitlogic/">BitLogic 是什么？</a>
+                        <a href="../../zh/bitlogic-vs-tradingview-vs-3commas/">BitLogic、TradingView 和 3Commas 对比</a>
+                        <a href="../../zh/crypto-liquidation-alerts/">爆仓提醒</a>
+                        <a href="../../zh/funding-rate-alerts/">资金费率提醒</a>
+                        <a href="../../zh/binance-screener/">币安（Binance）筛选器</a>
+                        <a href="../../zh/bybit-futures-screener/">Bybit 合约筛选器</a>
+                        <a href="../../zh/okx-screener/">OKX 筛选器</a>
+                        <a href="../../zh/kucoin-screener/">KuCoin 筛选器</a>
+                        <a href="../../zh/kraken-screener/">Kraken 筛选器</a>
+                        <a href="../../zh/no-code-crypto-backtesting/">无代码加密货币回测</a>
+                        <a href="../../zh/backtester/">BitLogic Backtester</a>
+                        <a href="../../zh/what-is-backtesting/">什么是回测？</a>
+                        <a href="../../zh/profit-factor-sharpe-drawdown/">盈利因子、夏普比率和回撤</a>
+                        <a href="../../zh/walk-forward-testing/">步进测试（Walk-Forward）</a>
+                        <a href="../../zh/why-backtest-fails-live/">为什么回测在实盘中失效</a>
+                        <a href="../../zh/how-much-data-for-backtesting/">需要多少数据和交易？</a>
+                        <a href="../../zh/paper-trading-vs-backtesting/">模拟交易还是回测？</a>
+                        <a href="../../zh/stop-loss-take-profit-indicators/">止损与止盈设置</a>
+                        <a href="../../zh/crypto-strategy-optimizer/">加密货币策略优化器</a>
+                        <a href="../../zh/tradingview-strategy-tester-alternative/">策略测试器替代方案</a>
+                        <a href="../../zh/rsi-reversal-strategy/">RSI 反转反弹策略</a>
+                        <a href="../../zh/bollinger-squeeze-strategy/">布林带收口突破策略</a>
+                        <a href="../../zh/supertrend-rsi-strategy/">SuperTrend 加 RSI 策略</a>
+                        <a href="../../zh/triple-ema-strategy/">三均线（EMA）策略</a>
+                        <a href="../../zh/macd-zero-line-strategy/">MACD 零轴交叉策略</a>
+                        <a href="../../zh/vwap-pullback-strategy/">VWAP 回调策略</a>
+                        <a href="../../zh/stochastic-rsi-strategy/">随机 RSI（StochRSI）策略</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>公司与法律信息（英文）</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">关于 BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">隐私政策</a>
+                        <a href="../../terms.html" hreflang="en">条款与条件</a>
+                        <a href="../../data-deletion.html" hreflang="en">数据删除</a>
+                        <a href="../../support.html" hreflang="en">支持</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic。保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

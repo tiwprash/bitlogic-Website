@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Test walk-forward et out-of-sample expliqués | BitLogic</title>
+    <meta name="description" content="Tests walk-forward et out-of-sample : comment découper les données, lire le résultat et valider une stratégie actions ou crypto sans coder. Exemple réel.">
+    <link rel="canonical" href="https://bitlogic.info/fr/test-walk-forward/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/walk-forward-out-of-sample-testing/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/walk-forward-fuera-de-muestra/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/teste-walk-forward/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/test-walk-forward/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/walk-forward-test/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/walk-forward-test/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/walk-forward-test/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/walk-forward-test/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/walk-forward-testi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/walk-forward-testing/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/walk-forward-out-of-sample-testing/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Test walk-forward et out-of-sample expliqués | BitLogic">
+    <meta property="og:description" content="Tests walk-forward et out-of-sample : comment découper les données, lire le résultat et valider une stratégie actions ou crypto sans coder. Exemple réel.">
+    <meta property="og:url" content="https://bitlogic.info/fr/test-walk-forward/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Test walk-forward et out-of-sample expliqués | BitLogic">
+    <meta name="twitter:description" content="Tests walk-forward et out-of-sample : comment découper les données, lire le résultat et valider une stratégie actions ou crypto sans coder. Exemple réel.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Test walk-forward et out-of-sample : optimiser sans surajuster",
+      "description": "Tests walk-forward et out-of-sample : comment découper les données, lire le résultat et valider une stratégie actions ou crypto sans coder. Exemple réel.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/test-walk-forward/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Walk-forward testing"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce qu’un test walk-forward ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous optimisez sur une fenêtre de données, vous testez les réglages sur la fenêtre suivante, puis vous recommencez en avançant. Les résultats des tests, mis bout à bout, montrent ce qu’aurait donné votre façon de choisir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Walk-forward et out-of-sample, est-ce la même chose ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le walk-forward est un test out-of-sample répété sur plusieurs fenêtres successives. Il donne plus de vérifications indépendantes qu’un seul découpage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle répartition entre entraînement et test ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le plus courant est 70 à 80 % d’entraînement et 20 à 30 % de test par tour, avec assez de trades dans chaque test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de tours prévoir ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En général 3 à 6. Plus de tours donnent plus de vérifications, mais des périodes plus courtes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels réglages utiliser ensuite ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le plus souvent ceux du tour le plus récent, qui reflètent le marché actuel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le walk-forward garantit-il que la stratégie marche ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, mais il est bien plus honnête qu’un seul backtest optimisé. Complétez-le par du paper trading."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Test walk-forward",
+          "item": "https://bitlogic.info/fr/test-walk-forward/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">English</a>
+                            <a href="/es/walk-forward-fuera-de-muestra/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/teste-walk-forward/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/test-walk-forward/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/walk-forward-test/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/walk-forward-test/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/walk-forward-test/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/walk-forward-test/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/walk-forward-testi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/walk-forward-testing/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Test walk-forward</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>Test walk-forward et out-of-sample : optimiser sans surajuster</h1>
+
+            <p><strong>En bref :</strong> dans un <strong>test out-of-sample</strong>, vous réglez la stratégie sur une partie des données et vous la jugez sur une partie plus récente qu’elle n’a jamais vue. Le <strong>walk-forward</strong> répète cela en plusieurs tours : optimiser sur une fenêtre d’entraînement, tester sur la fenêtre suivante, puis avancer les deux. Seules les périodes de test comptent. C’est la protection la plus pratique contre le surajustement.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. Les exemples sont de vrais backtests réalisés dans BitLogic Backtester en novembre 2026. Contenu éducatif, pas un conseil en investissement. Les résultats passés ne garantissent pas les rendements futurs.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtesting-crypto-sans-code/" class="ghost-btn">Backtesting crypto sans coder →</a>
+            </div>
+
+            <h2>Pourquoi c’est nécessaire</h2>
+            <p>Si vous testez 1 000 versions et gardez la meilleure, elle a gagné en partie par chance et son résultat est gonflé. C’est l’élève qui a appris par cœur les réponses de l’examen de l’an dernier : le vrai test, c’est un nouvel examen.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Sujet</th><th>In-sample (entraînement)</th><th>Out-of-sample (test)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Utilité</td><td>Créer et optimiser les règles</td><td>Juger le résultat</td></tr>
+                        <tr><td>Le résultat est</td><td>Optimiste par nature</td><td>Une estimation honnête</td></tr>
+                        <tr><td>Part des données</td><td>70 à 80 %</td><td>20 à 30 %</td></tr>
+                        <tr><td>Modifier les règles ensuite ?</td><td>Oui</td><td>Non : le test deviendrait de l’entraînement</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Comment se déroule un walk-forward</h2>
+            <p>Exemple avec 7 ans de bougies journalières et 4 tours, soit environ 15 mois d’entraînement et 6 mois de test chacun :</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Tour</th><th>Entraînement</th><th>Test (inédit)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>nov. 2019 à févr. 2021</td><td>févr. 2021 à août 2021</td></tr>
+                        <tr><td>2</td><td>août 2021 à nov. 2022</td><td>nov. 2022 à mai 2023</td></tr>
+                        <tr><td>3</td><td>mai 2023 à août 2024</td><td>août 2024 à févr. 2025</td></tr>
+                        <tr><td>4</td><td>févr. 2025 à mai 2026</td><td>mai 2026 à nov. 2026</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <ul>
+                <li><strong>Fenêtre glissante (rolling) :</strong> l’entraînement garde sa longueur et avance. Il s’adapte plus vite, ce qui est utile en crypto.</li>
+                <li><strong>Fenêtre ancrée (anchored) :</strong> l’entraînement part toujours du début et s’allonge. Il utilise plus d’historique, idéal pour des actions avec des décennies de données.</li>
+            </ul>
+            <h2>Un exemple réel dans BitLogic Backtester</h2>
+            <p>Nous avons optimisé les deux périodes de Donchian de Turtle Breakout sur Bitcoin, en 4 tours.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="Optimisation walk-forward dans BitLogic Backtester : gain dans 3 tours sur 4 sur des données inédites, +21,2 % en moyenne" width="1280" height="720" loading="lazy">
+                <figcaption>Un vrai walk-forward : les réglages choisis sur le passé ont gagné dans 3 tours sur 4 sur des données nouvelles, +21,2 % en moyenne par période de test, contre +125,9 % dans les périodes d’entraînement.</figcaption>
+            </figure>
+
+            <ul>
+                <li><strong>Le chiffre honnête est +21,2 %</strong>, celui des tests. Les +125,9 % de l’entraînement sont gonflés par la sélection.</li>
+                <li><strong>Un gain dans 3 périodes sur 4</strong>, c’est de la régularité, pas un coup de chance isolé.</li>
+                <li><strong>Les meilleurs réglages sont restés assez stables</strong> d’un tour à l’autre.</li>
+                <li><strong>La conservation a battu ces réglages dans 2 périodes sur 4</strong>, et l’application le dit aussi. Battre le marché et gagner de l’argent sont deux questions différentes.</li>
+            </ul>
+            <h2>Le faire sans coder</h2>
+            <ol>
+                <li>Ouvrez une stratégie avec des nombres réglables (longueur du RSI, d’une moyenne, un stop en %).</li>
+                <li>Cliquez sur <strong>Optimize</strong> et cochez les nombres à tester, chacun avec une plage. Exemple : EMA de 10 à 50, par pas de 5.</li>
+                <li>Choisissez la recherche : <strong>Test every combination</strong> (la plus complète) ou <strong>Smart search</strong> (large, puis affinée).</li>
+                <li>Fixez les tours et la répartition, par exemple 4 tours avec 70 % d’entraînement et 30 % de test.</li>
+                <li>Au besoin, ajoutez d’autres symboles et une limite de drawdown.</li>
+                <li>Lisez le <em>reality check</em>, puis lancez un backtest normal avec les réglages choisis.</li>
+            </ol>
+            <h2>Actions et cryptos</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Sujet</th><th>Actions</th><th>Cryptos</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Jours par an</td><td>Environ 250</td><td>365</td></tr>
+                        <tr><td>Historique</td><td>Des décennies en journalier ; intraday court (1 h : environ 2 ans)</td><td>Depuis la cotation, avec beaucoup d’intraday</td></tr>
+                        <tr><td>Bougies conseillées</td><td>Journalières ou 1 heure</td><td>15 minutes à journalières</td></tr>
+                        <tr><td>Phases à inclure</td><td>Des baisses comme 2008, 2020 ou 2022</td><td>Des baisses comme 2018 ou 2022</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Si la stratégie trade peu, optimisez-la sur plusieurs symboles à la fois. Voir <a href="../combien-de-donnees-et-trades-backtest/">combien de données et de trades il vous faut</a>.</p>
+            <h2>À quoi ressemble un bon résultat</h2>
+            <ul>
+                <li>La plupart des périodes de test sont gagnantes après coûts.</li>
+                <li>Le rendement out-of-sample est une fraction raisonnable de l’in-sample, pas proche de zéro.</li>
+                <li>Les réglages gagnants se ressemblent d’un tour à l’autre.</li>
+                <li>Chaque période de test compte assez de trades.</li>
+            </ul>
+            <h3>Signaux d’alerte</h3>
+            <ul>
+                <li>Entraînement excellent et test perdant : le surajustement classique.</li>
+                <li>Des réglages qui sautent beaucoup d’un tour à l’autre (EMA 12, puis 47, puis 18).</li>
+                <li>Changer les règles après avoir vu le test, puis retester sur les mêmes données.</li>
+                <li>Optimiser dix paramètres au lieu de deux ou trois.</li>
+            </ul>
+            <h2>Après le walk-forward</h2>
+            <p>Le dernier test out-of-sample, c’est l’avenir : faites tourner la stratégie aux prix du direct avec de l’argent virtuel. Voir <a href="../paper-trading-ou-backtesting/">paper trading ou backtesting</a>.</p>
+            <p>BitLogic Backtester fonctionne sous Windows. Un compte BitLogic gratuit comprend <strong>3 backtests et 1 optimisation</strong>. Ensuite, le pass semaine coûte 3,50 $ US (paiement unique, 7 jours), et les formules mensuelle (4,99 $ US) et annuelle (49,99 $ US) comprennent aussi BitLogic Pro. L’application est en anglais.</p>
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">Qu’est-ce qu’un test walk-forward ?</h3>
+            <p>Vous optimisez sur une fenêtre de données, vous testez les réglages sur la fenêtre suivante, puis vous recommencez en avançant. Les résultats des tests, mis bout à bout, montrent ce qu’aurait donné votre façon de choisir.</p>
+            <h3 class="faq-q">Walk-forward et out-of-sample, est-ce la même chose ?</h3>
+            <p>Le walk-forward est un test out-of-sample répété sur plusieurs fenêtres successives. Il donne plus de vérifications indépendantes qu’un seul découpage.</p>
+            <h3 class="faq-q">Quelle répartition entre entraînement et test ?</h3>
+            <p>Le plus courant est 70 à 80 % d’entraînement et 20 à 30 % de test par tour, avec assez de trades dans chaque test.</p>
+            <h3 class="faq-q">Combien de tours prévoir ?</h3>
+            <p>En général 3 à 6. Plus de tours donnent plus de vérifications, mais des périodes plus courtes.</p>
+            <h3 class="faq-q">Quels réglages utiliser ensuite ?</h3>
+            <p>Le plus souvent ceux du tour le plus récent, qui reflètent le marché actuel.</p>
+            <h3 class="faq-q">Le walk-forward garantit-il que la stratégie marche ?</h3>
+            <p>Non, mais il est bien plus honnête qu’un seul backtest optimisé. Complétez-le par du paper trading.</p>
+
+            <h2>Conclusion</h2>
+            <p>Un backtest optimisé dit à quel point des réglages collaient au passé. Le walk-forward dit si votre façon de les choisir marche sur des données nouvelles. Cherchez peu, exigez assez de trades et ne jugez que les périodes inédites.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../optimiseur-strategie-crypto/" class="ghost-btn">Optimiseur de stratégie crypto →</a>
+            </div>
+
+            <p class="post-disclaimer">Rien sur cette page n’est un conseil en investissement. BitLogic Backtester est un outil d’analyse : il n’exécute aucun ordre réel. Les résultats passés ne garantissent pas les rendements futurs. Vous préférez l’anglais ? Lisez <a href="../../blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">Walk-forward testing</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../optimiseur-strategie-crypto/" class="related-card">
+                        <h4>Optimiseur de stratégie crypto</h4>
+                        <p>Trouver de bons réglages sans apprendre le passé par cœur.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../pourquoi-backtest-echoue-en-reel/" class="related-card">
+                        <h4>Pourquoi un backtest échoue en réel</h4>
+                        <p>Les six causes les plus courantes et leurs remèdes.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../combien-de-donnees-et-trades-backtest/" class="related-card">
+                        <h4>Combien de données et de trades ?</h4>
+                        <p>Historique, marge d’erreur et test de la chance.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../fr/alertes-liquidation-crypto/">Alertes de liquidation</a>
+                        <a href="../../fr/alertes-funding-rate/">Alertes de funding rate</a>
+                        <a href="../../fr/screener-binance/">Screener Binance</a>
+                        <a href="../../fr/screener-futures-bybit/">Screener futures Bybit</a>
+                        <a href="../../fr/screener-okx/">Screener OKX</a>
+                        <a href="../../fr/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../fr/screener-kraken/">Screener Kraken</a>
+                        <a href="../../fr/backtesting-crypto-sans-code/">Backtesting crypto sans coder</a>
+                        <a href="../../fr/backtester/">BitLogic Backtester</a>
+                        <a href="../../fr/qu-est-ce-que-le-backtesting/">Qu’est-ce que le backtesting ?</a>
+                        <a href="../../fr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe et drawdown</a>
+                        <a href="../../fr/test-walk-forward/">Test walk-forward</a>
+                        <a href="../../fr/pourquoi-backtest-echoue-en-reel/">Pourquoi un backtest échoue en réel</a>
+                        <a href="../../fr/combien-de-donnees-et-trades-backtest/">Combien de données et de trades ?</a>
+                        <a href="../../fr/paper-trading-ou-backtesting/">Paper trading ou backtesting ?</a>
+                        <a href="../../fr/stop-loss-take-profit-indicateurs/">Stop-loss et take-profit</a>
+                        <a href="../../fr/optimiseur-strategie-crypto/">Optimiseur de stratégie crypto</a>
+                        <a href="../../fr/alternative-strategy-tester-tradingview/">Alternative au Strategy Tester</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

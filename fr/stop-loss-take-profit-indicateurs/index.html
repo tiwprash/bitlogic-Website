@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Placer stop-loss et take-profit avec l’ATR | BitLogic</title>
+    <meta name="description" content="Comment placer stop-loss et take-profit sur actions et cryptos : ATR, points bas, rendement/risque, stop suiveur, taille de position et indicateurs.">
+    <link rel="canonical" href="https://bitlogic.info/fr/stop-loss-take-profit-indicateurs/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/stop-loss-take-profit-best-indicators/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/stop-loss-take-profit-indicadores/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/stop-loss-take-profit-indicadores/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/stop-loss-take-profit-indicateurs/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/stop-loss-take-profit-indikatoren/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/stop-loss-take-profit-indicatoren/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/stop-loss-take-profit-indikatorer/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/stop-loss-take-profit-indikatorer/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/zarar-durdur-kar-al-indikatorler/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/stop-loss-take-profit-indicators/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/stop-loss-take-profit-best-indicators/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Placer stop-loss et take-profit avec l’ATR | BitLogic">
+    <meta property="og:description" content="Comment placer stop-loss et take-profit sur actions et cryptos : ATR, points bas, rendement/risque, stop suiveur, taille de position et indicateurs.">
+    <meta property="og:url" content="https://bitlogic.info/fr/stop-loss-take-profit-indicateurs/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Placer stop-loss et take-profit avec l’ATR | BitLogic">
+    <meta name="twitter:description" content="Comment placer stop-loss et take-profit sur actions et cryptos : ATR, points bas, rendement/risque, stop suiveur, taille de position et indicateurs.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Comment placer un stop-loss et un take-profit, et quels indicateurs combiner",
+      "description": "Comment placer stop-loss et take-profit sur actions et cryptos : ATR, points bas, rendement/risque, stop suiveur, taille de position et indicateurs.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/stop-loss-take-profit-indicateurs/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Stop-loss"
+        },
+        {
+          "@type": "Thing",
+          "name": "Take-profit"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment placer un stop-loss ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Là où l’idée ne tient plus : au-delà d’un creux ou d’un sommet récent, ou à 1,5 à 3 ATR de l’entrée. Calculez ensuite la position pour perdre 0,5 % à 2 % du compte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel pourcentage utiliser pour le stop ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il n’y en a pas d’universel. Un stop de 3 % est large pour une action calme et du simple bruit pour Bitcoin. Utilisez l’ATR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce qu’un stop ATR ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un stop placé à un multiple de l’amplitude moyenne du marché, par exemple 2 × ATR(14). Il est plus large sur les actifs volatils et plus serré sur les calmes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel est un bon rapport rendement/risque ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En général de 1:1,5 à 1:3. À 1:2, environ 33 % de réussite suffisent pour l’équilibre, avant coûts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels indicateurs marchent le mieux ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aucun sur tous les marchés. Associez un indicateur de tendance, un d’entrée et l’ATR pour le risque, puis confirmez par des backtests sur plusieurs marchés."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien d’indicateurs utiliser ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deux ou trois, de familles différentes. Plus de conditions signifient moins de trades et plus de risque de surajustement."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Stop-loss et take-profit",
+          "item": "https://bitlogic.info/fr/stop-loss-take-profit-indicateurs/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/stop-loss-take-profit-best-indicators/" hreflang="en" lang="en">English</a>
+                            <a href="/es/stop-loss-take-profit-indicadores/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/stop-loss-take-profit-indicadores/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/stop-loss-take-profit-indicateurs/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/stop-loss-take-profit-indikatoren/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/stop-loss-take-profit-indicatoren/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/stop-loss-take-profit-indikatorer/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/stop-loss-take-profit-indikatorer/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/zarar-durdur-kar-al-indikatorler/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/stop-loss-take-profit-indicators/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Stop-loss et take-profit</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>Comment placer un stop-loss et un take-profit, et quels indicateurs combiner</h1>
+
+            <p><strong>En bref :</strong> placez le <strong>stop-loss</strong> au prix qui prouve que votre idée était fausse (au-delà d’un creux ou d’un sommet récent, ou à 1,5 à 3 ATR de l’entrée) et calculez la position pour que ce stop coûte 0,5 % à 2 % du compte. En swing, visez un <strong>take-profit</strong> de 1,5 à 3 fois la distance du stop ; en tendance, préférez un stop suiveur sans objectif fixe. Combinez un indicateur de tendance, un d’entrée et un de risque.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. Les exemples sont de vrais backtests réalisés dans BitLogic Backtester en novembre 2026. Contenu éducatif, pas un conseil en investissement. Les résultats passés ne garantissent pas les rendements futurs.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtesting-crypto-sans-code/" class="ghost-btn">Backtesting crypto sans coder →</a>
+            </div>
+
+            <h2>Les 5 grands types</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Type</th><th>Fonctionnement</th><th>Point faible</th><th>Idéal pour</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Pourcentage fixe</td><td>Stop 3 % plus bas, objectif 6 % plus haut</td><td>Ignore la volatilité</td><td>Premiers essais</td></tr>
+                        <tr><td>Multiple d’ATR</td><td>Stop à 2 × ATR(14) de l’entrée</td><td>S’élargit en phase agitée</td><td>La plupart des stratégies</td></tr>
+                        <tr><td>Creux ou sommet</td><td>Juste au-delà du dernier creux ou sommet</td><td>Distance très variable</td><td>Cassures et replis</td></tr>
+                        <tr><td>Niveau d’indicateur</td><td>Sur une moyenne, le SuperTrend ou une bande de Bollinger</td><td>Peut être loin</td><td>Suivi de tendance</td></tr>
+                        <tr><td>Rendement/risque</td><td>Objectif = 2 × distance du stop (2R)</td><td>Plafonne les gros gains</td><td>Swing et retour à la moyenne</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>BitLogic Backtester accepte les cinq types, plus le stop suiveur et l’option sans objectif.</p>
+            <h2>Pourquoi l’ATR marche sur actions et cryptos</h2>
+            <p>L’ATR mesure l’amplitude habituelle d’une bougie. La règle « 2 × ATR » est la même partout, mais la distance s’adapte. Valeurs journalières typiques :</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Marché</th><th>ATR journalier</th><th>Stop à 2 × ATR</th><th>Un stop fixe de 3 % serait</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Grande action</td><td>1 à 2 %</td><td>2 à 4 %</td><td>Adapté ou un peu large</td></tr>
+                        <tr><td>Bitcoin</td><td>3 à 5 %</td><td>6 à 10 %</td><td>Dans le bruit normal</td></tr>
+                        <tr><td>Petit altcoin</td><td>6 à 10 % ou plus</td><td>12 à 20 % ou plus</td><td>Touché presque au hasard</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Placer un stop-loss, pas à pas</h2>
+            <ol>
+                <li><strong>Décidez où l’idée est fausse.</strong> Pour une cassure du plus haut de 20 jours, c’est quand le prix revient profondément dans la fourchette.</li>
+                <li><strong>Préférez une distance liée à la volatilité.</strong></li>
+                <li><strong>Calculez la position à partir du stop</strong>, pour que chaque perte coûte autant.</li>
+                <li><strong>Pensez aux gaps.</strong> Une action peut ouvrir au-delà du stop ; une crypto peut traverser un niveau en quelques secondes. BitLogic Backtester exécute un stop sauté au prix d’ouverture.</li>
+                <li><strong>Testez une plage :</strong> 1,5, 2, 2,5 et 3 ATR. Si une seule valeur marche, c’est sans doute de la chance.</li>
+            </ol>
+            <h3>Taille de la position</h3>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Position = risque en argent ÷ distance du stop</p>
+            <p>Avec un compte de 10 000 $ et 1 % de risque, vous risquez 100 $. Avec un stop à 4 %, la position est de <strong>2 500 $</strong> ; avec un stop à 8 %, de <strong>1 250 $</strong>. Les deux perdent les mêmes 100 $ au stop, avant coûts et gaps.</p>
+            <h2>Placer un take-profit, pas à pas</h2>
+            <ol>
+                <li><strong>Accordez l’objectif au style.</strong> Le retour à la moyenne demande des objectifs proches ; la tendance a besoin d’espace.</li>
+                <li><strong>En swing,</strong> partez de 2R et comparez avec 1,5R et 3R.</li>
+                <li><strong>En tendance,</strong> testez sans objectif, avec un stop suiveur ou un signal de sortie.</li>
+                <li><strong>Vérifiez le taux de réussite exigé :</strong> à 2R, environ 33 % suffisent pour l’équilibre, à 3R 25 %, avant coûts (<a href="../profit-factor-sharpe-drawdown/">explications</a>).</li>
+            </ol>
+            <p>Un <strong>stop suiveur</strong> suit le meilleur prix depuis l’entrée et ne recule jamais. Trop serré, le moindre repli vous sort ; trop large, vous rendez beaucoup de gain.</p>
+            <h3>Un exemple à tester</h3>
+            <ul>
+                <li><strong>Entrée :</strong> clôture au-dessus du canal de Donchian à 20 jours.</li>
+                <li><strong>Stop :</strong> 2 × ATR(14) sous l’entrée.</li>
+                <li><strong>Sortie :</strong> clôture sous le Donchian à 10 jours, ou stop suiveur de 10 %.</li>
+                <li><strong>Risque :</strong> 1 % du compte par trade.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/no-code-backtest-strategy-builder.webp" alt="Éditeur de stratégies sans code de BitLogic Backtester avec le modèle Turtle Breakout" width="1280" height="720" loading="lazy">
+                <figcaption>L’éditeur sans code : marché, symbole, bougie et période à gauche, règles en anglais simple à droite.</figcaption>
+            </figure>
+
+            <h2>Quels indicateurs combiner ?</h2>
+            <p>Aucun n’est le meilleur partout. Prenez des familles différentes et deux ou trois conditions au plus :</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Famille</th><th>Exemples</th><th>Question posée</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Tendance</td><td>EMA, SuperTrend, Ichimoku, ADX</td><td>Où va le marché, et avec quelle force ?</td></tr>
+                        <tr><td>Momentum</td><td>RSI, stochastique, MACD, CCI</td><td>Le mouvement est-il tendu ou accélère-t-il ?</td></tr>
+                        <tr><td>Volatilité</td><td>ATR, Bollinger, Keltner, Donchian</td><td>Quelle est l’amplitude habituelle ?</td></tr>
+                        <tr><td>Volume</td><td>OBV, Chaikin Money Flow</td><td>L’argent entre-t-il ou sort-il ?</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>RSI, stochastique et Williams %R mesurent presque la même chose : exiger les trois n’apporte pas d’information.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Combinaison</th><th>Règles</th><th>Convient souvent à</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Tendance + repli</td><td>Prix au-dessus de l’EMA 200 et RSI(14) qui remonte depuis 40 ; stop en ATR</td><td>Grandes actions et cryptos en hausse</td></tr>
+                        <tr><td>Cassure</td><td>Au-dessus du plus haut de 20 jours, sortie sous le plus bas de 10</td><td>Cryptos en tendance</td></tr>
+                        <tr><td>Croisement de moyennes</td><td>EMA 20 au-dessus de l’EMA 50 avec ADX supérieur à 20</td><td>Journalier et 4 heures</td></tr>
+                        <tr><td>Retour à la moyenne</td><td>Sous la bande de Bollinger basse, prix au-dessus de la SMA 200</td><td>Grandes actions et indices</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>L’application de screener propose des versions prêtes, comme <a href="../strategie-supertrend-rsi/">SuperTrend + RSI</a> et <a href="../strategie-bollinger-squeeze/">Bollinger Squeeze</a>.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-stocks-symbol-picker.webp" alt="Sélecteur d’actions de BitLogic Backtester avec Apple, Microsoft, NVIDIA et Tesla" width="1280" height="720" loading="lazy">
+                <figcaption>Passez de Crypto à Stocks et cherchez une entreprise ou un symbole. Les mêmes indicateurs et stops servent aux deux.</figcaption>
+            </figure>
+
+            <h2>Trouver ce qui marche pour vous</h2>
+            <ol>
+                <li>Partez d’un modèle qui a une raison logique.</li>
+                <li>Changez une seule chose à la fois et refaites le backtest.</li>
+                <li>Vérifiez sur 10 cryptos ou actions avec <strong>Test on many</strong>.</li>
+                <li>Réglez les longueurs en <a href="../test-walk-forward/">walk-forward</a>.</li>
+                <li>Terminez par du <a href="../paper-trading-ou-backtesting/">paper trading</a>.</li>
+            </ol>
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">Comment placer un stop-loss ?</h3>
+            <p>Là où l’idée ne tient plus : au-delà d’un creux ou d’un sommet récent, ou à 1,5 à 3 ATR de l’entrée. Calculez ensuite la position pour perdre 0,5 % à 2 % du compte.</p>
+            <h3 class="faq-q">Quel pourcentage utiliser pour le stop ?</h3>
+            <p>Il n’y en a pas d’universel. Un stop de 3 % est large pour une action calme et du simple bruit pour Bitcoin. Utilisez l’ATR.</p>
+            <h3 class="faq-q">Qu’est-ce qu’un stop ATR ?</h3>
+            <p>Un stop placé à un multiple de l’amplitude moyenne du marché, par exemple 2 × ATR(14). Il est plus large sur les actifs volatils et plus serré sur les calmes.</p>
+            <h3 class="faq-q">Quel est un bon rapport rendement/risque ?</h3>
+            <p>En général de 1:1,5 à 1:3. À 1:2, environ 33 % de réussite suffisent pour l’équilibre, avant coûts.</p>
+            <h3 class="faq-q">Quels indicateurs marchent le mieux ?</h3>
+            <p>Aucun sur tous les marchés. Associez un indicateur de tendance, un d’entrée et l’ATR pour le risque, puis confirmez par des backtests sur plusieurs marchés.</p>
+            <h3 class="faq-q">Combien d’indicateurs utiliser ?</h3>
+            <p>Deux ou trois, de familles différentes. Plus de conditions signifient moins de trades et plus de risque de surajustement.</p>
+
+            <h2>Conclusion</h2>
+            <p>Placez le stop là où l’idée échoue, mesurez-le en ATR et calculez la position à partir de lui. Visez 1,5R à 3R en swing et utilisez un stop suiveur en tendance. Puis testez chaque choix sur plusieurs marchés.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../profit-factor-sharpe-drawdown/" class="ghost-btn">Profit factor, Sharpe et drawdown →</a>
+            </div>
+
+            <p class="post-disclaimer">Rien sur cette page n’est un conseil en investissement. BitLogic Backtester est un outil d’analyse : il n’exécute aucun ordre réel. Les résultats passés ne garantissent pas les rendements futurs. Vous préférez l’anglais ? Lisez <a href="../../blog/stop-loss-take-profit-best-indicators/" hreflang="en" lang="en">Stop loss and take profit</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>Profit factor, Sharpe et drawdown</h4>
+                        <p>Les bons chiffres d’un backtest, avec des exemples réels.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../strategie-rsi-rebond/" class="related-card">
+                        <h4>Stratégie de rebond RSI</h4>
+                        <p>Acheter la survente seulement au-dessus de l’EMA 50 et avec du volume.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../strategie-supertrend-rsi/" class="related-card">
+                        <h4>Stratégie SuperTrend et RSI</h4>
+                        <p>Retournements de tendance avec un momentum frais, filtrés par un RSI neutre.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../fr/alertes-liquidation-crypto/">Alertes de liquidation</a>
+                        <a href="../../fr/alertes-funding-rate/">Alertes de funding rate</a>
+                        <a href="../../fr/screener-binance/">Screener Binance</a>
+                        <a href="../../fr/screener-futures-bybit/">Screener futures Bybit</a>
+                        <a href="../../fr/screener-okx/">Screener OKX</a>
+                        <a href="../../fr/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../fr/screener-kraken/">Screener Kraken</a>
+                        <a href="../../fr/backtesting-crypto-sans-code/">Backtesting crypto sans coder</a>
+                        <a href="../../fr/backtester/">BitLogic Backtester</a>
+                        <a href="../../fr/qu-est-ce-que-le-backtesting/">Qu’est-ce que le backtesting ?</a>
+                        <a href="../../fr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe et drawdown</a>
+                        <a href="../../fr/test-walk-forward/">Test walk-forward</a>
+                        <a href="../../fr/pourquoi-backtest-echoue-en-reel/">Pourquoi un backtest échoue en réel</a>
+                        <a href="../../fr/combien-de-donnees-et-trades-backtest/">Combien de données et de trades ?</a>
+                        <a href="../../fr/paper-trading-ou-backtesting/">Paper trading ou backtesting ?</a>
+                        <a href="../../fr/stop-loss-take-profit-indicateurs/">Stop-loss et take-profit</a>
+                        <a href="../../fr/optimiseur-strategie-crypto/">Optimiseur de stratégie crypto</a>
+                        <a href="../../fr/alternative-strategy-tester-tradingview/">Alternative au Strategy Tester</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

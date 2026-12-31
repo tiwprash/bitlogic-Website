@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Quantos dados e operações um backtest precisa? | BitLogic</title>
+    <meta name="description" content="Quantos anos de histórico e quantas operações um backtest de ações ou cripto precisa para ser confiável: regras por tempo gráfico e margem de erro.">
+    <link rel="canonical" href="https://bitlogic.info/pt/quantos-dados-e-operacoes-backtest/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/how-much-data-and-trades-for-backtesting/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/cuantos-datos-operaciones-backtesting/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/quantos-dados-e-operacoes-backtest/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/combien-de-donnees-et-trades-backtest/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/wie-viele-daten-trades-backtesting/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/hoeveel-data-en-trades-backtest/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/hvor-mange-data-og-handler-backtest/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/hvor-mye-data-og-handler-backtest/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/backtest-icin-kac-islem-gerekir/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/how-much-data-for-backtesting/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/how-much-data-and-trades-for-backtesting/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Quantos dados e operações um backtest precisa? | BitLogic">
+    <meta property="og:description" content="Quantos anos de histórico e quantas operações um backtest de ações ou cripto precisa para ser confiável: regras por tempo gráfico e margem de erro.">
+    <meta property="og:url" content="https://bitlogic.info/pt/quantos-dados-e-operacoes-backtest/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Quantos dados e operações um backtest precisa? | BitLogic">
+    <meta name="twitter:description" content="Quantos anos de histórico e quantas operações um backtest de ações ou cripto precisa para ser confiável: regras por tempo gráfico e margem de erro.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Quantos dados históricos e quantas operações um backtest precisa?",
+      "description": "Quantos anos de histórico e quantas operações um backtest de ações ou cripto precisa para ser confiável: regras por tempo gráfico e margem de erro.",
+      "inLanguage": "pt-BR",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/pt/quantos-dados-e-operacoes-backtest/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Equipe do BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "pt",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quantos dados históricos preciso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O bastante para cobrir alta, baixa e fase lateral e gerar pelo menos 100 operações: 5 a 10 anos no diário, 2 a 3 anos em 1 a 4 horas, vários meses em candles de minutos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "30 operações bastam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Só como mínimo. Com 30 operações, um acerto medido de 50% tem margem de cerca de 18 pontos: o real pode estar entre 32% e 68%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quantos dados usar em cripto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No diário, de preferência todo o histórico da moeda. No Bitcoin, de 2019 a 2026 há alta, queda forte e fases laterais."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que fazer se a estratégia opera pouco?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Teste as mesmas regras em várias moedas ou ações, aumente o período ou use um candle menor com a mesma lógica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como saber se não foi sorte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Veja o número de operações, o t dos retornos (acima de 2), os resultados em outros mercados, o walk-forward e o Monte Carlo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O BitLogic Backtester é grátis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dá para começar de graça: uma conta grátis do BitLogic inclui 3 backtests e 1 otimização. O passe semanal custa US$ 3,50 (pagamento único), e os planos mensal (US$ 4,99) e anual (US$ 49,99) incluem também o BitLogic Pro para o app de screener."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://bitlogic.info/pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dados e operações",
+          "item": "https://bitlogic.info/pt/quantos-dados-e-operacoes-backtest/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Pular para o conteúdo</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../pt/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logotipo do BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Abrir o menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../pt/screener-criptomoedas-gratis/">Screener</a>
+                    <a href="../../pt/alternativa-tradingview-gratis/">Alternativa ao TradingView</a>
+                    <a href="../../pt/o-que-e-bitlogic/">O que é o BitLogic</a>
+                    <a href="../../pt/#guias">Guias</a>
+                    <a href="../../crypto-screener/app.html?lang=pt">Testar o screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Português"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>PT</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/how-much-data-and-trades-for-backtesting/" hreflang="en" lang="en">English</a>
+                            <a href="/es/cuantos-datos-operaciones-backtesting/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/quantos-dados-e-operacoes-backtest/" hreflang="pt" lang="pt" aria-current="page">Português</a>
+                            <a href="/fr/combien-de-donnees-et-trades-backtest/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/wie-viele-daten-trades-backtesting/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/hoeveel-data-en-trades-backtest/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/hvor-mange-data-og-handler-backtest/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/hvor-mye-data-og-handler-backtest/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/backtest-icin-kac-islem-gerekir/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/how-much-data-for-backtesting/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Baixar grátis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone e iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Trilha de navegação" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Início</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dados e operações</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Pela <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">equipe do BitLogic</a></span>
+                <span>Publicado em <time datetime="2026-12-31">31 de dezembro de 2026</time></span>
+                <span>Atualizado em <time datetime="2026-12-31">31 de dezembro de 2026</time></span>
+            </div>
+
+            <h1>Quantos dados históricos e quantas operações um backtest precisa?</h1>
+
+            <p><strong>Resumo:</strong> use histórico suficiente para cobrir uma alta, uma baixa e uma fase lateral e gerar <strong>pelo menos 100 operações</strong>. No diário, isso costuma dar 5 a 10 anos ou mais; em 1 a 4 horas, 2 a 3 anos; em 1 a 15 minutos, vários meses. Menos de 20 operações não provam nada, e 30 é o mínimo apertado.</p>
+            <p class="post-disclaimer">Pela equipe do BitLogic. Publicado em 31 de dezembro de 2026. Os exemplos são backtests reais feitos no BitLogic Backtester em novembro de 2026. Conteúdo educativo, não é recomendação de investimento. Resultados passados não garantem retornos futuros.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests grátis · Windows</span><span class="btn-large">Baixar o BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtesting-cripto-sem-codigo/" class="ghost-btn">Backtesting de cripto sem programar →</a>
+            </div>
+
+            <h2>Quanto histórico usar?</h2>
+            <h3>Regra 1: mais de uma fase do mercado</h3>
+            <p>Uma estratégia testada só em alta aprende uma única lição: comprar funciona. Inclua as três fases:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Fase</th><th>Ações (exemplos dos EUA)</th><th>Cripto</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Alta forte</td><td>2023 a 2024</td><td>2020 a 2021</td></tr>
+                        <tr><td>Baixa ou crash</td><td>2008, março de 2020, 2022</td><td>2018, 2022</td></tr>
+                        <tr><td>Lateral</td><td>Anos presos numa faixa</td><td>Faixas longas depois de grandes movimentos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Regra 2: operações suficientes</h3>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Anos ≈ operações necessárias ÷ operações por ano</p>
+            <p>Uma estratégia com 25 operações por ano precisa de cerca de 4 anos para chegar a 100. Com 5 por ano seriam 20 anos: melhor testar em vários mercados.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Estilo</th><th>Candles</th><th>Histórico sugerido</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Scalping e day trade</td><td>1 a 15 minutos</td><td>3 a 12 meses, com meses calmos e agitados</td></tr>
+                        <tr><td>Swing intraday</td><td>30 minutos a 1 hora</td><td>1 a 2 anos</td></tr>
+                        <tr><td>Swing</td><td>4 horas a 1 dia</td><td>3 a 5 anos</td></tr>
+                        <tr><td>Tendência</td><td>1 dia a 1 semana</td><td>7 a 10 anos ou mais e muitos símbolos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Quantos dados existem</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Mercado</th><th>Diário e semanal</th><th>Intraday no BitLogic Backtester</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Ações</td><td>Décadas</td><td>1m: 30 dias · 5m a 30m: 60 dias · 1h: 2 anos</td></tr>
+                        <tr><td>Cripto</td><td>Desde a listagem (BTCUSDT desde 2017)</td><td>Anos, até candles de 1 minuto</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Uma ideia de 5 minutos em ações tem só 60 dias de histórico: trate como primeira impressão. E lembre-se do aquecimento: uma média de 200 dias precisa de 200 dias antes do primeiro valor. O app carrega esse histórico extra sozinho e avisa quando falta.</p>
+            <h2>Quantas operações bastam?</h2>
+            <p>Esta tabela mostra com que precisão você conhece a taxa de acerto real quando o backtest mostra 50%:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Operações</th><th>Margem de erro (95%)</th><th>A taxa real pode estar entre</th><th>Avaliação</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>20</td><td>± 22 pontos</td><td>28% e 72%</td><td>Não prova nada</td></tr>
+                        <tr><td>30</td><td>± 18 pontos</td><td>32% e 68%</td><td>Mínimo apertado</td></tr>
+                        <tr><td>50</td><td>± 14 pontos</td><td>36% e 64%</td><td>Evidência fraca</td></tr>
+                        <tr><td>100</td><td>± 10 pontos</td><td>40% e 60%</td><td>Razoável</td></tr>
+                        <tr><td>200</td><td>± 7 pontos</td><td>43% e 57%</td><td>Bom</td></tr>
+                        <tr><td>500</td><td>± 4 pontos</td><td>46% e 54%</td><td>Forte</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Para reduzir a incerteza pela metade, você precisa de quatro vezes mais operações.</p>
+            <h3>O tamanho da vantagem também conta</h3>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">t = média ÷ (desvio padrão ÷ √operações)</p>
+            <p>Um t acima de 2 indica que a média positiva dificilmente é acaso. O BitLogic Backtester faz essa conta e mostra <strong>“Could still be luck”</strong> (ainda pode ser sorte) ou <strong>“Unlikely to be luck”</strong> (dificilmente é sorte). A mesma estratégia, com quase o mesmo número de operações:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Mercado</th><th>Operações</th><th>Profit factor</th><th>Teste de sorte</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bitcoin</td><td>35</td><td>1,67</td><td>Ainda pode ser sorte</td></tr>
+                        <tr><td>NVIDIA</td><td>32</td><td>1,62</td><td>Dificilmente é sorte</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>As operações no Bitcoin variaram muito mais, então a mesma quantidade provou menos. E a versão da NVIDIA passou nesse teste, mas perdeu para o simples ato de segurar a ação.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp" alt="Turtle Breakout no BTCUSDT no BitLogic Backtester: +805,5% contra +704,1% de comprar e segurar, drawdown de 54,2%, 35 operações" width="1280" height="720" loading="lazy">
+                <figcaption>Turtle Breakout no BTCUSDT, diário, de novembro de 2019 a novembro de 2026: +805,5% contra +704,1% de comprar e segurar, com drawdown de 54,2% e só 35 operações. O app classifica como “Promising, with caveats” (promissor, com ressalvas).</figcaption>
+            </figure>
+
+            <h2>E se a estratégia opera pouco?</h2>
+            <ul>
+                <li><strong>Teste em muitos mercados.</strong> Com <strong>Test on many</strong>, o Turtle Breakout passou de 35 operações no Bitcoin para <strong>334 em 10 moedas</strong>.</li>
+                <li><strong>Aumente o período</strong> até onde houver dados.</li>
+                <li><strong>Use um candle menor</strong> com a mesma lógica e confira se a versão diária concorda.</li>
+                <li><strong>Não afrouxe as regras</strong> só para ter mais operações.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="Teste em vários mercados no BitLogic Backtester: Turtle Breakout em 10 criptomoedas, lucro em 9 de 10, 334 operações" width="1280" height="720" loading="lazy">
+                <figcaption>As mesmas regras em 10 criptomoedas: lucro em 9 de 10, melhor do que segurar em 7 de 10, 334 operações no total.</figcaption>
+            </figure>
+
+            <p>A aba Monte Carlo embaralha as operações milhares de vezes e mostra a faixa realista de retornos e drawdowns.</p>
+            <h2>Lista antes de confiar num backtest</h2>
+            <ol>
+                <li>O período inclui alta, baixa e fase lateral.</li>
+                <li>Há pelo menos 100 operações, ou 30 por mercado em vários mercados.</li>
+                <li>O teste de sorte passa (t de 2 ou mais).</li>
+                <li>Taxas, slippage e funding estão incluídos.</li>
+                <li>Supera segurar ou tem um <a href="../profit-factor-sharpe-drawdown/">drawdown</a> bem menor.</li>
+                <li>Resiste ao <a href="../teste-walk-forward/">walk-forward</a>.</li>
+                <li>Funciona em <a href="../paper-trading-ou-backtesting/">paper trading</a>.</li>
+            </ol>
+
+            <h2>Perguntas frequentes</h2>
+            <h3 class="faq-q">Quantos dados históricos preciso?</h3>
+            <p>O bastante para cobrir alta, baixa e fase lateral e gerar pelo menos 100 operações: 5 a 10 anos no diário, 2 a 3 anos em 1 a 4 horas, vários meses em candles de minutos.</p>
+            <h3 class="faq-q">30 operações bastam?</h3>
+            <p>Só como mínimo. Com 30 operações, um acerto medido de 50% tem margem de cerca de 18 pontos: o real pode estar entre 32% e 68%.</p>
+            <h3 class="faq-q">Quantos dados usar em cripto?</h3>
+            <p>No diário, de preferência todo o histórico da moeda. No Bitcoin, de 2019 a 2026 há alta, queda forte e fases laterais.</p>
+            <h3 class="faq-q">O que fazer se a estratégia opera pouco?</h3>
+            <p>Teste as mesmas regras em várias moedas ou ações, aumente o período ou use um candle menor com a mesma lógica.</p>
+            <h3 class="faq-q">Como saber se não foi sorte?</h3>
+            <p>Veja o número de operações, o t dos retornos (acima de 2), os resultados em outros mercados, o walk-forward e o Monte Carlo.</p>
+            <h3 class="faq-q">O BitLogic Backtester é grátis?</h3>
+            <p>Dá para começar de graça: uma conta grátis do BitLogic inclui 3 backtests e 1 otimização. O passe semanal custa US$ 3,50 (pagamento único), e os planos mensal (US$ 4,99) e anual (US$ 49,99) incluem também o BitLogic Pro para o app de screener.</p>
+
+            <h2>Conclusão</h2>
+            <p>O número de operações conta mais do que o calendário. Cubra as três fases do mercado, mire em 100 operações ou mais e some mercados quando a estratégia opera pouco.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests grátis · Windows</span><span class="btn-large">Baixar o BitLogic Backtester</span></div>
+                </a>
+                <a href="../profit-factor-sharpe-drawdown/" class="ghost-btn">Profit factor, Sharpe e drawdown →</a>
+            </div>
+
+            <p class="post-disclaimer">Nada nesta página é recomendação de investimento. O BitLogic Backtester é uma ferramenta de análise: não executa operações reais. Resultados passados não garantem retornos futuros. Prefere em inglês? Leia <a href="../../blog/how-much-data-and-trades-for-backtesting/" hreflang="en" lang="en">How much data and how many trades</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Continue lendo</h3>
+                <div class="related-grid">
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>Profit factor, Sharpe e drawdown</h4>
+                        <p>Quais números são bons num backtest, com exemplos reais.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                    <a href="../teste-walk-forward/" class="related-card">
+                        <h4>Teste walk-forward</h4>
+                        <p>Como validar ajustes com dados que a estratégia nunca viu.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                    <a href="../o-que-e-backtesting/" class="related-card">
+                        <h4>O que é backtesting?</h4>
+                        <p>Explicação simples e um teste real em 6 passos.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logotipo do BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener de criptomoedas com alertas e estratégias sem programar para iPhone, Android, Windows e web.</p>
+                    <p class="disclaimer">
+                        <strong>Aviso:</strong> O BitLogic é uma ferramenta de análise técnica e um scanner de mercado. Não tem vínculo com nenhuma das corretoras citadas neste site, não oferece consultoria financeira e não executa operações por você. Faça sempre a sua própria pesquisa antes de operar criptomoedas.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Em português</h4>
+                    <div class="footer-links">
+                        <a href="../../pt/">Início</a>
+                        <a href="../../pt/screener-criptomoedas-gratis/">Screener de criptomoedas grátis</a>
+                        <a href="../../pt/alternativa-tradingview-gratis/">Alternativa gratuita ao TradingView</a>
+                        <a href="../../pt/o-que-e-bitlogic/">O que é o BitLogic?</a>
+                        <a href="../../pt/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../pt/alertas-liquidacao-cripto/">Alertas de liquidação</a>
+                        <a href="../../pt/alertas-funding-rate/">Alertas de funding rate</a>
+                        <a href="../../pt/screener-binance/">Screener Binance</a>
+                        <a href="../../pt/screener-futuros-bybit/">Screener de futuros Bybit</a>
+                        <a href="../../pt/screener-okx/">Screener OKX</a>
+                        <a href="../../pt/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../pt/screener-kraken/">Screener Kraken</a>
+                        <a href="../../pt/backtesting-cripto-sem-codigo/">Backtesting de cripto sem programar</a>
+                        <a href="../../pt/backtester/">BitLogic Backtester</a>
+                        <a href="../../pt/o-que-e-backtesting/">O que é backtesting?</a>
+                        <a href="../../pt/profit-factor-sharpe-drawdown/">Profit factor, Sharpe e drawdown</a>
+                        <a href="../../pt/teste-walk-forward/">Teste walk-forward</a>
+                        <a href="../../pt/por-que-backtest-falha-ao-vivo/">Por que o backtest falha ao vivo</a>
+                        <a href="../../pt/quantos-dados-e-operacoes-backtest/">Quantos dados e operações?</a>
+                        <a href="../../pt/paper-trading-ou-backtesting/">Paper trading ou backtesting?</a>
+                        <a href="../../pt/stop-loss-take-profit-indicadores/">Stop loss e take profit</a>
+                        <a href="../../pt/otimizador-estrategias-cripto/">Otimizador de estratégias cripto</a>
+                        <a href="../../pt/alternativa-strategy-tester-tradingview/">Alternativa ao Strategy Tester</a>
+                        <a href="../../pt/estrategia-rsi-recuperacao/">Estratégia de recuperação do RSI</a>
+                        <a href="../../pt/estrategia-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../pt/estrategia-supertrend-rsi/">Estratégia SuperTrend com RSI</a>
+                        <a href="../../pt/estrategia-tres-emas/">Estratégia de três EMAs</a>
+                        <a href="../../pt/estrategia-macd-cruzamento-zero/">Estratégia MACD na linha zero</a>
+                        <a href="../../pt/estrategia-vwap-pullback/">Estratégia VWAP Pullback</a>
+                        <a href="../../pt/estrategia-rsi-estocastico/">Estratégia RSI estocástico</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Empresa e termos (em inglês)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Sobre o BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Política de privacidade</a>
+                        <a href="../../terms.html" hreflang="en">Termos e condições</a>
+                        <a href="../../data-deletion.html" hreflang="en">Exclusão de dados</a>
+                        <a href="../../support.html" hreflang="en">Suporte</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

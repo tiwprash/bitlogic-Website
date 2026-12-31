@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Cryptostrategie optimaliseren zonder overfitting | BitLogic</title>
+    <meta name="description" content="Wat een optimizer voor cryptostrategieën doet, waarom het beste historische resultaat misleidt en hoe je instellingen met walk-forward controleert.">
+    <link rel="canonical" href="https://bitlogic.info/nl/crypto-strategie-optimaliseren/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/crypto-strategy-optimizer-walk-forward-testing/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/optimizador-estrategias-cripto/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/otimizador-estrategias-cripto/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/optimiseur-strategie-crypto/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/krypto-strategie-optimierer/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/crypto-strategie-optimaliseren/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/optimering-af-kryptostrategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/optimalisere-kryptostrategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/kripto-strateji-optimizasyonu/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/crypto-strategy-optimizer/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/crypto-strategy-optimizer-walk-forward-testing/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Cryptostrategie optimaliseren zonder overfitting | BitLogic">
+    <meta property="og:description" content="Wat een optimizer voor cryptostrategieën doet, waarom het beste historische resultaat misleidt en hoe je instellingen met walk-forward controleert.">
+    <meta property="og:url" content="https://bitlogic.info/nl/crypto-strategie-optimaliseren/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cryptostrategie optimaliseren zonder overfitting | BitLogic">
+    <meta name="twitter:description" content="Wat een optimizer voor cryptostrategieën doet, waarom het beste historische resultaat misleidt en hoe je instellingen met walk-forward controleert.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Cryptostrategie optimaliseren zonder overfitting",
+      "description": "Wat een optimizer voor cryptostrategieën doet, waarom het beste historische resultaat misleidt en hoe je instellingen met walk-forward controleert.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/crypto-strategie-optimaliseren/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Optimization"
+        },
+        {
+          "@type": "Thing",
+          "name": "Overfitting"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wat is een optimizer voor cryptostrategieën?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Een tool die veel combinaties van instellingen op historische data test en de resultaten rangschikt. Goede optimizers controleren de instellingen ook op ongeziene data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoe optimaliseer ik zonder overfitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Test maar twee of drie instellingen, houd de kosten vast en echt, eis genoeg trades, begrens de drawdown, gebruik meerdere munten en beoordeel met walk-forward."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat is het verschil tussen optimaliseren en walk-forward?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Optimaliseren vindt de beste instellingen van een periode. Walk-forward herhaalt die zoektocht in rondes en test de winnaars in de volgende, ongeziene periode."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is het beste resultaat ook de beste instelling om te handelen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Niet per se. Het is door geluk opgeblazen. Kies liever een stabiel gebied met instellingen die op ongeziene data standhielden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Moet ik kunnen programmeren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. In BitLogic Backtester stel je regels samen in menu’s, bijvoorbeeld “RSI(14) kruist boven 30”, en combineer je ze met EN / OF. Geen Python en geen Pine Script."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BitLogic Backtester gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Je kunt gratis beginnen: een gratis BitLogic-account bevat 3 backtests en 1 optimalisatie. De weekpas kost US$ 3,50 (eenmalig), en het maandabonnement (US$ 4,99) en jaarabonnement (US$ 49,99) bevatten ook BitLogic Pro voor de screener-app."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Strategie optimaliseren",
+          "item": "https://bitlogic.info/nl/crypto-strategie-optimaliseren/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/crypto-strategy-optimizer-walk-forward-testing/" hreflang="en" lang="en">English</a>
+                            <a href="/es/optimizador-estrategias-cripto/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/otimizador-estrategias-cripto/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/optimiseur-strategie-crypto/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/krypto-strategie-optimierer/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/crypto-strategie-optimaliseren/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/optimering-af-kryptostrategi/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/optimalisere-kryptostrategi/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/kripto-strateji-optimizasyonu/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/crypto-strategy-optimizer/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Strategie optimaliseren</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesten</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>Cryptostrategie optimaliseren zonder overfitting</h1>
+
+            <p><strong>Kort gezegd:</strong> een <strong>strategie-optimizer</strong> test veel varianten van instellingen, zoals de RSI-lengte of de stopafstand, en rangschikt ze op resultaat. Het gevaar is dat je de variant houdt die door geluk bij het verleden paste. Zo voorkom je dat: doorzoek weinig parameters, gebruik echte kosten, begrens de drawdown en beoordeel instellingen alleen op ongeziene data, met walk-forward.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. De voorbeelden zijn echte backtests in BitLogic Backtester van november 2026. Educatieve inhoud, geen beleggingsadvies. Resultaten uit het verleden bieden geen garantie voor de toekomst.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">BitLogic Backtester →</a>
+            </div>
+
+            <h2>Wat is optimaliseren?</h2>
+            <p>Bijna elke strategie bevat getallen: een RSI-lengte, een oversold-niveau, twee gemiddelden, een stop. Optimaliseren is veel combinaties testen en vergelijken. Met de hand kost dat uren; de optimizer doet het zelf, met alle combinaties of met een slimmere zoekmethode.</p>
+            <p>Goed gebruikt laat optimaliseren zien welke instellingen passen en hoe gevoelig de strategie ervoor is. Verkeerd gebruikt is het de snelste manier om jezelf voor de gek te houden.</p>
+            <h2>Waarom het beste resultaat misleidt</h2>
+            <p>Test 1.000 combinaties en houd die met het hoogste rendement: een deel daarvan is ruis, een paar gelukkige trades die samenvielen. Hoe meer combinaties, hoe groter de overdrijving. Het is een van de hoofdredenen dat <a href="../waarom-backtest-live-faalt/">een backtest live faalt</a>. Waarschuwingen: een losse piek, heel weinig trades en een resultaat dat maar op één munt klopt.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Onderwerp</th><th>In-sample</th><th>Out-of-sample</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Waarvoor</td><td>Instellingen zoeken</td><td>Gekozen instellingen beoordelen</td></tr>
+                        <tr><td>Het resultaat is</td><td>Optimistisch, per definitie</td><td>Een eerlijke schatting</td></tr>
+                        <tr><td>Gebruikelijk deel</td><td>70 tot 80%</td><td>20 tot 30%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Wat walk-forward toevoegt</h2>
+            <p>Het herhaalt de verdeling in rondes: optimaliseren in een venster, testen in het volgende, opschuiven en opnieuw. De details staan in de gids over de <a href="../walk-forward-test/">walk-forward-test</a>.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="Walk-forward-optimalisatie in BitLogic Backtester: winst in 3 van de 4 rondes op ongeziene data, gemiddeld +21,2%" width="1280" height="720" loading="lazy">
+                <figcaption>Een echte walk-forward: de instellingen die op oude data zijn gekozen, verdienden in 3 van de 4 rondes op nieuwe data, gemiddeld +21,2% per testperiode, tegen +125,9% in de trainingsperiodes.</figcaption>
+            </figure>
+
+            <div class="post-callout"><strong>Zo hebben we getest:</strong> dit zijn echte tests in BitLogic Backtester voor Windows, van november 2026: de template Turtle Breakout op dagcandles, van november 2019 tot november 2026, met kosten en slippage. De test op meerdere markten gebruikte dezelfde regels op 10 cryptomunten. De walk-forward-optimalisatie stelde de twee Donchian-periodes op BTCUSDT in, in 4 rondes (70% training, 30% test). We hebben de regels niet aangepast nadat we de resultaten zagen.</div>
+            <h2>Parameters die het testen waard zijn</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Parameter</th><th>Zinvol bereik</th><th>Waarom het telt</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>RSI-lengte</td><td>7 tot 21</td><td>Kort is snel en onrustig; lang is glad en traag</td></tr>
+                        <tr><td>RSI-niveaus</td><td>20 tot 40 en 60 tot 80</td><td>Hoe extreem de beweging moet zijn</td></tr>
+                        <tr><td>EMA-lengtes</td><td>Snel 10 tot 50, langzaam 50 tot 200</td><td>Wat als trend telt</td></tr>
+                        <tr><td>Stop-loss</td><td>1 tot 4 × ATR, of 1 tot 10%</td><td>Ruis tegenover de grootte van het verlies</td></tr>
+                        <tr><td>Take-profit</td><td>1,5 tot 4 × het risico, of trailing stop</td><td>Winst vastzetten of laten lopen</td></tr>
+                        <tr><td>Timeframe</td><td>1 uur, 4 uur, 1 dag</td><td>Dezelfde regel verschilt sterk per candle</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Test er twee of drie tegelijk. Zie ook <a href="../stop-loss-take-profit-indicatoren/">stop-loss en take-profit</a>.</p>
+            <h2>Wat je niet optimaliseert</h2>
+            <ul>
+                <li><strong>De kosten.</strong> Stel realistische kosten en slippage één keer in en blijf er dan af.</li>
+                <li><strong>Exacte niveaus.</strong> Als RSI 29 werkt en 31 niet, is het ruis. Kies instellingen waarvan de buren ook werken.</li>
+                <li><strong>Veel filters.</strong> Elke extra voorwaarde haalt wat oude verliezen weg en maakt de strategie breekbaarder.</li>
+                <li><strong>Hefboom en omvang.</strong> Bepaal die op basis van je risicogrenzen.</li>
+                <li><strong>De testperiode.</strong> Het begin verschuiven tot het er mooi uitziet, is ook optimaliseren.</li>
+            </ul>
+            <h2>Zo beoordeel je het resultaat</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Controle</th><th>Goed teken</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Andere markten</td><td>De instellingen werken ook op andere munten</td></tr>
+                        <tr><td>Drawdown</td><td>Een daling die je zou volhouden</td></tr>
+                        <tr><td>Trades</td><td>100 of meer in totaal en genoeg in elke test</td></tr>
+                        <tr><td>Profit factor</td><td>Boven 1,3 na kosten</td></tr>
+                        <tr><td>Ongeziene data</td><td>Winst in de meeste periodes en stabiele instellingen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="Test op meerdere markten in BitLogic Backtester: Turtle Breakout op 10 munten, winst op 9 van de 10, 334 trades" width="1280" height="720" loading="lazy">
+                <figcaption>Dezelfde regels op 10 cryptomunten: winst op 9 van de 10, beter dan vasthouden op 7 van de 10, 334 trades in totaal.</figcaption>
+            </figure>
+
+            <h2>Optimaliseren in BitLogic Backtester</h2>
+            <ol>
+                <li>Open een strategie of een van de 16 templates.</li>
+                <li>Klik op <strong>Optimize</strong> en vink de instellingen aan, met bereik en stap.</li>
+                <li>Kies “Test every combination” of “Smart search”.</li>
+                <li>Stel walk-forward in, bijvoorbeeld 4 rondes met 70% training en 30% test.</li>
+                <li>Voeg vangrails toe: meer symbolen en een drawdownlimiet.</li>
+                <li>Lees de reality check en draai een gewone backtest met de gekozen instellingen.</li>
+            </ol>
+            <p>BitLogic Backtester is er voor Windows. Een gratis BitLogic-account bevat <strong>3 backtests en 1 optimalisatie</strong>. Daarna kost de weekpas US$ 3,50 (eenmalig, 7 dagen), en het maandabonnement (US$ 4,99) en jaarabonnement (US$ 49,99) bevatten ook BitLogic Pro. De app is in het Engels.</p>
+            <p>Bekijk <a href="../backtester/#prijzen">abonnementen en prijzen</a>. Volg daarna de instellingen die standhielden met <a href="../paper-trading-of-backtesten/">paper trading</a>.</p>
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Wat is een optimizer voor cryptostrategieën?</h3>
+            <p>Een tool die veel combinaties van instellingen op historische data test en de resultaten rangschikt. Goede optimizers controleren de instellingen ook op ongeziene data.</p>
+            <h3 class="faq-q">Hoe optimaliseer ik zonder overfitting?</h3>
+            <p>Test maar twee of drie instellingen, houd de kosten vast en echt, eis genoeg trades, begrens de drawdown, gebruik meerdere munten en beoordeel met walk-forward.</p>
+            <h3 class="faq-q">Wat is het verschil tussen optimaliseren en walk-forward?</h3>
+            <p>Optimaliseren vindt de beste instellingen van een periode. Walk-forward herhaalt die zoektocht in rondes en test de winnaars in de volgende, ongeziene periode.</p>
+            <h3 class="faq-q">Is het beste resultaat ook de beste instelling om te handelen?</h3>
+            <p>Niet per se. Het is door geluk opgeblazen. Kies liever een stabiel gebied met instellingen die op ongeziene data standhielden.</p>
+            <h3 class="faq-q">Moet ik kunnen programmeren?</h3>
+            <p>Nee. In BitLogic Backtester stel je regels samen in menu’s, bijvoorbeeld “RSI(14) kruist boven 30”, en combineer je ze met EN / OF. Geen Python en geen Pine Script.</p>
+            <h3 class="faq-q">Is BitLogic Backtester gratis?</h3>
+            <p>Je kunt gratis beginnen: een gratis BitLogic-account bevat 3 backtests en 1 optimalisatie. De weekpas kost US$ 3,50 (eenmalig), en het maandabonnement (US$ 4,99) en jaarabonnement (US$ 49,99) bevatten ook BitLogic Pro voor de screener-app.</p>
+
+            <h2>Conclusie</h2>
+            <p>Optimaliseren helpt als het laat zien hoe robuust een strategie is, en schaadt als het alleen het gelukkigste verleden vindt. Zoek beperkt, houd de kosten echt en vertrouw alleen op wat op nieuwe data standhoudt.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../walk-forward-test/" class="ghost-btn">Walk-forward-test →</a>
+            </div>
+
+            <p class="post-disclaimer">Niets op deze pagina is beleggingsadvies. BitLogic Backtester is een analysetool: hij voert geen echte transacties uit. Resultaten uit het verleden bieden geen garantie voor de toekomst. Liever in het Engels? Lees <a href="../../blog/crypto-strategy-optimizer-walk-forward-testing/" hreflang="en" lang="en">Crypto strategy optimizer</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../walk-forward-test/" class="related-card">
+                        <h4>Walk-forward-test</h4>
+                        <p>Instellingen controleren op data die de strategie nooit zag.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../waarom-backtest-live-faalt/" class="related-card">
+                        <h4>Waarom een backtest live faalt</h4>
+                        <p>De zes meest voorkomende oorzaken en hoe je ze oplost.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../hoeveel-data-en-trades-backtest/" class="related-card">
+                        <h4>Hoeveel data en trades?</h4>
+                        <p>Historie, foutmarge en de geluktest.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../nl/crypto-liquidatie-alerts/">Liquidatie-alerts</a>
+                        <a href="../../nl/funding-rate-alerts/">Funding-rate-alerts</a>
+                        <a href="../../nl/binance-screener/">Binance-screener</a>
+                        <a href="../../nl/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../nl/okx-screener/">OKX-screener</a>
+                        <a href="../../nl/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../nl/kraken-screener/">Kraken-screener</a>
+                        <a href="../../nl/crypto-backtesten-zonder-code/">Crypto backtesten zonder code</a>
+                        <a href="../../nl/backtester/">BitLogic Backtester</a>
+                        <a href="../../nl/wat-is-backtesten/">Wat is backtesten?</a>
+                        <a href="../../nl/profit-factor-sharpe-drawdown/">Profit factor, Sharpe en drawdown</a>
+                        <a href="../../nl/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../nl/waarom-backtest-live-faalt/">Waarom een backtest live faalt</a>
+                        <a href="../../nl/hoeveel-data-en-trades-backtest/">Hoeveel data en trades?</a>
+                        <a href="../../nl/paper-trading-of-backtesten/">Paper trading of backtesten?</a>
+                        <a href="../../nl/stop-loss-take-profit-indicatoren/">Stop-loss en take-profit</a>
+                        <a href="../../nl/crypto-strategie-optimaliseren/">Cryptostrategie optimaliseren</a>
+                        <a href="../../nl/tradingview-strategy-tester-alternatief/">Alternatief voor de Strategy Tester</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

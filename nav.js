@@ -58,10 +58,27 @@ BITLOGIC_COMPARISON.push('tradingview-strategy-tester-alternatifi');
 // Portuguese (/pt/) and French (/fr/): the Portuguese comparison page shares its slug with the Spanish one.
 BITLOGIC_COMPARISON.push('alternative-tradingview-gratuite', 'gratis-tradingview-alternatief', 'gratis-tradingview-alternativ', 'tradingview-alternative');
 
+// The other guides in Portuguese, French, Dutch, Danish, Norwegian and Chinese.
+BITLOGIC_COMPARISON.push('alternative-strategy-tester-tradingview', 'tradingview-strategy-tester-alternatief', 'alternativ-til-tradingview-strategy-tester');
+BITLOGIC_EXCHANGE.push('screener-futures-bybit');
+BITLOGIC_BACKTESTING.push('backtesting-cripto-sem-codigo', 'o-que-e-backtesting', 'teste-walk-forward',
+    'por-que-backtest-falha-ao-vivo', 'quantos-dados-e-operacoes-backtest', 'paper-trading-ou-backtesting',
+    'otimizador-estrategias-cripto', 'backtesting-crypto-sans-code', 'qu-est-ce-que-le-backtesting',
+    'test-walk-forward', 'pourquoi-backtest-echoue-en-reel', 'combien-de-donnees-et-trades-backtest',
+    'stop-loss-take-profit-indicateurs', 'optimiseur-strategie-crypto', 'crypto-backtesten-zonder-code',
+    'wat-is-backtesten', 'waarom-backtest-live-faalt', 'hoeveel-data-en-trades-backtest',
+    'paper-trading-of-backtesten', 'stop-loss-take-profit-indicatoren', 'crypto-strategie-optimaliseren',
+    'krypto-backtesting-uden-kode', 'hvad-er-backtesting', 'hvorfor-backtest-fejler-live',
+    'hvor-mange-data-og-handler-backtest', 'paper-trading-eller-backtesting', 'stop-loss-take-profit-indikatorer',
+    'optimering-af-kryptostrategi', 'krypto-backtesting-uten-kode', 'hva-er-backtesting',
+    'hvorfor-backtest-svikter-live', 'hvor-mye-data-og-handler-backtest', 'optimalisere-kryptostrategi',
+    'what-is-backtesting', 'walk-forward-testing', 'why-backtest-fails-live',
+    'how-much-data-for-backtesting', 'stop-loss-take-profit-indicators', 'crypto-strategy-optimizer');
+
 function bitlogicPageType(path) {
     path = path.replace(/index\.html$/, '');
     if (path === '/' || /^\/(?:es|pt|fr|de|nl|da|no|tr|zh)\/$/.test(path)) return 'homepage';
-    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic)|pt\/(?:screener-criptomoedas-gratis|o-que-e-bitlogic)|fr\/(?:screener-crypto-gratuit|qu-est-ce-que-bitlogic)|de\/(?:krypto-screener-kostenlos|backtester|was-ist-bitlogic)|nl\/(?:gratis-crypto-screener|wat-is-bitlogic)|(?:da|no)\/(?:gratis-krypto-screener|hvad-er-bitlogic|hva-er-bitlogic)|zh\/(?:crypto-screener|what-is-bitlogic)|tr\/(?:ucretsiz-kripto-tarayici|backtester|bitlogic-nedir))\//.test(path)) return 'product_page';
+    if (/^\/(crypto-screener|backtester|what-is-bitlogic|es\/(?:screener-criptomonedas-gratis|backtester|que-es-bitlogic)|pt\/(?:screener-criptomoedas-gratis|o-que-e-bitlogic)|fr\/(?:screener-crypto-gratuit|qu-est-ce-que-bitlogic)|de\/(?:krypto-screener-kostenlos|backtester|was-ist-bitlogic)|nl\/(?:gratis-crypto-screener|wat-is-bitlogic)|(?:da|no)\/(?:gratis-krypto-screener|hvad-er-bitlogic|hva-er-bitlogic)|zh\/(?:crypto-screener|what-is-bitlogic)|(?:pt|fr|nl|da|no|zh)\/backtester|tr\/(?:ucretsiz-kripto-tarayici|backtester|bitlogic-nedir))\//.test(path)) return 'product_page';
     var m = path.match(/^\/(?:blog|es|pt|fr|de|nl|da|no|tr|zh)\/([^\/]+)\//);
     if (!m) return 'other';
     var slug = m[1];

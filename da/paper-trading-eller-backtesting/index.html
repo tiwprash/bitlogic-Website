@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Paper trading eller backtesting: hvad og hvornår? | BitLogic</title>
+    <meta name="description" content="Hvad paper trading er, forskellen fra backtesting, hvor længe du bør gøre det, og hvornår en aktie- eller kryptostrategi er klar til rigtige penge.">
+    <link rel="canonical" href="https://bitlogic.info/da/paper-trading-eller-backtesting/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/paper-trading-o-backtesting/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/paper-trading-ou-backtesting/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/paper-trading-ou-backtesting/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/paper-trading-oder-backtesting/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/paper-trading-of-backtesten/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/paper-trading-eller-backtesting/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/paper-trading-eller-backtesting/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/paper-trading-mi-backtest-mi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/paper-trading-vs-backtesting/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="da_DK">
+    <meta property="og:title" content="Paper trading eller backtesting: hvad og hvornår? | BitLogic">
+    <meta property="og:description" content="Hvad paper trading er, forskellen fra backtesting, hvor længe du bør gøre det, og hvornår en aktie- eller kryptostrategi er klar til rigtige penge.">
+    <meta property="og:url" content="https://bitlogic.info/da/paper-trading-eller-backtesting/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Paper trading eller backtesting: hvad og hvornår? | BitLogic">
+    <meta name="twitter:description" content="Hvad paper trading er, forskellen fra backtesting, hvor længe du bør gøre det, og hvornår en aktie- eller kryptostrategi er klar til rigtige penge.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Paper trading eller backtesting: forskellen, og hvornår du bruger hvad",
+      "description": "Hvad paper trading er, forskellen fra backtesting, hvor længe du bør gøre det, og hvornår en aktie- eller kryptostrategi er klar til rigtige penge.",
+      "inLanguage": "da",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/da/paper-trading-eller-backtesting/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Paper trading"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "da",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hvad er paper trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Handel på rigtige kurser med virtuelle penge. Strategien følger markedet og noterer resultatet uden at sende ordrer eller risikere penge. Kaldes også forward testing eller demohandel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvad gør jeg først?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backtesten. Den viser på minutter, om idéen virkede gennem flere år. Lav kun paper trading med det, der består."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvor længe skal jeg lave paper trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mindst to uger og 20 til 30 lukkede handler. Strategier på daglige candles kan tage måneder, så brug mange symboler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Skal jeg have en konto på en børs eller en API-nøgle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ikke med BitLogic Backtester. Den bruger offentlige kurser og sender aldrig rigtige ordrer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg simulere futures med gearing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, med funding og likvidation, alt sammen med virtuelle penge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor var papir dårligere end backtesten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Næsten altid på grund af overtilpasning, slippage, gebyrer eller et marked, der har ændret sig. Sammenlign med en backtest af de samme candles."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/da/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Paper trading",
+          "item": "https://bitlogic.info/da/paper-trading-eller-backtesting/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til indholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../da/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åbn menuen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../da/gratis-krypto-screener/">Screener</a>
+                    <a href="../../da/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                    <a href="../../da/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=da">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprog: Dansk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DA</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">English</a>
+                            <a href="/es/paper-trading-o-backtesting/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/paper-trading-ou-backtesting/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/paper-trading-ou-backtesting/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/paper-trading-oder-backtesting/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/paper-trading-of-backtesten/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/paper-trading-eller-backtesting/" hreflang="da" lang="da" aria-current="page">Dansk</a>
+                            <a href="/no/paper-trading-eller-backtesting/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/paper-trading-mi-backtest-mi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/paper-trading-vs-backtesting/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Hent gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødkrummesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Paper trading</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Af <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Udgivet <time datetime="2026-12-31">31. december 2026</time></span>
+                <span>Opdateret <time datetime="2026-12-31">31. december 2026</time></span>
+            </div>
+
+            <h1>Paper trading eller backtesting: forskellen, og hvornår du bruger hvad</h1>
+
+            <p><strong>Kort sagt:</strong> <strong>backtesting</strong> kører en strategi på historiske data for at se, hvordan den ville have virket. <strong>Paper trading</strong> kører samme strategi på livekurser med virtuelle penge for at se, hvordan den virker nu. Gør begge dele i den rækkefølge: backtesten sorterer idéer fra på minutter, og paper trading bekræfter resten over mindst to uger og 20 til 30 lukkede handler.</p>
+            <p class="post-disclaimer">Af BitLogic-teamet. Udgivet 31. december 2026. Eksemplerne er rigtige backtests i BitLogic Backtester fra november 2026. Undervisningsindhold, ikke investeringsrådgivning. Tidligere resultater er ingen garanti for fremtidige afkast.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtests · Windows</span><span class="btn-large">Hent BitLogic Backtester</span></div>
+                </a>
+                <a href="../krypto-backtesting-uden-kode/" class="ghost-btn">Krypto-backtesting uden kode →</a>
+            </div>
+
+            <h2>Forskellen</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Emne</th><th>Backtesting</th><th>Paper trading</th><th>Rigtig handel</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Data</td><td>Historiske</td><td>Live, nye</td><td>Live</td></tr>
+                        <tr><td>Penge</td><td>Ingen</td><td>Virtuelle</td><td>Rigtige</td></tr>
+                        <tr><td>Tempo</td><td>År på sekunder</td><td>Realtid</td><td>Realtid</td></tr>
+                        <tr><td>Afslører overtilpasning?</td><td>Kun med walk-forward</td><td>Ja</td><td>Ja, men dyrt</td></tr>
+                        <tr><td>Tester dine følelser?</td><td>Nej</td><td>Delvis</td><td>Ja</td></tr>
+                        <tr><td>Formål</td><td>Filtrere idéer</td><td>Bekræfte det, der er tilbage</td><td>Testede strategier i lille størrelse</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Hvad kommer først?</h2>
+            <p><strong>Backtesten.</strong> På minutter viser den, hvordan idéen klarede stigende, faldende og sidelæns markeder. Paper trading ville bruge måneder på at fortælle det samme. Kun backtesten viser, hvordan strategien klarede faldet i 2022; kun paper trading tester den på data, der ikke fandtes, da du lavede den. Ind imellem er en <a href="../walk-forward-test/">walk-forward-test</a> umagen værd.</p>
+            <h2>Det afslører paper trading</h2>
+            <ul>
+                <li><strong>Overtilpasning:</strong> indstillinger, der passede til fortiden, holder op med at virke.</li>
+                <li><strong>Look-ahead-fejl:</strong> signaler, der så perfekte ud, kommer senere.</li>
+                <li><strong>Den rigtige slippage</strong>, især på små mønter.</li>
+                <li><strong>Gebyrer og <a href="../funding-rate-alarmer/">funding</a></strong>, der æder fordelen.</li>
+                <li><strong>Det praktiske:</strong> hvor mange signaler der kommer samtidig, og hvor længe handler varer.</li>
+                <li><strong>Om du holder det ud:</strong> at se 10 tab i træk i realtid lærer dig meget.</li>
+            </ul>
+            <p>Det er de samme årsager som til, at <a href="../hvorfor-backtest-fejler-live/">en backtest fejler live</a>, bare opdaget gratis. Det, den <strong>ikke</strong> viser: den følelsesmæssige vægt af rigtige penge, delvise udførelser og nedbrud hos børsen. Begynd derfor småt.</p>
+            <h2>Hvor længe?</h2>
+            <p>Til du har nok handler: mindst 20 til 30 lukkede og to uger.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Tempo</th><th>Handler pr. symbol</th><th>Anbefalet periode</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Candles på 5 til 30 minutter</td><td>Flere om ugen</td><td>2 til 4 uger</td></tr>
+                        <tr><td>Candles på 1 til 4 timer</td><td>Nogle få om måneden</td><td>1 til 3 måneder, eller mange symboler</td></tr>
+                        <tr><td>Daglige candles</td><td>Nogle få om året</td><td>3 måneder eller mere med 20 til 200 symboler</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Trin for trin i BitLogic Backtester</h2>
+            <ol>
+                <li><strong>Lav backtesten først</strong> på flere års data (<a href="../krypto-backtesting-uden-kode/">sådan gør du</a>).</li>
+                <li><strong>Klik på Paper trade, og vælg marked:</strong> krypto spot eller futures, eller aktier fra 8 lande. Det kan være ét symbol, din egen liste eller en færdig liste som de 200 mønter med størst volumen.</li>
+                <li><strong>Indstil den virtuelle konto:</strong> startkapital, og hvor mange handler der må være åbne ad gangen.</li>
+                <li><strong>Lad den køre.</strong> Reglerne vurderes ved hver candles lukning; stops og mål følger livekurser. Lukker du appen, opdaterer sessionen sig, når du åbner den igen, og udfører ikke forpassede indgange for sent.</li>
+                <li><strong>Saml handler</strong> i mindst to uger.</li>
+                <li><strong>Gennemgå</strong> listen “Before going live”.</li>
+            </ol>
+            <p>Du behøver hverken konto på en børs eller API-nøgle, og der sendes aldrig en rigtig ordre. Gratis aktiekurser kan være op til 15 minutter forsinkede, afhængigt af børsen.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/paper-trading-live-prices.webp" alt="Paper trading i BitLogic Backtester med livekurser: 23 handler, 39 % træfsikkerhed, profit factor 1,50" width="1280" height="720" loading="lazy">
+                <figcaption>En rigtig paper trading-session på de 200 mønter med størst volumen, 30-minutters candles: 23 handler, 39 % vindere, profit factor 1,50, største drawdown −17,5 % og 0,065 % slippage i snit.</figcaption>
+            </figure>
+
+            <p>Læg mærke til de 39 % vindere med en profit factor på 1,50: få vindere kan give overskud, hvis gevinsterne er større end tabene (<a href="../profit-factor-sharpe-drawdown/">forklaring af tallene</a>).</p>
+            <h2>Hvornår er strategien klar?</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Kontrol</th><th>Bestået, når</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Nok handler</td><td>20 eller flere lukkede</td></tr>
+                        <tr><td>Nok tid</td><td>14 dage eller mere</td></tr>
+                        <tr><td>Gevinst efter gebyrer</td><td>Resultat over 0 og profit factor over 1</td></tr>
+                        <tr><td>Drawdown</td><td>Værste fald på 25 % eller mindre</td></tr>
+                        <tr><td>Udførelse tæt på signalet</td><td>Slippage på 0,10 % eller mindre i snit</td></tr>
+                        <tr><td>Gebyrer og fordel</td><td>Gebyrer på højst 30 % af gevinsten på vindende handler</td></tr>
+                        <tr><td>Overensstemmelse</td><td>Resultatet ligner backtesten af de samme candles</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Selv når alt er bestået, anbefaler appen at begynde småt.</p>
+            <h2>Almindelige fejl</h2>
+            <ul>
+                <li>At springe backtesten over og bruge måneder på en utestet idé.</li>
+                <li>At stoppe for tidligt efter nogle få gode eller dårlige handler.</li>
+                <li>At bruge en urealistisk virtuel kapital.</li>
+                <li>At ændre regler undervejs og bedømme det hele samlet.</li>
+                <li>At gå live i fuld størrelse lige bagefter.</li>
+            </ul>
+            <p>BitLogic Backtester findes til Windows. En gratis BitLogic-konto indeholder <strong>3 backtests og 1 optimering</strong>. Derefter koster ugepasset 3,50 US$ (engangsbetaling, 7 dage), og måneds- (4,99 US$) og årsabonnementet (49,99 US$) indeholder også BitLogic Pro. Appen er på engelsk.</p>
+            <p>Paper trading er med i de betalte planer.</p>
+
+            <h2>Ofte stillede spørgsmål</h2>
+            <h3 class="faq-q">Hvad er paper trading?</h3>
+            <p>Handel på rigtige kurser med virtuelle penge. Strategien følger markedet og noterer resultatet uden at sende ordrer eller risikere penge. Kaldes også forward testing eller demohandel.</p>
+            <h3 class="faq-q">Hvad gør jeg først?</h3>
+            <p>Backtesten. Den viser på minutter, om idéen virkede gennem flere år. Lav kun paper trading med det, der består.</p>
+            <h3 class="faq-q">Hvor længe skal jeg lave paper trading?</h3>
+            <p>Mindst to uger og 20 til 30 lukkede handler. Strategier på daglige candles kan tage måneder, så brug mange symboler.</p>
+            <h3 class="faq-q">Skal jeg have en konto på en børs eller en API-nøgle?</h3>
+            <p>Ikke med BitLogic Backtester. Den bruger offentlige kurser og sender aldrig rigtige ordrer.</p>
+            <h3 class="faq-q">Kan jeg simulere futures med gearing?</h3>
+            <p>Ja, med funding og likvidation, alt sammen med virtuelle penge.</p>
+            <h3 class="faq-q">Hvorfor var papir dårligere end backtesten?</h3>
+            <p>Næsten altid på grund af overtilpasning, slippage, gebyrer eller et marked, der har ændret sig. Sammenlign med en backtest af de samme candles.</p>
+
+            <h2>Konklusion</h2>
+            <p>Backtesting og paper trading er to halvdele af samme test. Se først, hvordan strategien klarede sig over flere år, derefter om den virker på nye kurser, og handl først så for alvor, i det små.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtests · Windows</span><span class="btn-large">Hent BitLogic Backtester</span></div>
+                </a>
+                <a href="../hvorfor-backtest-fejler-live/" class="ghost-btn">Hvorfor en backtest fejler live →</a>
+            </div>
+
+            <p class="post-disclaimer">Intet på denne side er investeringsrådgivning. BitLogic Backtester er et analyseværktøj: det udfører ingen rigtige handler. Tidligere resultater er ingen garanti for fremtidige afkast. Vil du hellere læse på engelsk? Se <a href="../../blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">Paper trading vs backtesting</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Læs videre</h3>
+                <div class="related-grid">
+                    <a href="../hvorfor-backtest-fejler-live/" class="related-card">
+                        <h4>Hvorfor en backtest fejler live</h4>
+                        <p>De seks mest almindelige årsager, og hvad du gør ved dem.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                    <a href="../krypto-backtesting-uden-kode/" class="related-card">
+                        <h4>Krypto-backtesting uden kode</h4>
+                        <p>Test regler på historiske data med gebyrer og funding.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                    <a href="../hvor-mange-data-og-handler-backtest/" class="related-card">
+                        <h4>Hvor mange data og handler?</h4>
+                        <p>Historik, fejlmargin og heldtesten.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med alarmer og strategier uden kode til iPhone, Android, Windows og browseren.</p>
+                    <p class="disclaimer">
+                        <strong>Bemærk:</strong> BitLogic er et værktøj til teknisk analyse og en markedsscanner. Det har ingen tilknytning til de børser, der nævnes på siden, giver ikke finansiel rådgivning og handler ikke for dig. Undersøg altid tingene selv, før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På dansk</h4>
+                    <div class="footer-links">
+                        <a href="../../da/">Forside</a>
+                        <a href="../../da/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../da/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                        <a href="../../da/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../da/krypto-likvidationsalarmer/">Likvidationsalarmer</a>
+                        <a href="../../da/funding-rate-alarmer/">Funding rate-alarmer</a>
+                        <a href="../../da/binance-screener/">Binance-screener</a>
+                        <a href="../../da/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../da/okx-screener/">OKX-screener</a>
+                        <a href="../../da/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../da/kraken-screener/">Kraken-screener</a>
+                        <a href="../../da/krypto-backtesting-uden-kode/">Krypto-backtesting uden kode</a>
+                        <a href="../../da/backtester/">BitLogic Backtester</a>
+                        <a href="../../da/hvad-er-backtesting/">Hvad er backtesting?</a>
+                        <a href="../../da/profit-factor-sharpe-drawdown/">Profit factor, Sharpe og drawdown</a>
+                        <a href="../../da/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../da/hvorfor-backtest-fejler-live/">Hvorfor en backtest fejler live</a>
+                        <a href="../../da/hvor-mange-data-og-handler-backtest/">Hvor mange data og handler?</a>
+                        <a href="../../da/paper-trading-eller-backtesting/">Paper trading eller backtesting?</a>
+                        <a href="../../da/stop-loss-take-profit-indikatorer/">Stop-loss og take-profit</a>
+                        <a href="../../da/optimering-af-kryptostrategi/">Optimering af kryptostrategi</a>
+                        <a href="../../da/alternativ-til-tradingview-strategy-tester/">Alternativ til Strategy Tester</a>
+                        <a href="../../da/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../da/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../da/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../da/tre-ema-strategi/">Strategi med tre EMA’er</a>
+                        <a href="../../da/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../da/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../da/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Virksomhed og jura (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privatlivspolitik</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletning af data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

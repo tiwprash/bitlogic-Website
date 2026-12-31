@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic Backtester: test strategier uten kode</title>
+    <meta name="description" content="Backtesting uten kode for krypto og aksjer på Windows: over 60 indikatorer, gebyrer, slippage, funding, walk-forward og paper trading. 3 gratis tester.">
+    <link rel="canonical" href="https://bitlogic.info/no/backtester/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/backtester/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/backtester/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/backtester/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/backtester/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/backtester/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/backtester/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/backtester/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/backtester/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/backtester/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/backtester/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/backtester/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="BitLogic Backtester: test strategier uten kode">
+    <meta property="og:description" content="Backtesting uten kode for krypto og aksjer på Windows: over 60 indikatorer, gebyrer, slippage, funding, walk-forward og paper trading. 3 gratis tester.">
+    <meta property="og:url" content="https://bitlogic.info/no/backtester/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic Backtester: test strategier uten kode">
+    <meta name="twitter:description" content="Backtesting uten kode for krypto og aksjer på Windows: over 60 indikatorer, gebyrer, slippage, funding, walk-forward og paper trading. 3 gratis tester.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "BitLogic Backtester",
+      "url": "https://bitlogic.info/backtester/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Windows",
+      "@id": "https://bitlogic.info/no/backtester/#app",
+      "inLanguage": "en",
+      "description": "App for backtesting uten kode for krypto og aksjer, med gebyrer, slippage, funding, walk-forward-optimalisering og paper trading.",
+      "image": "https://bitlogic.info/backtester/images/og-backtester.jpg",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Gratis konto",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Ukespass",
+          "price": "3.50",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Månedsabonnement",
+          "price": "4.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Årsabonnement",
+          "price": "49.99",
+          "priceCurrency": "USD"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "url": "https://bitlogic.info/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bitlogic.info/no/backtester/",
+      "url": "https://bitlogic.info/no/backtester/",
+      "name": "BitLogic Backtester: test strategier uten kode",
+      "description": "Backtesting uten kode for krypto og aksjer på Windows: over 60 indikatorer, gebyrer, slippage, funding, walk-forward og paper trading. 3 gratis tester.",
+      "inLanguage": "nb",
+      "about": {
+        "@id": "https://bitlogic.info/no/backtester/#app"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hva er BitLogic Backtester?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En app for backtesting uten kode for krypto og aksjer. Du bygger strategien i menyer, tester den på årevis med ekte data, optimaliserer med walk-forward og kjører paper trading med livekurser, på Windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Må jeg kunne programmere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. I BitLogic Backtester bygger du regler i menyer, for eksempel «RSI(14) krysser over 30», og kombinerer dem med OG / ELLER. Verken Python eller Pine Script."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilke markeder kan jeg teste?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Krypto spot og futures og aksjer fra 8 land, blant annet USA, Storbritannia, Tyskland og Japan, fra 1 minutt til 1 uke."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er BitLogic Backtester gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du kan starte gratis: en gratis BitLogic-konto inkluderer 3 backtester og 1 optimalisering. Ukespasset koster 3,50 US$ (engangsbetaling), og måneds- (4,99 US$) og årsabonnementet (49,99 US$) inkluderer også BitLogic Pro for screener-appen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jeg betaler allerede for BitLogic Pro. Er Backtester inkludert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Logg inn i BitLogic Backtester med samme BitLogic-konto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Virker det på Mac eller mobil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Foreløpig finnes BitLogic Backtester for Windows i Microsoft Store. Versjoner for Mac, iPhone, iPad og Android er på vei."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er Backtester på norsk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ikke ennå: grensesnittet er på engelsk. Disse guidene forklarer hvert trinn på norsk, og indikatorene har de vanlige navnene (RSI, EMA, MACD)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Utfører BitLogic Backtester ekte handler?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Det er et analyseverktøy for læring og research. Det sender ingen ekte ordrer, ber ikke om API-nøkler og gir ikke investeringsråd."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BitLogic Backtester",
+          "item": "https://bitlogic.info/no/backtester/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/backtester/" hreflang="en" lang="en">English</a>
+                            <a href="/es/backtester/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/backtester/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/backtester/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/backtester/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/backtester/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/backtester/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/backtester/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/backtester/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/backtester/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">BitLogic Backtester</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>BitLogic Backtester: backtesting uten kode for krypto og aksjer</h1>
+
+            <p><strong>Kort sagt:</strong> BitLogic Backtester er en app for backtesting uten kode for krypto og aksjer. Du bygger en strategi med over 60 indikatorer og mønstre, tester den på årevis med ekte markedsdata med gebyrer og slippage, optimaliserer med walk-forward og kjører paper trading med livekurser. Appen finnes for Windows; Mac, iPhone, iPad og Android følger. Du starter gratis med 3 backtester og 1 optimalisering.</p>
+            <p class="post-disclaimer">Opplysningene er kontrollert 9. desember 2026 mot siden i Microsoft Store. Appen er på engelsk.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../krypto-backtesting-uten-kode/" class="ghost-btn">Krypto-backtesting uten kode →</a>
+            </div>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/01-backtest-crypto-and-stocks.webp" alt="BitLogic Backtester tester en strategi på krypto og aksjer" width="1280" height="720" loading="lazy">
+                <figcaption>Test enhver idé på krypto og aksjer.</figcaption>
+            </figure>
+
+            <h2>BitLogic Backtester i korte trekk</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Emne</th><th>Detalj</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Hva det er</td><td>En backtester uten kode for krypto- og aksjestrategier</td></tr>
+                        <tr><td>Plattformer</td><td>Windows (Microsoft Store). Mac, iPhone, iPad og Android er på vei</td></tr>
+                        <tr><td>Markeder</td><td>Krypto spot og futures; aksjer fra 8 land</td></tr>
+                        <tr><td>Tidsrammer</td><td>1 minutt til 1 uke</td></tr>
+                        <tr><td>Strategibygger</td><td>Over 60 indikatorer og mønstre, OG / ELLER-regler, kryssinger og filtre på høyere tidsrammer</td></tr>
+                        <tr><td>Utganger</td><td>Stop-loss og take-profit etter prosent, pris eller ATR, trailing stop og limit-innganger</td></tr>
+                        <tr><td>Realisme</td><td>Gebyrer, slippage og futures-funding inkludert</td></tr>
+                        <tr><td>Rapporter</td><td>Kapitalkurve, handler på grafen, treffprosent, profit factor, drawdown, Sharpe, Sortino og Monte Carlo</td></tr>
+                        <tr><td>Flere markeder</td><td>Én strategi på opptil 10 mynter eller aksjer samtidig</td></tr>
+                        <tr><td>Maler</td><td>16 ferdige, blant annet Turtle Breakout, Golden Cross, Supertrend Follower og RSI Oversold Bounce</td></tr>
+                        <tr><td>Handler med ekte penger?</td><td>Nei, det er et analyseverktøy</td></tr>
+                        <tr><td>Support</td><td>backtester_support@bitlogic.info (på engelsk)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Bygg regler uten å skrive kode</h2>
+            <ul>
+                <li><strong>Indikatorer og mønstre:</strong> RSI, MACD, EMA og SMA, Bollinger Bands, ATR, SuperTrend, stochastic, ADX, VWAP, Ichimoku, OBV, candle-mønstre og flere.</li>
+                <li><strong>Regler for inn- og utgang</strong> med OG / ELLER, kryssinger og filtre på høyere tidsrammer.</li>
+                <li><strong>Stop-loss og take-profit</strong> etter prosent, pris eller ATR. Se <a href="../stop-loss-take-profit-indikatorer/">slik setter du stop-loss og take-profit</a>.</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/02-no-code-strategy-builder.webp" alt="Strategibygger uten kode i BitLogic Backtester" width="1280" height="720" loading="lazy">
+                <figcaption>Bygg strategier uten å skrive kode. Reglene vises på enkel engelsk.</figcaption>
+            </figure>
+
+            <h2>Ekte data for krypto og aksjer</h2>
+            <p>Test krypto spot og futures og aksjer fra 8 land, blant annet USA, Storbritannia, Tyskland og Japan, i valutaen til hvert marked. Gebyrer, slippage og funding er regnet med.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/03-stocks-and-crypto-markets.webp" alt="Valg av marked i BitLogic Backtester med aksjer og krypto" width="1280" height="720" loading="lazy">
+                <figcaption>Aksjer og krypto i samme app.</figcaption>
+            </figure>
+
+            <h2>Hele bildet, ikke bare gevinsten</h2>
+            <p>Rapporten viser kapitalkurven mot kjøp og hold, treffprosent, profit factor, største drawdown, Sharpe, Sortino, månedsavkastning og en Monte Carlo-simulering. En dom på vanlig språk varsler når det hadde vært bedre å holde, eller når det er for få handler til å stole på resultatet.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/04-equity-curve-drawdown-report.webp" alt="Rapport fra BitLogic Backtester med kapitalkurve, drawdown og månedsavkastning" width="1280" height="720" loading="lazy">
+                <figcaption>Kapitalkurve, drawdown og månedsavkastning i samme rapport.</figcaption>
+            </figure>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/05-honest-verdict-vs-buy-and-hold.webp" alt="Dommen fra BitLogic Backtester som sammenligner strategien med kjøp og hold" width="1280" height="720" loading="lazy">
+                <figcaption>Hvert resultat sammenlignes med kjøp og hold, og appen sier rett ut når strategien gjorde det dårligere.</figcaption>
+            </figure>
+
+            <h2>Optimaliser uten å pugge fortiden</h2>
+            <p>Optimaliseringen prøver tusenvis av innstillinger, og <a href="../walk-forward-test/">walk-forward-testen</a> kontrollerer om de beste også virker på data de aldri har sett.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/07-walk-forward-optimizer.webp" alt="Walk-forward-optimalisering i BitLogic Backtester" width="1280" height="720" loading="lazy">
+                <figcaption>Walk-forward-optimalisering med en dom på vanlig språk.</figcaption>
+            </figure>
+
+            <p>Kjør deretter samme strategi på opptil 10 mynter eller aksjer, slik at du finner regler som virker på flere markeder og ikke bare på én heldig graf.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/06-test-on-10-markets.webp" alt="BitLogic Backtester tester en strategi på 10 markeder samtidig" width="1280" height="720" loading="lazy">
+                <figcaption>Én strategi på 10 markeder samtidig.</figcaption>
+            </figure>
+
+            <h2>Paper trading med livekurser</h2>
+            <p>La strategien gå i sanntid med virtuelle penger før du bestemmer deg for noe. Backtesten filtrerer ideer på sekunder; <a href="../paper-trading-eller-backtesting/">paper trading</a> bekrefter dem som er igjen.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/08-paper-trading-live-prices.webp" alt="Paper trading i BitLogic Backtester med livekurser" width="1280" height="720" loading="lazy">
+                <figcaption>Paper trading med livekurser og virtuelle penger.</figcaption>
+            </figure>
+
+            <h2>BitLogic Backtester eller Strategy Tester i TradingView</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Funksjon</th><th>BitLogic Backtester</th><th>Strategy Tester i TradingView</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Lage strategien</td><td>Menyer og regler på enkel engelsk</td><td>Pine Script for egne regler, eller skript fra fellesskapet</td></tr>
+                        <tr><td>Flere symboler samtidig</td><td>Opptil 10 mynter eller aksjer</td><td>Tester symbolet på grafen</td></tr>
+                        <tr><td>Gebyrer og slippage</td><td>Slått på som standard</td><td>Stilles inn manuelt under egenskaper</td></tr>
+                        <tr><td>Futures-funding</td><td>Inkludert</td><td>Ikke innebygd</td></tr>
+                        <tr><td>Walk-forward</td><td>Innebygd, med dom</td><td>Ikke innebygd</td></tr>
+                        <tr><td>Paper trading</td><td>Kjører strategien din automatisk</td><td>Papirkonto for manuelle ordrer</td></tr>
+                        <tr><td>Grafer</td><td>Resultatgrafer</td><td>Grafer i toppklasse</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>TradingView er et varemerke som tilhører eieren, og nevnes bare til sammenligning. Sjekk de gjeldende funksjonene før du velger. Hele sammenligningen står i <a href="../alternativ-til-tradingview-strategy-tester/">alternativ til Strategy Tester</a>.</p>
+            <h2 id="priser">Planer og priser</h2>
+            <p>Prisene er i amerikanske dollar; Microsoft Store viser beløpet i din egen valuta.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Plan</th><th>Pris</th><th>Innhold</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Gratis konto</td><td>0 US$</td><td>3 backtester og 1 optimalisering</td></tr>
+                        <tr><td>Ukespass (Week pass)</td><td>3,50 US$, engangsbetaling</td><td>Hele Backtester i 7 dager, med paper trading</td></tr>
+                        <tr><td>Måned (Monthly)</td><td>4,99 US$ i måneden</td><td>Hele Backtester og BitLogic Pro i screener-appen</td></tr>
+                        <tr><td>År (Annual)</td><td>49,99 US$ i året</td><td>Som månedsplanen, betalt årlig</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Betaler du allerede for BitLogic Pro? Logg inn med samme konto: Backtester er inkludert.</p>
+            <h2>Screener og Backtester med én konto</h2>
+            <p><a href="../gratis-krypto-screener/">BitLogic-screeneren</a> følger 11 børser live og sier fra når en mynt oppfyller reglene dine. Backtester svarer på spørsmålet som kommer først: ville de reglene ha virket?</p>
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Hva er BitLogic Backtester?</h3>
+            <p>En app for backtesting uten kode for krypto og aksjer. Du bygger strategien i menyer, tester den på årevis med ekte data, optimaliserer med walk-forward og kjører paper trading med livekurser, på Windows.</p>
+            <h3 class="faq-q">Må jeg kunne programmere?</h3>
+            <p>Nei. I BitLogic Backtester bygger du regler i menyer, for eksempel «RSI(14) krysser over 30», og kombinerer dem med OG / ELLER. Verken Python eller Pine Script.</p>
+            <h3 class="faq-q">Hvilke markeder kan jeg teste?</h3>
+            <p>Krypto spot og futures og aksjer fra 8 land, blant annet USA, Storbritannia, Tyskland og Japan, fra 1 minutt til 1 uke.</p>
+            <h3 class="faq-q">Er BitLogic Backtester gratis?</h3>
+            <p>Du kan starte gratis: en gratis BitLogic-konto inkluderer 3 backtester og 1 optimalisering. Ukespasset koster 3,50 US$ (engangsbetaling), og måneds- (4,99 US$) og årsabonnementet (49,99 US$) inkluderer også BitLogic Pro for screener-appen.</p>
+            <h3 class="faq-q">Jeg betaler allerede for BitLogic Pro. Er Backtester inkludert?</h3>
+            <p>Ja. Logg inn i BitLogic Backtester med samme BitLogic-konto.</p>
+            <h3 class="faq-q">Virker det på Mac eller mobil?</h3>
+            <p>Foreløpig finnes BitLogic Backtester for Windows i Microsoft Store. Versjoner for Mac, iPhone, iPad og Android er på vei.</p>
+            <h3 class="faq-q">Er Backtester på norsk?</h3>
+            <p>Ikke ennå: grensesnittet er på engelsk. Disse guidene forklarer hvert trinn på norsk, og indikatorene har de vanlige navnene (RSI, EMA, MACD).</p>
+            <h3 class="faq-q">Utfører BitLogic Backtester ekte handler?</h3>
+            <p>Nei. Det er et analyseverktøy for læring og research. Det sender ingen ekte ordrer, ber ikke om API-nøkler og gir ikke investeringsråd.</p>
+
+            <h2>Last ned BitLogic Backtester for Windows</h2>
+            <p>Start med 3 backtester og 1 optimalisering på en gratis BitLogic-konto.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../hva-er-backtesting/" class="ghost-btn">Hva er backtesting? →</a>
+            </div>
+
+            <p class="post-disclaimer">BitLogic Backtester er et analyseverktøy for læring og research. Det utfører ingen ekte handler og gir ikke investeringsråd. Tidligere resultater er ingen garanti for fremtidig avkastning. Vil du heller lese på engelsk? Se <a href="../../backtester/" hreflang="en" lang="en">BitLogic Backtester</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../krypto-backtesting-uten-kode/" class="related-card">
+                        <h4>Krypto-backtesting uten kode</h4>
+                        <p>Test regler på historiske data med gebyrer og funding.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../hva-er-backtesting/" class="related-card">
+                        <h4>Hva er backtesting?</h4>
+                        <p>Enkel forklaring og en ekte test i 6 trinn.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../optimalisere-kryptostrategi/" class="related-card">
+                        <h4>Optimalisering av kryptostrategi</h4>
+                        <p>Finn gode innstillinger uten å pugge fortiden.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../no/krypto-likvidasjonsvarsler/">Likvidasjonsvarsler</a>
+                        <a href="../../no/funding-rate-varsler/">Funding rate-varsler</a>
+                        <a href="../../no/binance-screener/">Binance-screener</a>
+                        <a href="../../no/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../no/okx-screener/">OKX-screener</a>
+                        <a href="../../no/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../no/kraken-screener/">Kraken-screener</a>
+                        <a href="../../no/krypto-backtesting-uten-kode/">Krypto-backtesting uten kode</a>
+                        <a href="../../no/backtester/">BitLogic Backtester</a>
+                        <a href="../../no/hva-er-backtesting/">Hva er backtesting?</a>
+                        <a href="../../no/profit-factor-sharpe-drawdown/">Profit factor, Sharpe og drawdown</a>
+                        <a href="../../no/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../no/hvorfor-backtest-svikter-live/">Hvorfor en backtest svikter live</a>
+                        <a href="../../no/hvor-mye-data-og-handler-backtest/">Hvor mye data og hvor mange handler?</a>
+                        <a href="../../no/paper-trading-eller-backtesting/">Paper trading eller backtesting?</a>
+                        <a href="../../no/stop-loss-take-profit-indikatorer/">Stop-loss og take-profit</a>
+                        <a href="../../no/optimalisere-kryptostrategi/">Optimalisering av kryptostrategi</a>
+                        <a href="../../no/alternativ-til-tradingview-strategy-tester/">Alternativ til Strategy Tester</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

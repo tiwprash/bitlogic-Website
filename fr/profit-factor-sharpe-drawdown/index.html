@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Profit factor, Sharpe, drawdown : bons chiffres | BitLogic</title>
+    <meta name="description" content="Quel est un bon profit factor, ratio de Sharpe, drawdown et taux de réussite dans un backtest actions ou crypto ? Repères, formules et deux tests réels.">
+    <link rel="canonical" href="https://bitlogic.info/fr/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/good-win-rate-profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/good-win-rate-profit-factor-sharpe-drawdown/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Profit factor, Sharpe, drawdown : bons chiffres | BitLogic">
+    <meta property="og:description" content="Quel est un bon profit factor, ratio de Sharpe, drawdown et taux de réussite dans un backtest actions ou crypto ? Repères, formules et deux tests réels.">
+    <meta property="og:url" content="https://bitlogic.info/fr/profit-factor-sharpe-drawdown/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Profit factor, Sharpe, drawdown : bons chiffres | BitLogic">
+    <meta name="twitter:description" content="Quel est un bon profit factor, ratio de Sharpe, drawdown et taux de réussite dans un backtest actions ou crypto ? Repères, formules et deux tests réels.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Qu’est-ce qu’un bon profit factor, ratio de Sharpe, drawdown et taux de réussite ?",
+      "description": "Quel est un bon profit factor, ratio de Sharpe, drawdown et taux de réussite dans un backtest actions ou crypto ? Repères, formules et deux tests réels.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/profit-factor-sharpe-drawdown/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Profit factor"
+        },
+        {
+          "@type": "Thing",
+          "name": "Sharpe ratio"
+        },
+        {
+          "@type": "Thing",
+          "name": "Drawdown"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce qu’un bon profit factor ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Entre 1,3 et 2,5 après les coûts. Au-dessus de 3, il y a souvent trop peu de trades ou un surajustement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce qu’un bon ratio de Sharpe ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plus de 1 est bon et plus de 2 très bon, en base annuelle. Comparez-le au Sharpe de la conservation du même actif."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Une stratégie à faible taux de réussite peut-elle être rentable ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Si le gain moyen vaut trois fois la perte moyenne, environ 25 % de trades gagnants suffisent pour être à l’équilibre, avant coûts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel drawdown est normal en crypto ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les stratégies crypto baissent en général plus que celles sur actions. Sous 40 %, c’est jugé bon ; Bitcoin lui-même a déjà perdu plus de 75 % en marché baissier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel chiffre est le plus important ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aucun à lui seul. Commencez par le nombre de trades, la comparaison avec la conservation et le drawdown. Ensuite seulement, le profit factor, le Sharpe et le taux de réussite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester est-il gratuit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous pouvez commencer gratuitement : un compte BitLogic gratuit comprend 3 backtests et 1 optimisation. Le pass semaine coûte 3,50 $ US (paiement unique), et les formules mensuelle (4,99 $ US) et annuelle (49,99 $ US) comprennent aussi BitLogic Pro pour l’application de screener."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Profit factor et drawdown",
+          "item": "https://bitlogic.info/fr/profit-factor-sharpe-drawdown/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">English</a>
+                            <a href="/es/profit-factor-sharpe-drawdown/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/profit-factor-sharpe-drawdown/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/profit-factor-sharpe-drawdown/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/profit-factor-sharpe-drawdown/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/profit-factor-sharpe-drawdown/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/profit-factor-sharpe-drawdown/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/profit-factor-sharpe-drawdown/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/profit-factor-sharpe-drawdown/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/profit-factor-sharpe-drawdown/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Profit factor et drawdown</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>Qu’est-ce qu’un bon profit factor, ratio de Sharpe, drawdown et taux de réussite ?</h1>
+
+            <p><strong>En bref :</strong> après les coûts, un bon <strong>profit factor</strong> se situe entre 1,3 et 2,5, un bon <strong>ratio de Sharpe</strong> dépasse 1, et un <strong>drawdown maximal</strong> acceptable reste sous 25 % environ pour les actions et 40 % pour les cryptos. Il n’existe pas de bon <strong>taux de réussite</strong> en soi : une stratégie de tendance peut gagner avec 35 % de trades gagnants. Des chiffres trop beaux signalent souvent trop peu de trades ou un surajustement.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. Les exemples sont de vrais backtests réalisés dans BitLogic Backtester en novembre 2026. Contenu éducatif, pas un conseil en investissement. Les résultats passés ne garantissent pas les rendements futurs.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtesting-crypto-sans-code/" class="ghost-btn">Backtesting crypto sans coder →</a>
+            </div>
+
+            <h2>Repères rapides pour un backtest</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Chiffre</th><th>Faible</th><th>Correct</th><th>Bon</th><th>Suspect</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Profit factor</td><td>Sous 1,1</td><td>1,1 à 1,3</td><td>1,3 à 2,5</td><td>Plus de 3</td></tr>
+                        <tr><td>Sharpe (annualisé)</td><td>Sous 0,5</td><td>0,5 à 1</td><td>1 à 2 ou plus</td><td>Plus de 3</td></tr>
+                        <tr><td>Drawdown, actions</td><td>Plus de 40 %</td><td>25 à 40 %</td><td>Sous 25 %</td><td>Presque 0 %</td></tr>
+                        <tr><td>Drawdown, cryptos</td><td>Plus de 60 %</td><td>40 à 60 %</td><td>Sous 40 %</td><td>Presque 0 %</td></tr>
+                        <tr><td>Trades</td><td>Moins de 20</td><td>30 à 100</td><td>100 ou plus</td><td>–</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Ce sont des règles pratiques, pas des lois. Elles ne valent qu’après frais et slippage, avec assez de trades et en comparaison avec la conservation du même actif.</p>
+            <h2>Un exemple réel : Bitcoin et NVIDIA</h2>
+            <p>La même stratégie, Turtle Breakout en journalier, de novembre 2019 à novembre 2026, coûts compris :</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Chiffre</th><th>Bitcoin</th><th>NVIDIA</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Rendement total</td><td>+805,5 %</td><td>+481,1 %</td></tr>
+                        <tr><td>Achat conservé</td><td>+704,1 % (battu)</td><td>+2 954,0 % (non battu)</td></tr>
+                        <tr><td>Rendement annuel (CAGR)</td><td>37,1 %</td><td>28,6 %</td></tr>
+                        <tr><td>Profit factor</td><td>1,67</td><td>1,62</td></tr>
+                        <tr><td>Sharpe</td><td>1,00</td><td>0,92</td></tr>
+                        <tr><td>Taux de réussite</td><td>46 % (16 sur 35)</td><td>44 % (14 sur 32)</td></tr>
+                        <tr><td>Drawdown maximal</td><td>−54,2 %</td><td>−39,1 %</td></tr>
+                        <tr><td>Temps sous le sommet</td><td>861 jours</td><td>888 jours</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Les deux perdent plus d’un trade sur deux et gardent pourtant un profit factor correct. L’une a battu la conservation, l’autre est restée très loin derrière. C’est pourquoi <strong>aucun chiffre ne suffit seul</strong>.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp" alt="Turtle Breakout sur BTCUSDT dans BitLogic Backtester : +805,5 % contre +704,1 % pour l’achat conservé, drawdown de 54,2 %, 35 trades" width="1280" height="720" loading="lazy">
+                <figcaption>Turtle Breakout sur BTCUSDT, journalier, de novembre 2019 à novembre 2026 : +805,5 % contre +704,1 % en achetant et conservant, avec 54,2 % de drawdown et seulement 35 trades. L’application le classe « Promising, with caveats » (prometteur, avec des réserves).</figcaption>
+            </figure>
+
+            <h2>Qu’est-ce qu’un bon taux de réussite ?</h2>
+            <p>Tout dépend de la taille des gains par rapport aux pertes. Les stratégies de tendance gagnent souvent 30 à 45 % des trades, le swing 45 à 60 %, le retour à la moyenne 60 à 75 %.</p>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Taux d’équilibre = 1 ÷ (1 + R), où R = gain moyen ÷ perte moyenne</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>R</th><th>Taux d’équilibre</th><th>Style typique</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,5</td><td>67 %</td><td>Retour à la moyenne, scalping</td></tr>
+                        <tr><td>1</td><td>50 %</td><td>Swing équilibré</td></tr>
+                        <tr><td>1,5</td><td>40 %</td><td>Swing avec objectifs</td></tr>
+                        <tr><td>2</td><td>33 %</td><td>Cassures</td></tr>
+                        <tr><td>3</td><td>25 %</td><td>Suivi de tendance</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><strong>Exemple :</strong> 100 trades, 35 gains de 6 % et 65 pertes de 2 %. Gains : +210 %. Pertes : −130 %. Solde : +80 % en somme simple, avant coûts, soit un profit factor de 1,6.</p>
+            <p>Un taux faible implique de longues séries de pertes, difficiles à vivre. Un taux très élevé (80 % ou plus) cache parfois des objectifs courts et des stops énormes ou absents. Regardez toujours la plus grosse perte.</p>
+            <h2>Qu’est-ce qu’un bon profit factor ?</h2>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Profit factor = gains bruts ÷ pertes brutes</p>
+            <p>Un profit factor de 1,5 signifie 1,50 $ gagné pour 1,00 $ perdu. De 1,3 à 1,75, c’est correct ; de 1,75 à 2,5, c’est fort. À 1,1, il ne reste presque aucune marge, car le réel est en général moins bon que le backtest.</p>
+            <h2>Qu’est-ce qu’un bon ratio de Sharpe ?</h2>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Sharpe = rendement excédentaire ÷ volatilité</p>
+            <p>Au-dessus de 1, c’est bon ; au-dessus de 2, très bon ; sous 0,5, faible. Comparez-le toujours à celui de la conservation sur la même période : les bonnes années, Bitcoin dépasse 1 à lui seul. Le Sharpe traite hausses et baisses de la même manière ; le Sortino ne compte que les baisses.</p>
+            <h2>Quel drawdown est acceptable ?</h2>
+            <p>Celui que vous supporteriez vraiment. Plus la chute est forte, plus la remontée est dure :</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Chute</th><th>Gain nécessaire pour revenir</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>10 %</td><td>11 %</td></tr>
+                        <tr><td>20 %</td><td>25 %</td></tr>
+                        <tr><td>30 %</td><td>43 %</td></tr>
+                        <tr><td>40 %</td><td>67 %</td></tr>
+                        <tr><td>50 %</td><td>100 %</td></tr>
+                        <tr><td>75 %</td><td>300 %</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>À titre de repère, le S&P 500 a perdu environ 57 % en 2007–2009 et 34 % en 2020 ; Bitcoin environ 84 % jusqu’en 2018 et 77 % en 2021–2022. Attendez-vous en réel à un drawdown 1,5 à 2 fois plus profond que dans le backtest, et adaptez la taille des positions.</p>
+            <h2>Dans quel ordre lire un rapport</h2>
+            <ol>
+                <li>Le nombre de trades : y a-t-il assez de données ? Voir <a href="../combien-de-donnees-et-trades-backtest/">combien de trades il vous faut</a>.</li>
+                <li>La comparaison avec l’achat conservé.</li>
+                <li>Le drawdown maximal et le temps passé sous le sommet.</li>
+                <li>Le profit factor et le taux de réussite, ensemble.</li>
+                <li>Le Sharpe, comparé à celui de l’actif lui-même.</li>
+                <li>Le résultat sur des données inédites, en <a href="../test-walk-forward/">walk-forward</a>.</li>
+            </ol>
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">Qu’est-ce qu’un bon profit factor ?</h3>
+            <p>Entre 1,3 et 2,5 après les coûts. Au-dessus de 3, il y a souvent trop peu de trades ou un surajustement.</p>
+            <h3 class="faq-q">Qu’est-ce qu’un bon ratio de Sharpe ?</h3>
+            <p>Plus de 1 est bon et plus de 2 très bon, en base annuelle. Comparez-le au Sharpe de la conservation du même actif.</p>
+            <h3 class="faq-q">Une stratégie à faible taux de réussite peut-elle être rentable ?</h3>
+            <p>Oui. Si le gain moyen vaut trois fois la perte moyenne, environ 25 % de trades gagnants suffisent pour être à l’équilibre, avant coûts.</p>
+            <h3 class="faq-q">Quel drawdown est normal en crypto ?</h3>
+            <p>Les stratégies crypto baissent en général plus que celles sur actions. Sous 40 %, c’est jugé bon ; Bitcoin lui-même a déjà perdu plus de 75 % en marché baissier.</p>
+            <h3 class="faq-q">Quel chiffre est le plus important ?</h3>
+            <p>Aucun à lui seul. Commencez par le nombre de trades, la comparaison avec la conservation et le drawdown. Ensuite seulement, le profit factor, le Sharpe et le taux de réussite.</p>
+            <h3 class="faq-q">BitLogic Backtester est-il gratuit ?</h3>
+            <p>Vous pouvez commencer gratuitement : un compte BitLogic gratuit comprend 3 backtests et 1 optimisation. Le pass semaine coûte 3,50 $ US (paiement unique), et les formules mensuelle (4,99 $ US) et annuelle (49,99 $ US) comprennent aussi BitLogic Pro pour l’application de screener.</p>
+
+            <h2>Conclusion</h2>
+            <p>Visez un profit factor de 1,3 à 2,5, un Sharpe supérieur à celui de la conservation et un drawdown que vous supporteriez même doublé. Et méfiez-vous de tout ce qui paraît parfait.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../pourquoi-backtest-echoue-en-reel/" class="ghost-btn">Pourquoi un backtest échoue en réel →</a>
+            </div>
+
+            <p class="post-disclaimer">Rien sur cette page n’est un conseil en investissement. BitLogic Backtester est un outil d’analyse : il n’exécute aucun ordre réel. Les résultats passés ne garantissent pas les rendements futurs. Vous préférez l’anglais ? Lisez <a href="../../blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">Profit factor, Sharpe, win rate and drawdown</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../combien-de-donnees-et-trades-backtest/" class="related-card">
+                        <h4>Combien de données et de trades ?</h4>
+                        <p>Historique, marge d’erreur et test de la chance.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../pourquoi-backtest-echoue-en-reel/" class="related-card">
+                        <h4>Pourquoi un backtest échoue en réel</h4>
+                        <p>Les six causes les plus courantes et leurs remèdes.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../qu-est-ce-que-le-backtesting/" class="related-card">
+                        <h4>Qu’est-ce que le backtesting ?</h4>
+                        <p>Une explication simple et un vrai test en 6 étapes.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../fr/alertes-liquidation-crypto/">Alertes de liquidation</a>
+                        <a href="../../fr/alertes-funding-rate/">Alertes de funding rate</a>
+                        <a href="../../fr/screener-binance/">Screener Binance</a>
+                        <a href="../../fr/screener-futures-bybit/">Screener futures Bybit</a>
+                        <a href="../../fr/screener-okx/">Screener OKX</a>
+                        <a href="../../fr/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../fr/screener-kraken/">Screener Kraken</a>
+                        <a href="../../fr/backtesting-crypto-sans-code/">Backtesting crypto sans coder</a>
+                        <a href="../../fr/backtester/">BitLogic Backtester</a>
+                        <a href="../../fr/qu-est-ce-que-le-backtesting/">Qu’est-ce que le backtesting ?</a>
+                        <a href="../../fr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe et drawdown</a>
+                        <a href="../../fr/test-walk-forward/">Test walk-forward</a>
+                        <a href="../../fr/pourquoi-backtest-echoue-en-reel/">Pourquoi un backtest échoue en réel</a>
+                        <a href="../../fr/combien-de-donnees-et-trades-backtest/">Combien de données et de trades ?</a>
+                        <a href="../../fr/paper-trading-ou-backtesting/">Paper trading ou backtesting ?</a>
+                        <a href="../../fr/stop-loss-take-profit-indicateurs/">Stop-loss et take-profit</a>
+                        <a href="../../fr/optimiseur-strategie-crypto/">Optimiseur de stratégie crypto</a>
+                        <a href="../../fr/alternative-strategy-tester-tradingview/">Alternative au Strategy Tester</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

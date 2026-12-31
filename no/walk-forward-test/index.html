@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Walk-forward- og out-of-sample-test, med eksempel | BitLogic</title>
+    <meta name="description" content="Hva walk-forward- og out-of-sample-tester er, hvordan du deler data, leser resultatet og gjør det uten kode med aksjer og krypto. Med ekte eksempel.">
+    <link rel="canonical" href="https://bitlogic.info/no/walk-forward-test/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/walk-forward-out-of-sample-testing/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/walk-forward-fuera-de-muestra/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/teste-walk-forward/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/test-walk-forward/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/walk-forward-test/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/walk-forward-test/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/walk-forward-test/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/walk-forward-test/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/walk-forward-testi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/walk-forward-testing/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/walk-forward-out-of-sample-testing/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="Walk-forward- og out-of-sample-test, med eksempel | BitLogic">
+    <meta property="og:description" content="Hva walk-forward- og out-of-sample-tester er, hvordan du deler data, leser resultatet og gjør det uten kode med aksjer og krypto. Med ekte eksempel.">
+    <meta property="og:url" content="https://bitlogic.info/no/walk-forward-test/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Walk-forward- og out-of-sample-test, med eksempel | BitLogic">
+    <meta name="twitter:description" content="Hva walk-forward- og out-of-sample-tester er, hvordan du deler data, leser resultatet og gjør det uten kode med aksjer og krypto. Med ekte eksempel.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Walk-forward- og out-of-sample-test: optimaliser uten overtilpasning",
+      "description": "Hva walk-forward- og out-of-sample-tester er, hvordan du deler data, leser resultatet og gjør det uten kode med aksjer og krypto. Med ekte eksempel.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/walk-forward-test/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Walk-forward testing"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hva er en walk-forward-test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du optimaliserer i et datavindu, tester innstillingene i det neste vinduet og gjentar mens du flytter deg fremover. Testresultatene samlet viser hvordan måten du velger på, ville ha fungert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er walk-forward og out-of-sample det samme?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Walk-forward er en out-of-sample-test som gjentas i flere vinduer etter hverandre. Det gir flere uavhengige kontroller enn én oppdeling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilken fordeling mellom trening og test er god?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det vanlige er 70 til 80 % trening og 20 til 30 % test per runde, med nok handler i hver test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvor mange runder bør jeg bruke?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Som regel 3 til 6. Flere runder gir flere kontroller, men kortere perioder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilke innstillinger bruker jeg etterpå?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Som regel dem fra den siste runden, fordi de gjenspeiler dagens marked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Garanterer walk-forward at strategien virker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei, men det er langt mer ærlig enn én optimalisert backtest. Suppler med paper trading."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Walk-forward-test",
+          "item": "https://bitlogic.info/no/walk-forward-test/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">English</a>
+                            <a href="/es/walk-forward-fuera-de-muestra/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/teste-walk-forward/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/test-walk-forward/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/walk-forward-test/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/walk-forward-test/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/walk-forward-test/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/walk-forward-test/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/walk-forward-testi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/walk-forward-testing/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Walk-forward-test</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>Walk-forward- og out-of-sample-test: optimaliser uten overtilpasning</h1>
+
+            <p><strong>Kort sagt:</strong> i en <strong>out-of-sample-test</strong> stiller du inn strategien på én del av dataene og bedømmer den på en senere del den aldri har sett. <strong>Walk-forward</strong> gjentar det i runder: optimaliser i et treningsvindu, test i det neste vinduet, og flytt begge fremover. Bare testperiodene teller. Det er den mest praktiske beskyttelsen mot overtilpasning.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Eksemplene er ekte backtester i BitLogic Backtester fra november 2026. Opplæringsinnhold, ikke investeringsråd. Tidligere resultater er ingen garanti for fremtidig avkastning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../krypto-backtesting-uten-kode/" class="ghost-btn">Krypto-backtesting uten kode →</a>
+            </div>
+
+            <h2>Hvorfor du trenger det</h2>
+            <p>Tester du 1 000 versjoner og beholder den beste, vant den delvis på flaks, og resultatet er blåst opp. Tenk på eleven som har pugget svarene fra fjorårets eksamen: den ekte prøven er en ny eksamen.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Emne</th><th>In-sample (trening)</th><th>Out-of-sample (test)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Formål</td><td>Bygge og optimalisere regler</td><td>Bedømme resultatet</td></tr>
+                        <tr><td>Resultatet er</td><td>Optimistisk av natur</td><td>Et ærlig anslag</td></tr>
+                        <tr><td>Andel av dataene</td><td>70 til 80 %</td><td>20 til 30 %</td></tr>
+                        <tr><td>Endre regler etterpå?</td><td>Ja</td><td>Nei: da blir testen til trening</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Slik fungerer walk-forward</h2>
+            <p>Eksempel med 7 år med daglige candles og 4 runder, hver med omtrent 15 måneder trening og 6 måneder test:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Runde</th><th>Trening</th><th>Test (usett)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>nov. 2019 til feb. 2021</td><td>feb. 2021 til aug. 2021</td></tr>
+                        <tr><td>2</td><td>aug. 2021 til nov. 2022</td><td>nov. 2022 til mai 2023</td></tr>
+                        <tr><td>3</td><td>mai 2023 til aug. 2024</td><td>aug. 2024 til feb. 2025</td></tr>
+                        <tr><td>4</td><td>feb. 2025 til mai 2026</td><td>mai 2026 til nov. 2026</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <ul>
+                <li><strong>Rullende vindu (rolling):</strong> treningen beholder lengden og flyttes fremover. Tilpasser seg raskere, nyttig i krypto.</li>
+                <li><strong>Forankret vindu (anchored):</strong> treningen starter alltid ved begynnelsen og vokser. Bruker mer historikk, bra for aksjer med flere tiår med data.</li>
+            </ul>
+            <h2>Et ekte eksempel i BitLogic Backtester</h2>
+            <p>Vi optimaliserte de to Donchian-periodene i Turtle Breakout på Bitcoin i 4 runder.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="Walk-forward-optimalisering i BitLogic Backtester: gevinst i 3 av 4 runder på usette data, i snitt +21,2 %" width="1280" height="720" loading="lazy">
+                <figcaption>En ekte walk-forward: innstillinger valgt på gamle data tjente penger i 3 av 4 runder på nye data, i snitt +21,2 % per testperiode mot +125,9 % i treningsperiodene.</figcaption>
+            </figure>
+
+            <ul>
+                <li><strong>Det ærlige tallet er +21,2 %</strong>, altså testen. Treningens +125,9 % er blåst opp av utvelgelsen.</li>
+                <li><strong>Gevinst i 3 av 4 perioder</strong> er stabilitet, ikke ett lykketreff.</li>
+                <li><strong>De beste innstillingene var ganske stabile</strong> fra runde til runde.</li>
+                <li><strong>Å holde slo innstillingene i 2 av 4 perioder</strong>, og det sier appen også. Å slå markedet og å tjene penger er to forskjellige spørsmål.</li>
+            </ul>
+            <h2>Slik gjør du det uten kode</h2>
+            <ol>
+                <li>Åpne en strategi med tall som kan justeres (RSI-lengde, lengden på et gjennomsnitt, en stopp i %).</li>
+                <li>Klikk på <strong>Optimize</strong>, og merk tallene som skal testes, hvert med et intervall. Eksempel: EMA fra 10 til 50 i trinn på 5.</li>
+                <li>Velg søk: <strong>Test every combination</strong> (det grundigste) eller <strong>Smart search</strong> (bredt først, så finere).</li>
+                <li>Velg runder og fordeling, for eksempel 4 runder med 70 % trening og 30 % test.</li>
+                <li>Legg eventuelt til flere symboler og en grense for drawdown.</li>
+                <li>Les <em>reality check</em>, og kjør deretter en vanlig backtest med de valgte innstillingene.</li>
+            </ol>
+            <h2>Aksjer og krypto</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Emne</th><th>Aksjer</th><th>Krypto</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Dager per år</td><td>Omtrent 250</td><td>365</td></tr>
+                        <tr><td>Historikk</td><td>Flere tiår på dagsbasis; kort intraday (1 time: omtrent 2 år)</td><td>Fra noteringen, med mye intraday</td></tr>
+                        <tr><td>Beste candles</td><td>Daglige eller 1 time</td><td>15 minutter til daglige</td></tr>
+                        <tr><td>Perioder som bør være med</td><td>Fall som 2008, 2020 eller 2022</td><td>Fall som 2018 eller 2022</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Handler strategien sjelden, bør du optimalisere på flere symboler samtidig. Se <a href="../hvor-mye-data-og-handler-backtest/">hvor mye data og hvor mange handler du trenger</a>.</p>
+            <h2>Slik ser et godt resultat ut</h2>
+            <ul>
+                <li>De fleste testperiodene gir gevinst etter kostnader.</li>
+                <li>Out-of-sample-avkastningen er en rimelig del av in-sample-avkastningen, ikke nær null.</li>
+                <li>Vinnerinnstillingene ligner på hverandre fra runde til runde.</li>
+                <li>Hver testperiode har nok handler.</li>
+            </ul>
+            <h3>Varseltegn</h3>
+            <ul>
+                <li>Utmerket trening og tap i testen: klassisk overtilpasning.</li>
+                <li>Innstillinger som hopper mye (EMA 12, så 47, så 18).</li>
+                <li>Å endre regler etter å ha sett testen og teste på nytt på samme data.</li>
+                <li>Å optimalisere ti parametere i stedet for to eller tre.</li>
+            </ul>
+            <h2>Etter walk-forward</h2>
+            <p>Den siste out-of-sample-testen er fremtiden: la strategien gå på livekurser med virtuelle penger. Se <a href="../paper-trading-eller-backtesting/">paper trading eller backtesting</a>.</p>
+            <p>BitLogic Backtester finnes for Windows. En gratis BitLogic-konto inkluderer <strong>3 backtester og 1 optimalisering</strong>. Deretter koster ukespasset 3,50 US$ (engangsbetaling, 7 dager), og måneds- (4,99 US$) og årsabonnementet (49,99 US$) inkluderer også BitLogic Pro. Appen er på engelsk.</p>
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Hva er en walk-forward-test?</h3>
+            <p>Du optimaliserer i et datavindu, tester innstillingene i det neste vinduet og gjentar mens du flytter deg fremover. Testresultatene samlet viser hvordan måten du velger på, ville ha fungert.</p>
+            <h3 class="faq-q">Er walk-forward og out-of-sample det samme?</h3>
+            <p>Walk-forward er en out-of-sample-test som gjentas i flere vinduer etter hverandre. Det gir flere uavhengige kontroller enn én oppdeling.</p>
+            <h3 class="faq-q">Hvilken fordeling mellom trening og test er god?</h3>
+            <p>Det vanlige er 70 til 80 % trening og 20 til 30 % test per runde, med nok handler i hver test.</p>
+            <h3 class="faq-q">Hvor mange runder bør jeg bruke?</h3>
+            <p>Som regel 3 til 6. Flere runder gir flere kontroller, men kortere perioder.</p>
+            <h3 class="faq-q">Hvilke innstillinger bruker jeg etterpå?</h3>
+            <p>Som regel dem fra den siste runden, fordi de gjenspeiler dagens marked.</p>
+            <h3 class="faq-q">Garanterer walk-forward at strategien virker?</h3>
+            <p>Nei, men det er langt mer ærlig enn én optimalisert backtest. Suppler med paper trading.</p>
+
+            <h2>Konklusjon</h2>
+            <p>En optimalisert backtest sier hvor godt innstillingene passet til fortiden. Walk-forward sier om måten du velger dem på, virker på nye data. Søk begrenset, krev nok handler, og bedøm bare de usette periodene.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../optimalisere-kryptostrategi/" class="ghost-btn">Optimalisering av kryptostrategi →</a>
+            </div>
+
+            <p class="post-disclaimer">Ingenting på denne siden er investeringsråd. BitLogic Backtester er et analyseverktøy: det utfører ingen ekte handler. Tidligere resultater er ingen garanti for fremtidig avkastning. Vil du heller lese på engelsk? Se <a href="../../blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">Walk-forward testing</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../optimalisere-kryptostrategi/" class="related-card">
+                        <h4>Optimalisering av kryptostrategi</h4>
+                        <p>Finn gode innstillinger uten å pugge fortiden.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../hvorfor-backtest-svikter-live/" class="related-card">
+                        <h4>Hvorfor en backtest svikter live</h4>
+                        <p>De seks vanligste årsakene, og hva du gjør med dem.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../hvor-mye-data-og-handler-backtest/" class="related-card">
+                        <h4>Hvor mye data og hvor mange handler?</h4>
+                        <p>Historikk, feilmargin og flakstesten.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../no/krypto-likvidasjonsvarsler/">Likvidasjonsvarsler</a>
+                        <a href="../../no/funding-rate-varsler/">Funding rate-varsler</a>
+                        <a href="../../no/binance-screener/">Binance-screener</a>
+                        <a href="../../no/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../no/okx-screener/">OKX-screener</a>
+                        <a href="../../no/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../no/kraken-screener/">Kraken-screener</a>
+                        <a href="../../no/krypto-backtesting-uten-kode/">Krypto-backtesting uten kode</a>
+                        <a href="../../no/backtester/">BitLogic Backtester</a>
+                        <a href="../../no/hva-er-backtesting/">Hva er backtesting?</a>
+                        <a href="../../no/profit-factor-sharpe-drawdown/">Profit factor, Sharpe og drawdown</a>
+                        <a href="../../no/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../no/hvorfor-backtest-svikter-live/">Hvorfor en backtest svikter live</a>
+                        <a href="../../no/hvor-mye-data-og-handler-backtest/">Hvor mye data og hvor mange handler?</a>
+                        <a href="../../no/paper-trading-eller-backtesting/">Paper trading eller backtesting?</a>
+                        <a href="../../no/stop-loss-take-profit-indikatorer/">Stop-loss og take-profit</a>
+                        <a href="../../no/optimalisere-kryptostrategi/">Optimalisering av kryptostrategi</a>
+                        <a href="../../no/alternativ-til-tradingview-strategy-tester/">Alternativ til Strategy Tester</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

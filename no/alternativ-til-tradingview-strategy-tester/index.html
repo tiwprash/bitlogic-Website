@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Alternativ til TradingViews Strategy Tester | BitLogic</title>
+    <meta name="description" content="Når Strategy Tester i TradingView er nok, og når du vil ha en backtester uten Pine Script, med funding, flere mynter og walk-forward.">
+    <link rel="canonical" href="https://bitlogic.info/no/alternativ-til-tradingview-strategy-tester/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/tradingview-strategy-tester-alternative/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alternativa-strategy-tester-tradingview/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alternativa-strategy-tester-tradingview/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alternative-strategy-tester-tradingview/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/tradingview-strategy-tester-alternative/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/tradingview-strategy-tester-alternatief/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/alternativ-til-tradingview-strategy-tester/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/alternativ-til-tradingview-strategy-tester/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/tradingview-strategy-tester-alternatifi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/tradingview-strategy-tester-alternative/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/tradingview-strategy-tester-alternative/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="Alternativ til TradingViews Strategy Tester | BitLogic">
+    <meta property="og:description" content="Når Strategy Tester i TradingView er nok, og når du vil ha en backtester uten Pine Script, med funding, flere mynter og walk-forward.">
+    <meta property="og:url" content="https://bitlogic.info/no/alternativ-til-tradingview-strategy-tester/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alternativ til TradingViews Strategy Tester | BitLogic">
+    <meta name="twitter:description" content="Når Strategy Tester i TradingView er nok, og når du vil ha en backtester uten Pine Script, med funding, flere mynter og walk-forward.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Alternativ til Strategy Tester i TradingView: backtesting uten Pine Script",
+      "description": "Når Strategy Tester i TradingView er nok, og når du vil ha en backtester uten Pine Script, med funding, flere mynter og walk-forward.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/alternativ-til-tradingview-strategy-tester/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TradingView"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hva er det beste alternativet til Strategy Tester i TradingView?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det avhenger av hva du trenger. For backtesting uten kode, med funding, flere markeder og walk-forward er BitLogic Backtester for Windows laget. De som programmerer, bruker ofte Python-biblioteker eller QuantConnect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg backteste i TradingView uten Pine Script?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du kan kjøre innebygde strategier og fellesskapets og endre parameterne. For egen logikk trenger du som regel Pine Script."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg importere Pine Script-strategien min?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. BitLogic Backtester bruker menyer, ikke skript. De fleste strategier med indikatorer kan gjenskapes med de over 60 indikatorene og OG / ELLER-regler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Har BitLogic Backtester grafer som TradingView?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Den viser resultatgrafer. For full grafanalyse er TradingView fortsatt bedre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg bruke begge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Mange tradere tegner i TradingView, tester regler i BitLogic Backtester og får varsler fra screeneren."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er BitLogic Backtester gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du kan starte gratis: en gratis BitLogic-konto inkluderer 3 backtester og 1 optimalisering. Ukespasset koster 3,50 US$ (engangsbetaling), og måneds- (4,99 US$) og årsabonnementet (49,99 US$) inkluderer også BitLogic Pro for screener-appen."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alternativ til Strategy Tester",
+          "item": "https://bitlogic.info/no/alternativ-til-tradingview-strategy-tester/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/tradingview-strategy-tester-alternative/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alternativa-strategy-tester-tradingview/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alternativa-strategy-tester-tradingview/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/alternative-strategy-tester-tradingview/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/tradingview-strategy-tester-alternative/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/tradingview-strategy-tester-alternatief/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/alternativ-til-tradingview-strategy-tester/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/alternativ-til-tradingview-strategy-tester/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/tradingview-strategy-tester-alternatifi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/tradingview-strategy-tester-alternative/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Alternativ til Strategy Tester</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>Alternativ til Strategy Tester i TradingView: backtesting uten Pine Script</h1>
+
+            <p><strong>Kort sagt:</strong> <strong>Strategy Tester i TradingView</strong> er utmerket til å teste et skript i Pine Script på grafen du har åpen. De som ser etter et <strong>alternativ</strong>, vil som regel lage regler <strong>uten Pine Script</strong>, teste <strong>flere mynter samtidig</strong>, regne med <strong>funding</strong> på futures eller validere innstillinger med <strong>walk-forward</strong>. BitLogic Backtester for Windows er laget for det. Mange tradere bruker begge.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Sammenligningen bygger på offentlig informasjon fra desember 2026. Funksjoner og planer endrer seg: se den gjeldende dokumentasjonen til TradingView. Opplæringsinnhold, ikke investeringsråd.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">BitLogic Backtester →</a>
+            </div>
+
+            <h2>Når Strategy Tester er riktig valg</h2>
+            <ul>
+                <li>Du skriver allerede Pine Script, eller de innebygde skriptene og fellesskapets er nok.</li>
+                <li>Du vil se handlene på en full graf med dine egne tegninger og indikatorer.</li>
+                <li>Du tester ett symbol om gangen og vurderer mest på grafen.</li>
+                <li>Du betaler allerede for TradingView og bruker det daglig.</li>
+            </ul>
+            <h2>Når du bør se etter et alternativ</h2>
+            <ul>
+                <li><strong>«Jeg vil ikke lære Pine Script.»</strong> Det er lett å endre parametere; å skrive egen logikk er programmering.</li>
+                <li><strong>«Virker det på andre mynter?»</strong> Det er slitsomt å teste ti mynter én om gangen.</li>
+                <li><strong>«Hva med funding?»</strong> I perpetuals kan <a href="../funding-rate-varsler/">funding</a> gjøre en liten fordel til et tap.</li>
+                <li><strong>«Er innstillingene overtilpasset?»</strong> Den vanlige kontrollen er <a href="../walk-forward-test/">walk-forward</a>, og det er ikke det Strategy Tester først og fremst er laget for.</li>
+            </ul>
+            <h2>BitLogic Backtester og TradingView side om side</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Funksjon</th><th>BitLogic Backtester</th><th>TradingView</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Visuelle regler uten kode</td><td>Ja, i menyer</td><td>For egne tester som regel Pine Script</td></tr>
+                        <tr><td>Gebyrer, slippage og funding</td><td>Alle tre inkludert</td><td>Gebyr og slippage i innstillinger; funding ikke innebygd</td></tr>
+                        <tr><td>Walk-forward</td><td>Ja, med en enkel dom</td><td>Ikke hovedfunksjonen</td></tr>
+                        <tr><td>Paper trading</td><td>Kjører strategien automatisk</td><td>Konto for manuelle ordrer</td></tr>
+                        <tr><td>Flere markeder</td><td>Opptil 10 per test</td><td>Testeren kjører på symbolet i grafen</td></tr>
+                        <tr><td>Grafer</td><td>Resultatgrafer</td><td>Grafer i toppklasse</td></tr>
+                        <tr><td>Plattformer</td><td>Windows; flere på vei</td><td>Nett, datamaskin og mobil</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="Test på flere markeder i BitLogic Backtester: Turtle Breakout på 10 kryptovalutaer, gevinst på 9 av 10, 334 handler" width="1280" height="720" loading="lazy">
+                <figcaption>De samme reglene på 10 kryptovalutaer: gevinst på 9 av 10, bedre enn å holde på 7 av 10, 334 handler totalt.</figcaption>
+            </figure>
+
+            <div class="post-callout"><strong>Slik testet vi:</strong> dette er ekte tester i BitLogic Backtester for Windows fra november 2026: malen Turtle Breakout på daglige candles fra november 2019 til november 2026, med gebyrer og slippage. Testen på flere markeder brukte de samme reglene på 10 kryptovalutaer. Walk-forward-optimaliseringen stilte inn de to Donchian-periodene på BTCUSDT i 4 runder (70 % trening, 30 % test). Vi endret ikke reglene etter at vi så resultatene.</div>
+            <p>Vi har ikke sammenlignet resultater med TradingView: de ville avhenge av skriptet og innstillingene, ikke av verktøyet. Tabellen sammenligner funksjoner, ikke avkastning.</p>
+            <h2>Hvilket verktøy passer til hvem?</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Trader</th><th>Trenger</th><th>Passer best</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Skriver Pine Script</td><td>Egne skript på en full graf</td><td>TradingView</td></tr>
+                        <tr><td>Programmerer ikke</td><td>Regler i menyer</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Handler futures</td><td>Funding i hver test</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Arbeider på grafen</td><td>Tegneverktøy og ideer fra fellesskapet</td><td>TradingView</td></tr>
+                        <tr><td>Optimaliserer</td><td>Kontroll på usette data</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Vil ha varsler</td><td>Beskjeder live</td><td><a href="../gratis-krypto-screener/">BitLogic-screeneren</a> eller varslene i TradingView</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>En vanlig arbeidsflyt: finn ideer i grafene til TradingView, test reglene i en backtester, og få varsler fra en screener. Er det varslene du er ute etter, kan du lese om det <a href="../gratis-tradingview-alternativ/">gratis alternativet til TradingView</a>.</p>
+            <h2>Slik tester du en strategi før du bruker den</h2>
+            <ol>
+                <li><strong>Skriv nøyaktige regler</strong> for inngang, utgang, <a href="../stop-loss-take-profit-indikatorer/">stopp og mål</a>.</li>
+                <li><strong>Kjør backtesten med ekte kostnader</strong> og flere år med data.</li>
+                <li><strong>Se på risikoen før avkastningen:</strong> <a href="../profit-factor-sharpe-drawdown/">drawdown, profit factor</a> og antall handler.</li>
+                <li><strong>Test på flere mynter.</strong></li>
+                <li><strong>Optimaliser med walk-forward.</strong></li>
+                <li><strong>Kjør <a href="../paper-trading-eller-backtesting/">paper trading</a></strong> før du bruker ekte penger.</li>
+            </ol>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="Walk-forward-optimalisering i BitLogic Backtester: gevinst i 3 av 4 runder på usette data, i snitt +21,2 %" width="1280" height="720" loading="lazy">
+                <figcaption>En ekte walk-forward: innstillinger valgt på gamle data tjente penger i 3 av 4 runder på nye data, i snitt +21,2 % per testperiode mot +125,9 % i treningsperiodene.</figcaption>
+            </figure>
+
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Hva er det beste alternativet til Strategy Tester i TradingView?</h3>
+            <p>Det avhenger av hva du trenger. For backtesting uten kode, med funding, flere markeder og walk-forward er BitLogic Backtester for Windows laget. De som programmerer, bruker ofte Python-biblioteker eller QuantConnect.</p>
+            <h3 class="faq-q">Kan jeg backteste i TradingView uten Pine Script?</h3>
+            <p>Du kan kjøre innebygde strategier og fellesskapets og endre parameterne. For egen logikk trenger du som regel Pine Script.</p>
+            <h3 class="faq-q">Kan jeg importere Pine Script-strategien min?</h3>
+            <p>Nei. BitLogic Backtester bruker menyer, ikke skript. De fleste strategier med indikatorer kan gjenskapes med de over 60 indikatorene og OG / ELLER-regler.</p>
+            <h3 class="faq-q">Har BitLogic Backtester grafer som TradingView?</h3>
+            <p>Nei. Den viser resultatgrafer. For full grafanalyse er TradingView fortsatt bedre.</p>
+            <h3 class="faq-q">Kan jeg bruke begge?</h3>
+            <p>Ja. Mange tradere tegner i TradingView, tester regler i BitLogic Backtester og får varsler fra screeneren.</p>
+            <h3 class="faq-q">Er BitLogic Backtester gratis?</h3>
+            <p>Du kan starte gratis: en gratis BitLogic-konto inkluderer 3 backtester og 1 optimalisering. Ukespasset koster 3,50 US$ (engangsbetaling), og måneds- (4,99 US$) og årsabonnementet (49,99 US$) inkluderer også BitLogic Pro for screener-appen.</p>
+
+            <h2>Konklusjon</h2>
+            <p>Bli hos TradingView hvis du er glad i grafene og skriver Pine Script. Legg til en backtester uten kode når du vil teste regler på flere mynter, med funding og usette data.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../krypto-backtesting-uten-kode/" class="ghost-btn">Krypto-backtesting uten kode →</a>
+            </div>
+
+            <p class="post-disclaimer">Ingenting på denne siden er investeringsråd. BitLogic Backtester utfører ingen ekte handler. TradingView er et varemerke som tilhører eieren; BitLogic er ikke tilknyttet TradingView. Vil du heller lese på engelsk? Se <a href="../../blog/tradingview-strategy-tester-alternative/" hreflang="en" lang="en">TradingView Strategy Tester alternative</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../backtester/" class="related-card">
+                        <h4>BitLogic Backtester</h4>
+                        <p>Windows-appen for testing av krypto- og aksjestrategier.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../gratis-tradingview-alternativ/" class="related-card">
+                        <h4>Gratis alternativ til TradingView</h4>
+                        <p>Varsler med dine egne regler for hundrevis av par, uten Pine Script.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../krypto-backtesting-uten-kode/" class="related-card">
+                        <h4>Krypto-backtesting uten kode</h4>
+                        <p>Test regler på historiske data med gebyrer og funding.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../no/krypto-likvidasjonsvarsler/">Likvidasjonsvarsler</a>
+                        <a href="../../no/funding-rate-varsler/">Funding rate-varsler</a>
+                        <a href="../../no/binance-screener/">Binance-screener</a>
+                        <a href="../../no/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../no/okx-screener/">OKX-screener</a>
+                        <a href="../../no/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../no/kraken-screener/">Kraken-screener</a>
+                        <a href="../../no/krypto-backtesting-uten-kode/">Krypto-backtesting uten kode</a>
+                        <a href="../../no/backtester/">BitLogic Backtester</a>
+                        <a href="../../no/hva-er-backtesting/">Hva er backtesting?</a>
+                        <a href="../../no/profit-factor-sharpe-drawdown/">Profit factor, Sharpe og drawdown</a>
+                        <a href="../../no/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../no/hvorfor-backtest-svikter-live/">Hvorfor en backtest svikter live</a>
+                        <a href="../../no/hvor-mye-data-og-handler-backtest/">Hvor mye data og hvor mange handler?</a>
+                        <a href="../../no/paper-trading-eller-backtesting/">Paper trading eller backtesting?</a>
+                        <a href="../../no/stop-loss-take-profit-indikatorer/">Stop-loss og take-profit</a>
+                        <a href="../../no/optimalisere-kryptostrategi/">Optimalisering av kryptostrategi</a>
+                        <a href="../../no/alternativ-til-tradingview-strategy-tester/">Alternativ til Strategy Tester</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

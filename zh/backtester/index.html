@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>BitLogic Backtester：无代码回测软件</title>
+    <meta name="description" content="Windows 无代码回测应用，支持加密货币和股票：60 多种指标，计入手续费、滑点和资金费率，支持步进优化和模拟交易。免费 3 次回测。">
+    <link rel="canonical" href="https://bitlogic.info/zh/backtester/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/backtester/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/backtester/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/backtester/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/backtester/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/backtester/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/backtester/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/backtester/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/backtester/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/backtester/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/backtester/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/backtester/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="BitLogic Backtester：无代码回测软件">
+    <meta property="og:description" content="Windows 无代码回测应用，支持加密货币和股票：60 多种指标，计入手续费、滑点和资金费率，支持步进优化和模拟交易。免费 3 次回测。">
+    <meta property="og:url" content="https://bitlogic.info/zh/backtester/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BitLogic Backtester：无代码回测软件">
+    <meta name="twitter:description" content="Windows 无代码回测应用，支持加密货币和股票：60 多种指标，计入手续费、滑点和资金费率，支持步进优化和模拟交易。免费 3 次回测。">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "BitLogic Backtester",
+      "url": "https://bitlogic.info/backtester/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Windows",
+      "@id": "https://bitlogic.info/zh/backtester/#app",
+      "inLanguage": "en",
+      "description": "面向加密货币和股票的无代码回测应用，计入手续费、滑点和资金费率，支持步进优化和模拟交易。",
+      "image": "https://bitlogic.info/backtester/images/og-backtester.jpg",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "免费账户",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "周卡",
+          "price": "3.50",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "月度方案",
+          "price": "4.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "年度方案",
+          "price": "49.99",
+          "priceCurrency": "USD"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "url": "https://bitlogic.info/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bitlogic.info/zh/backtester/",
+      "url": "https://bitlogic.info/zh/backtester/",
+      "name": "BitLogic Backtester：无代码回测软件",
+      "description": "Windows 无代码回测应用，支持加密货币和股票：60 多种指标，计入手续费、滑点和资金费率，支持步进优化和模拟交易。免费 3 次回测。",
+      "inLanguage": "zh-Hans",
+      "about": {
+        "@id": "https://bitlogic.info/zh/backtester/#app"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester 是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一款面向加密货币和股票的无代码回测应用。您在菜单中构建策略，用多年真实数据测试，用步进测试优化，并以实时价格做模拟交易，运行于 Windows。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要会编程吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。在 BitLogic Backtester 中，您通过菜单组合规则，例如“RSI(14) 上穿 30”，并用“且 / 或”连接。不需要 Python，也不需要 Pine Script。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以测试哪些市场？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "加密货币现货和合约，以及美国、英国、德国、日本等 8 个国家的股票，时间周期从 1 分钟到 1 周。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester 免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以免费开始：免费的 BitLogic 账户包含 3 次回测和 1 次优化。周卡 3.50 美元（一次性付费），月度方案（4.99 美元）和年度方案（49.99 美元）还包含筛选器应用的 BitLogic Pro。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我已经在付费使用 BitLogic Pro，包含 Backtester 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "包含。用同一个 BitLogic 账户登录 BitLogic Backtester 即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持 Mac 或手机吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前 BitLogic Backtester 仅提供 Windows 版，可在 Microsoft Store 下载。Mac、iPhone、iPad 和 Android 版本正在准备中。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Backtester 有中文界面吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "暂时没有，界面为英文。这些指南用中文讲解每一步，指标也使用通用名称（RSI、EMA、MACD）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester 会执行真实交易吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。它是用于学习和研究的分析工具，不发送真实订单，不需要 API 密钥，也不提供投资建议。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://bitlogic.info/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BitLogic Backtester",
+          "item": "https://bitlogic.info/zh/backtester/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">跳到正文</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../zh/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../zh/crypto-screener/">筛选器</a>
+                    <a href="../../zh/tradingview-alternative/">TradingView 替代方案</a>
+                    <a href="../../zh/what-is-bitlogic/">BitLogic 是什么</a>
+                    <a href="../../zh/#zhinan">指南</a>
+                    <a href="../../crypto-screener/app.html?lang=zh">试用筛选器</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ZH</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/backtester/" hreflang="en" lang="en">English</a>
+                            <a href="/es/backtester/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/backtester/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/backtester/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/backtester/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/backtester/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/backtester/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/backtester/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/backtester/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/backtester/" hreflang="zh" lang="zh" aria-current="page">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">免费下载 ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone 和 iPad（App Store）</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android（Google Play）</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows（Microsoft Store）</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester（Windows）</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="当前位置" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">首页</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">BitLogic Backtester</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">回测</span>
+                <span>作者： <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic 团队</a></span>
+                <span>发布于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+                <span>更新于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+            </div>
+
+            <h1>BitLogic Backtester：加密货币和股票的无代码回测软件</h1>
+
+            <p><strong>简要说明：</strong>BitLogic Backtester 是一款面向加密货币和股票的无代码回测应用。您可以用 60 多种指标和形态构建策略，在多年真实行情上测试（计入手续费和滑点），用步进测试优化，并以实时价格做模拟交易。目前提供 Windows 版，Mac、iPhone、iPad 和 Android 版将陆续推出。免费包含 3 次回测和 1 次优化。</p>
+            <p class="post-disclaimer">信息于 2026 年 12 月 9 日根据 Microsoft Store 页面核对。应用界面为英文。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 次免费回测 · Windows</span><span class="btn-large">下载 BitLogic Backtester</span></div>
+                </a>
+                <a href="../no-code-crypto-backtesting/" class="ghost-btn">无代码加密货币回测 →</a>
+            </div>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/01-backtest-crypto-and-stocks.webp" alt="BitLogic Backtester 在加密货币和股票上测试策略" width="1280" height="720" loading="lazy">
+                <figcaption>在加密货币和股票上测试任何交易想法。</figcaption>
+            </figure>
+
+            <h2>BitLogic Backtester 概览</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>项目</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>是什么</td><td>加密货币和股票策略的无代码回测工具</td></tr>
+                        <tr><td>平台</td><td>Windows（Microsoft Store）。Mac、iPhone、iPad 和 Android 版准备中</td></tr>
+                        <tr><td>市场</td><td>加密货币现货和合约；8 个国家的股票</td></tr>
+                        <tr><td>时间周期</td><td>1 分钟至 1 周</td></tr>
+                        <tr><td>策略构建</td><td>60 多种指标和形态，且 / 或条件，交叉，以及更高周期过滤</td></tr>
+                        <tr><td>出场方式</td><td>按百分比、价格或 ATR 设置止损和止盈，移动止损，限价入场</td></tr>
+                        <tr><td>真实性</td><td>计入手续费、滑点和合约资金费率</td></tr>
+                        <tr><td>报告</td><td>资金曲线、图上交易、胜率、盈利因子、回撤、夏普、索提诺和蒙特卡洛</td></tr>
+                        <tr><td>多市场</td><td>一个策略最多同时测试 10 个币种或股票</td></tr>
+                        <tr><td>模板</td><td>16 个，包括 Turtle Breakout、Golden Cross、Supertrend Follower 和 RSI Oversold Bounce</td></tr>
+                        <tr><td>会用真钱交易吗？</td><td>不会，它是分析工具</td></tr>
+                        <tr><td>支持</td><td>backtester_support@bitlogic.info（英文）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>不写代码也能构建规则</h2>
+            <ul>
+                <li><strong>指标和形态：</strong>RSI、MACD、EMA 和 SMA、布林带、ATR、SuperTrend、随机指标、ADX、VWAP、一目均衡表、OBV、K 线形态等。</li>
+                <li><strong>入场和出场规则：</strong>支持且 / 或、交叉以及更高周期过滤。</li>
+                <li><strong>止损和止盈：</strong>按百分比、价格或 ATR 设置。请看<a href="../stop-loss-take-profit-indicators/">如何设置止损和止盈</a>。</li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/02-no-code-strategy-builder.webp" alt="BitLogic Backtester 的无代码策略构建界面" width="1280" height="720" loading="lazy">
+                <figcaption>无需编写代码即可构建策略，规则以简单英文显示。</figcaption>
+            </figure>
+
+            <h2>加密货币和股票的真实数据</h2>
+            <p>可测试加密货币现货和合约，以及美国、英国、德国、日本等 8 个国家的股票，并以各市场的货币计价。手续费、滑点和资金费率都已计入。</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/03-stocks-and-crypto-markets.webp" alt="BitLogic Backtester 的市场选择界面，包含股票和加密货币" width="1280" height="720" loading="lazy">
+                <figcaption>股票和加密货币在同一个应用中。</figcaption>
+            </figure>
+
+            <h2>看全貌，而不只是盈利</h2>
+            <p>报告显示资金曲线与买入并持有的对比、胜率、盈利因子、最大回撤、夏普、索提诺、月度收益和蒙特卡洛模拟。如果一直持有会更好，或交易次数太少而不可信，应用会用通俗的语言提醒您。</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/04-equity-curve-drawdown-report.webp" alt="BitLogic Backtester 报告：资金曲线、回撤和月度收益" width="1280" height="720" loading="lazy">
+                <figcaption>资金曲线、回撤和月度收益都在一份报告中。</figcaption>
+            </figure>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/05-honest-verdict-vs-buy-and-hold.webp" alt="BitLogic Backtester 将策略与买入并持有对比后的评价" width="1280" height="720" loading="lazy">
+                <figcaption>每个结果都会与买入并持有对比；策略表现更差时，应用会直接告诉您。</figcaption>
+            </figure>
+
+            <h2>优化，但不死记过去</h2>
+            <p>优化器会尝试数千种参数，<a href="../walk-forward-testing/">步进测试</a>则检查最好的参数在从未见过的数据上是否依然有效。</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/07-walk-forward-optimizer.webp" alt="BitLogic Backtester 的步进优化界面" width="1280" height="720" loading="lazy">
+                <figcaption>步进优化，并用通俗语言给出评价。</figcaption>
+            </figure>
+
+            <p>然后把同一个策略同时用于最多 10 个币种或股票，找出在多个市场都有效的规则，而不是只在一张幸运的图上有效。</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/06-test-on-10-markets.webp" alt="BitLogic Backtester 同时在 10 个市场测试一个策略" width="1280" height="720" loading="lazy">
+                <figcaption>一个策略同时测试 10 个市场。</figcaption>
+            </figure>
+
+            <h2>用实时价格做模拟交易</h2>
+            <p>在做任何决定之前，先让策略用虚拟资金实时运行。回测几秒钟就能筛选想法，<a href="../paper-trading-vs-backtesting/">模拟交易</a>则确认剩下的想法。</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../backtester/images/08-paper-trading-live-prices.webp" alt="BitLogic Backtester 使用实时价格进行模拟交易" width="1280" height="720" loading="lazy">
+                <figcaption>使用实时价格和虚拟资金的模拟交易。</figcaption>
+            </figure>
+
+            <h2>BitLogic Backtester 与 TradingView 策略测试器</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>功能</th><th>BitLogic Backtester</th><th>TradingView 策略测试器</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>创建策略</td><td>菜单和简单英文规则</td><td>自定义规则用 Pine Script，或使用社区脚本</td></tr>
+                        <tr><td>同时测试多个标的</td><td>最多 10 个币种或股票</td><td>测试图表上的标的</td></tr>
+                        <tr><td>手续费和滑点</td><td>默认开启</td><td>在属性中手动设置</td></tr>
+                        <tr><td>合约资金费率</td><td>包含</td><td>未内置</td></tr>
+                        <tr><td>步进优化</td><td>内置，并给出评价</td><td>未内置</td></tr>
+                        <tr><td>模拟交易</td><td>自动运行您的策略</td><td>手动下单的模拟账户</td></tr>
+                        <tr><td>图表</td><td>结果图表</td><td>一流图表</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>TradingView 是其所有者的商标，此处仅作对比。选择之前请查看最新功能。完整对比请看<a href="../tradingview-strategy-tester-alternative/">策略测试器替代方案</a>。</p>
+            <h2 id="pricing">方案与价格</h2>
+            <p>价格以美元计；Microsoft Store 会显示您当地的货币金额。</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>方案</th><th>价格</th><th>内容</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>免费账户</td><td>0 美元</td><td>3 次回测和 1 次优化</td></tr>
+                        <tr><td>周卡（Week pass）</td><td>3.50 美元，一次性付费</td><td>Backtester 全部功能 7 天，含模拟交易</td></tr>
+                        <tr><td>月度（Monthly）</td><td>每月 4.99 美元</td><td>Backtester 全部功能，以及筛选器应用的 BitLogic Pro</td></tr>
+                        <tr><td>年度（Annual）</td><td>每年 49.99 美元</td><td>与月度相同，按年付费</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>已经在付费使用 BitLogic Pro？用同一个账户登录即可，Backtester 已包含在内。</p>
+            <h2>筛选器与 Backtester 共用一个账户</h2>
+            <p><a href="../crypto-screener/">BitLogic 筛选器</a>实时监控 11 家交易所，有币种符合规则时通知您。Backtester 回答的是更早的问题：这些规则过去有效吗？</p>
+
+            <h2>常见问题</h2>
+            <h3 class="faq-q">BitLogic Backtester 是什么？</h3>
+            <p>一款面向加密货币和股票的无代码回测应用。您在菜单中构建策略，用多年真实数据测试，用步进测试优化，并以实时价格做模拟交易，运行于 Windows。</p>
+            <h3 class="faq-q">需要会编程吗？</h3>
+            <p>不需要。在 BitLogic Backtester 中，您通过菜单组合规则，例如“RSI(14) 上穿 30”，并用“且 / 或”连接。不需要 Python，也不需要 Pine Script。</p>
+            <h3 class="faq-q">可以测试哪些市场？</h3>
+            <p>加密货币现货和合约，以及美国、英国、德国、日本等 8 个国家的股票，时间周期从 1 分钟到 1 周。</p>
+            <h3 class="faq-q">BitLogic Backtester 免费吗？</h3>
+            <p>可以免费开始：免费的 BitLogic 账户包含 3 次回测和 1 次优化。周卡 3.50 美元（一次性付费），月度方案（4.99 美元）和年度方案（49.99 美元）还包含筛选器应用的 BitLogic Pro。</p>
+            <h3 class="faq-q">我已经在付费使用 BitLogic Pro，包含 Backtester 吗？</h3>
+            <p>包含。用同一个 BitLogic 账户登录 BitLogic Backtester 即可。</p>
+            <h3 class="faq-q">支持 Mac 或手机吗？</h3>
+            <p>目前 BitLogic Backtester 仅提供 Windows 版，可在 Microsoft Store 下载。Mac、iPhone、iPad 和 Android 版本正在准备中。</p>
+            <h3 class="faq-q">Backtester 有中文界面吗？</h3>
+            <p>暂时没有，界面为英文。这些指南用中文讲解每一步，指标也使用通用名称（RSI、EMA、MACD）。</p>
+            <h3 class="faq-q">BitLogic Backtester 会执行真实交易吗？</h3>
+            <p>不会。它是用于学习和研究的分析工具，不发送真实订单，不需要 API 密钥，也不提供投资建议。</p>
+
+            <h2>下载 Windows 版 BitLogic Backtester</h2>
+            <p>使用免费的 BitLogic 账户，先体验 3 次回测和 1 次优化。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 次免费回测 · Windows</span><span class="btn-large">下载 BitLogic Backtester</span></div>
+                </a>
+                <a href="../what-is-backtesting/" class="ghost-btn">什么是回测？ →</a>
+            </div>
+
+            <p class="post-disclaimer">BitLogic Backtester 是用于学习和研究的分析工具，不执行真实交易，也不提供投资建议。过往结果不保证未来收益。 想看英文版？请阅读<a href="../../backtester/" hreflang="en" lang="en">BitLogic Backtester</a>。</p>
+
+            <div class="related-strategies">
+                <h3>继续阅读</h3>
+                <div class="related-grid">
+                    <a href="../no-code-crypto-backtesting/" class="related-card">
+                        <h4>无代码加密货币回测</h4>
+                        <p>用历史数据测试规则，计入手续费和资金费率。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../what-is-backtesting/" class="related-card">
+                        <h4>什么是回测？</h4>
+                        <p>简单解释，以及 6 个步骤的真实测试。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../crypto-strategy-optimizer/" class="related-card">
+                        <h4>加密货币策略优化器</h4>
+                        <p>找到好参数，而不是死记过去。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">带提醒和无代码策略的加密货币筛选器，适用于 iPhone、Android、Windows 和网页。</p>
+                    <p class="disclaimer">
+                        <strong>提示：</strong> BitLogic 是技术分析工具和市场扫描器，与本网站提到的任何交易所均无关联，不提供财务建议，也不代您执行交易。部分国家和地区限制或禁止加密货币交易，请先了解并遵守当地法律，并自行研究后再做决定。
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>简体中文</h4>
+                    <div class="footer-links">
+                        <a href="../../zh/">首页</a>
+                        <a href="../../zh/crypto-screener/">免费加密货币筛选器</a>
+                        <a href="../../zh/tradingview-alternative/">TradingView 免费替代方案</a>
+                        <a href="../../zh/what-is-bitlogic/">BitLogic 是什么？</a>
+                        <a href="../../zh/bitlogic-vs-tradingview-vs-3commas/">BitLogic、TradingView 和 3Commas 对比</a>
+                        <a href="../../zh/crypto-liquidation-alerts/">爆仓提醒</a>
+                        <a href="../../zh/funding-rate-alerts/">资金费率提醒</a>
+                        <a href="../../zh/binance-screener/">币安（Binance）筛选器</a>
+                        <a href="../../zh/bybit-futures-screener/">Bybit 合约筛选器</a>
+                        <a href="../../zh/okx-screener/">OKX 筛选器</a>
+                        <a href="../../zh/kucoin-screener/">KuCoin 筛选器</a>
+                        <a href="../../zh/kraken-screener/">Kraken 筛选器</a>
+                        <a href="../../zh/no-code-crypto-backtesting/">无代码加密货币回测</a>
+                        <a href="../../zh/backtester/">BitLogic Backtester</a>
+                        <a href="../../zh/what-is-backtesting/">什么是回测？</a>
+                        <a href="../../zh/profit-factor-sharpe-drawdown/">盈利因子、夏普比率和回撤</a>
+                        <a href="../../zh/walk-forward-testing/">步进测试（Walk-Forward）</a>
+                        <a href="../../zh/why-backtest-fails-live/">为什么回测在实盘中失效</a>
+                        <a href="../../zh/how-much-data-for-backtesting/">需要多少数据和交易？</a>
+                        <a href="../../zh/paper-trading-vs-backtesting/">模拟交易还是回测？</a>
+                        <a href="../../zh/stop-loss-take-profit-indicators/">止损与止盈设置</a>
+                        <a href="../../zh/crypto-strategy-optimizer/">加密货币策略优化器</a>
+                        <a href="../../zh/tradingview-strategy-tester-alternative/">策略测试器替代方案</a>
+                        <a href="../../zh/rsi-reversal-strategy/">RSI 反转反弹策略</a>
+                        <a href="../../zh/bollinger-squeeze-strategy/">布林带收口突破策略</a>
+                        <a href="../../zh/supertrend-rsi-strategy/">SuperTrend 加 RSI 策略</a>
+                        <a href="../../zh/triple-ema-strategy/">三均线（EMA）策略</a>
+                        <a href="../../zh/macd-zero-line-strategy/">MACD 零轴交叉策略</a>
+                        <a href="../../zh/vwap-pullback-strategy/">VWAP 回调策略</a>
+                        <a href="../../zh/stochastic-rsi-strategy/">随机 RSI（StochRSI）策略</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>公司与法律信息（英文）</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">关于 BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">隐私政策</a>
+                        <a href="../../terms.html" hreflang="en">条款与条件</a>
+                        <a href="../../data-deletion.html" hreflang="en">数据删除</a>
+                        <a href="../../support.html" hreflang="en">支持</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic。保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

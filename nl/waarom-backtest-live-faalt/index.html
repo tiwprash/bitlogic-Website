@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Backtest wint, live verlies: de 6 oorzaken | BitLogic</title>
+    <meta name="description" content="Waarom een strategie in de backtest wint en live verliest: overfitting, look-ahead, repainting, survivorship bias, kosten en te weinig trades.">
+    <link rel="canonical" href="https://bitlogic.info/nl/waarom-backtest-live-faalt/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/why-backtest-wins-but-loses-live/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/por-que-backtest-falla-en-real/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/por-que-backtest-falha-ao-vivo/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/pourquoi-backtest-echoue-en-reel/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/warum-backtest-live-verliert/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/waarom-backtest-live-faalt/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/hvorfor-backtest-fejler-live/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/hvorfor-backtest-svikter-live/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/backtest-neden-gercekte-kaybeder/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/why-backtest-fails-live/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/why-backtest-wins-but-loses-live/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Backtest wint, live verlies: de 6 oorzaken | BitLogic">
+    <meta property="og:description" content="Waarom een strategie in de backtest wint en live verliest: overfitting, look-ahead, repainting, survivorship bias, kosten en te weinig trades.">
+    <meta property="og:url" content="https://bitlogic.info/nl/waarom-backtest-live-faalt/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Backtest wint, live verlies: de 6 oorzaken | BitLogic">
+    <meta name="twitter:description" content="Waarom een strategie in de backtest wint en live verliest: overfitting, look-ahead, repainting, survivorship bias, kosten en te weinig trades.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Waarom wint mijn strategie in de backtest en verliest ze live?",
+      "description": "Waarom een strategie in de backtest wint en live verliest: overfitting, look-ahead, repainting, survivorship bias, kosten en te weinig trades.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/waarom-backtest-live-faalt/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Overfitting"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Waarom wint mijn strategie in de backtest en verliest ze live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meestal door overfitting, look-ahead of repainting, survivorship bias, ontbrekende kosten, te weinig trades of een veranderde markt. Echte kosten, uitvoering in de volgende candle, meerdere markten, walk-forward en paper trading beperken dat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is het normaal dat live slechter is?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Zelfs een goede backtest valt meestal iets te mooi uit. Reken op lagere rendementen en een drawdown van 1,5 tot 2 keer die van de test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat is look-ahead bias?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De test gebruikt data die op het moment van de trade nog niet bekend waren, zoals een instap bij de opening van een candle op basis van het slot ervan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Leidt optimaliseren altijd tot overfitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. Het probleem is vertrouwen op het beste trainingsresultaat. Met walk-forward worden instellingen beoordeeld op data die ze nooit zagen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heeft BitLogic Backtester last van look-ahead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hij is gemaakt om dat te vermijden: signalen op gesloten candles, uitvoering bij de volgende opening, en vallen stop en koersdoel in dezelfde candle, dan telt de stop eerst."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Backtest en live handelen",
+          "item": "https://bitlogic.info/nl/waarom-backtest-live-faalt/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/why-backtest-wins-but-loses-live/" hreflang="en" lang="en">English</a>
+                            <a href="/es/por-que-backtest-falla-en-real/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/por-que-backtest-falha-ao-vivo/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/pourquoi-backtest-echoue-en-reel/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/warum-backtest-live-verliert/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/waarom-backtest-live-faalt/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/hvorfor-backtest-fejler-live/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/hvorfor-backtest-svikter-live/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/backtest-neden-gercekte-kaybeder/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/why-backtest-fails-live/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Backtest en live handelen</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesten</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>Waarom wint mijn strategie in de backtest en verliest ze live?</h1>
+
+            <p><strong>Kort gezegd:</strong> een backtest wint en live verlies je als de test iets wist wat de markt je niet had laten weten, of iets negeerde wat de markt je wel had gerekend. De zes gewone oorzaken zijn <strong>overfitting</strong>, <strong>look-ahead</strong>, <strong>repainting</strong>, <strong>survivorship bias</strong>, <strong>ontbrekende kosten</strong> en <strong>te weinig trades</strong>. Voor elk is er een oplossing, bij aandelen en bij crypto.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. De voorbeelden zijn echte backtests in BitLogic Backtester van november 2026. Educatieve inhoud, geen beleggingsadvies. Resultaten uit het verleden bieden geen garantie voor de toekomst.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../crypto-backtesten-zonder-code/" class="ghost-btn">Crypto backtesten zonder code →</a>
+            </div>
+
+            <h2>De zes oorzaken</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Oorzaak</th><th>Wat er gebeurt</th><th>Symptoom</th><th>Oplossing</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Overfitting</td><td>Regels passen zich aan ruis aan</td><td>Schitterend in het verleden, zwak op nieuwe data</td><td>Walk-forward, minder regels, meer markten</td></tr>
+                        <tr><td>Look-ahead</td><td>De test gebruikt data uit de toekomst</td><td>Instap op perfecte koersen</td><td>Signaal bij het slot, uitvoering bij de volgende opening</td></tr>
+                        <tr><td>Repainting</td><td>De indicator herschrijft het verleden</td><td>Signalen die live nooit verschenen</td><td>Alleen gesloten candles gebruiken</td></tr>
+                        <tr><td>Survivorship</td><td>Alleen de overlevers worden getest</td><td>“Werkt op alle” munten van vandaag</td><td>Symbolen kiezen met een regel vooraf</td></tr>
+                        <tr><td>Genegeerde kosten</td><td>Kosten, slippage of funding ontbreken</td><td>Actieve strategie gaat van winst naar verlies</td><td>Alle kosten meerekenen</td></tr>
+                        <tr><td>Te weinig trades</td><td>Het resultaat is geluk</td><td>Minder dan 20 tot 30 trades</td><td>Meer data en meer markten</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Overfitting herkennen</h2>
+            <p>Dat is een strategie zo sterk aan het verleden aanpassen dat ze ruis leert. <strong>Voorbeeld:</strong> je test de RSI met alle lengtes van 2 tot 50 en alle niveaus van 10 tot 40. Eén combinatie, RSI(13) onder 23, schittert. Het is de beste van ruim duizend tests, dus waarschijnlijk geluk: met RSI(12) of RSI(14) was het resultaat veel slechter.</p>
+            <ul>
+                <li><strong>Breekbare instellingen:</strong> één stap verder en de winst is weg.</li>
+                <li><strong>Te veel regels:</strong> elke extra voorwaarde past zich aan meer ruis aan.</li>
+                <li><strong>Werkt op één markt of in één periode.</strong></li>
+                <li><strong>Training veel beter dan test.</strong></li>
+                <li><strong>Een te gladde curve</strong> bij een volatiele waarde.</li>
+            </ul>
+            <p>De verdediging: <a href="../walk-forward-test/">walk-forward</a>, testen op veel markten, eenvoudige regels en stabiele instellingen.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="Walk-forward-optimalisatie in BitLogic Backtester: winst in 3 van de 4 rondes op ongeziene data, gemiddeld +21,2%" width="1280" height="720" loading="lazy">
+                <figcaption>Een echte walk-forward: de instellingen die op oude data zijn gekozen, verdienden in 3 van de 4 rondes op nieuwe data, gemiddeld +21,2% per testperiode, tegen +125,9% in de trainingsperiodes.</figcaption>
+            </figure>
+
+            <p>Let op het verschil: <strong>+125,9% in de training en +21,2% op ongeziene data</strong>. Dat is normaal. Een gewone optimalisatie had alleen het eerste cijfer getoond.</p>
+            <h2>Look-ahead en repainting</h2>
+            <p><strong>Look-ahead</strong> is informatie gebruiken die er nog niet was. <strong>Repainting</strong> is een indicator die oude waarden verandert als er nieuwe candles komen. Veelgemaakte fouten:</p>
+            <ul>
+                <li>Het signaal gebruikt het slot van een candle, maar de trade stapt in bij de opening van diezelfde candle.</li>
+                <li>Een regel op 1 uur kijkt naar de dagcandle die nog niet gesloten is.</li>
+                <li>De candle raakte stop én koersdoel, en de test neemt aan dat het doel eerst kwam.</li>
+            </ul>
+            <p>BitLogic Backtester beoordeelt regels bij het slot, voert uit bij de <strong>opening van de volgende candle</strong>, gebruikt alleen gesloten hogere candles en neemt bij twijfel aan dat <strong>de stop eerst kwam</strong>. Koersgaten worden uitgevoerd op de openingskoers, niet op de stopkoers.</p>
+            <h2>Survivorship bias</h2>
+            <p>Wie alleen test wat vandaag nog bestaat, vergeet failliete bedrijven zoals Lehman Brothers in 2008 en ingestorte munten zoals LUNA in 2022. Kies symbolen met een regel die aan het begin van de test al gold, bijvoorbeeld “de 10 munten met het meeste volume in januari 2021”, en neem verliezers mee die nog data hebben. Zoals de meeste backtesters laadt BitLogic de historie van markten die nog actief zijn; volledig verdwenen waarden kun je niet testen.</p>
+            <h2>Kosten, slippage en funding</h2>
+            <p>Een volledige trade betaalt twee keer kosten. Bij 0,1% per kant is dat 0,2%, zonder slippage. Wie gemiddeld 0,3% per trade verdient, houdt een derde over; bij 0,15% verlies je geld.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Markt</th><th>Typische kosten</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Amerikaanse aandelen</td><td>Vaak zonder commissie, maar met spread en kleine heffingen</td></tr>
+                        <tr><td>Crypto spot</td><td>Ongeveer 0,1% per kant op grote exchanges</td></tr>
+                        <tr><td>Crypto-futures</td><td>Ongeveer 0,02% maker en 0,05% taker per kant, plus funding</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Dit zijn voorbeelden: controleer de tarieven van je eigen exchange. BitLogic Backtester rekent standaard 0,1% kosten per kant en 0,05% slippage, en je kunt beide aanpassen. Bij futures gebruikt hij de echte <a href="../funding-rate-alerts/">fundinghistorie</a> en bootst hij <a href="../crypto-liquidatie-alerts/">liquidatie</a> met geïsoleerde marge na.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-equity-curve-trades.webp" alt="Kapitaalcurve, drawdown en maandrendementen in BitLogic Backtester" width="1280" height="720" loading="lazy">
+                <figcaption>Kapitaalcurve tegen kopen en vasthouden, drawdown en rendement per maand, na kosten en slippage.</figcaption>
+            </figure>
+
+            <h2>7 stappen om de backtest dichter bij de werkelijkheid te brengen</h2>
+            <ol>
+                <li>Gebruik gesloten candles en uitvoering in de volgende candle.</li>
+                <li>Reken alle kosten mee.</li>
+                <li>Houd de regels eenvoudig.</li>
+                <li>Verzamel genoeg trades, liefst 100 of meer (<a href="../hoeveel-data-en-trades-backtest/">zie hoeveel</a>).</li>
+                <li>Test op veel markten die je vooraf koos.</li>
+                <li>Optimaliseer met walk-forward en beoordeel alleen out-of-sample.</li>
+                <li>Doe <a href="../paper-trading-of-backtesten/">paper trading</a> voordat je echt geld inzet.</li>
+            </ol>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/paper-trading-live-prices.webp" alt="Paper trading in BitLogic Backtester met live koersen: 23 trades, 39% winstpercentage, profit factor 1,50" width="1280" height="720" loading="lazy">
+                <figcaption>Een echte papersessie op de 200 munten met het meeste volume, candles van 30 minuten: 23 trades, 39% winnaars, profit factor 1,50, maximale drawdown −17,5% en gemiddeld 0,065% slippage.</figcaption>
+            </figure>
+
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Waarom wint mijn strategie in de backtest en verliest ze live?</h3>
+            <p>Meestal door overfitting, look-ahead of repainting, survivorship bias, ontbrekende kosten, te weinig trades of een veranderde markt. Echte kosten, uitvoering in de volgende candle, meerdere markten, walk-forward en paper trading beperken dat.</p>
+            <h3 class="faq-q">Is het normaal dat live slechter is?</h3>
+            <p>Ja. Zelfs een goede backtest valt meestal iets te mooi uit. Reken op lagere rendementen en een drawdown van 1,5 tot 2 keer die van de test.</p>
+            <h3 class="faq-q">Wat is look-ahead bias?</h3>
+            <p>De test gebruikt data die op het moment van de trade nog niet bekend waren, zoals een instap bij de opening van een candle op basis van het slot ervan.</p>
+            <h3 class="faq-q">Leidt optimaliseren altijd tot overfitting?</h3>
+            <p>Nee. Het probleem is vertrouwen op het beste trainingsresultaat. Met walk-forward worden instellingen beoordeeld op data die ze nooit zagen.</p>
+            <h3 class="faq-q">Heeft BitLogic Backtester last van look-ahead?</h3>
+            <p>Hij is gemaakt om dat te vermijden: signalen op gesloten candles, uitvoering bij de volgende opening, en vallen stop en koersdoel in dezelfde candle, dan telt de stop eerst.</p>
+
+            <h2>Conclusie</h2>
+            <p>Een backtest is zo eerlijk als zijn aannames. Gesloten candles, alle kosten, veel markten, genoeg trades en ongeziene data brengen de test dicht bij de werkelijkheid. En reken live toch op iets minder.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../walk-forward-test/" class="ghost-btn">Walk-forward-test →</a>
+            </div>
+
+            <p class="post-disclaimer">Niets op deze pagina is beleggingsadvies. BitLogic Backtester is een analysetool: hij voert geen echte transacties uit. Resultaten uit het verleden bieden geen garantie voor de toekomst. Liever in het Engels? Lees <a href="../../blog/why-backtest-wins-but-loses-live/" hreflang="en" lang="en">Why backtests fail live</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../walk-forward-test/" class="related-card">
+                        <h4>Walk-forward-test</h4>
+                        <p>Instellingen controleren op data die de strategie nooit zag.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../paper-trading-of-backtesten/" class="related-card">
+                        <h4>Paper trading of backtesten?</h4>
+                        <p>Hoe lang je test en wanneer je met echt geld begint.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>Profit factor, Sharpe en drawdown</h4>
+                        <p>Welke cijfers goed zijn in een backtest, met echte voorbeelden.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../nl/crypto-liquidatie-alerts/">Liquidatie-alerts</a>
+                        <a href="../../nl/funding-rate-alerts/">Funding-rate-alerts</a>
+                        <a href="../../nl/binance-screener/">Binance-screener</a>
+                        <a href="../../nl/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../nl/okx-screener/">OKX-screener</a>
+                        <a href="../../nl/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../nl/kraken-screener/">Kraken-screener</a>
+                        <a href="../../nl/crypto-backtesten-zonder-code/">Crypto backtesten zonder code</a>
+                        <a href="../../nl/backtester/">BitLogic Backtester</a>
+                        <a href="../../nl/wat-is-backtesten/">Wat is backtesten?</a>
+                        <a href="../../nl/profit-factor-sharpe-drawdown/">Profit factor, Sharpe en drawdown</a>
+                        <a href="../../nl/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../nl/waarom-backtest-live-faalt/">Waarom een backtest live faalt</a>
+                        <a href="../../nl/hoeveel-data-en-trades-backtest/">Hoeveel data en trades?</a>
+                        <a href="../../nl/paper-trading-of-backtesten/">Paper trading of backtesten?</a>
+                        <a href="../../nl/stop-loss-take-profit-indicatoren/">Stop-loss en take-profit</a>
+                        <a href="../../nl/crypto-strategie-optimaliseren/">Cryptostrategie optimaliseren</a>
+                        <a href="../../nl/tradingview-strategy-tester-alternatief/">Alternatief voor de Strategy Tester</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

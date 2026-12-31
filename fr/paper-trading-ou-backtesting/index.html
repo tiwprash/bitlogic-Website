@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Paper trading ou backtesting : lequel et quand ? | BitLogic</title>
+    <meta name="description" content="Qu’est-ce que le paper trading, en quoi il diffère du backtesting, combien de temps le pratiquer et quand une stratégie est prête pour l’argent réel.">
+    <link rel="canonical" href="https://bitlogic.info/fr/paper-trading-ou-backtesting/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/paper-trading-o-backtesting/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/paper-trading-ou-backtesting/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/paper-trading-ou-backtesting/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/paper-trading-oder-backtesting/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/paper-trading-of-backtesten/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/paper-trading-eller-backtesting/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/paper-trading-eller-backtesting/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/paper-trading-mi-backtest-mi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/paper-trading-vs-backtesting/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/paper-trading-vs-backtesting/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Paper trading ou backtesting : lequel et quand ? | BitLogic">
+    <meta property="og:description" content="Qu’est-ce que le paper trading, en quoi il diffère du backtesting, combien de temps le pratiquer et quand une stratégie est prête pour l’argent réel.">
+    <meta property="og:url" content="https://bitlogic.info/fr/paper-trading-ou-backtesting/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Paper trading ou backtesting : lequel et quand ? | BitLogic">
+    <meta name="twitter:description" content="Qu’est-ce que le paper trading, en quoi il diffère du backtesting, combien de temps le pratiquer et quand une stratégie est prête pour l’argent réel.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Paper trading ou backtesting : la différence et quand utiliser chacun",
+      "description": "Qu’est-ce que le paper trading, en quoi il diffère du backtesting, combien de temps le pratiquer et quand une stratégie est prête pour l’argent réel.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/paper-trading-ou-backtesting/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Paper trading"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce que le paper trading ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du trading aux prix réels avec de l’argent virtuel. La stratégie suit le marché et note le résultat sans envoyer d’ordre ni risquer d’argent. On parle aussi de forward testing ou de compte démo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Par quoi commencer ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Par le backtest. Il montre en quelques minutes si l’idée a fonctionné pendant des années. Ne passez au paper trading que ce qui y résiste."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de temps faire du paper trading ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Au moins deux semaines et 20 à 30 trades clôturés. Une stratégie journalière peut demander des mois : utilisez donc de nombreux symboles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il un compte de plateforme ou une clé API ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pas avec BitLogic Backtester. Il utilise des prix publics et n’envoie jamais d’ordre réel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on simuler des futures avec levier ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, avec funding et liquidation, le tout en argent virtuel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi le papier est-il moins bon que le backtest ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Presque toujours à cause du surajustement, du slippage, des frais ou d’un marché qui a changé. Comparez avec un backtest des mêmes bougies."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Paper trading",
+          "item": "https://bitlogic.info/fr/paper-trading-ou-backtesting/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">English</a>
+                            <a href="/es/paper-trading-o-backtesting/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/paper-trading-ou-backtesting/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/paper-trading-ou-backtesting/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/paper-trading-oder-backtesting/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/paper-trading-of-backtesten/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/paper-trading-eller-backtesting/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/paper-trading-eller-backtesting/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/paper-trading-mi-backtest-mi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/paper-trading-vs-backtesting/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Paper trading</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>Paper trading ou backtesting : la différence et quand utiliser chacun</h1>
+
+            <p><strong>En bref :</strong> le <strong>backtesting</strong> fait tourner une stratégie sur des données historiques pour voir ce qu’elle aurait donné. Le <strong>paper trading</strong> la fait tourner aux prix du direct, avec de l’argent virtuel, pour voir ce qu’elle donne maintenant. Faites les deux, dans cet ordre : le backtest élimine les idées en quelques minutes, le paper trading confirme les survivantes sur au moins deux semaines et 20 à 30 trades clôturés.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. Les exemples sont de vrais backtests réalisés dans BitLogic Backtester en novembre 2026. Contenu éducatif, pas un conseil en investissement. Les résultats passés ne garantissent pas les rendements futurs.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtesting-crypto-sans-code/" class="ghost-btn">Backtesting crypto sans coder →</a>
+            </div>
+
+            <h2>La différence</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Sujet</th><th>Backtesting</th><th>Paper trading</th><th>Trading réel</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Données</td><td>Historiques</td><td>En direct, nouvelles</td><td>En direct</td></tr>
+                        <tr><td>Argent</td><td>Aucun</td><td>Virtuel</td><td>Réel</td></tr>
+                        <tr><td>Vitesse</td><td>Des années en secondes</td><td>Temps réel</td><td>Temps réel</td></tr>
+                        <tr><td>Révèle le surajustement ?</td><td>Seulement en walk-forward</td><td>Oui</td><td>Oui, mais cher</td></tr>
+                        <tr><td>Teste vos émotions ?</td><td>Non</td><td>En partie</td><td>Oui</td></tr>
+                        <tr><td>Utilité</td><td>Filtrer les idées</td><td>Confirmer les survivantes</td><td>Stratégies vérifiées, petite taille</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Par quoi commencer ?</h2>
+            <p><strong>Par le backtest.</strong> En quelques minutes, il montre comment l’idée s’est comportée en hausse, en baisse et sans tendance. Le paper trading mettrait des mois à en dire autant. Seul le backtest montre ce que la stratégie a fait pendant la baisse de 2022 ; seul le paper trading la teste sur des données qui n’existaient pas quand vous l’avez créée. Entre les deux, un <a href="../test-walk-forward/">walk-forward</a> vaut la peine.</p>
+            <h2>Ce que le paper trading révèle</h2>
+            <ul>
+                <li><strong>Le surajustement :</strong> des réglages qui collaient au passé ne marchent plus.</li>
+                <li><strong>Les erreurs de look-ahead :</strong> des signaux qui semblaient parfaits arrivent plus tard.</li>
+                <li><strong>Le slippage</strong> réel, surtout sur les petites cryptos.</li>
+                <li><strong>Les frais et le <a href="../alertes-funding-rate/">funding</a></strong> qui mangent l’avantage.</li>
+                <li><strong>Les questions pratiques :</strong> combien de signaux arrivent ensemble, combien de temps durent les trades.</li>
+                <li><strong>Votre endurance :</strong> voir 10 pertes de suite en temps réel apprend beaucoup.</li>
+            </ul>
+            <p>Ce sont les mêmes causes que pour <a href="../pourquoi-backtest-echoue-en-reel/">un backtest qui échoue en réel</a>, découvertes gratuitement. Ce qu’il <strong>ne montre pas</strong> : le poids émotionnel de l’argent réel, les exécutions partielles et les pannes de plateforme. Commencez donc petit.</p>
+            <h2>Combien de temps ?</h2>
+            <p>Jusqu’à avoir assez de trades : au moins 20 à 30 clôturés et deux semaines.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Rythme</th><th>Trades par symbole</th><th>Durée conseillée</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bougies de 5 à 30 minutes</td><td>Plusieurs par semaine</td><td>2 à 4 semaines</td></tr>
+                        <tr><td>Bougies de 1 à 4 heures</td><td>Quelques-uns par mois</td><td>1 à 3 mois, ou de nombreux symboles</td></tr>
+                        <tr><td>Bougies journalières</td><td>Quelques-uns par an</td><td>3 mois ou plus avec 20 à 200 symboles</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Pas à pas dans BitLogic Backtester</h2>
+            <ol>
+                <li><strong>Commencez par le backtest</strong> sur des années de données (<a href="../backtesting-crypto-sans-code/">mode d’emploi</a>).</li>
+                <li><strong>Cliquez sur Paper trade et choisissez le marché :</strong> crypto spot ou futures, ou actions de 8 pays. Un symbole, votre liste ou une liste prête, comme les 200 cryptos au plus gros volume.</li>
+                <li><strong>Réglez le compte virtuel :</strong> capital de départ et nombre de trades ouverts en même temps.</li>
+                <li><strong>Laissez tourner.</strong> Les règles sont évaluées à la clôture de chaque bougie ; stops et objectifs suivent les prix du direct. Si vous fermez l’application, la session se met à jour à la réouverture et n’exécute pas en retard les entrées manquées.</li>
+                <li><strong>Accumulez des trades</strong> pendant au moins deux semaines.</li>
+                <li><strong>Passez en revue</strong> la liste « Before going live ».</li>
+            </ol>
+            <p>Il ne faut ni compte de plateforme ni clé API, et aucun ordre réel n’est envoyé. Les cours gratuits des actions peuvent avoir jusqu’à 15 minutes de retard selon la bourse.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/paper-trading-live-prices.webp" alt="Paper trading dans BitLogic Backtester en prix réels : 23 trades, 39 % de réussite, profit factor de 1,50" width="1280" height="720" loading="lazy">
+                <figcaption>Une vraie session de paper trading sur les 200 cryptos au plus gros volume, en bougies de 30 minutes : 23 trades, 39 % de réussite, profit factor de 1,50, drawdown maximal de −17,5 % et slippage moyen de 0,065 %.</figcaption>
+            </figure>
+
+            <p>Notez les 39 % de réussite pour un profit factor de 1,50 : un taux faible peut être rentable si les gains dépassent les pertes (<a href="../profit-factor-sharpe-drawdown/">comprendre ces chiffres</a>).</p>
+            <h2>Quand la stratégie est-elle prête ?</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Vérification</th><th>Réussie si</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Assez de trades</td><td>20 ou plus clôturés</td></tr>
+                        <tr><td>Assez de temps</td><td>14 jours ou plus</td></tr>
+                        <tr><td>Rentable après frais</td><td>Résultat supérieur à 0 et profit factor supérieur à 1</td></tr>
+                        <tr><td>Drawdown</td><td>Pire baisse de 25 % ou moins</td></tr>
+                        <tr><td>Exécution proche du signal</td><td>Slippage moyen de 0,10 % ou moins</td></tr>
+                        <tr><td>Frais face à l’avantage</td><td>Frais de 30 % au plus du gain des trades gagnants</td></tr>
+                        <tr><td>Cohérence</td><td>Résultat proche du backtest des mêmes bougies</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Même si tout est validé, l’application conseille de commencer petit.</p>
+            <h2>Erreurs fréquentes</h2>
+            <ul>
+                <li>Sauter le backtest et passer des mois sur une idée non vérifiée.</li>
+                <li>S’arrêter trop tôt, après quelques bons ou mauvais trades.</li>
+                <li>Utiliser un capital virtuel irréaliste.</li>
+                <li>Changer les règles en cours de route et juger l’ensemble.</li>
+                <li>Passer au réel à pleine taille juste après.</li>
+            </ul>
+            <p>BitLogic Backtester fonctionne sous Windows. Un compte BitLogic gratuit comprend <strong>3 backtests et 1 optimisation</strong>. Ensuite, le pass semaine coûte 3,50 $ US (paiement unique, 7 jours), et les formules mensuelle (4,99 $ US) et annuelle (49,99 $ US) comprennent aussi BitLogic Pro. L’application est en anglais.</p>
+            <p>Le paper trading fait partie des formules payantes.</p>
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">Qu’est-ce que le paper trading ?</h3>
+            <p>Du trading aux prix réels avec de l’argent virtuel. La stratégie suit le marché et note le résultat sans envoyer d’ordre ni risquer d’argent. On parle aussi de forward testing ou de compte démo.</p>
+            <h3 class="faq-q">Par quoi commencer ?</h3>
+            <p>Par le backtest. Il montre en quelques minutes si l’idée a fonctionné pendant des années. Ne passez au paper trading que ce qui y résiste.</p>
+            <h3 class="faq-q">Combien de temps faire du paper trading ?</h3>
+            <p>Au moins deux semaines et 20 à 30 trades clôturés. Une stratégie journalière peut demander des mois : utilisez donc de nombreux symboles.</p>
+            <h3 class="faq-q">Faut-il un compte de plateforme ou une clé API ?</h3>
+            <p>Pas avec BitLogic Backtester. Il utilise des prix publics et n’envoie jamais d’ordre réel.</p>
+            <h3 class="faq-q">Peut-on simuler des futures avec levier ?</h3>
+            <p>Oui, avec funding et liquidation, le tout en argent virtuel.</p>
+            <h3 class="faq-q">Pourquoi le papier est-il moins bon que le backtest ?</h3>
+            <p>Presque toujours à cause du surajustement, du slippage, des frais ou d’un marché qui a changé. Comparez avec un backtest des mêmes bougies.</p>
+
+            <h2>Conclusion</h2>
+            <p>Backtesting et paper trading sont les deux moitiés du même test. Regardez d’abord ce que la stratégie a donné sur des années, puis si elle marche sur des prix nouveaux, et seulement ensuite tradez pour de vrai, en petit.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../pourquoi-backtest-echoue-en-reel/" class="ghost-btn">Pourquoi un backtest échoue en réel →</a>
+            </div>
+
+            <p class="post-disclaimer">Rien sur cette page n’est un conseil en investissement. BitLogic Backtester est un outil d’analyse : il n’exécute aucun ordre réel. Les résultats passés ne garantissent pas les rendements futurs. Vous préférez l’anglais ? Lisez <a href="../../blog/paper-trading-vs-backtesting/" hreflang="en" lang="en">Paper trading vs backtesting</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../pourquoi-backtest-echoue-en-reel/" class="related-card">
+                        <h4>Pourquoi un backtest échoue en réel</h4>
+                        <p>Les six causes les plus courantes et leurs remèdes.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../backtesting-crypto-sans-code/" class="related-card">
+                        <h4>Backtesting crypto sans coder</h4>
+                        <p>Tester des règles sur l’historique, frais et funding compris.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                    <a href="../combien-de-donnees-et-trades-backtest/" class="related-card">
+                        <h4>Combien de données et de trades ?</h4>
+                        <p>Historique, marge d’erreur et test de la chance.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../fr/alertes-liquidation-crypto/">Alertes de liquidation</a>
+                        <a href="../../fr/alertes-funding-rate/">Alertes de funding rate</a>
+                        <a href="../../fr/screener-binance/">Screener Binance</a>
+                        <a href="../../fr/screener-futures-bybit/">Screener futures Bybit</a>
+                        <a href="../../fr/screener-okx/">Screener OKX</a>
+                        <a href="../../fr/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../fr/screener-kraken/">Screener Kraken</a>
+                        <a href="../../fr/backtesting-crypto-sans-code/">Backtesting crypto sans coder</a>
+                        <a href="../../fr/backtester/">BitLogic Backtester</a>
+                        <a href="../../fr/qu-est-ce-que-le-backtesting/">Qu’est-ce que le backtesting ?</a>
+                        <a href="../../fr/profit-factor-sharpe-drawdown/">Profit factor, Sharpe et drawdown</a>
+                        <a href="../../fr/test-walk-forward/">Test walk-forward</a>
+                        <a href="../../fr/pourquoi-backtest-echoue-en-reel/">Pourquoi un backtest échoue en réel</a>
+                        <a href="../../fr/combien-de-donnees-et-trades-backtest/">Combien de données et de trades ?</a>
+                        <a href="../../fr/paper-trading-ou-backtesting/">Paper trading ou backtesting ?</a>
+                        <a href="../../fr/stop-loss-take-profit-indicateurs/">Stop-loss et take-profit</a>
+                        <a href="../../fr/optimiseur-strategie-crypto/">Optimiseur de stratégie crypto</a>
+                        <a href="../../fr/alternative-strategy-tester-tradingview/">Alternative au Strategy Tester</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -110,12 +110,64 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Screener de criptomoedas grátis com alertas](https://bitlogic.info/pt/screener-criptomoedas-gratis/): o que faz um screener, como o BitLogic funciona, navegador ou app, corretoras, pares e preço
 - [Alternativa gratuita ao TradingView para alertas de cripto](https://bitlogic.info/pt/alternativa-tradingview-gratis/): limites de alertas do TradingView, painel ou regras, alertas com as próprias regras
 - [O que é o BitLogic?](https://bitlogic.info/pt/o-que-e-bitlogic/): dados principais, preços, corretoras, alertas, idiomas e limites
+- [Estratégia de recuperação do RSI](https://bitlogic.info/pt/estrategia-rsi-recuperacao/): Comprar sobrevenda só acima da EMA de 50 e com volume
+- [Estratégia de três EMAs](https://bitlogic.info/pt/estrategia-tres-emas/): EMA 9, 21 e 200 com volume: momentum a favor da tendência maior
+- [Estratégia SuperTrend com RSI](https://bitlogic.info/pt/estrategia-supertrend-rsi/): Viradas de tendência com momentum fresco, filtradas pelo RSI na zona neutra
+- [Estratégia MACD na linha zero](https://bitlogic.info/pt/estrategia-macd-cruzamento-zero/): Viradas iniciais: o MACD cruza com o histograma ainda do lado oposto
+- [Bollinger Squeeze](https://bitlogic.info/pt/estrategia-bollinger-squeeze/): Rompimentos depois de uma compressão das Bandas de Bollinger
+- [Estratégia VWAP Pullback](https://bitlogic.info/pt/estrategia-vwap-pullback/): Comprar correções intraday quando o preço recupera o VWAP com volume
+- [Estratégia RSI estocástico](https://bitlogic.info/pt/estrategia-rsi-estocastico/): Viradas rápidas em zonas extremas: %K cruza %D abaixo de 20 ou acima de 80
+- [Alertas de liquidação](https://bitlogic.info/pt/alertas-liquidacao-cripto/): Leia longs e shorts liquidados e escolha um limite sem ruído
+- [Alertas de funding rate](https://bitlogic.info/pt/alertas-funding-rate/): Veja quando longs ou shorts estão lotados e quanto isso custa
+- [Screener Binance](https://bitlogic.info/pt/screener-binance/): Alertas de RSI, EMA e volume em até 400 pares spot ou futuros
+- [Screener de futuros Bybit](https://bitlogic.info/pt/screener-futuros-bybit/): Pumps, picos de volume, rompimentos e tendências nos perpétuos
+- [Screener OKX](https://bitlogic.info/pt/screener-okx/): Até 400 pares spot ou perpétuos com as suas próprias regras
+- [Screener KuCoin](https://bitlogic.info/pt/screener-kucoin/): Rompimentos de altcoins entre os 400 pares mais negociados
+- [Screener Kraken](https://bitlogic.info/pt/screener-kraken/): Regras técnicas em 400 pares, algo que o Kraken Pro não faz
+- [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/pt/bitlogic-vs-tradingview-vs-3commas/): Alertas, gráficos ou robôs: três ferramentas, três tarefas
+- [Backtesting de cripto sem programar](https://bitlogic.info/pt/backtesting-cripto-sem-codigo/): Teste regras com dados históricos, taxas e funding
+- [BitLogic Backtester](https://bitlogic.info/pt/backtester/): O app para testar estratégias de cripto e ações no Windows
+- [O que é backtesting?](https://bitlogic.info/pt/o-que-e-backtesting/): Explicação simples e um teste real em 6 passos
+- [Profit factor, Sharpe e drawdown](https://bitlogic.info/pt/profit-factor-sharpe-drawdown/): Quais números são bons num backtest, com exemplos reais
+- [Teste walk-forward](https://bitlogic.info/pt/teste-walk-forward/): Como validar ajustes com dados que a estratégia nunca viu
+- [Por que o backtest falha ao vivo](https://bitlogic.info/pt/por-que-backtest-falha-ao-vivo/): As seis causas mais comuns e como corrigir cada uma
+- [Quantos dados e operações?](https://bitlogic.info/pt/quantos-dados-e-operacoes-backtest/): Histórico, margem de erro e teste de sorte
+- [Paper trading ou backtesting?](https://bitlogic.info/pt/paper-trading-ou-backtesting/): Por quanto tempo testar e quando passar ao dinheiro real
+- [Stop loss e take profit](https://bitlogic.info/pt/stop-loss-take-profit-indicadores/): ATR, tamanho da posição, trailing stop e indicadores
+- [Otimizador de estratégias cripto](https://bitlogic.info/pt/otimizador-estrategias-cripto/): Encontrar bons ajustes sem decorar o passado
+- [Alternativa ao Strategy Tester](https://bitlogic.info/pt/alternativa-strategy-tester-tradingview/): Comparação com o TradingView para testar estratégias
 
 ## En français (French)
 - [BitLogic en français](https://bitlogic.info/fr/): page d'accueil avec screener, alertes, plateformes, fonctions et questions fréquentes
 - [Screener crypto gratuit avec alertes en temps réel](https://bitlogic.info/fr/screener-crypto-gratuit/): à quoi sert un screener, comment fonctionne BitLogic, navigateur ou application, plateformes, paires en euro et prix
 - [Alternative gratuite à TradingView pour les alertes crypto](https://bitlogic.info/fr/alternative-tradingview-gratuite/): limites d'alertes de TradingView, tableau de bord ou règles, alertes sur ses propres règles
 - [Qu'est-ce que BitLogic ?](https://bitlogic.info/fr/qu-est-ce-que-bitlogic/): l'essentiel, prix, plateformes, alertes, langues et limites
+- [Stratégie de rebond RSI](https://bitlogic.info/fr/strategie-rsi-rebond/): Acheter la survente seulement au-dessus de l’EMA 50 et avec du volume
+- [Stratégie des trois EMA](https://bitlogic.info/fr/strategie-trois-ema/): EMA 9, 21 et 200 avec volume : le momentum dans le sens de la tendance
+- [Stratégie SuperTrend et RSI](https://bitlogic.info/fr/strategie-supertrend-rsi/): Retournements de tendance avec un momentum frais, filtrés par un RSI neutre
+- [Stratégie MACD près de zéro](https://bitlogic.info/fr/strategie-macd-croisement-zero/): Retournements précoces : le MACD croise, l’histogramme est encore à l’opposé
+- [Bollinger Squeeze](https://bitlogic.info/fr/strategie-bollinger-squeeze/): Les cassures après une compression des bandes de Bollinger
+- [Stratégie VWAP Pullback](https://bitlogic.info/fr/strategie-vwap-pullback/): Acheter les replis intraday quand le prix reprend le VWAP avec du volume
+- [Stratégie RSI stochastique](https://bitlogic.info/fr/strategie-rsi-stochastique/): Retournements rapides en zone extrême : %K croise %D sous 20 ou au-dessus de 80
+- [Alertes de liquidation](https://bitlogic.info/fr/alertes-liquidation-crypto/): Lire les longs et shorts liquidés et choisir un seuil sans bruit
+- [Alertes de funding rate](https://bitlogic.info/fr/alertes-funding-rate/): Voir quand longs ou shorts sont trop nombreux, et ce que cela coûte
+- [Screener Binance](https://bitlogic.info/fr/screener-binance/): Alertes RSI, EMA et volume sur jusqu’à 400 paires spot ou futures
+- [Screener futures Bybit](https://bitlogic.info/fr/screener-futures-bybit/): Pumps, pics de volume, cassures et tendances sur les perpétuels
+- [Screener OKX](https://bitlogic.info/fr/screener-okx/): Jusqu’à 400 paires spot ou perpétuelles avec vos propres règles
+- [Screener KuCoin](https://bitlogic.info/fr/screener-kucoin/): Les cassures d’altcoins parmi les 400 paires les plus échangées
+- [Screener Kraken](https://bitlogic.info/fr/screener-kraken/): Des règles techniques sur 400 paires, ce que Kraken Pro ne fait pas
+- [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/fr/bitlogic-vs-tradingview-vs-3commas/): Alertes, graphiques ou bots : trois outils, trois tâches
+- [Backtesting crypto sans coder](https://bitlogic.info/fr/backtesting-crypto-sans-code/): Tester des règles sur l’historique, frais et funding compris
+- [BitLogic Backtester](https://bitlogic.info/fr/backtester/): L’application Windows pour tester vos stratégies crypto et actions
+- [Qu’est-ce que le backtesting ?](https://bitlogic.info/fr/qu-est-ce-que-le-backtesting/): Une explication simple et un vrai test en 6 étapes
+- [Profit factor, Sharpe et drawdown](https://bitlogic.info/fr/profit-factor-sharpe-drawdown/): Les bons chiffres d’un backtest, avec des exemples réels
+- [Test walk-forward](https://bitlogic.info/fr/test-walk-forward/): Valider des réglages sur des données jamais vues
+- [Pourquoi un backtest échoue en réel](https://bitlogic.info/fr/pourquoi-backtest-echoue-en-reel/): Les six causes les plus courantes et leurs remèdes
+- [Combien de données et de trades ?](https://bitlogic.info/fr/combien-de-donnees-et-trades-backtest/): Historique, marge d’erreur et test de la chance
+- [Paper trading ou backtesting ?](https://bitlogic.info/fr/paper-trading-ou-backtesting/): Combien de temps tester et quand passer au réel
+- [Stop-loss et take-profit](https://bitlogic.info/fr/stop-loss-take-profit-indicateurs/): ATR, taille de position, stop suiveur et indicateurs
+- [Optimiseur de stratégie crypto](https://bitlogic.info/fr/optimiseur-strategie-crypto/): Trouver de bons réglages sans apprendre le passé par cœur
+- [Alternative au Strategy Tester](https://bitlogic.info/fr/alternative-strategy-tester-tradingview/): Comparaison avec TradingView pour tester ses stratégies
 
 ## Auf Deutsch (German)
 - [BitLogic auf Deutsch](https://bitlogic.info/de/): deutsche Startseite mit Screener, Alarmen, Börsen, Backtester und allen deutschen Ratgebern
@@ -191,21 +243,125 @@ Facts verified 16 December 2026 against BitLogic 1.0.50. Prices vary by country 
 - [Gratis crypto screener](https://bitlogic.info/nl/gratis-crypto-screener/): wat een crypto screener doet, hoe BitLogic werkt, browser of app, exchanges en prijzen
 - [Gratis alternatief voor TradingView](https://bitlogic.info/nl/gratis-tradingview-alternatief/): meldingslimieten van TradingView en meldingen op je eigen regels
 - [Wat is BitLogic?](https://bitlogic.info/nl/wat-is-bitlogic/): de belangrijkste feiten, prijzen, exchanges, talen en grenzen
+- [RSI-herstelstrategie](https://bitlogic.info/nl/rsi-herstelstrategie/): Oversold alleen kopen boven de EMA 50 en met volume
+- [Strategie met drie EMA’s](https://bitlogic.info/nl/drie-ema-strategie/): EMA 9, 21 en 200 met volume: momentum mee met de grote trend
+- [SuperTrend-strategie met RSI](https://bitlogic.info/nl/supertrend-rsi-strategie/): Trendwissels met vers momentum, gefilterd met een neutrale RSI
+- [MACD-strategie rond de nullijn](https://bitlogic.info/nl/macd-nullijn-strategie/): Vroege omslagen: de MACD kruist terwijl het histogram nog aan de andere kant staat
+- [Bollinger Squeeze](https://bitlogic.info/nl/bollinger-squeeze-strategie/): Uitbraken na het samenknijpen van de Bollinger Bands
+- [VWAP Pullback-strategie](https://bitlogic.info/nl/vwap-pullback-strategie/): Intraday correcties kopen als de koers met volume terug boven de VWAP komt
+- [Stochastische RSI-strategie](https://bitlogic.info/nl/stochastische-rsi-strategie/): Snelle omslagen in extreme zones: %K kruist %D onder 20 of boven 80
+- [Liquidatie-alerts](https://bitlogic.info/nl/crypto-liquidatie-alerts/): Lees geliquideerde longs en shorts en kies een drempel zonder ruis
+- [Funding-rate-alerts](https://bitlogic.info/nl/funding-rate-alerts/): Zie wanneer longs of shorts te vol zitten en wat dat kost
+- [Binance-screener](https://bitlogic.info/nl/binance-screener/): Alerts op RSI, EMA en volume voor tot 400 spot- of futuresparen
+- [Bybit-futuresscreener](https://bitlogic.info/nl/bybit-futures-screener/): Pumps, volumepieken, uitbraken en trends in de perpetuals
+- [OKX-screener](https://bitlogic.info/nl/okx-screener/): Tot 400 spotparen of perpetuals met je eigen regels
+- [KuCoin-screener](https://bitlogic.info/nl/kucoin-screener/): Altcoin-uitbraken onder de 400 meest verhandelde paren
+- [Kraken-screener](https://bitlogic.info/nl/kraken-screener/): Technische regels op 400 paren, iets wat Kraken Pro niet doet
+- [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/nl/bitlogic-vs-tradingview-vs-3commas/): Alerts, grafieken of bots: drie tools, drie taken
+- [Crypto backtesten zonder code](https://bitlogic.info/nl/crypto-backtesten-zonder-code/): Test regels op historische data, met kosten en funding
+- [BitLogic Backtester](https://bitlogic.info/nl/backtester/): De Windows-app om crypto- en aandelenstrategieën te testen
+- [Wat is backtesten?](https://bitlogic.info/nl/wat-is-backtesten/): Eenvoudige uitleg en een echte test in 6 stappen
+- [Profit factor, Sharpe en drawdown](https://bitlogic.info/nl/profit-factor-sharpe-drawdown/): Welke cijfers goed zijn in een backtest, met echte voorbeelden
+- [Walk-forward-test](https://bitlogic.info/nl/walk-forward-test/): Instellingen controleren op data die de strategie nooit zag
+- [Waarom een backtest live faalt](https://bitlogic.info/nl/waarom-backtest-live-faalt/): De zes meest voorkomende oorzaken en hoe je ze oplost
+- [Hoeveel data en trades?](https://bitlogic.info/nl/hoeveel-data-en-trades-backtest/): Historie, foutmarge en de geluktest
+- [Paper trading of backtesten?](https://bitlogic.info/nl/paper-trading-of-backtesten/): Hoe lang je test en wanneer je met echt geld begint
+- [Stop-loss en take-profit](https://bitlogic.info/nl/stop-loss-take-profit-indicatoren/): ATR, positiegrootte, trailing stop en indicatoren
+- [Cryptostrategie optimaliseren](https://bitlogic.info/nl/crypto-strategie-optimaliseren/): Goede instellingen vinden zonder het verleden uit het hoofd te leren
+- [Alternatief voor de Strategy Tester](https://bitlogic.info/nl/tradingview-strategy-tester-alternatief/): Vergelijking met TradingView voor het testen van strategieën
 
 ## På dansk (Danish)
 - [BitLogic på dansk](https://bitlogic.info/da/): forside med screener, alarmer, børser, funktioner og ofte stillede spørgsmål
 - [Gratis krypto screener](https://bitlogic.info/da/gratis-krypto-screener/): hvad en krypto screener gør, hvordan BitLogic virker, browser eller app, børser og priser
 - [Gratis alternativ til TradingView](https://bitlogic.info/da/gratis-tradingview-alternativ/): TradingViews alarmgrænser og alarmer på dine egne regler
 - [Hvad er BitLogic?](https://bitlogic.info/da/hvad-er-bitlogic/): de vigtigste fakta, priser, børser, sprog og begrænsninger
+- [RSI-vendingsstrategi](https://bitlogic.info/da/rsi-vendingsstrategi/): Køb kun oversolgt over EMA 50 og med volumen
+- [Strategi med tre EMA’er](https://bitlogic.info/da/tre-ema-strategi/): EMA 9, 21 og 200 med volumen: momentum i den store trends retning
+- [SuperTrend-strategi med RSI](https://bitlogic.info/da/supertrend-rsi-strategi/): Trendskift med frisk momentum, filtreret med en neutral RSI
+- [MACD-strategi ved nullinjen](https://bitlogic.info/da/macd-nullinje-strategi/): Tidlige skift: MACD krydser, mens histogrammet stadig er på den anden side
+- [Bollinger Squeeze](https://bitlogic.info/da/bollinger-squeeze-strategi/): Udbrud efter en indsnævring af Bollinger-båndene
+- [VWAP Pullback-strategi](https://bitlogic.info/da/vwap-pullback-strategi/): Køb intraday-korrektioner, når kursen generobrer VWAP med volumen
+- [Stokastisk RSI-strategi](https://bitlogic.info/da/stokastisk-rsi-strategi/): Hurtige vendinger i yderzoner: %K krydser %D under 20 eller over 80
+- [Likvidationsalarmer](https://bitlogic.info/da/krypto-likvidationsalarmer/): Læs likviderede longs og shorts, og vælg en grænse uden støj
+- [Funding rate-alarmer](https://bitlogic.info/da/funding-rate-alarmer/): Se, hvornår longs eller shorts er overfyldte, og hvad det koster
+- [Binance-screener](https://bitlogic.info/da/binance-screener/): Alarmer på RSI, EMA og volumen for op til 400 spot- eller futurespar
+- [Bybit-futuresscreener](https://bitlogic.info/da/bybit-futures-screener/): Pumps, volumenspring, udbrud og trends i perpetuals
+- [OKX-screener](https://bitlogic.info/da/okx-screener/): Op til 400 spotpar eller perpetuals med dine egne regler
+- [KuCoin-screener](https://bitlogic.info/da/kucoin-screener/): Altcoin-udbrud blandt de 400 mest handlede par
+- [Kraken-screener](https://bitlogic.info/da/kraken-screener/): Tekniske regler på 400 par, som Kraken Pro ikke kan
+- [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/da/bitlogic-vs-tradingview-vs-3commas/): Alarmer, grafer eller bots: tre værktøjer, tre opgaver
+- [Krypto-backtesting uden kode](https://bitlogic.info/da/krypto-backtesting-uden-kode/): Test regler på historiske data med gebyrer og funding
+- [BitLogic Backtester](https://bitlogic.info/da/backtester/): Windows-appen til test af krypto- og aktiestrategier
+- [Hvad er backtesting?](https://bitlogic.info/da/hvad-er-backtesting/): Enkel forklaring og en rigtig test i 6 trin
+- [Profit factor, Sharpe og drawdown](https://bitlogic.info/da/profit-factor-sharpe-drawdown/): Hvilke tal der er gode i en backtest, med rigtige eksempler
+- [Walk-forward-test](https://bitlogic.info/da/walk-forward-test/): Kontrollér indstillinger på data, strategien aldrig har set
+- [Hvorfor en backtest fejler live](https://bitlogic.info/da/hvorfor-backtest-fejler-live/): De seks mest almindelige årsager, og hvad du gør ved dem
+- [Hvor mange data og handler?](https://bitlogic.info/da/hvor-mange-data-og-handler-backtest/): Historik, fejlmargin og heldtesten
+- [Paper trading eller backtesting?](https://bitlogic.info/da/paper-trading-eller-backtesting/): Hvor længe du tester, og hvornår du går live
+- [Stop-loss og take-profit](https://bitlogic.info/da/stop-loss-take-profit-indikatorer/): ATR, positionsstørrelse, trailing stop og indikatorer
+- [Optimering af kryptostrategi](https://bitlogic.info/da/optimering-af-kryptostrategi/): Find gode indstillinger uden at lære fortiden udenad
+- [Alternativ til Strategy Tester](https://bitlogic.info/da/alternativ-til-tradingview-strategy-tester/): Sammenligning med TradingView til test af strategier
 
 ## På norsk (Norwegian)
 - [BitLogic på norsk](https://bitlogic.info/no/): forside med screener, varsler, børser, funksjoner og vanlige spørsmål
 - [Gratis krypto screener](https://bitlogic.info/no/gratis-krypto-screener/): hva en krypto screener gjør, hvordan BitLogic virker, nettleser eller app, børser og priser
 - [Gratis alternativ til TradingView](https://bitlogic.info/no/gratis-tradingview-alternativ/): TradingViews varselgrenser og varsler på dine egne regler
 - [Hva er BitLogic?](https://bitlogic.info/no/hva-er-bitlogic/): de viktigste fakta, priser, børser, språk og begrensninger
+- [RSI-vendingsstrategi](https://bitlogic.info/no/rsi-vendingsstrategi/): Kjøp bare oversolgt over EMA 50 og med volum
+- [Strategi med tre EMA-er](https://bitlogic.info/no/tre-ema-strategi/): EMA 9, 21 og 200 med volum: momentum i retning av den store trenden
+- [SuperTrend-strategi med RSI](https://bitlogic.info/no/supertrend-rsi-strategi/): Trendskifter med ferskt momentum, filtrert med en nøytral RSI
+- [MACD-strategi ved nullinjen](https://bitlogic.info/no/macd-nullinje-strategi/): Tidlige skifter: MACD krysser mens histogrammet fortsatt er på den andre siden
+- [Bollinger Squeeze](https://bitlogic.info/no/bollinger-squeeze-strategi/): Utbrudd etter at Bollinger-båndene har snevret seg inn
+- [VWAP Pullback-strategi](https://bitlogic.info/no/vwap-pullback-strategi/): Kjøp korreksjoner intradag når kursen tar tilbake VWAP med volum
+- [Stokastisk RSI-strategi](https://bitlogic.info/no/stokastisk-rsi-strategi/): Raske vendinger i yttersoner: %K krysser %D under 20 eller over 80
+- [Likvidasjonsvarsler](https://bitlogic.info/no/krypto-likvidasjonsvarsler/): Les likviderte longer og shorter, og velg en terskel uten støy
+- [Funding rate-varsler](https://bitlogic.info/no/funding-rate-varsler/): Se når longer eller shorter er overfylt, og hva det koster
+- [Binance-screener](https://bitlogic.info/no/binance-screener/): Varsler på RSI, EMA og volum for opptil 400 spot- eller futurespar
+- [Bybit-futuresscreener](https://bitlogic.info/no/bybit-futures-screener/): Pumper, volumtopper, utbrudd og trender i perpetuals
+- [OKX-screener](https://bitlogic.info/no/okx-screener/): Opptil 400 spotpar eller perpetuals med dine egne regler
+- [KuCoin-screener](https://bitlogic.info/no/kucoin-screener/): Altcoin-utbrudd blant de 400 mest handlede parene
+- [Kraken-screener](https://bitlogic.info/no/kraken-screener/): Tekniske regler på 400 par, noe Kraken Pro ikke har
+- [BitLogic vs TradingView vs 3Commas](https://bitlogic.info/no/bitlogic-vs-tradingview-vs-3commas/): Varsler, grafer eller boter: tre verktøy, tre oppgaver
+- [Krypto-backtesting uten kode](https://bitlogic.info/no/krypto-backtesting-uten-kode/): Test regler på historiske data med gebyrer og funding
+- [BitLogic Backtester](https://bitlogic.info/no/backtester/): Windows-appen for testing av krypto- og aksjestrategier
+- [Hva er backtesting?](https://bitlogic.info/no/hva-er-backtesting/): Enkel forklaring og en ekte test i 6 trinn
+- [Profit factor, Sharpe og drawdown](https://bitlogic.info/no/profit-factor-sharpe-drawdown/): Hvilke tall som er gode i en backtest, med ekte eksempler
+- [Walk-forward-test](https://bitlogic.info/no/walk-forward-test/): Kontroller innstillinger på data strategien aldri har sett
+- [Hvorfor en backtest svikter live](https://bitlogic.info/no/hvorfor-backtest-svikter-live/): De seks vanligste årsakene, og hva du gjør med dem
+- [Hvor mye data og hvor mange handler?](https://bitlogic.info/no/hvor-mye-data-og-handler-backtest/): Historikk, feilmargin og flakstesten
+- [Paper trading eller backtesting?](https://bitlogic.info/no/paper-trading-eller-backtesting/): Hvor lenge du tester, og når du går live
+- [Stop-loss og take-profit](https://bitlogic.info/no/stop-loss-take-profit-indikatorer/): ATR, posisjonsstørrelse, trailing stop og indikatorer
+- [Optimalisering av kryptostrategi](https://bitlogic.info/no/optimalisere-kryptostrategi/): Finn gode innstillinger uten å pugge fortiden
+- [Alternativ til Strategy Tester](https://bitlogic.info/no/alternativ-til-tradingview-strategy-tester/): Sammenligning med TradingView for testing av strategier
 
 ## 简体中文 (Simplified Chinese)
 - [BitLogic 中文版](https://bitlogic.info/zh/): 首页，包含筛选器、提醒、交易所、功能和常见问题
 - [免费加密货币筛选器](https://bitlogic.info/zh/crypto-screener/): 筛选器的作用、BitLogic 的使用方法、浏览器版与应用的区别、交易所和价格
 - [TradingView 免费替代方案](https://bitlogic.info/zh/tradingview-alternative/): TradingView 的提醒数量限制，以及按自己的规则设置提醒
 - [BitLogic 是什么？](https://bitlogic.info/zh/what-is-bitlogic/): 主要信息、价格、交易所、语言和限制
+- [RSI 反转反弹策略](https://bitlogic.info/zh/rsi-reversal-strategy/): 只在 EMA 50 之上且放量时买入超卖反弹
+- [三均线（EMA）策略](https://bitlogic.info/zh/triple-ema-strategy/): EMA 9、21、200 加成交量：顺着大趋势的动量
+- [SuperTrend 加 RSI 策略](https://bitlogic.info/zh/supertrend-rsi-strategy/): 用中性区间的 RSI 过滤，捕捉动量刚启动的趋势反转
+- [MACD 零轴交叉策略](https://bitlogic.info/zh/macd-zero-line-strategy/): 早期反转：MACD 已交叉，柱状图仍在零轴另一侧
+- [布林带收口突破策略](https://bitlogic.info/zh/bollinger-squeeze-strategy/): 布林带收窄之后的突破行情
+- [VWAP 回调策略](https://bitlogic.info/zh/vwap-pullback-strategy/): 价格放量重新站上 VWAP 时，买入日内回调
+- [随机 RSI（StochRSI）策略](https://bitlogic.info/zh/stochastic-rsi-strategy/): 极端区域的快速反转：%K 在 20 以下或 80 以上穿过 %D
+- [爆仓提醒](https://bitlogic.info/zh/crypto-liquidation-alerts/): 读懂多头和空头爆仓，选择没有噪音的阈值
+- [资金费率提醒](https://bitlogic.info/zh/funding-rate-alerts/): 看清多头或空头何时过于拥挤，以及代价是多少
+- [币安（Binance）筛选器](https://bitlogic.info/zh/binance-screener/): 对最多 400 个现货或合约交易对设置 RSI、EMA 和成交量提醒
+- [Bybit 合约筛选器](https://bitlogic.info/zh/bybit-futures-screener/): 永续合约中的拉升、成交量激增、突破和趋势
+- [OKX 筛选器](https://bitlogic.info/zh/okx-screener/): 用自己的规则检查最多 400 个现货交易对或永续合约
+- [KuCoin 筛选器](https://bitlogic.info/zh/kucoin-screener/): 在成交量最高的 400 个交易对中寻找山寨币突破
+- [Kraken 筛选器](https://bitlogic.info/zh/kraken-screener/): 在 400 个交易对上运行技术规则，这是 Kraken Pro 没有的功能
+- [BitLogic、TradingView 和 3Commas 对比](https://bitlogic.info/zh/bitlogic-vs-tradingview-vs-3commas/): 提醒、图表还是机器人：三款工具，三种任务
+- [无代码加密货币回测](https://bitlogic.info/zh/no-code-crypto-backtesting/): 用历史数据测试规则，计入手续费和资金费率
+- [BitLogic Backtester](https://bitlogic.info/zh/backtester/): 在 Windows 上测试加密货币和股票策略的应用
+- [什么是回测？](https://bitlogic.info/zh/what-is-backtesting/): 简单解释，以及 6 个步骤的真实测试
+- [盈利因子、夏普比率和回撤](https://bitlogic.info/zh/profit-factor-sharpe-drawdown/): 回测中哪些数值算好，附真实示例
+- [步进测试（Walk-Forward）](https://bitlogic.info/zh/walk-forward-testing/): 用策略从未见过的数据检验参数
+- [为什么回测在实盘中失效](https://bitlogic.info/zh/why-backtest-fails-live/): 六个最常见的原因及解决方法
+- [需要多少数据和交易？](https://bitlogic.info/zh/how-much-data-for-backtesting/): 历史长度、误差范围和运气检验
+- [模拟交易还是回测？](https://bitlogic.info/zh/paper-trading-vs-backtesting/): 应该测试多久，何时进入实盘
+- [止损与止盈设置](https://bitlogic.info/zh/stop-loss-take-profit-indicators/): ATR、仓位大小、移动止损和指标
+- [加密货币策略优化器](https://bitlogic.info/zh/crypto-strategy-optimizer/): 找到好参数，而不是死记过去
+- [策略测试器替代方案](https://bitlogic.info/zh/tradingview-strategy-tester-alternative/): 与 TradingView 在策略测试方面的对比

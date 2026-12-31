@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>什么是回测？无需编程的入门指南 | BitLogic</title>
+    <meta name="description" content="用通俗语言解释回测：如何不写代码、用 6 个步骤测试股票或加密货币策略，如何看懂报告，以及有哪些回测工具可以选择。">
+    <link rel="canonical" href="https://bitlogic.info/zh/what-is-backtesting/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/what-is-backtesting-without-coding/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/que-es-backtesting/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/o-que-e-backtesting/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/qu-est-ce-que-le-backtesting/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/was-ist-backtesting/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/wat-is-backtesten/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/hvad-er-backtesting/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/hva-er-backtesting/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/backtest-nedir/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/what-is-backtesting/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/what-is-backtesting-without-coding/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="什么是回测？无需编程的入门指南 | BitLogic">
+    <meta property="og:description" content="用通俗语言解释回测：如何不写代码、用 6 个步骤测试股票或加密货币策略，如何看懂报告，以及有哪些回测工具可以选择。">
+    <meta property="og:url" content="https://bitlogic.info/zh/what-is-backtesting/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="什么是回测？无需编程的入门指南 | BitLogic">
+    <meta name="twitter:description" content="用通俗语言解释回测：如何不写代码、用 6 个步骤测试股票或加密货币策略，如何看懂报告，以及有哪些回测工具可以选择。">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "什么是回测？如何不写代码测试股票和加密货币策略",
+      "description": "用通俗语言解释回测：如何不写代码、用 6 个步骤测试股票或加密货币策略，如何看懂报告，以及有哪些回测工具可以选择。",
+      "inLanguage": "zh-Hans",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/zh/what-is-backtesting/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic 团队",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "用简单的话说，什么是回测？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "就是用过去的价格检验交易规则，看看会赚多少或亏多少，然后再决定是否使用真实资金。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要会编程吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。在 BitLogic Backtester 中，您通过菜单组合规则，例如“RSI(14) 上穿 30”，并用“且 / 或”连接。不需要 Python，也不需要 Pine Script。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "回测对股票和加密货币都有用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有用，方法相同。但交易时间、成本和历史数据不同，所以同一条规则可能在一个市场有效，在另一个市场失败。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "回测可靠吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它的可靠程度取决于假设。有真实成本、足够的交易、多个市场和未见过的数据，回测很有帮助，但仍不能保证未来。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要多少年的数据？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "日线建议 5 到 10 年或更长，并包含上涨、下跌和震荡阶段。关键是至少积累 100 笔交易。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic Backtester 免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以免费开始：免费的 BitLogic 账户包含 3 次回测和 1 次优化。周卡 3.50 美元（一次性付费），月度方案（4.99 美元）和年度方案（49.99 美元）还包含筛选器应用的 BitLogic Pro。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://bitlogic.info/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "什么是回测",
+          "item": "https://bitlogic.info/zh/what-is-backtesting/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">跳到正文</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../zh/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../zh/crypto-screener/">筛选器</a>
+                    <a href="../../zh/tradingview-alternative/">TradingView 替代方案</a>
+                    <a href="../../zh/what-is-bitlogic/">BitLogic 是什么</a>
+                    <a href="../../zh/#zhinan">指南</a>
+                    <a href="../../crypto-screener/app.html?lang=zh">试用筛选器</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ZH</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/what-is-backtesting-without-coding/" hreflang="en" lang="en">English</a>
+                            <a href="/es/que-es-backtesting/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/o-que-e-backtesting/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/qu-est-ce-que-le-backtesting/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/was-ist-backtesting/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/wat-is-backtesten/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/hvad-er-backtesting/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/hva-er-backtesting/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/backtest-nedir/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/what-is-backtesting/" hreflang="zh" lang="zh" aria-current="page">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">免费下载 ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone 和 iPad（App Store）</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android（Google Play）</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows（Microsoft Store）</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester（Windows）</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="当前位置" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">首页</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">什么是回测</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">回测</span>
+                <span>作者： <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic 团队</a></span>
+                <span>发布于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+                <span>更新于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+            </div>
+
+            <h1>什么是回测？如何不写代码测试股票和加密货币策略</h1>
+
+            <p><strong>简要说明：</strong><strong>回测</strong>就是把策略的明确规则用在历史价格上，看看它过去会有怎样的表现，然后再决定是否投入资金。您不需要会编程：在无代码回测工具里，“RSI(14) 上穿 30 时买入”这样的规则可以从菜单中组合出来。股票和加密货币的方法相同，不同的是交易时间、成本和历史数据的长度。</p>
+            <p class="post-disclaimer">作者：BitLogic 团队。发布于 2026 年 12 月 31 日。文中示例均为 2026 年 11 月在 BitLogic Backtester 中完成的真实回测。本文仅供学习，不构成投资建议。过往结果不保证未来收益。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 次免费回测 · Windows</span><span class="btn-large">下载 BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">BitLogic Backtester →</a>
+            </div>
+
+            <h2>回测是什么？</h2>
+            <p>可以把它看作交易想法的飞行模拟器。与其在真实市场中才发现“突破 20 日高点买入”在震荡行情里会亏钱，不如用多年数据在几秒钟内、零风险地得到答案。每个回测都有四部分：</p>
+            <ul>
+                <li><strong>市场和数据：</strong>代码（AAPL、NVDA、BTCUSDT）、K 线周期和时间范围。</li>
+                <li><strong>入场规则：</strong>例如“收盘价高于 200 日 EMA，且 RSI(14) 低于 30”。</li>
+                <li><strong>出场规则：</strong>反向信号、止损、止盈或移动止损。</li>
+                <li><strong>成本和仓位：</strong>手续费、滑点、仓位大小，以及加密货币合约的资金费率。</li>
+            </ul>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>方法</th><th>使用什么</th><th>速度</th><th>用途</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>回测</td><td>历史数据</td><td>几秒钟测试多年</td><td>筛选想法，衡量风险</td></tr>
+                        <tr><td>模拟交易</td><td>实时价格，虚拟资金</td><td>实时</td><td>用新数据确认</td></tr>
+                        <tr><td>真实交易</td><td>真实资金</td><td>实时</td><td>完成前两步之后</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>股票与加密货币的区别</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>主题</th><th>股票</th><th>加密货币</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>交易时间</td><td>仅开市时间，可能跳空开盘</td><td>全天候，每周 7 天</td></tr>
+                        <tr><td>每年日线数量</td><td>约 250 根</td><td>365 根</td></tr>
+                        <tr><td>成本</td><td>佣金、价差和滑点</td><td>挂单/吃单手续费、滑点、合约资金费率</td></tr>
+                        <tr><td>历史数据</td><td>往往有几十年</td><td>从币种上线开始</td></tr>
+                        <tr><td>波动</td><td>较低</td><td>较高，跌幅超过 50% 很常见</td></tr>
+                        <tr><td>幸存者偏差</td><td>破产的公司</td><td>消失的币种</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>6 个步骤完成回测，无需代码</h2>
+            <p>示例是经典的趋势策略 <strong>Turtle Breakout</strong>，先用于比特币，再用于 NVIDIA 股票。</p>
+            <h3>1. 市场、K 线和时间范围</h3>
+            <p>新建策略，或打开 16 个模板中的一个。选择 Stocks 或 Crypto、代码和 K 线周期。初次测试建议用日线和至少 5 年数据，以涵盖上涨、下跌和震荡行情。</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/no-code-backtest-strategy-builder.webp" alt="BitLogic Backtester 的无代码策略构建界面，显示 Turtle Breakout 模板" width="1280" height="720" loading="lazy">
+                <figcaption>无代码构建界面：左侧是市场、代码、K 线和时间范围，右侧是用简单英文写成的规则。</figcaption>
+            </figure>
+
+            <h3>2 和 3. 入场与出场规则</h3>
+            <p>在 <strong>Buy rules</strong> 和 <strong>Close long when</strong> 中通过菜单设置条件。Turtle Breakout 在突破 20 日高点时买入，跌破 10 日低点时离场：</p>
+            <pre class="rule-block"><code>BUY WHEN
+Close [this candle]
+Is Greater Than
+Donchian Upper (20) [1 ago]
+
+CLOSE WHEN
+Close [this candle]
+Is Less Than
+Donchian Lower (10) [1 ago]</code></pre>
+            <p>您还可以在 Risk & Profit Exits 中添加止损、止盈或移动止损。请看<a href="../stop-loss-take-profit-indicators/">如何设置止损和目标价</a>。</p>
+            <h3>4. 真实的成本</h3>
+            <p>填写您的券商或交易所的手续费和滑点。新手最常跳过这一步，而这正是许多“惊人”策略实盘失败的主要原因。</p>
+            <h3>5. 运行并阅读报告</h3>
+            <p>点击 <strong>Run Backtest</strong>。报告先给出评价，然后是对比、资金曲线和关键数据。</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp" alt="BitLogic Backtester 中 BTCUSDT 的 Turtle Breakout 结果：+805.5%，买入并持有 +704.1%，最大回撤 54.2%，35 笔交易" width="1280" height="720" loading="lazy">
+                <figcaption>BTCUSDT 日线 Turtle Breakout，2019 年 11 月至 2026 年 11 月：+805.5%，买入并持有为 +704.1%；最大回撤 54.2%，只有 35 笔交易。应用的评价是“Promising, with caveats”（有潜力，但有保留）。</figcaption>
+            </figure>
+
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>指标</th><th>说明什么</th><th>参考</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>收益与持有对比</td><td>交易是否值得</td><td>跑不赢持有，就不值得费力</td></tr>
+                        <tr><td>最大回撤</td><td>从高点算起的最大跌幅</td><td>您能承受吗？</td></tr>
+                        <tr><td>盈利因子</td><td>总盈利 ÷ 总亏损</td><td>高于 1.3 尚可，高于 1.75 较强</td></tr>
+                        <tr><td>胜率</td><td>盈利交易的比例</td><td>趋势策略常低于 50%</td></tr>
+                        <tr><td>夏普比率</td><td>每单位波动的收益</td><td>高于 1 为好</td></tr>
+                        <tr><td>交易次数</td><td>是否可能只是运气</td><td>少于 20 笔太少，100 笔以上更好</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>6. 排除运气</h3>
+            <ul>
+                <li><strong>在多个市场测试：</strong>使用“Test on many”。</li>
+                <li><strong>与持有对比：</strong>同样的规则跑赢了比特币，却明显输给了 NVIDIA 股票。</li>
+                <li><strong>用<a href="../walk-forward-testing/">步进测试</a>优化。</strong></li>
+                <li><strong>投入资金前先做<a href="../paper-trading-vs-backtesting/">模拟交易</a>。</strong></li>
+            </ul>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/nvidia-backtest-vs-buy-and-hold.webp" alt="BitLogic Backtester 对 NVIDIA 的 Turtle Breakout 评价：+481.1%，买入并持有 +2,954.0%" width="1280" height="720" loading="lazy">
+                <figcaption>同样的规则用在 NVIDIA 上也赚钱，但远不如一直持有股票：+481.1% 对 +2,954.0%。评价是“Underperformed buy &amp; hold”（跑输买入并持有）。</figcaption>
+            </figure>
+
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="BitLogic Backtester 多市场测试：Turtle Breakout 用于 10 种加密货币，9 种盈利，共 334 笔交易" width="1280" height="720" loading="lazy">
+                <figcaption>同样的规则用于 10 种加密货币：9 种盈利，7 种跑赢持有，共 334 笔交易。</figcaption>
+            </figure>
+
+            <h2>该选哪种工具？</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>工具</th><th>需要编程吗？</th><th>市场</th><th>免费选项</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>BitLogic Backtester</td><td>不需要</td><td>8 个国家的股票，加密货币现货和合约</td><td>3 次回测和 1 次优化</td></tr>
+                        <tr><td>TradingView 策略测试器</td><td>自定义规则需要 Pine Script</td><td>大多数市场</td><td>免费方案，有限制</td></tr>
+                        <tr><td>MetaTrader 5</td><td>自定义规则需要 MQL5</td><td>以外汇和差价合约为主</td><td>随平台免费</td></tr>
+                        <tr><td>QuantConnect</td><td>需要（Python 或 C#）</td><td>股票、期货、外汇、加密货币</td><td>免费方案</td></tr>
+                        <tr><td>Backtrader、vectorbt</td><td>需要（Python）</td><td>您自备的数据</td><td>开源</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>功能和方案会变化，请查看各官方网站。BitLogic 与这些工具没有关联。</p>
+            <h2>常见错误</h2>
+            <ul>
+                <li>忽略手续费和滑点。</li>
+                <li>相信寥寥几笔交易。请看<a href="../how-much-data-for-backtesting/">需要多少数据</a>。</li>
+                <li>不断调整参数，直到过去看起来完美。</li>
+                <li>只测试今天的赢家。</li>
+                <li>不与买入并持有对比。</li>
+            </ul>
+
+            <h2>常见问题</h2>
+            <h3 class="faq-q">用简单的话说，什么是回测？</h3>
+            <p>就是用过去的价格检验交易规则，看看会赚多少或亏多少，然后再决定是否使用真实资金。</p>
+            <h3 class="faq-q">需要会编程吗？</h3>
+            <p>不需要。在 BitLogic Backtester 中，您通过菜单组合规则，例如“RSI(14) 上穿 30”，并用“且 / 或”连接。不需要 Python，也不需要 Pine Script。</p>
+            <h3 class="faq-q">回测对股票和加密货币都有用吗？</h3>
+            <p>有用，方法相同。但交易时间、成本和历史数据不同，所以同一条规则可能在一个市场有效，在另一个市场失败。</p>
+            <h3 class="faq-q">回测可靠吗？</h3>
+            <p>它的可靠程度取决于假设。有真实成本、足够的交易、多个市场和未见过的数据，回测很有帮助，但仍不能保证未来。</p>
+            <h3 class="faq-q">需要多少年的数据？</h3>
+            <p>日线建议 5 到 10 年或更长，并包含上涨、下跌和震荡阶段。关键是至少积累 100 笔交易。</p>
+            <h3 class="faq-q">BitLogic Backtester 免费吗？</h3>
+            <p>可以免费开始：免费的 BitLogic 账户包含 3 次回测和 1 次优化。周卡 3.50 美元（一次性付费），月度方案（4.99 美元）和年度方案（49.99 美元）还包含筛选器应用的 BitLogic Pro。</p>
+
+            <h2>结论</h2>
+            <p>回测是判断一个想法是否可行的最低成本方式。写出明确的规则，计入成本，与持有对比，并在多个市场和模拟交易中确认，然后再考虑投入资金。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 次免费回测 · Windows</span><span class="btn-large">下载 BitLogic Backtester</span></div>
+                </a>
+                <a href="../profit-factor-sharpe-drawdown/" class="ghost-btn">盈利因子、夏普比率和回撤 →</a>
+            </div>
+
+            <p class="post-disclaimer">本页内容不构成投资建议。BitLogic Backtester 是分析工具，不会执行真实交易。过往结果不保证未来收益。 想看英文版？请阅读<a href="../../blog/what-is-backtesting-without-coding/" hreflang="en" lang="en">What is backtesting?</a>。</p>
+
+            <div class="related-strategies">
+                <h3>继续阅读</h3>
+                <div class="related-grid">
+                    <a href="../no-code-crypto-backtesting/" class="related-card">
+                        <h4>无代码加密货币回测</h4>
+                        <p>用历史数据测试规则，计入手续费和资金费率。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../profit-factor-sharpe-drawdown/" class="related-card">
+                        <h4>盈利因子、夏普比率和回撤</h4>
+                        <p>回测中哪些数值算好，附真实示例。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../how-much-data-for-backtesting/" class="related-card">
+                        <h4>需要多少数据和交易？</h4>
+                        <p>历史长度、误差范围和运气检验。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">带提醒和无代码策略的加密货币筛选器，适用于 iPhone、Android、Windows 和网页。</p>
+                    <p class="disclaimer">
+                        <strong>提示：</strong> BitLogic 是技术分析工具和市场扫描器，与本网站提到的任何交易所均无关联，不提供财务建议，也不代您执行交易。部分国家和地区限制或禁止加密货币交易，请先了解并遵守当地法律，并自行研究后再做决定。
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>简体中文</h4>
+                    <div class="footer-links">
+                        <a href="../../zh/">首页</a>
+                        <a href="../../zh/crypto-screener/">免费加密货币筛选器</a>
+                        <a href="../../zh/tradingview-alternative/">TradingView 免费替代方案</a>
+                        <a href="../../zh/what-is-bitlogic/">BitLogic 是什么？</a>
+                        <a href="../../zh/bitlogic-vs-tradingview-vs-3commas/">BitLogic、TradingView 和 3Commas 对比</a>
+                        <a href="../../zh/crypto-liquidation-alerts/">爆仓提醒</a>
+                        <a href="../../zh/funding-rate-alerts/">资金费率提醒</a>
+                        <a href="../../zh/binance-screener/">币安（Binance）筛选器</a>
+                        <a href="../../zh/bybit-futures-screener/">Bybit 合约筛选器</a>
+                        <a href="../../zh/okx-screener/">OKX 筛选器</a>
+                        <a href="../../zh/kucoin-screener/">KuCoin 筛选器</a>
+                        <a href="../../zh/kraken-screener/">Kraken 筛选器</a>
+                        <a href="../../zh/no-code-crypto-backtesting/">无代码加密货币回测</a>
+                        <a href="../../zh/backtester/">BitLogic Backtester</a>
+                        <a href="../../zh/what-is-backtesting/">什么是回测？</a>
+                        <a href="../../zh/profit-factor-sharpe-drawdown/">盈利因子、夏普比率和回撤</a>
+                        <a href="../../zh/walk-forward-testing/">步进测试（Walk-Forward）</a>
+                        <a href="../../zh/why-backtest-fails-live/">为什么回测在实盘中失效</a>
+                        <a href="../../zh/how-much-data-for-backtesting/">需要多少数据和交易？</a>
+                        <a href="../../zh/paper-trading-vs-backtesting/">模拟交易还是回测？</a>
+                        <a href="../../zh/stop-loss-take-profit-indicators/">止损与止盈设置</a>
+                        <a href="../../zh/crypto-strategy-optimizer/">加密货币策略优化器</a>
+                        <a href="../../zh/tradingview-strategy-tester-alternative/">策略测试器替代方案</a>
+                        <a href="../../zh/rsi-reversal-strategy/">RSI 反转反弹策略</a>
+                        <a href="../../zh/bollinger-squeeze-strategy/">布林带收口突破策略</a>
+                        <a href="../../zh/supertrend-rsi-strategy/">SuperTrend 加 RSI 策略</a>
+                        <a href="../../zh/triple-ema-strategy/">三均线（EMA）策略</a>
+                        <a href="../../zh/macd-zero-line-strategy/">MACD 零轴交叉策略</a>
+                        <a href="../../zh/vwap-pullback-strategy/">VWAP 回调策略</a>
+                        <a href="../../zh/stochastic-rsi-strategy/">随机 RSI（StochRSI）策略</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>公司与法律信息（英文）</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">关于 BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">隐私政策</a>
+                        <a href="../../terms.html" hreflang="en">条款与条件</a>
+                        <a href="../../data-deletion.html" hreflang="en">数据删除</a>
+                        <a href="../../support.html" hreflang="en">支持</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic。保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

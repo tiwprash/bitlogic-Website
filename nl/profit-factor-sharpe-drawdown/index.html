@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Profit factor, Sharpe en drawdown: wat is goed? | BitLogic</title>
+    <meta name="description" content="Wat is een goede profit factor, Sharpe ratio, drawdown en winstpercentage in een backtest van aandelen of crypto? Tabellen, formules en twee echte tests.">
+    <link rel="canonical" href="https://bitlogic.info/nl/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/good-win-rate-profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/good-win-rate-profit-factor-sharpe-drawdown/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Profit factor, Sharpe en drawdown: wat is goed? | BitLogic">
+    <meta property="og:description" content="Wat is een goede profit factor, Sharpe ratio, drawdown en winstpercentage in een backtest van aandelen of crypto? Tabellen, formules en twee echte tests.">
+    <meta property="og:url" content="https://bitlogic.info/nl/profit-factor-sharpe-drawdown/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Profit factor, Sharpe en drawdown: wat is goed? | BitLogic">
+    <meta name="twitter:description" content="Wat is een goede profit factor, Sharpe ratio, drawdown en winstpercentage in een backtest van aandelen of crypto? Tabellen, formules en twee echte tests.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Wat is een goede profit factor, Sharpe ratio, drawdown en winstpercentage?",
+      "description": "Wat is een goede profit factor, Sharpe ratio, drawdown en winstpercentage in een backtest van aandelen of crypto? Tabellen, formules en twee echte tests.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/profit-factor-sharpe-drawdown/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Profit factor"
+        },
+        {
+          "@type": "Thing",
+          "name": "Sharpe ratio"
+        },
+        {
+          "@type": "Thing",
+          "name": "Drawdown"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wat is een goede profit factor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tussen 1,3 en 2,5 na kosten. Boven 3 zijn er vaak te weinig trades of is er overfitting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat is een goede Sharpe ratio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Boven 1 is goed en boven 2 heel goed, op jaarbasis. Vergelijk met de Sharpe van het vasthouden van dezelfde waarde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan een strategie met een laag winstpercentage winstgevend zijn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Als de gemiddelde winst drie keer het gemiddelde verlies is, is ongeveer 25% winnaars genoeg voor break-even, vóór kosten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoeveel drawdown is normaal bij crypto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cryptostrategieën dalen meestal dieper dan aandelenstrategieën. Onder 40% geldt als goed; Bitcoin zelf is in dalende markten al meer dan 75% gezakt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welk cijfer is het belangrijkst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Geen enkel cijfer alleen. Begin met het aantal trades, de vergelijking met vasthouden en de drawdown. Kijk daarna pas naar profit factor, Sharpe en winstpercentage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BitLogic Backtester gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Je kunt gratis beginnen: een gratis BitLogic-account bevat 3 backtests en 1 optimalisatie. De weekpas kost US$ 3,50 (eenmalig), en het maandabonnement (US$ 4,99) en jaarabonnement (US$ 49,99) bevatten ook BitLogic Pro voor de screener-app."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Profit factor en drawdown",
+          "item": "https://bitlogic.info/nl/profit-factor-sharpe-drawdown/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">English</a>
+                            <a href="/es/profit-factor-sharpe-drawdown/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/profit-factor-sharpe-drawdown/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/profit-factor-sharpe-drawdown/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/profit-factor-sharpe-drawdown/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/profit-factor-sharpe-drawdown/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/profit-factor-sharpe-drawdown/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/profit-factor-sharpe-drawdown/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/profit-factor-sharpe-drawdown/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/profit-factor-sharpe-drawdown/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Profit factor en drawdown</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesten</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>Wat is een goede profit factor, Sharpe ratio, drawdown en winstpercentage?</h1>
+
+            <p><strong>Kort gezegd:</strong> een goede <strong>profit factor</strong> ligt na kosten tussen 1,3 en 2,5, een goede <strong>Sharpe ratio</strong> boven 1, en een acceptabele <strong>maximale drawdown</strong> onder ongeveer 25% bij aandelen en 40% bij crypto. Een goed <strong>winstpercentage</strong> op zich bestaat niet: een trendstrategie kan verdienen met maar 35% winnaars. Cijfers die te mooi zijn wijzen meestal op te weinig trades of overfitting.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. De voorbeelden zijn echte backtests in BitLogic Backtester van november 2026. Educatieve inhoud, geen beleggingsadvies. Resultaten uit het verleden bieden geen garantie voor de toekomst.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../crypto-backtesten-zonder-code/" class="ghost-btn">Crypto backtesten zonder code →</a>
+            </div>
+
+            <h2>Snel overzicht: goede waarden in een backtest</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Cijfer</th><th>Zwak</th><th>Redelijk</th><th>Goed</th><th>Verdacht</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Profit factor</td><td>Onder 1,1</td><td>1,1 tot 1,3</td><td>1,3 tot 2,5</td><td>Boven 3</td></tr>
+                        <tr><td>Sharpe (op jaarbasis)</td><td>Onder 0,5</td><td>0,5 tot 1</td><td>1 tot 2 of meer</td><td>Boven 3</td></tr>
+                        <tr><td>Drawdown, aandelen</td><td>Boven 40%</td><td>25 tot 40%</td><td>Onder 25%</td><td>Bijna 0%</td></tr>
+                        <tr><td>Drawdown, crypto</td><td>Boven 60%</td><td>40 tot 60%</td><td>Onder 40%</td><td>Bijna 0%</td></tr>
+                        <tr><td>Trades</td><td>Minder dan 20</td><td>30 tot 100</td><td>100 of meer</td><td>–</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Dit zijn vuistregels, geen wetten. Ze gelden pas na kosten en slippage, met genoeg trades en vergeleken met het vasthouden van dezelfde waarde.</p>
+            <h2>Een echt voorbeeld: Bitcoin en NVIDIA</h2>
+            <p>Dezelfde strategie, Turtle Breakout op dagcandles van november 2019 tot november 2026, na kosten:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Cijfer</th><th>Bitcoin</th><th>NVIDIA</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Totaal rendement</td><td>+805,5%</td><td>+481,1%</td></tr>
+                        <tr><td>Kopen en vasthouden</td><td>+704,1% (verslagen)</td><td>+2.954,0% (niet verslagen)</td></tr>
+                        <tr><td>Jaarrendement (CAGR)</td><td>37,1%</td><td>28,6%</td></tr>
+                        <tr><td>Profit factor</td><td>1,67</td><td>1,62</td></tr>
+                        <tr><td>Sharpe</td><td>1,00</td><td>0,92</td></tr>
+                        <tr><td>Winstpercentage</td><td>46% (16 van 35)</td><td>44% (14 van 32)</td></tr>
+                        <tr><td>Maximale drawdown</td><td>−54,2%</td><td>−39,1%</td></tr>
+                        <tr><td>Tijd onder de top</td><td>861 dagen</td><td>888 dagen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Beide winnen minder dan de helft van de trades en hebben toch een redelijke profit factor. De ene versloeg vasthouden, de andere bleef ver achter. Daarom is <strong>geen enkel cijfer op zich genoeg</strong>.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp" alt="Turtle Breakout op BTCUSDT in BitLogic Backtester: +805,5% tegen +704,1% voor kopen en vasthouden, drawdown 54,2%, 35 trades" width="1280" height="720" loading="lazy">
+                <figcaption>Turtle Breakout op BTCUSDT, dagelijks, november 2019 tot november 2026: +805,5% tegen +704,1% voor kopen en vasthouden, met 54,2% drawdown en maar 35 trades. De app noemt het “Promising, with caveats” (veelbelovend, met kanttekeningen).</figcaption>
+            </figure>
+
+            <h2>Wat is een goed winstpercentage?</h2>
+            <p>Dat hangt af van hoe groot je winsten zijn vergeleken met je verliezen. Trendstrategieën winnen vaak 30 tot 45% van de trades, swing 45 tot 60% en mean reversion 60 tot 75%.</p>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Break-even = 1 ÷ (1 + R), met R = gemiddelde winst ÷ gemiddeld verlies</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>R</th><th>Break-even</th><th>Typische stijl</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,5</td><td>67%</td><td>Mean reversion, scalping</td></tr>
+                        <tr><td>1</td><td>50%</td><td>Evenwichtige swing</td></tr>
+                        <tr><td>1,5</td><td>40%</td><td>Swing met koersdoelen</td></tr>
+                        <tr><td>2</td><td>33%</td><td>Uitbraken</td></tr>
+                        <tr><td>3</td><td>25%</td><td>Trendvolgend</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><strong>Voorbeeld:</strong> 100 trades, 35 winsten van 6% en 65 verliezen van 2%. Winst: +210%. Verlies: −130%. Saldo: +80% als eenvoudige som, vóór kosten, met een profit factor van 1,6.</p>
+            <p>Een laag percentage geeft lange verliesreeksen die moeilijk vol te houden zijn. Een heel hoog percentage (80% of meer) verbergt soms korte koersdoelen en enorme of ontbrekende stops. Kijk altijd naar het grootste verlies.</p>
+            <h2>Wat is een goede profit factor?</h2>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Profit factor = brutowinst ÷ brutoverlies</p>
+            <p>Een profit factor van 1,5 betekent dat je US$ 1,50 verdiende voor elke US$ 1,00 verlies. Van 1,3 tot 1,75 is redelijk, van 1,75 tot 2,5 sterk. Bij 1,1 is er bijna geen marge, want live valt het resultaat meestal lager uit dan in de backtest.</p>
+            <h2>Wat is een goede Sharpe ratio?</h2>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Sharpe = extra rendement ÷ volatiliteit</p>
+            <p>Boven 1 is goed, boven 2 heel goed, onder 0,5 zwak. Vergelijk altijd met de Sharpe van vasthouden in dezelfde periode: in sterke jaren komt Bitcoin zelf boven 1 uit. De Sharpe behandelt stijgingen en dalingen gelijk; de Sortino telt alleen de dalingen.</p>
+            <h2>Hoeveel drawdown is acceptabel?</h2>
+            <p>Wat je echt zou volhouden. Hoe dieper de daling, hoe zwaarder het herstel:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Daling</th><th>Winst nodig om terug te komen</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>10%</td><td>11%</td></tr>
+                        <tr><td>20%</td><td>25%</td></tr>
+                        <tr><td>30%</td><td>43%</td></tr>
+                        <tr><td>40%</td><td>67%</td></tr>
+                        <tr><td>50%</td><td>100%</td></tr>
+                        <tr><td>75%</td><td>300%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Ter vergelijking: de S&P 500 daalde ongeveer 57% in 2007–2009 en 34% in 2020; Bitcoin ongeveer 84% tot 2018 en 77% in 2021–2022. Reken live op 1,5 tot 2 keer de drawdown uit de backtest en pas je positiegrootte daarop aan.</p>
+            <h2>In welke volgorde lees je een rapport?</h2>
+            <ol>
+                <li>Aantal trades: is er genoeg data? Zie <a href="../hoeveel-data-en-trades-backtest/">hoeveel trades je nodig hebt</a>.</li>
+                <li>Vergelijking met kopen en vasthouden.</li>
+                <li>Maximale drawdown en tijd onder de top.</li>
+                <li>Profit factor en winstpercentage, samen.</li>
+                <li>Sharpe, vergeleken met die van de waarde zelf.</li>
+                <li>Resultaat op ongeziene data, met <a href="../walk-forward-test/">walk-forward</a>.</li>
+            </ol>
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Wat is een goede profit factor?</h3>
+            <p>Tussen 1,3 en 2,5 na kosten. Boven 3 zijn er vaak te weinig trades of is er overfitting.</p>
+            <h3 class="faq-q">Wat is een goede Sharpe ratio?</h3>
+            <p>Boven 1 is goed en boven 2 heel goed, op jaarbasis. Vergelijk met de Sharpe van het vasthouden van dezelfde waarde.</p>
+            <h3 class="faq-q">Kan een strategie met een laag winstpercentage winstgevend zijn?</h3>
+            <p>Ja. Als de gemiddelde winst drie keer het gemiddelde verlies is, is ongeveer 25% winnaars genoeg voor break-even, vóór kosten.</p>
+            <h3 class="faq-q">Hoeveel drawdown is normaal bij crypto?</h3>
+            <p>Cryptostrategieën dalen meestal dieper dan aandelenstrategieën. Onder 40% geldt als goed; Bitcoin zelf is in dalende markten al meer dan 75% gezakt.</p>
+            <h3 class="faq-q">Welk cijfer is het belangrijkst?</h3>
+            <p>Geen enkel cijfer alleen. Begin met het aantal trades, de vergelijking met vasthouden en de drawdown. Kijk daarna pas naar profit factor, Sharpe en winstpercentage.</p>
+            <h3 class="faq-q">Is BitLogic Backtester gratis?</h3>
+            <p>Je kunt gratis beginnen: een gratis BitLogic-account bevat 3 backtests en 1 optimalisatie. De weekpas kost US$ 3,50 (eenmalig), en het maandabonnement (US$ 4,99) en jaarabonnement (US$ 49,99) bevatten ook BitLogic Pro voor de screener-app.</p>
+
+            <h2>Conclusie</h2>
+            <p>Zoek een profit factor van 1,3 tot 2,5, een betere Sharpe dan vasthouden en een drawdown die je ook verdubbeld zou volhouden. En wantrouw alles wat perfect lijkt.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../waarom-backtest-live-faalt/" class="ghost-btn">Waarom een backtest live faalt →</a>
+            </div>
+
+            <p class="post-disclaimer">Niets op deze pagina is beleggingsadvies. BitLogic Backtester is een analysetool: hij voert geen echte transacties uit. Resultaten uit het verleden bieden geen garantie voor de toekomst. Liever in het Engels? Lees <a href="../../blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">Profit factor, Sharpe, win rate and drawdown</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../hoeveel-data-en-trades-backtest/" class="related-card">
+                        <h4>Hoeveel data en trades?</h4>
+                        <p>Historie, foutmarge en de geluktest.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../waarom-backtest-live-faalt/" class="related-card">
+                        <h4>Waarom een backtest live faalt</h4>
+                        <p>De zes meest voorkomende oorzaken en hoe je ze oplost.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../wat-is-backtesten/" class="related-card">
+                        <h4>Wat is backtesten?</h4>
+                        <p>Eenvoudige uitleg en een echte test in 6 stappen.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../nl/crypto-liquidatie-alerts/">Liquidatie-alerts</a>
+                        <a href="../../nl/funding-rate-alerts/">Funding-rate-alerts</a>
+                        <a href="../../nl/binance-screener/">Binance-screener</a>
+                        <a href="../../nl/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../nl/okx-screener/">OKX-screener</a>
+                        <a href="../../nl/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../nl/kraken-screener/">Kraken-screener</a>
+                        <a href="../../nl/crypto-backtesten-zonder-code/">Crypto backtesten zonder code</a>
+                        <a href="../../nl/backtester/">BitLogic Backtester</a>
+                        <a href="../../nl/wat-is-backtesten/">Wat is backtesten?</a>
+                        <a href="../../nl/profit-factor-sharpe-drawdown/">Profit factor, Sharpe en drawdown</a>
+                        <a href="../../nl/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../nl/waarom-backtest-live-faalt/">Waarom een backtest live faalt</a>
+                        <a href="../../nl/hoeveel-data-en-trades-backtest/">Hoeveel data en trades?</a>
+                        <a href="../../nl/paper-trading-of-backtesten/">Paper trading of backtesten?</a>
+                        <a href="../../nl/stop-loss-take-profit-indicatoren/">Stop-loss en take-profit</a>
+                        <a href="../../nl/crypto-strategie-optimaliseren/">Cryptostrategie optimaliseren</a>
+                        <a href="../../nl/tradingview-strategy-tester-alternatief/">Alternatief voor de Strategy Tester</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

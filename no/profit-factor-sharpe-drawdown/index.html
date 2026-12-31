@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Profit factor, Sharpe og drawdown: hva er bra? | BitLogic</title>
+    <meta name="description" content="Hva er en god profit factor, Sharpe ratio, drawdown og treffprosent i en backtest av aksjer eller krypto? Tabeller, formler og to ekte tester.">
+    <link rel="canonical" href="https://bitlogic.info/no/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/good-win-rate-profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/profit-factor-sharpe-drawdown/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/good-win-rate-profit-factor-sharpe-drawdown/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="Profit factor, Sharpe og drawdown: hva er bra? | BitLogic">
+    <meta property="og:description" content="Hva er en god profit factor, Sharpe ratio, drawdown og treffprosent i en backtest av aksjer eller krypto? Tabeller, formler og to ekte tester.">
+    <meta property="og:url" content="https://bitlogic.info/no/profit-factor-sharpe-drawdown/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Profit factor, Sharpe og drawdown: hva er bra? | BitLogic">
+    <meta name="twitter:description" content="Hva er en god profit factor, Sharpe ratio, drawdown og treffprosent i en backtest av aksjer eller krypto? Tabeller, formler og to ekte tester.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Hva er en god profit factor, Sharpe ratio, drawdown og treffprosent?",
+      "description": "Hva er en god profit factor, Sharpe ratio, drawdown og treffprosent i en backtest av aksjer eller krypto? Tabeller, formler og to ekte tester.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/profit-factor-sharpe-drawdown/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Profit factor"
+        },
+        {
+          "@type": "Thing",
+          "name": "Sharpe ratio"
+        },
+        {
+          "@type": "Thing",
+          "name": "Drawdown"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hva er en god profit factor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mellom 1,3 og 2,5 etter kostnader. Over 3 er det ofte for få handler eller overtilpasning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hva er en god Sharpe ratio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Over 1 er bra, og over 2 er veldig bra på årsbasis. Sammenlign med Sharpe for å holde samme aktivum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan en strategi med lav treffprosent gi gevinst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Hvis gjennomsnittsgevinsten er tre ganger gjennomsnittstapet, er omtrent 25 % vinnere nok til å gå i null før kostnader."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvor stor drawdown er normal i krypto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kryptostrategier faller som regel dypere enn aksjestrategier. Under 40 % regnes som bra; Bitcoin selv har falt over 75 % i fallende markeder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilket tall er viktigst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ingen alene. Begynn med antall handler, sammenligningen med å holde og drawdown. Først deretter profit factor, Sharpe og treffprosent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er BitLogic Backtester gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du kan starte gratis: en gratis BitLogic-konto inkluderer 3 backtester og 1 optimalisering. Ukespasset koster 3,50 US$ (engangsbetaling), og måneds- (4,99 US$) og årsabonnementet (49,99 US$) inkluderer også BitLogic Pro for screener-appen."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Profit factor og drawdown",
+          "item": "https://bitlogic.info/no/profit-factor-sharpe-drawdown/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">English</a>
+                            <a href="/es/profit-factor-sharpe-drawdown/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/profit-factor-sharpe-drawdown/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/profit-factor-sharpe-drawdown/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/profit-factor-sharpe-drawdown/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/profit-factor-sharpe-drawdown/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/profit-factor-sharpe-drawdown/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/profit-factor-sharpe-drawdown/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/profit-factor-sharpe-drawdown/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/profit-factor-sharpe-drawdown/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Profit factor og drawdown</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>Hva er en god profit factor, Sharpe ratio, drawdown og treffprosent?</h1>
+
+            <p><strong>Kort sagt:</strong> en god <strong>profit factor</strong> ligger etter kostnader mellom 1,3 og 2,5, en god <strong>Sharpe ratio</strong> over 1, og en akseptabel <strong>største drawdown</strong> under omtrent 25 % for aksjer og 40 % for krypto. Det finnes ingen god <strong>treffprosent</strong> i seg selv: en trendstrategi kan tjene penger med bare 35 % vinnere. Tall som er for gode, skyldes som regel for få handler eller overtilpasning.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Eksemplene er ekte backtester i BitLogic Backtester fra november 2026. Opplæringsinnhold, ikke investeringsråd. Tidligere resultater er ingen garanti for fremtidig avkastning.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../krypto-backtesting-uten-kode/" class="ghost-btn">Krypto-backtesting uten kode →</a>
+            </div>
+
+            <h2>Rask oversikt: gode verdier i en backtest</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Tall</th><th>Svakt</th><th>Greit</th><th>Bra</th><th>Mistenkelig</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Profit factor</td><td>Under 1,1</td><td>1,1 til 1,3</td><td>1,3 til 2,5</td><td>Over 3</td></tr>
+                        <tr><td>Sharpe (årlig)</td><td>Under 0,5</td><td>0,5 til 1</td><td>1 til 2 eller mer</td><td>Over 3</td></tr>
+                        <tr><td>Drawdown, aksjer</td><td>Over 40 %</td><td>25 til 40 %</td><td>Under 25 %</td><td>Nesten 0 %</td></tr>
+                        <tr><td>Drawdown, krypto</td><td>Over 60 %</td><td>40 til 60 %</td><td>Under 40 %</td><td>Nesten 0 %</td></tr>
+                        <tr><td>Handler</td><td>Under 20</td><td>30 til 100</td><td>100 eller flere</td><td>–</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Dette er tommelfingerregler, ikke lover. De gjelder først etter gebyrer og slippage, med nok handler og sammenlignet med å holde det samme aktivumet.</p>
+            <h2>Et ekte eksempel: Bitcoin og NVIDIA</h2>
+            <p>Samme strategi, Turtle Breakout på daglige candles fra november 2019 til november 2026, etter kostnader:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Tall</th><th>Bitcoin</th><th>NVIDIA</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Samlet avkastning</td><td>+805,5 %</td><td>+481,1 %</td></tr>
+                        <tr><td>Kjøp og hold</td><td>+704,1 % (slått)</td><td>+2 954,0 % (ikke slått)</td></tr>
+                        <tr><td>Årlig avkastning (CAGR)</td><td>37,1 %</td><td>28,6 %</td></tr>
+                        <tr><td>Profit factor</td><td>1,67</td><td>1,62</td></tr>
+                        <tr><td>Sharpe</td><td>1,00</td><td>0,92</td></tr>
+                        <tr><td>Treffprosent</td><td>46 % (16 av 35)</td><td>44 % (14 av 32)</td></tr>
+                        <tr><td>Største drawdown</td><td>−54,2 %</td><td>−39,1 %</td></tr>
+                        <tr><td>Tid under toppen</td><td>861 dager</td><td>888 dager</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Begge vinner under halvparten av handlene og har likevel en grei profit factor. Den ene slo det å holde, den andre endte langt bak. Derfor er <strong>ingen enkelttall nok</strong>.</p>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/turtle-breakout-bitcoin-backtest-results.webp" alt="Turtle Breakout på BTCUSDT i BitLogic Backtester: +805,5 % mot +704,1 % for kjøp og hold, drawdown 54,2 %, 35 handler" width="1280" height="720" loading="lazy">
+                <figcaption>Turtle Breakout på BTCUSDT, daglig, november 2019 til november 2026: +805,5 % mot +704,1 % for kjøp og hold, med 54,2 % drawdown og bare 35 handler. Appen kaller det «Promising, with caveats» (lovende, med forbehold).</figcaption>
+            </figure>
+
+            <h2>Hva er en god treffprosent?</h2>
+            <p>Det avhenger av hvor store gevinstene er i forhold til tapene. Trendstrategier vinner ofte 30 til 45 % av handlene, swing 45 til 60 % og mean reversion 60 til 75 %.</p>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Break-even = 1 ÷ (1 + R), der R = gjennomsnittlig gevinst ÷ gjennomsnittlig tap</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>R</th><th>Break-even</th><th>Typisk stil</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,5</td><td>67 %</td><td>Mean reversion, scalping</td></tr>
+                        <tr><td>1</td><td>50 %</td><td>Balansert swing</td></tr>
+                        <tr><td>1,5</td><td>40 %</td><td>Swing med kursmål</td></tr>
+                        <tr><td>2</td><td>33 %</td><td>Utbrudd</td></tr>
+                        <tr><td>3</td><td>25 %</td><td>Trendfølging</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><strong>Eksempel:</strong> 100 handler, 35 gevinster på 6 % og 65 tap på 2 %. Gevinst: +210 %. Tap: −130 %. Resultat: +80 % som enkel sum før kostnader, med en profit factor på 1,6.</p>
+            <p>Lav treffprosent gir lange tapsrekker som er vanskelige å holde ut. Svært høy treffprosent (80 % eller mer) skjuler noen ganger korte mål og enorme eller manglende stopper. Se alltid på det største tapet.</p>
+            <h2>Hva er en god profit factor?</h2>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Profit factor = bruttogevinst ÷ bruttotap</p>
+            <p>En profit factor på 1,5 betyr at du tjente 1,50 US$ for hver 1,00 US$ du tapte. Fra 1,3 til 1,75 er greit, fra 1,75 til 2,5 er sterkt. Ved 1,1 er det nesten ingen margin, for live går det som regel dårligere enn i backtesten.</p>
+            <h2>Hva er en god Sharpe ratio?</h2>
+            <p class="post-callout" style="text-align: center; font-weight: 600;">Sharpe = meravkastning ÷ volatilitet</p>
+            <p>Over 1 er bra, over 2 er veldig bra, under 0,5 er svakt. Sammenlign alltid med Sharpe for å holde i samme periode: i sterke år kommer Bitcoin selv over 1. Sharpe behandler opp- og nedturer likt; Sortino teller bare nedturene.</p>
+            <h2>Hvor stor drawdown er akseptabel?</h2>
+            <p>Den du faktisk ville holdt ut. Jo dypere fallet er, desto tyngre er veien tilbake:</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Fall</th><th>Gevinst for å komme tilbake</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>10 %</td><td>11 %</td></tr>
+                        <tr><td>20 %</td><td>25 %</td></tr>
+                        <tr><td>30 %</td><td>43 %</td></tr>
+                        <tr><td>40 %</td><td>67 %</td></tr>
+                        <tr><td>50 %</td><td>100 %</td></tr>
+                        <tr><td>75 %</td><td>300 %</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Til sammenligning falt S&P 500 omtrent 57 % i 2007–2009 og 34 % i 2020; Bitcoin omtrent 84 % frem til 2018 og 77 % i 2021–2022. Regn live med 1,5 til 2 ganger drawdownen i backtesten, og tilpass posisjonsstørrelsen.</p>
+            <h2>I hvilken rekkefølge leser du en rapport?</h2>
+            <ol>
+                <li>Antall handler: er det nok data? Se <a href="../hvor-mye-data-og-handler-backtest/">hvor mange handler du trenger</a>.</li>
+                <li>Sammenligning med kjøp og hold.</li>
+                <li>Største drawdown og tid under toppen.</li>
+                <li>Profit factor og treffprosent sammen.</li>
+                <li>Sharpe, sammenlignet med aktivumets egen.</li>
+                <li>Resultatet på usette data med <a href="../walk-forward-test/">walk-forward</a>.</li>
+            </ol>
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Hva er en god profit factor?</h3>
+            <p>Mellom 1,3 og 2,5 etter kostnader. Over 3 er det ofte for få handler eller overtilpasning.</p>
+            <h3 class="faq-q">Hva er en god Sharpe ratio?</h3>
+            <p>Over 1 er bra, og over 2 er veldig bra på årsbasis. Sammenlign med Sharpe for å holde samme aktivum.</p>
+            <h3 class="faq-q">Kan en strategi med lav treffprosent gi gevinst?</h3>
+            <p>Ja. Hvis gjennomsnittsgevinsten er tre ganger gjennomsnittstapet, er omtrent 25 % vinnere nok til å gå i null før kostnader.</p>
+            <h3 class="faq-q">Hvor stor drawdown er normal i krypto?</h3>
+            <p>Kryptostrategier faller som regel dypere enn aksjestrategier. Under 40 % regnes som bra; Bitcoin selv har falt over 75 % i fallende markeder.</p>
+            <h3 class="faq-q">Hvilket tall er viktigst?</h3>
+            <p>Ingen alene. Begynn med antall handler, sammenligningen med å holde og drawdown. Først deretter profit factor, Sharpe og treffprosent.</p>
+            <h3 class="faq-q">Er BitLogic Backtester gratis?</h3>
+            <p>Du kan starte gratis: en gratis BitLogic-konto inkluderer 3 backtester og 1 optimalisering. Ukespasset koster 3,50 US$ (engangsbetaling), og måneds- (4,99 US$) og årsabonnementet (49,99 US$) inkluderer også BitLogic Pro for screener-appen.</p>
+
+            <h2>Konklusjon</h2>
+            <p>Se etter en profit factor på 1,3 til 2,5, en bedre Sharpe enn ved å holde og en drawdown du ville holdt ut selv om den ble dobbelt så stor. Og vær skeptisk til alt som ser perfekt ut.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../hvorfor-backtest-svikter-live/" class="ghost-btn">Hvorfor en backtest svikter live →</a>
+            </div>
+
+            <p class="post-disclaimer">Ingenting på denne siden er investeringsråd. BitLogic Backtester er et analyseverktøy: det utfører ingen ekte handler. Tidligere resultater er ingen garanti for fremtidig avkastning. Vil du heller lese på engelsk? Se <a href="../../blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">Profit factor, Sharpe, win rate and drawdown</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../hvor-mye-data-og-handler-backtest/" class="related-card">
+                        <h4>Hvor mye data og hvor mange handler?</h4>
+                        <p>Historikk, feilmargin og flakstesten.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../hvorfor-backtest-svikter-live/" class="related-card">
+                        <h4>Hvorfor en backtest svikter live</h4>
+                        <p>De seks vanligste årsakene, og hva du gjør med dem.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../hva-er-backtesting/" class="related-card">
+                        <h4>Hva er backtesting?</h4>
+                        <p>Enkel forklaring og en ekte test i 6 trinn.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../no/krypto-likvidasjonsvarsler/">Likvidasjonsvarsler</a>
+                        <a href="../../no/funding-rate-varsler/">Funding rate-varsler</a>
+                        <a href="../../no/binance-screener/">Binance-screener</a>
+                        <a href="../../no/bybit-futures-screener/">Bybit-futuresscreener</a>
+                        <a href="../../no/okx-screener/">OKX-screener</a>
+                        <a href="../../no/kucoin-screener/">KuCoin-screener</a>
+                        <a href="../../no/kraken-screener/">Kraken-screener</a>
+                        <a href="../../no/krypto-backtesting-uten-kode/">Krypto-backtesting uten kode</a>
+                        <a href="../../no/backtester/">BitLogic Backtester</a>
+                        <a href="../../no/hva-er-backtesting/">Hva er backtesting?</a>
+                        <a href="../../no/profit-factor-sharpe-drawdown/">Profit factor, Sharpe og drawdown</a>
+                        <a href="../../no/walk-forward-test/">Walk-forward-test</a>
+                        <a href="../../no/hvorfor-backtest-svikter-live/">Hvorfor en backtest svikter live</a>
+                        <a href="../../no/hvor-mye-data-og-handler-backtest/">Hvor mye data og hvor mange handler?</a>
+                        <a href="../../no/paper-trading-eller-backtesting/">Paper trading eller backtesting?</a>
+                        <a href="../../no/stop-loss-take-profit-indikatorer/">Stop-loss og take-profit</a>
+                        <a href="../../no/optimalisere-kryptostrategi/">Optimalisering av kryptostrategi</a>
+                        <a href="../../no/alternativ-til-tradingview-strategy-tester/">Alternativ til Strategy Tester</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

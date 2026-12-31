@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Alternativa ao Strategy Tester do TradingView | BitLogic</title>
+    <meta name="description" content="Quando usar o Strategy Tester do TradingView e quando preferir um backtester sem Pine Script, com funding, teste em várias moedas e walk-forward.">
+    <link rel="canonical" href="https://bitlogic.info/pt/alternativa-strategy-tester-tradingview/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/tradingview-strategy-tester-alternative/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/alternativa-strategy-tester-tradingview/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/alternativa-strategy-tester-tradingview/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/alternative-strategy-tester-tradingview/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/tradingview-strategy-tester-alternative/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/tradingview-strategy-tester-alternatief/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/alternativ-til-tradingview-strategy-tester/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/alternativ-til-tradingview-strategy-tester/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/tradingview-strategy-tester-alternatifi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/tradingview-strategy-tester-alternative/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/tradingview-strategy-tester-alternative/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Alternativa ao Strategy Tester do TradingView | BitLogic">
+    <meta property="og:description" content="Quando usar o Strategy Tester do TradingView e quando preferir um backtester sem Pine Script, com funding, teste em várias moedas e walk-forward.">
+    <meta property="og:url" content="https://bitlogic.info/pt/alternativa-strategy-tester-tradingview/">
+    <meta property="og:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alternativa ao Strategy Tester do TradingView | BitLogic">
+    <meta name="twitter:description" content="Quando usar o Strategy Tester do TradingView e quando preferir um backtester sem Pine Script, com funding, teste em várias moedas e walk-forward.">
+    <meta name="twitter:image" content="https://bitlogic.info/backtester/images/og-backtester.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Alternativa ao Strategy Tester do TradingView: backtesting sem Pine Script",
+      "description": "Quando usar o Strategy Tester do TradingView e quando preferir um backtester sem Pine Script, com funding, teste em várias moedas e walk-forward.",
+      "inLanguage": "pt-BR",
+      "image": [
+        "https://bitlogic.info/backtester/images/og-backtester.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/pt/alternativa-strategy-tester-tradingview/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Equipe do BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TradingView"
+        },
+        {
+          "@type": "Thing",
+          "name": "Backtesting"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "pt",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qual é a melhor alternativa ao Strategy Tester do TradingView?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende do que você precisa. Para backtesting sem código, com funding, vários mercados e walk-forward, o BitLogic Backtester para Windows foi feito para isso. Quem programa costuma usar bibliotecas de Python ou o QuantConnect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dá para fazer backtest no TradingView sem Pine Script?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Você pode rodar estratégias prontas e da comunidade e mudar os parâmetros. Para lógica própria, em geral precisa de Pine Script."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso importar minha estratégia em Pine Script?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O BitLogic Backtester usa menus, não scripts. A maioria das estratégias com indicadores pode ser refeita com seus mais de 60 indicadores e regras E / OU."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O BitLogic Backtester tem gráficos como os do TradingView?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Ele mostra gráficos de resultado. Para análise gráfica completa, o TradingView continua melhor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usar os dois?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Muitos traders desenham no TradingView, testam regras no BitLogic Backtester e recebem alertas do screener."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O BitLogic Backtester é grátis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dá para começar de graça: uma conta grátis do BitLogic inclui 3 backtests e 1 otimização. O passe semanal custa US$ 3,50 (pagamento único), e os planos mensal (US$ 4,99) e anual (US$ 49,99) incluem também o BitLogic Pro para o app de screener."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://bitlogic.info/pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alternativa ao Strategy Tester",
+          "item": "https://bitlogic.info/pt/alternativa-strategy-tester-tradingview/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Pular para o conteúdo</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../pt/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logotipo do BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Abrir o menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../pt/screener-criptomoedas-gratis/">Screener</a>
+                    <a href="../../pt/alternativa-tradingview-gratis/">Alternativa ao TradingView</a>
+                    <a href="../../pt/o-que-e-bitlogic/">O que é o BitLogic</a>
+                    <a href="../../pt/#guias">Guias</a>
+                    <a href="../../crypto-screener/app.html?lang=pt">Testar o screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Português"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>PT</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/tradingview-strategy-tester-alternative/" hreflang="en" lang="en">English</a>
+                            <a href="/es/alternativa-strategy-tester-tradingview/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/alternativa-strategy-tester-tradingview/" hreflang="pt" lang="pt" aria-current="page">Português</a>
+                            <a href="/fr/alternative-strategy-tester-tradingview/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/tradingview-strategy-tester-alternative/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/tradingview-strategy-tester-alternatief/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/alternativ-til-tradingview-strategy-tester/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/alternativ-til-tradingview-strategy-tester/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/tradingview-strategy-tester-alternatifi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/tradingview-strategy-tester-alternative/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Baixar grátis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone e iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Trilha de navegação" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Início</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Alternativa ao Strategy Tester</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Backtesting</span>
+                <span>Pela <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">equipe do BitLogic</a></span>
+                <span>Publicado em <time datetime="2026-12-31">31 de dezembro de 2026</time></span>
+                <span>Atualizado em <time datetime="2026-12-31">31 de dezembro de 2026</time></span>
+            </div>
+
+            <h1>Alternativa ao Strategy Tester do TradingView: backtesting sem Pine Script</h1>
+
+            <p><strong>Resumo:</strong> o <strong>Strategy Tester do TradingView</strong> é ótimo para testar um script em Pine Script no gráfico aberto. Quem procura uma <strong>alternativa</strong> costuma querer criar regras <strong>sem Pine Script</strong>, testar <strong>várias moedas ao mesmo tempo</strong>, incluir o <strong>funding</strong> dos futuros ou validar ajustes com <strong>walk-forward</strong>. O BitLogic Backtester para Windows foi feito para isso. Muita gente usa os dois.</p>
+            <p class="post-disclaimer">Pela equipe do BitLogic. Publicado em 31 de dezembro de 2026. A comparação se baseia em informações públicas de dezembro de 2026. Recursos e planos mudam: confira a documentação atual do TradingView. Conteúdo educativo, não é recomendação de investimento.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests grátis · Windows</span><span class="btn-large">Baixar o BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtester/" class="ghost-btn">BitLogic Backtester →</a>
+            </div>
+
+            <h2>Quando o Strategy Tester é a melhor escolha</h2>
+            <ul>
+                <li>Você já escreve Pine Script ou se contenta com scripts prontos e da comunidade.</li>
+                <li>Quer ver as operações num gráfico completo, com os seus desenhos e indicadores.</li>
+                <li>Testa um símbolo por vez e avalia as ideias sobretudo no gráfico.</li>
+                <li>Já paga um plano do TradingView e o usa todo dia.</li>
+            </ul>
+            <h2>Quando procurar uma alternativa</h2>
+            <ul>
+                <li><strong>“Não quero aprender Pine Script.”</strong> Mudar parâmetros é fácil; escrever lógica própria é programar.</li>
+                <li><strong>“Funciona em outras moedas?”</strong> Testar dez moedas uma por uma cansa.</li>
+                <li><strong>“E o funding?”</strong> Em perpétuos, o <a href="../alertas-funding-rate/">funding</a> pode transformar uma vantagem pequena em prejuízo.</li>
+                <li><strong>“Esses ajustes estão sobreajustados?”</strong> A verificação usual é o <a href="../teste-walk-forward/">walk-forward</a>, que não é o fluxo principal do Strategy Tester.</li>
+            </ul>
+            <h2>BitLogic Backtester e TradingView lado a lado</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Recurso</th><th>BitLogic Backtester</th><th>TradingView</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Regras visuais sem código</td><td>Sim, em menus</td><td>Para testes próprios, em geral Pine Script</td></tr>
+                        <tr><td>Taxas, slippage e funding</td><td>Os três incluídos</td><td>Taxa e slippage nas configurações; funding não incorporado</td></tr>
+                        <tr><td>Walk-forward</td><td>Sim, com veredito simples</td><td>Não é o fluxo principal</td></tr>
+                        <tr><td>Paper trading</td><td>Roda a estratégia automaticamente</td><td>Conta para ordens manuais</td></tr>
+                        <tr><td>Vários mercados</td><td>Até 10 por teste</td><td>O testador roda no símbolo do gráfico</td></tr>
+                        <tr><td>Gráficos</td><td>Gráficos de resultado</td><td>Gráficos de primeira linha</td></tr>
+                        <tr><td>Plataformas</td><td>Windows; outras a caminho</td><td>Web, desktop e celular</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/backtest-on-many-markets.webp" alt="Teste em vários mercados no BitLogic Backtester: Turtle Breakout em 10 criptomoedas, lucro em 9 de 10, 334 operações" width="1280" height="720" loading="lazy">
+                <figcaption>As mesmas regras em 10 criptomoedas: lucro em 9 de 10, melhor do que segurar em 7 de 10, 334 operações no total.</figcaption>
+            </figure>
+
+            <div class="post-callout"><strong>Como testamos:</strong> são testes reais no BitLogic Backtester para Windows, de novembro de 2026: o modelo Turtle Breakout em candles diários, de novembro de 2019 a novembro de 2026, com taxas e slippage. O teste em vários mercados usou as mesmas regras em 10 criptomoedas. A otimização walk-forward ajustou os dois períodos de Donchian no BTCUSDT em 4 rodadas (70% treino, 30% teste). Não mudamos as regras depois de ver os resultados.</div>
+            <p>Não comparamos o desempenho com o TradingView: o resultado dependeria do script e dos ajustes, não da ferramenta. A tabela compara recursos, não retornos.</p>
+            <h2>Qual ferramenta para qual trader</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Trader</th><th>Precisa de</th><th>Combina mais</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Programa em Pine Script</td><td>Scripts próprios num gráfico completo</td><td>TradingView</td></tr>
+                        <tr><td>Não programa</td><td>Regras em menus</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Opera futuros</td><td>Funding em cada teste</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Trabalha no gráfico</td><td>Desenhos e ideias da comunidade</td><td>TradingView</td></tr>
+                        <tr><td>Otimiza ajustes</td><td>Verificação com dados não vistos</td><td>BitLogic Backtester</td></tr>
+                        <tr><td>Quer alertas</td><td>Avisos ao vivo</td><td><a href="../screener-criptomoedas-gratis/">Screener do BitLogic</a> ou alertas do TradingView</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Um fluxo comum: achar ideias nos gráficos do TradingView, testar as regras num backtester e receber alertas de um screener. Se o seu interesse são os alertas, leia a <a href="../alternativa-tradingview-gratis/">alternativa gratuita ao TradingView</a>.</p>
+            <h2>Como testar uma estratégia antes de usar</h2>
+            <ol>
+                <li><strong>Escreva regras exatas</strong> de entrada, saída, <a href="../stop-loss-take-profit-indicadores/">stop e alvo</a>.</li>
+                <li><strong>Faça o backtest com custos reais</strong> e vários anos de dados.</li>
+                <li><strong>Olhe o risco antes do retorno:</strong> <a href="../profit-factor-sharpe-drawdown/">drawdown, profit factor</a> e número de operações.</li>
+                <li><strong>Teste em várias moedas.</strong></li>
+                <li><strong>Otimize com walk-forward.</strong></li>
+                <li><strong>Faça <a href="../paper-trading-ou-backtesting/">paper trading</a></strong> antes de usar dinheiro real.</li>
+            </ol>
+
+            <figure class="blog-shot wide">
+                <img src="../../blog/what-is-backtesting-without-coding/images/walk-forward-optimization.webp" alt="Otimização walk-forward no BitLogic Backtester: lucro em 3 de 4 rodadas com dados não vistos, média de +21,2%" width="1280" height="720" loading="lazy">
+                <figcaption>Walk-forward real: os ajustes escolhidos com dados antigos lucraram em 3 de 4 rodadas com dados novos, média de +21,2% por período de teste, contra +125,9% nos períodos de treino.</figcaption>
+            </figure>
+
+
+            <h2>Perguntas frequentes</h2>
+            <h3 class="faq-q">Qual é a melhor alternativa ao Strategy Tester do TradingView?</h3>
+            <p>Depende do que você precisa. Para backtesting sem código, com funding, vários mercados e walk-forward, o BitLogic Backtester para Windows foi feito para isso. Quem programa costuma usar bibliotecas de Python ou o QuantConnect.</p>
+            <h3 class="faq-q">Dá para fazer backtest no TradingView sem Pine Script?</h3>
+            <p>Você pode rodar estratégias prontas e da comunidade e mudar os parâmetros. Para lógica própria, em geral precisa de Pine Script.</p>
+            <h3 class="faq-q">Posso importar minha estratégia em Pine Script?</h3>
+            <p>Não. O BitLogic Backtester usa menus, não scripts. A maioria das estratégias com indicadores pode ser refeita com seus mais de 60 indicadores e regras E / OU.</p>
+            <h3 class="faq-q">O BitLogic Backtester tem gráficos como os do TradingView?</h3>
+            <p>Não. Ele mostra gráficos de resultado. Para análise gráfica completa, o TradingView continua melhor.</p>
+            <h3 class="faq-q">Posso usar os dois?</h3>
+            <p>Sim. Muitos traders desenham no TradingView, testam regras no BitLogic Backtester e recebem alertas do screener.</p>
+            <h3 class="faq-q">O BitLogic Backtester é grátis?</h3>
+            <p>Dá para começar de graça: uma conta grátis do BitLogic inclui 3 backtests e 1 otimização. O passe semanal custa US$ 3,50 (pagamento único), e os planos mensal (US$ 4,99) e anual (US$ 49,99) incluem também o BitLogic Pro para o app de screener.</p>
+
+            <h2>Conclusão</h2>
+            <p>Fique com o TradingView se você adora os gráficos e escreve Pine Script. Acrescente um backtester sem código quando quiser testar regras em várias moedas, com funding e dados não vistos.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests grátis · Windows</span><span class="btn-large">Baixar o BitLogic Backtester</span></div>
+                </a>
+                <a href="../backtesting-cripto-sem-codigo/" class="ghost-btn">Backtesting de cripto sem programar →</a>
+            </div>
+
+            <p class="post-disclaimer">Nada nesta página é recomendação de investimento. O BitLogic Backtester não executa operações reais. TradingView é marca do seu titular; o BitLogic não tem vínculo com o TradingView. Prefere em inglês? Leia <a href="../../blog/tradingview-strategy-tester-alternative/" hreflang="en" lang="en">TradingView Strategy Tester alternative</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Continue lendo</h3>
+                <div class="related-grid">
+                    <a href="../backtester/" class="related-card">
+                        <h4>BitLogic Backtester</h4>
+                        <p>O app para testar estratégias de cripto e ações no Windows.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                    <a href="../alternativa-tradingview-gratis/" class="related-card">
+                        <h4>Alternativa gratuita ao TradingView</h4>
+                        <p>Alertas com as suas próprias regras para centenas de pares, sem Pine Script.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                    <a href="../backtesting-cripto-sem-codigo/" class="related-card">
+                        <h4>Backtesting de cripto sem programar</h4>
+                        <p>Teste regras com dados históricos, taxas e funding.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logotipo do BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener de criptomoedas com alertas e estratégias sem programar para iPhone, Android, Windows e web.</p>
+                    <p class="disclaimer">
+                        <strong>Aviso:</strong> O BitLogic é uma ferramenta de análise técnica e um scanner de mercado. Não tem vínculo com nenhuma das corretoras citadas neste site, não oferece consultoria financeira e não executa operações por você. Faça sempre a sua própria pesquisa antes de operar criptomoedas.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Em português</h4>
+                    <div class="footer-links">
+                        <a href="../../pt/">Início</a>
+                        <a href="../../pt/screener-criptomoedas-gratis/">Screener de criptomoedas grátis</a>
+                        <a href="../../pt/alternativa-tradingview-gratis/">Alternativa gratuita ao TradingView</a>
+                        <a href="../../pt/o-que-e-bitlogic/">O que é o BitLogic?</a>
+                        <a href="../../pt/bitlogic-vs-tradingview-vs-3commas/">BitLogic vs TradingView vs 3Commas</a>
+                        <a href="../../pt/alertas-liquidacao-cripto/">Alertas de liquidação</a>
+                        <a href="../../pt/alertas-funding-rate/">Alertas de funding rate</a>
+                        <a href="../../pt/screener-binance/">Screener Binance</a>
+                        <a href="../../pt/screener-futuros-bybit/">Screener de futuros Bybit</a>
+                        <a href="../../pt/screener-okx/">Screener OKX</a>
+                        <a href="../../pt/screener-kucoin/">Screener KuCoin</a>
+                        <a href="../../pt/screener-kraken/">Screener Kraken</a>
+                        <a href="../../pt/backtesting-cripto-sem-codigo/">Backtesting de cripto sem programar</a>
+                        <a href="../../pt/backtester/">BitLogic Backtester</a>
+                        <a href="../../pt/o-que-e-backtesting/">O que é backtesting?</a>
+                        <a href="../../pt/profit-factor-sharpe-drawdown/">Profit factor, Sharpe e drawdown</a>
+                        <a href="../../pt/teste-walk-forward/">Teste walk-forward</a>
+                        <a href="../../pt/por-que-backtest-falha-ao-vivo/">Por que o backtest falha ao vivo</a>
+                        <a href="../../pt/quantos-dados-e-operacoes-backtest/">Quantos dados e operações?</a>
+                        <a href="../../pt/paper-trading-ou-backtesting/">Paper trading ou backtesting?</a>
+                        <a href="../../pt/stop-loss-take-profit-indicadores/">Stop loss e take profit</a>
+                        <a href="../../pt/otimizador-estrategias-cripto/">Otimizador de estratégias cripto</a>
+                        <a href="../../pt/alternativa-strategy-tester-tradingview/">Alternativa ao Strategy Tester</a>
+                        <a href="../../pt/estrategia-rsi-recuperacao/">Estratégia de recuperação do RSI</a>
+                        <a href="../../pt/estrategia-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../pt/estrategia-supertrend-rsi/">Estratégia SuperTrend com RSI</a>
+                        <a href="../../pt/estrategia-tres-emas/">Estratégia de três EMAs</a>
+                        <a href="../../pt/estrategia-macd-cruzamento-zero/">Estratégia MACD na linha zero</a>
+                        <a href="../../pt/estrategia-vwap-pullback/">Estratégia VWAP Pullback</a>
+                        <a href="../../pt/estrategia-rsi-estocastico/">Estratégia RSI estocástico</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Empresa e termos (em inglês)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Sobre o BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Política de privacidade</a>
+                        <a href="../../terms.html" hreflang="en">Termos e condições</a>
+                        <a href="../../data-deletion.html" hreflang="en">Exclusão de dados</a>
+                        <a href="../../support.html" hreflang="en">Suporte</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
