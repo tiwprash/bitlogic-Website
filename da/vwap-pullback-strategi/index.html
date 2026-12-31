@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>VWAP Pullback-strategi til intraday-krypto | BitLogic</title>
+    <meta name="description" content="VWAP Pullback-strategi til krypto på lys på 5 og 15 minutter: præcise regler med EMA 9/20 og volumen, take profit, stop loss og alarmer.">
+    <link rel="canonical" href="https://bitlogic.info/da/vwap-pullback-strategi/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-vwap-pullback-bounce-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-vwap-pullback/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/estrategia-vwap-pullback/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/strategie-vwap-pullback/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/vwap-pullback-strategie/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/vwap-pullback-strategie/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/vwap-pullback-strategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/vwap-pullback-strategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/vwap-geri-cekilme-stratejisi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/vwap-pullback-strategy/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-vwap-pullback-bounce-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="da_DK">
+    <meta property="og:title" content="VWAP Pullback-strategi til intraday-krypto | BitLogic">
+    <meta property="og:description" content="VWAP Pullback-strategi til krypto på lys på 5 og 15 minutter: præcise regler med EMA 9/20 og volumen, take profit, stop loss og alarmer.">
+    <meta property="og:url" content="https://bitlogic.info/da/vwap-pullback-strategi/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VWAP Pullback-strategi til intraday-krypto | BitLogic">
+    <meta name="twitter:description" content="VWAP Pullback-strategi til krypto på lys på 5 og 15 minutter: præcise regler med EMA 9/20 og volumen, take profit, stop loss og alarmer.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "VWAP Pullback-strategi: køb intraday-korrektioner i krypto",
+      "description": "VWAP Pullback-strategi til krypto på lys på 5 og 15 minutter: præcise regler med EMA 9/20 og volumen, take profit, stop loss og alarmer.",
+      "inLanguage": "da",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/da/vwap-pullback-strategi/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "VWAP"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "da",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hvad er VWAP Pullback-strategien?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En intradaystrategi, der køber, når kursen i en kortsigtet stigende trend falder tilbage til VWAP og igen lukker over den med volumen. Shortversionen sælger, når kursen i et fald ikke kan holde sig over VWAP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvad er VWAP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sessionens gennemsnitspris vægtet efter volumen: Tidspunkter med mere handel tæller mere. Mange tradere bruger den som målestok for dagens rimelige pris."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilken tidsramme er bedst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lys på 5 og 15 minutter, fordi intraday-VWAP begynder forfra hver dag. På lange tidsrammer mister den sin mening."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor gennemsnitsvolumen over 10 lys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fordi et kortere gennemsnit reagerer hurtigere på korte lys. Volumen over det bekræfter, at der er købere (eller sælgere) bag krydset."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er træfraten på 63 % garanteret?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. Den er målt under bestemte forhold og er ikke en forudsigelse. Lav en backtest med dine egne par, din tidsramme og dine omkostninger, før du handler efter den."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Handler BitLogic strategien for mig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. BitLogic giver besked, når en coin opfylder reglen, med beregnet indgang, mål og stop. Appen udfører ingen handler og beder ikke om API-nøgler: Beslutningen er din."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/da/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "VWAP-strategi",
+          "item": "https://bitlogic.info/da/vwap-pullback-strategi/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til indholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../da/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åbn menuen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../da/gratis-krypto-screener/">Screener</a>
+                    <a href="../../da/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                    <a href="../../da/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=da">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Sprog: Dansk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DA</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-vwap-pullback-bounce-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-vwap-pullback/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/estrategia-vwap-pullback/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/strategie-vwap-pullback/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/vwap-pullback-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/vwap-pullback-strategie/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/vwap-pullback-strategi/" hreflang="da" lang="da" aria-current="page">Dansk</a>
+                            <a href="/no/vwap-pullback-strategi/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/vwap-geri-cekilme-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/vwap-pullback-strategy/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Hent gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødkrummesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">VWAP-strategi</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strategi</span>
+                <span>Af <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Udgivet <time datetime="2026-12-31">31. december 2026</time></span>
+                <span>Opdateret <time datetime="2026-12-31">31. december 2026</time></span>
+            </div>
+
+            <h1>VWAP Pullback-strategi: køb intraday-korrektioner i krypto</h1>
+
+            <p><strong>Kort fortalt:</strong> <strong>VWAP Pullback-strategien</strong> køber, når kursen i en stigende intradaytrend falder tilbage til VWAP og igen lukker over den med volumen. Den kræver tre ting: EMA 9 over EMA 20, en lukkekurs, der krydser over VWAP, og volumen over gennemsnittet af 10 lys. Den er lavet til lys på 5 og 15 minutter. I BitLogic-appen er det skabelonen <strong>07 VWAP Pullback Bounce</strong>.</p>
+            <p class="post-disclaimer">Af BitLogic-teamet. Udgivet den 31. december 2026. Dette er en færdig strategi i BitLogic-appen. Undervisningsindhold, ikke finansiel rådgivning og ikke en anbefaling om at handle.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=da" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uden konto · I browseren</span><span class="btn-large">Prøv den gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Hent BitLogic ↓</a>
+            </div>
+
+            <h2>Hvad er VWAP</h2>
+            <p>VWAP (volumenvægtet gennemsnitspris) er den gennemsnitspris, en coin er handlet til i løbet af sessionen, hvor tidspunkter med høj volumen vejer tungere. På de fleste platforme begynder intraday-VWAP forfra hver dag.</p>
+            <p>Mange tradere og algoritmer bruger den som målestok for dagens rimelige pris: Over VWAP er sessionens købere i plus, under den er de i minus. Derfor reagerer kursen ofte, når den kommer tilbage til den.</p>
+            <p>Strategien prøver ikke at gætte bunden. Den venter på en intradaytrend, lader kursen falde tilbage til VWAP og går ind, når den generobrer den med volumen.</p>
+            <h2>Strategiens logik</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Betingelse</th><th>Long (køb)</th><th>Short (salg)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Intradaytrend</td><td>EMA(9) over EMA(20)</td><td>EMA(9) under EMA(20)</td></tr>
+                        <tr><td>Udløser</td><td>Lukkekursen krydser over VWAP</td><td>Lukkekursen krydser under VWAP</td></tr>
+                        <tr><td>Volumen</td><td>Over AVG_VOL(10)</td><td>Over AVG_VOL(10)</td></tr>
+                        <tr><td>Tidsramme</td><td>5 og 15 minutter</td><td>5 og 15 minutter</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Købssignal: VWAP generobret</h3>
+            <pre class="rule-block"><code>HVIS EMA(9)
+     Er større end EMA(20)
+OG   Close
+     Krydser op over VWAP
+OG   Volume
+     Er større end AVG_VOL(10)</code></pre>
+            <ul>
+                <li><strong>EMA(9) over EMA(20):</strong> Den kortsigtede trend stiger allerede.</li>
+                <li><strong>Lukkekursen krydser over VWAP:</strong> Kursen faldt under sessionens gennemsnit og kom tilbage. Det er udløseren.</li>
+                <li><strong>Volumen over gennemsnittet af 10 lys:</strong> Der er rigtige købere bag.</li>
+            </ul>
+            <h3>Salgssignal: afvisning ved VWAP</h3>
+            <pre class="rule-block"><code>HVIS EMA(9)
+     Er mindre end EMA(20)
+OG   Close
+     Krydser ned under VWAP
+OG   Volume
+     Er større end AVG_VOL(10)</code></pre>
+            <p>Intradaytrenden falder, kursen prøver at stige, kan ikke holde sig over VWAP og lukker igen under den med volumen. Reglerne bruger ordene fra den danske app; de præcise indikatornavne kan afvige en smule i menuen.</p>
+            <h2>Træfrate og risikostyring</h2>
+            <p>Det er skabelonens værdier. Hvert match viser en indgang, en take profit og et stop loss, der er beregnet ud fra dem, og du kan ændre dem før scanningen.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Indstilling</th><th>Skabelonens værdi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Historisk træfrate</td><td>63 % for long, 59 % for short (se bemærkningen)</td></tr>
+                        <tr><td>Take profit</td><td>+2,0 % pr. handel</td></tr>
+                        <tr><td>Stop loss</td><td>−1,0 % pr. handel</td></tr>
+                        <tr><td>Risiko/afkast</td><td>1:2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Om træfraterne:</strong> De er målt under bestemte forhold med bestemte coins, tidsrammer og markedsfaser. De er ikke en forudsigelse. Med andre coins eller på et andet tidspunkt kan resultatet blive helt anderledes, og BitLogic garanterer hverken succes eller gevinst med nogen strategi.</div>
+            <p>Ved 1:2 giver en vindende handel omkring 2 gange så meget, som en tabende koster. Strategien går i nul, når omkring 33 % af handlerne når målet før stoppet (før gebyrer og slippage): 1 ÷ (1 + 2) ≈ 33 %. Brug værdierne som udgangspunkt, og hold øje med, hvordan signalerne opfører sig på dine egne par.</p>
+            <p>På lys på 5 og 15 minutter fylder gebyrerne mere, fordi målene er små: 0,2 % i samlede omkostninger for køb og salg er allerede en tiendedel af målet.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="BitLogics strategibygger på dansk: volumen større end gennemsnittet af 20 lys, take profit 3,5 % og stop loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Strategibyggeren på dansk: volumenbetingelsen fra EMA Cross Momentum med en take profit på 3,5 % og et stop loss på 1,5 %.</figcaption>
+            </figure>
+
+            <h2 id="saadan-bruger-du-den">Sådan bruger du den i BitLogic</h2>
+            <ol>
+                <li>Hent BitLogic til iPhone, Android eller Windows.</li>
+                <li>Opret en gratis konto, eller log ind. De færdige strategier kræver en konto; som gæst kan du scanne med dine egne regler (3 scanninger pr. 24 timer).</li>
+                <li>Åbn <strong>Strategibygger</strong>, og tryk på <strong>Skabeloner</strong>.</li>
+                <li>Vælg skabelonen <strong>07 VWAP Pullback Bounce</strong>.</li>
+                <li>Vælg en børs (for eksempel <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance</a>, <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit</a> eller <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX</a>) og et marked, og start scanningen.</li>
+                <li>Slå liveovervågning til: BitLogic gentager scanningen i baggrunden (hvert 5., 15. eller 30. minut, hver time, hver 4. time eller én gang om dagen) og giver besked, når en ny coin opfylder reglen. Det korteste interval er 5 minutter; med lys på 5 minutter bør du se på grafen, før du går ind.</li>
+            </ol>
+            <h2>Typiske fejl med VWAP</h2>
+            <ul>
+                <li><strong>At bruge den uden trend.</strong> Krydser kursen VWAP op og ned hele sessionen, mister signalerne deres værdi.</li>
+                <li><strong>At glemme den daglige nulstilling.</strong> Først på dagen bygger VWAP på få lys og flytter sig meget. Signalerne fra de første timer er mindre pålidelige.</li>
+                <li><strong>Par med lav volumen.</strong> På en illikvid coin flytter få ordrer VWAP. Sæt en mindste døgnvolumen.</li>
+                <li><strong>At se bort fra omkostningerne.</strong> Med mål på 2 % tager gebyrer og slippage en god del af gevinsten. Tag dem med i backtesten.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Hent BitLogic gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT PÅ</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT I</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">HENT I</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Test, før du handler</h2>
+            <p>Intradaystrategier laver mange handler, så stikprøven vokser hurtigt. Lav en backtest med gebyrer og slippage, tjek, om du har <a href="../../blog/how-much-data-and-trades-for-backtesting/" hreflang="en" lang="en">handler nok</a>, og se på <a href="../../blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">profit factor</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtests · Windows</span><span class="btn-large">Hent BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+
+            <h2>Ofte stillede spørgsmål</h2>
+            <h3 class="faq-q">Hvad er VWAP Pullback-strategien?</h3>
+            <p>En intradaystrategi, der køber, når kursen i en kortsigtet stigende trend falder tilbage til VWAP og igen lukker over den med volumen. Shortversionen sælger, når kursen i et fald ikke kan holde sig over VWAP.</p>
+            <h3 class="faq-q">Hvad er VWAP?</h3>
+            <p>Sessionens gennemsnitspris vægtet efter volumen: Tidspunkter med mere handel tæller mere. Mange tradere bruger den som målestok for dagens rimelige pris.</p>
+            <h3 class="faq-q">Hvilken tidsramme er bedst?</h3>
+            <p>Lys på 5 og 15 minutter, fordi intraday-VWAP begynder forfra hver dag. På lange tidsrammer mister den sin mening.</p>
+            <h3 class="faq-q">Hvorfor gennemsnitsvolumen over 10 lys?</h3>
+            <p>Fordi et kortere gennemsnit reagerer hurtigere på korte lys. Volumen over det bekræfter, at der er købere (eller sælgere) bag krydset.</p>
+            <h3 class="faq-q">Er træfraten på 63 % garanteret?</h3>
+            <p>Nej. Den er målt under bestemte forhold og er ikke en forudsigelse. Lav en backtest med dine egne par, din tidsramme og dine omkostninger, før du handler efter den.</p>
+            <h3 class="faq-q">Handler BitLogic strategien for mig?</h3>
+            <p>Nej. BitLogic giver besked, når en coin opfylder reglen, med beregnet indgang, mål og stop. Appen udfører ingen handler og beder ikke om API-nøgler: Beslutningen er din.</p>
+
+            <h2>Konklusion</h2>
+            <p>VWAP Pullback er en ordnet måde at købe korrektioner på: kun i en intradaytrend, kun når kursen generobrer sessionens gennemsnit, og kun med volumen. BitLogic følger de tre betingelser på børsens 200 mest handlede par og giver besked, når de er opfyldt.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=da" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uden konto · I browseren</span><span class="btn-large">Prøv den gratis screener</span></div>
+                </a>
+                <a href="../supertrend-rsi-strategi/" class="ghost-btn">SuperTrend-strategi med RSI →</a>
+            </div>
+
+            <p class="post-disclaimer">Undervisningsindhold, ikke finansiel rådgivning. Træfraterne er målt under bestemte forhold og garanterer ikke fremtidige resultater. Værdierne for take profit, stop loss og risiko/afkast er skabelonens. Handel med kryptovaluta indebærer en høj risiko for tab. Vil du hellere læse på engelsk? Se <a href="../../blog/prebuilt-vwap-pullback-bounce-screener/" hreflang="en" lang="en">VWAP Pullback strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Læs videre</h3>
+                <div class="related-grid">
+                    <a href="../supertrend-rsi-strategi/" class="related-card">
+                        <h4>SuperTrend-strategi med RSI</h4>
+                        <p>Trendskift med frisk momentum, filtreret med en neutral RSI.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                    <a href="../rsi-vendingsstrategi/" class="related-card">
+                        <h4>RSI-vendingsstrategi</h4>
+                        <p>Køb kun oversolgt over EMA 50 og med volumen.</p>
+                        <div class="read-more">Læs guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogics logo" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med alarmer og strategier uden kode til iPhone, Android, Windows og browseren.</p>
+                    <p class="disclaimer">
+                        <strong>Bemærk:</strong> BitLogic er et værktøj til teknisk analyse og en markedsscanner. Det har ingen tilknytning til de børser, der nævnes på siden, giver ikke finansiel rådgivning og handler ikke for dig. Undersøg altid tingene selv, før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På dansk</h4>
+                    <div class="footer-links">
+                        <a href="../../da/">Forside</a>
+                        <a href="../../da/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../da/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../da/hvad-er-bitlogic/">Hvad er BitLogic?</a>
+                        <a href="../../da/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../da/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../da/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../da/tre-ema-strategi/">Strategi med tre EMA’er</a>
+                        <a href="../../da/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../da/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../da/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Virksomhed og jura (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privatlivspolitik</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletning af data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

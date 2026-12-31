@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>RSI-herstelstrategie voor crypto | BitLogic</title>
+    <meta name="description" content="Vang geen vallend mes: de RSI-herstelstrategie koopt oversold alleen boven de EMA 50 en met volume. Precieze regels, risicobeheer en alerts zonder code.">
+    <link rel="canonical" href="https://bitlogic.info/nl/rsi-herstelstrategie/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-rsi-reversal-bounce-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-rsi-rebote-criptomonedas/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/estrategia-rsi-recuperacao/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/strategie-rsi-rebond/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/rsi-rebound-strategie/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/rsi-herstelstrategie/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/rsi-vendingsstrategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/rsi-vendingsstrategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/rsi-tepki-stratejisi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/rsi-reversal-strategy/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-rsi-reversal-bounce-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="RSI-herstelstrategie voor crypto | BitLogic">
+    <meta property="og:description" content="Vang geen vallend mes: de RSI-herstelstrategie koopt oversold alleen boven de EMA 50 en met volume. Precieze regels, risicobeheer en alerts zonder code.">
+    <meta property="og:url" content="https://bitlogic.info/nl/rsi-herstelstrategie/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RSI-herstelstrategie voor crypto | BitLogic">
+    <meta name="twitter:description" content="Vang geen vallend mes: de RSI-herstelstrategie koopt oversold alleen boven de EMA 50 en met volume. Precieze regels, risicobeheer en alerts zonder code.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "RSI-herstelstrategie: oversold kopen zonder een vallend mes te vangen",
+      "description": "Vang geen vallend mes: de RSI-herstelstrategie koopt oversold alleen boven de EMA 50 en met volume. Precieze regels, risicobeheer en alerts zonder code.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/rsi-herstelstrategie/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "RSI"
+        },
+        {
+          "@type": "Thing",
+          "name": "EMA"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wat is de RSI-herstelstrategie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Een kant-en-klare BitLogic-strategie die alleen op herstel uit oversold mikt als de trend meewerkt: de RSI(14) kruist boven 30, de koers sluit boven de EMA 50 en het volume ligt boven het gemiddelde van 20 candles. De shortversie gebruikt de omgekeerde logica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom niet gewoon kopen als de RSI onder 30 staat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Omdat de RSI in een dalende trend dagenlang onder 30 kan blijven terwijl de koers zakt. Het filter van de EMA 50 en de bevestiging door volume houden veel van die valse signalen tegen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welk tijdframe kan ik het best gebruiken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Het sjabloon is gemaakt voor candles van 15 minuten en 1 uur. Op 4 uur of een dag geeft het minder signalen, met meer tijd om te beslissen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is het winstpercentage van 58% gegarandeerd?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. Het is onder specifieke omstandigheden gemeten en is geen voorspelling. Doe eerst een backtest met je eigen paren, tijdframe en kosten voordat je ermee handelt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heb ik een account nodig voor het voorbeeld?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, voor voorbeeldstrategieën heb je een gratis BitLogic-account nodig. Als gast kun je dezelfde regel zelf bouwen en tot 3 keer per 24 uur scannen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Handelt BitLogic deze strategie voor mij?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. BitLogic waarschuwt je als een coin aan de regel voldoet, met een berekende instap, doel en stop. Het voert geen trades uit en vraagt niet om API-sleutels: de beslissing is aan jou."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "RSI-strategie",
+          "item": "https://bitlogic.info/nl/rsi-herstelstrategie/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-rsi-reversal-bounce-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-rsi-rebote-criptomonedas/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/estrategia-rsi-recuperacao/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/strategie-rsi-rebond/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/rsi-rebound-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/rsi-herstelstrategie/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/rsi-vendingsstrategi/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/rsi-vendingsstrategi/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/rsi-tepki-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/rsi-reversal-strategy/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">RSI-strategie</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strategie</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>RSI-herstelstrategie: oversold kopen zonder een vallend mes te vangen</h1>
+
+            <p><strong>Kort gezegd:</strong> kopen zodra de <strong>RSI</strong> onder 30 zakt klinkt logisch, maar in een dalende trend kan een coin dagenlang oversold blijven. De <strong>RSI-herstelstrategie</strong> wacht op drie dingen tegelijk: de RSI(14) kruist weer boven 30, de koers staat boven de EMA 50 en het volume ligt boven het gemiddelde van 20 candles. Zo koop je oversold alleen binnen een stijgende trend en met echte kopers.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. Dit is een kant-en-klare strategie uit de BitLogic-app. Educatieve inhoud, geen financieel advies en geen handelsadvies.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">BitLogic downloaden ↓</a>
+            </div>
+
+            <h2>Wat is de RSI en waarom hij alleen niet genoeg is</h2>
+            <p>De Relative Strength Index (RSI) vergelijkt de kracht van recente stijgingen en dalingen op een schaal van 0 tot 100. Onder 30 heet oversold, boven 70 overbought. Met de standaardperiode van 14 candles reageert hij snel, en daarom is hij zo populair in crypto.</p>
+            <p>Het probleem is om hem als enig signaal te gebruiken. In een sterk dalende markt kan de RSI dagenlang onder 30 staan terwijl de koers blijft zakken: het bekende vallende mes. Oversold betekent dat de koers snel is gedaald, niet dat de daling voorbij is.</p>
+            <p>De strategie lost dat op met twee filters: een <strong>trendfilter</strong> (de EMA 50) en een <strong>deelnamefilter</strong> (het volume).</p>
+            <h2>De logica van de strategie</h2>
+            <p>Ze is gemaakt voor candles van 15 minuten en 1 uur, dus voor intraday.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Voorwaarde</th><th>Long (kopen)</th><th>Short (verkopen)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Momentum</td><td>RSI(14) kruist boven 30</td><td>RSI(14) kruist onder 70</td></tr>
+                        <tr><td>Trend</td><td>Slotkoers boven de EMA 50</td><td>Slotkoers onder de EMA 50</td></tr>
+                        <tr><td>Volume</td><td>Boven het gemiddelde van 20 candles</td><td>Boven het gemiddelde van 20 candles</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Koopsignaal: uit de oversold-zone</h3>
+            <pre class="rule-block"><code>ALS RSI(14) [1h,
+    Laatst gesloten]
+    Kruist omhoog 30
+EN  Close [1h]
+    Is groter dan EMA(50) [1h]
+EN  Volume [1h]
+    Is groter dan
+    AVG_VOL(20) [1h]</code></pre>
+            <ul>
+                <li><strong>De RSI-kruising:</strong> je koopt niet terwijl de RSI richting 20 zakt, maar pas als hij weer boven 30 komt. Dat wijst erop dat de eerste verkoopgolf is uitgewerkt.</li>
+                <li><strong>De EMA 50:</strong> de koers moet erboven sluiten. Je koopt een correctie in een stijgende trend, geen instorting.</li>
+                <li><strong>Het volume:</strong> boven het gemiddelde van 20 candles laat het zien dat kopers het herstel dragen.</li>
+            </ul>
+            <h3>Verkoopsignaal: afwijzing in de overbought-zone</h3>
+            <pre class="rule-block"><code>ALS RSI(14) [1h,
+    Laatst gesloten]
+    Kruist omlaag 70
+EN  Close [1h]
+    Is kleiner dan
+    EMA(50) [1h]
+EN  Volume [1h]
+    Is groter dan
+    AVG_VOL(20) [1h]</code></pre>
+            <p>De omgekeerde logica: je verkoopt een dalende trend die even is oververhit, in plaats van tegen een stijgende markt in te gaan. De regels gebruiken de woorden van de Nederlandse app; de precieze namen van indicatoren kunnen in het menu iets afwijken.</p>
+            <h2>Winstpercentage en risicobeheer</h2>
+            <p>Dit zijn de waarden van het sjabloon. Elke match toont een instap, een take profit en een stop-loss die daarmee zijn berekend, en je kunt ze voor de scan aanpassen.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Instelling</th><th>Waarde van het sjabloon</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Historisch winstpercentage</td><td>58% long, 55% short (zie de opmerking)</td></tr>
+                        <tr><td>Take profit</td><td>+3,0% per trade</td></tr>
+                        <tr><td>Stop-loss</td><td>−1,5% per trade</td></tr>
+                        <tr><td>Risico/rendement</td><td>1:2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Over deze winstpercentages:</strong> ze zijn onder specifieke omstandigheden gemeten, met bepaalde coins, tijdframes en marktfases. Het is geen voorspelling. Met andere coins of op een ander moment kan de uitkomst heel anders zijn, en BitLogic garandeert bij geen enkele strategie succes of winst.</div>
+            <p>Bij 1:2 levert een winnende trade ongeveer 2 keer zoveel op als een verliezende kost. De strategie speelt quitte als ongeveer 33% van de trades het doel haalt vóór de stop (zonder kosten en slippage): 1 ÷ (1 + 2) ≈ 33%. Zie deze waarden als startpunt en kijk hoe de signalen zich op je eigen paren gedragen.</p>
+            <h2 id="zo-gebruik-je-het">Zo gebruik je de strategie in BitLogic</h2>
+            <ol>
+                <li>Download BitLogic voor iPhone, Android of Windows.</li>
+                <li>Maak een gratis account aan of log in. Voor de voorbeeldstrategieën heb je een account nodig; als gast kun je scannen met je eigen regels (3 scans per 24 uur).</li>
+                <li>Open de <strong>Strategiebouwer</strong> en tik op <strong>Voorbeelden</strong>.</li>
+                <li>Kies het voorbeeld <strong>02 RSI Reversal Bounce</strong>.</li>
+                <li>Kies een exchange (bijvoorbeeld <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance</a>, <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit</a> of <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX</a>) en een markt, en start de scan.</li>
+                <li>Zet live monitoring aan: BitLogic herhaalt de scan op de achtergrond (elke 5, 15 of 30 minuten, elk uur, elke 4 uur of één keer per dag) en waarschuwt je als een nieuwe coin aan de regel voldoet.</li>
+            </ol>
+            <h2>Varianten om te testen</h2>
+            <ul>
+                <li><strong>Strenger:</strong> eis een volume van meer dan 1,5 keer het gemiddelde om zwakke oplevingen weg te filteren.</li>
+                <li><strong>Langere trend:</strong> vervang de EMA 50 door de EMA 200 of filter in de modus met meerdere tijdframes een 1-uurssignaal met de 4-uurs-EMA.</li>
+                <li><strong>Minder signalen:</strong> gebruik candles van 4 uur in plaats van 15 minuten. Je krijgt minder alerts en meer tijd om te beslissen.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">BitLogic gratis downloaden</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">ONTDEK HET OP</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Test voordat je handelt</h2>
+            <p>Het winstpercentage van een sjabloon zegt niet hoe het met jouw coins en jouw kosten was gegaan. In BitLogic Backtester test je de strategie op jaren aan echte data, inclusief kosten en slippage, en bekijk je <a href="../../blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">profit factor, Sharpe en drawdown</a> voordat je geld riskeert.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Wat is de RSI-herstelstrategie?</h3>
+            <p>Een kant-en-klare BitLogic-strategie die alleen op herstel uit oversold mikt als de trend meewerkt: de RSI(14) kruist boven 30, de koers sluit boven de EMA 50 en het volume ligt boven het gemiddelde van 20 candles. De shortversie gebruikt de omgekeerde logica.</p>
+            <h3 class="faq-q">Waarom niet gewoon kopen als de RSI onder 30 staat?</h3>
+            <p>Omdat de RSI in een dalende trend dagenlang onder 30 kan blijven terwijl de koers zakt. Het filter van de EMA 50 en de bevestiging door volume houden veel van die valse signalen tegen.</p>
+            <h3 class="faq-q">Welk tijdframe kan ik het best gebruiken?</h3>
+            <p>Het sjabloon is gemaakt voor candles van 15 minuten en 1 uur. Op 4 uur of een dag geeft het minder signalen, met meer tijd om te beslissen.</p>
+            <h3 class="faq-q">Is het winstpercentage van 58% gegarandeerd?</h3>
+            <p>Nee. Het is onder specifieke omstandigheden gemeten en is geen voorspelling. Doe eerst een backtest met je eigen paren, tijdframe en kosten voordat je ermee handelt.</p>
+            <h3 class="faq-q">Heb ik een account nodig voor het voorbeeld?</h3>
+            <p>Ja, voor voorbeeldstrategieën heb je een gratis BitLogic-account nodig. Als gast kun je dezelfde regel zelf bouwen en tot 3 keer per 24 uur scannen.</p>
+            <h3 class="faq-q">Handelt BitLogic deze strategie voor mij?</h3>
+            <p>Nee. BitLogic waarschuwt je als een coin aan de regel voldoet, met een berekende instap, doel en stop. Het voert geen trades uit en vraagt niet om API-sleutels: de beslissing is aan jou.</p>
+
+            <h2>Conclusie</h2>
+            <p>In z’n eentje zegt de RSI alleen dat de koers snel is gedaald. Deze strategie wacht tot het momentum draait, de trend meewerkt en het volume bevestigt. BitLogic controleert de drie voorwaarden op de 200 meest verhandelde paren van je exchange en waarschuwt je als ze samenvallen.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="../bollinger-squeeze-strategie/" class="ghost-btn">Bollinger Squeeze →</a>
+            </div>
+
+            <p class="post-disclaimer">Educatieve inhoud, geen financieel advies. De winstpercentages zijn onder specifieke omstandigheden gemeten en garanderen geen toekomstige resultaten. De waarden voor take profit, stop-loss en risico/rendement zijn die van het sjabloon. Handelen in crypto brengt een groot risico op verlies met zich mee. Liever in het Engels? Lees <a href="../../blog/prebuilt-rsi-reversal-bounce-crypto-screener/" hreflang="en" lang="en">RSI Reversal Bounce strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../bollinger-squeeze-strategie/" class="related-card">
+                        <h4>Bollinger Squeeze</h4>
+                        <p>Uitbraken na het samenknijpen van de Bollinger Bands.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

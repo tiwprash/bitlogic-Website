@@ -1912,6 +1912,26 @@ footer {
     .nav-links > a[href$="crypto-screener/#screener"] { display: none; }
 }
 
+/* Longer menu labels (Dutch, French, Norwegian, Portuguese, Danish): drop the links the page itself also offers */
+@media (min-width: 769px) and (max-width: 1060px) {
+    .logo { flex-shrink: 0; }
+    .nav-links > a[href*="app.html?lang="] { display: none; }
+}
+@media (min-width: 769px) and (max-width: 940px) {
+    .nav-links > a[href$="#guides"],
+    .nav-links > a[href$="#gidsen"],
+    .nav-links > a[href$="#guider"] { display: none; }
+}
+@media (min-width: 769px) and (max-width: 830px) {
+    .nav-links > a[href$="-bitlogic/"] { display: none; }
+}
+@media (max-width: 1100px) and (min-width: 1061px) {
+    html[lang="nl"] .nav-links, html[lang="fr"] .nav-links { gap: 0.8rem; }
+}
+@media (min-width: 1200px) and (max-width: 1300px) {
+    html[lang="nl"] .nav-links, html[lang="fr"] .nav-links { gap: 1.05rem; }
+}
+
 /* Divider between the screener downloads and other BitLogic apps in the download menu */
 .dropdown-content .dropdown-divider {
     display: block;

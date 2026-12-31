@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Stratégie de rebond RSI pour la crypto | BitLogic</title>
+    <meta name="description" content="N’achetez plus un couteau qui tombe : le rebond RSI n’achète la survente qu’au-dessus de l’EMA 50 et avec du volume. Règles, gestion du risque et alertes.">
+    <link rel="canonical" href="https://bitlogic.info/fr/strategie-rsi-rebond/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-rsi-reversal-bounce-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-rsi-rebote-criptomonedas/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/estrategia-rsi-recuperacao/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/strategie-rsi-rebond/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/rsi-rebound-strategie/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/rsi-herstelstrategie/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/rsi-vendingsstrategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/rsi-vendingsstrategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/rsi-tepki-stratejisi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/rsi-reversal-strategy/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-rsi-reversal-bounce-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Stratégie de rebond RSI pour la crypto | BitLogic">
+    <meta property="og:description" content="N’achetez plus un couteau qui tombe : le rebond RSI n’achète la survente qu’au-dessus de l’EMA 50 et avec du volume. Règles, gestion du risque et alertes.">
+    <meta property="og:url" content="https://bitlogic.info/fr/strategie-rsi-rebond/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stratégie de rebond RSI pour la crypto | BitLogic">
+    <meta name="twitter:description" content="N’achetez plus un couteau qui tombe : le rebond RSI n’achète la survente qu’au-dessus de l’EMA 50 et avec du volume. Règles, gestion du risque et alertes.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Stratégie de rebond RSI : acheter la survente sans attraper un couteau qui tombe",
+      "description": "N’achetez plus un couteau qui tombe : le rebond RSI n’achète la survente qu’au-dessus de l’EMA 50 et avec du volume. Règles, gestion du risque et alertes.",
+      "inLanguage": "fr",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/fr/strategie-rsi-rebond/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Équipe BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "RSI"
+        },
+        {
+          "@type": "Thing",
+          "name": "EMA"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce que la stratégie de rebond RSI ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un modèle de BitLogic qui ne cherche la sortie de survente que si la tendance s’y prête : le RSI(14) croise au-dessus de 30, le prix clôture au-dessus de l’EMA 50 et le volume dépasse sa moyenne sur 20 bougies. La version Short suit la logique inverse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi ne pas simplement acheter quand le RSI est sous 30 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce que dans une tendance baissière, le RSI peut rester des jours sous 30 pendant que le prix baisse. Le filtre de l’EMA 50 et la confirmation du volume écartent une bonne partie de ces faux signaux."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle unité de temps choisir ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le modèle est conçu pour les bougies de 15 minutes et d’une heure. En 4 heures ou en journalier, il donne moins de signaux, avec plus de temps pour décider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le taux de réussite de 58 % est-il garanti ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Il a été mesuré dans des conditions précises et n’est pas une prévision. Faites un backtest avec vos paires, votre unité de temps et vos frais avant de trader."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il un compte pour utiliser le modèle ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, les modèles demandent un compte BitLogic gratuit. En tant qu’invité, vous pouvez construire la même règle à la main et lancer jusqu’à 3 analyses toutes les 24 heures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic trade-t-il cette stratégie à ma place ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. BitLogic vous prévient quand une crypto remplit la règle, avec une entrée, un objectif et un stop calculés. Il ne passe aucun ordre et ne demande pas de clé API : la décision vous revient."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://bitlogic.info/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Stratégie RSI",
+          "item": "https://bitlogic.info/fr/strategie-rsi-rebond/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../fr/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../fr/screener-crypto-gratuit/">Screener</a>
+                    <a href="../../fr/alternative-tradingview-gratuite/">Alternative à TradingView</a>
+                    <a href="../../fr/qu-est-ce-que-bitlogic/">BitLogic, c’est quoi ?</a>
+                    <a href="../../fr/#guides">Guides</a>
+                    <a href="../../crypto-screener/app.html?lang=fr">Tester le screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Langue: Français"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>FR</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-rsi-reversal-bounce-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-rsi-rebote-criptomonedas/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/estrategia-rsi-recuperacao/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/strategie-rsi-rebond/" hreflang="fr" lang="fr" aria-current="page">Français</a>
+                            <a href="/de/rsi-rebound-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/rsi-herstelstrategie/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/rsi-vendingsstrategi/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/rsi-vendingsstrategi/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/rsi-tepki-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/rsi-reversal-strategy/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Télécharger ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone et iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Fil d’Ariane" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Stratégie RSI</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Stratégie</span>
+                <span>Par <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">l’équipe BitLogic</a></span>
+                <span>Publié le <time datetime="2026-12-31">31 décembre 2026</time></span>
+                <span>Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></span>
+            </div>
+
+            <h1>Stratégie de rebond RSI : acheter la survente sans attraper un couteau qui tombe</h1>
+
+            <p><strong>En bref :</strong> acheter quand le <strong>RSI</strong> passe sous 30 paraît logique, mais dans une tendance baissière une crypto peut rester survendue pendant des jours. La <strong>stratégie de rebond RSI</strong> attend trois choses à la fois : le RSI(14) repasse au-dessus de 30, le prix est au-dessus de l’EMA 50 et le volume dépasse sa moyenne sur 20 bougies. Vous n’achetez donc la survente que dans une tendance haussière et avec de vrais acheteurs.</p>
+            <p class="post-disclaimer">Par l’équipe BitLogic. Publié le 31 décembre 2026. Cette stratégie est un modèle prêt à l’emploi de l’application BitLogic. Contenu éducatif, pas un conseil financier ni une recommandation de trade.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Télécharger BitLogic ↓</a>
+            </div>
+
+            <h2>Qu’est-ce que le RSI et pourquoi il échoue seul</h2>
+            <p>Le Relative Strength Index (RSI) compare la force des hausses et des baisses récentes sur une échelle de 0 à 100. Par convention, sous 30 on parle de survente et au-dessus de 70 de surachat. Avec sa période standard de 14 bougies, il réagit vite, d’où sa popularité en crypto.</p>
+            <p>Le problème, c’est de l’utiliser comme seul signal. Dans un marché nettement baissier, le RSI peut rester des jours sous 30 alors que le prix continue de baisser : c’est le fameux « couteau qui tombe ». Survendu veut dire que le prix a baissé vite, pas qu’il a fini de baisser.</p>
+            <p>La stratégie corrige cela avec deux filtres : un filtre de <strong>tendance</strong> (l’EMA 50) et un filtre de <strong>participation</strong> (le volume).</p>
+            <h2>La logique de la stratégie</h2>
+            <p>Elle est conçue pour les bougies de 15 minutes et d’une heure, donc pour l’intraday.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Condition</th><th>Long (achat)</th><th>Short (vente)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Momentum</td><td>Le RSI(14) croise au-dessus de 30</td><td>Le RSI(14) croise sous 70</td></tr>
+                        <tr><td>Tendance</td><td>Clôture au-dessus de l’EMA 50</td><td>Clôture sous l’EMA 50</td></tr>
+                        <tr><td>Volume</td><td>Au-dessus de la moyenne sur 20 bougies</td><td>Au-dessus de la moyenne sur 20 bougies</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Signal d’achat : sortie de survente</h3>
+            <pre class="rule-block"><code>SI RSI(14) [1h,
+   Dernière clôturée]
+   Croise à la hausse 30
+ET Close [1h]
+   Est supérieur à
+   EMA(50) [1h]
+ET Volume [1h]
+   Est supérieur à
+   AVG_VOL(20) [1h]</code></pre>
+            <ul>
+                <li><strong>Le croisement du RSI :</strong> on n’achète pas pendant que le RSI descend vers 20, mais quand il repasse au-dessus de 30. C’est le signe que la première vague de vente s’épuise.</li>
+                <li><strong>L’EMA 50 :</strong> le prix doit clôturer au-dessus. Vous achetez un repli dans une tendance haussière, pas un effondrement.</li>
+                <li><strong>Le volume :</strong> au-dessus de sa moyenne sur 20 bougies, il montre que des acheteurs soutiennent le rebond.</li>
+            </ul>
+            <h3>Signal de vente : rejet en surachat</h3>
+            <pre class="rule-block"><code>SI RSI(14) [1h,
+   Dernière clôturée]
+   Croise à la baisse 70
+ET Close [1h]
+   Est inférieur à
+   EMA(50) [1h]
+ET Volume [1h]
+   Est supérieur à
+   AVG_VOL(20) [1h]</code></pre>
+            <p>C’est la logique inverse : vous vendez une tendance baissière qui s’est brièvement emballée, au lieu de lutter contre un marché haussier. Les règles reprennent les mots de l’application en français ; les noms exacts des indicateurs peuvent varier légèrement dans le menu.</p>
+            <h2>Taux de réussite et gestion du risque</h2>
+            <p>Voici les valeurs du modèle. Chaque résultat affiche une entrée, un take profit et un stop loss calculés à partir d’elles, et vous pouvez les modifier avant l’analyse.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Réglage</th><th>Valeur du modèle</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Taux de réussite historique</td><td>58 % en Long, 55 % en Short (voir la note)</td></tr>
+                        <tr><td>Take profit</td><td>+3,0 % par trade</td></tr>
+                        <tr><td>Stop loss</td><td>−1,5 % par trade</td></tr>
+                        <tr><td>Risque/rendement</td><td>1:2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>À propos de ces taux :</strong> ils ont été mesurés dans des conditions précises, avec certaines cryptos, certaines unités de temps et certaines phases de marché. Ce ne sont pas des prévisions. Avec d’autres cryptos ou à un autre moment, les résultats peuvent être très différents, et BitLogic ne garantit ni le succès ni la rentabilité d’une stratégie.</div>
+            <p>À 1:2, un trade gagnant rapporte environ 2 fois ce que coûte un trade perdant. La stratégie atteint l’équilibre quand environ 33 % des trades touchent l’objectif avant le stop (hors frais et slippage) : 1 ÷ (1 + 2) ≈ 33 %. Prenez ces valeurs comme point de départ et observez le comportement des signaux sur vos propres paires.</p>
+            <h2 id="mode-d-emploi">L’utiliser dans BitLogic</h2>
+            <ol>
+                <li>Téléchargez BitLogic pour iPhone, Android ou Windows.</li>
+                <li>Créez un compte gratuit ou connectez-vous. Les modèles demandent un compte ; en tant qu’invité, vous pouvez analyser le marché avec vos propres règles (3 analyses toutes les 24 heures).</li>
+                <li>Ouvrez l’écran <strong>Créer une stratégie</strong> et touchez <strong>Modèles</strong>.</li>
+                <li>Choisissez le modèle <strong>02 RSI Reversal Bounce</strong>.</li>
+                <li>Choisissez la plateforme (par exemple <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance</a>, <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit</a> ou <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX</a>) et le marché, puis lancez l’analyse.</li>
+                <li>Activez la surveillance en direct : BitLogic répète l’analyse en arrière-plan (toutes les 5, 15 ou 30 minutes, toutes les heures, toutes les 4 heures ou une fois par jour) et vous prévient quand une nouvelle crypto remplit la règle.</li>
+            </ol>
+            <h2>Variantes à tester</h2>
+            <ul>
+                <li><strong>Plus stricte :</strong> exigez un volume supérieur à 1,5 fois la moyenne pour écarter les rebonds faibles.</li>
+                <li><strong>Tendance plus longue :</strong> remplacez l’EMA 50 par l’EMA 200 ou, en mode multi-unités de temps, filtrez un signal 1 heure avec l’EMA en 4 heures.</li>
+                <li><strong>Moins de signaux :</strong> passez aux bougies de 4 heures au lieu de 15 minutes. Vous recevez moins d’alertes et avez plus de temps pour décider.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Télécharger BitLogic gratuitement</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONIBLE SUR</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">TÉLÉCHARGER SUR</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">OBTENIR SUR</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Testez avant de trader</h2>
+            <p>Le taux de réussite d’un modèle ne dit pas ce qu’il aurait donné avec vos cryptos et vos frais. Dans BitLogic Backtester, vous testez la stratégie sur des années de données réelles, frais et slippage compris, et vous vérifiez <a href="../../blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">profit factor, Sharpe et drawdown</a> avant de risquer de l’argent.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratuits · Windows</span><span class="btn-large">Télécharger BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+
+            <h2>Questions fréquentes</h2>
+            <h3 class="faq-q">Qu’est-ce que la stratégie de rebond RSI ?</h3>
+            <p>Un modèle de BitLogic qui ne cherche la sortie de survente que si la tendance s’y prête : le RSI(14) croise au-dessus de 30, le prix clôture au-dessus de l’EMA 50 et le volume dépasse sa moyenne sur 20 bougies. La version Short suit la logique inverse.</p>
+            <h3 class="faq-q">Pourquoi ne pas simplement acheter quand le RSI est sous 30 ?</h3>
+            <p>Parce que dans une tendance baissière, le RSI peut rester des jours sous 30 pendant que le prix baisse. Le filtre de l’EMA 50 et la confirmation du volume écartent une bonne partie de ces faux signaux.</p>
+            <h3 class="faq-q">Quelle unité de temps choisir ?</h3>
+            <p>Le modèle est conçu pour les bougies de 15 minutes et d’une heure. En 4 heures ou en journalier, il donne moins de signaux, avec plus de temps pour décider.</p>
+            <h3 class="faq-q">Le taux de réussite de 58 % est-il garanti ?</h3>
+            <p>Non. Il a été mesuré dans des conditions précises et n’est pas une prévision. Faites un backtest avec vos paires, votre unité de temps et vos frais avant de trader.</p>
+            <h3 class="faq-q">Faut-il un compte pour utiliser le modèle ?</h3>
+            <p>Oui, les modèles demandent un compte BitLogic gratuit. En tant qu’invité, vous pouvez construire la même règle à la main et lancer jusqu’à 3 analyses toutes les 24 heures.</p>
+            <h3 class="faq-q">BitLogic trade-t-il cette stratégie à ma place ?</h3>
+            <p>Non. BitLogic vous prévient quand une crypto remplit la règle, avec une entrée, un objectif et un stop calculés. Il ne passe aucun ordre et ne demande pas de clé API : la décision vous revient.</p>
+
+            <h2>Conclusion</h2>
+            <p>Seul, le RSI dit simplement que le prix a baissé vite. Cette stratégie attend que le momentum se retourne, que la tendance s’y prête et que le volume confirme. BitLogic vérifie les trois conditions sur les 200 paires les plus échangées de votre plateforme et vous prévient quand elles sont réunies.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=fr" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratuit · Sans inscription · Dans le navigateur</span><span class="btn-large">Tester le screener</span></div>
+                </a>
+                <a href="../strategie-bollinger-squeeze/" class="ghost-btn">Bollinger Squeeze →</a>
+            </div>
+
+            <p class="post-disclaimer">Contenu éducatif, pas un conseil financier. Les taux de réussite ont été mesurés dans des conditions précises et ne garantissent aucun résultat futur. Les valeurs de take profit, de stop loss et de risque/rendement sont celles du modèle. Le trading de cryptomonnaies comporte un risque élevé de perte. Vous préférez l’anglais ? Lisez <a href="../../blog/prebuilt-rsi-reversal-bounce-crypto-screener/" hreflang="en" lang="en">RSI Reversal Bounce strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>À lire ensuite</h3>
+                <div class="related-grid">
+                    <a href="../strategie-bollinger-squeeze/" class="related-card">
+                        <h4>Bollinger Squeeze</h4>
+                        <p>Les cassures après une compression des bandes de Bollinger.</p>
+                        <div class="read-more">Lire le guide &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo de BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener crypto avec alertes et stratégies sans code pour iPhone, Android, Windows et le web.</p>
+                    <p class="disclaimer">
+                        <strong>Avertissement :</strong> BitLogic est un outil d’analyse technique et un scanner de marché. Il n’est affilié à aucune des plateformes citées sur ce site, ne fournit aucun conseil financier et ne passe aucun ordre à votre place. Faites toujours vos propres recherches avant de trader des cryptomonnaies.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>En français</h4>
+                    <div class="footer-links">
+                        <a href="../../fr/">Accueil</a>
+                        <a href="../../fr/screener-crypto-gratuit/">Screener crypto gratuit</a>
+                        <a href="../../fr/alternative-tradingview-gratuite/">Alternative gratuite à TradingView</a>
+                        <a href="../../fr/qu-est-ce-que-bitlogic/">Qu’est-ce que BitLogic ?</a>
+                        <a href="../../fr/strategie-rsi-rebond/">Stratégie de rebond RSI</a>
+                        <a href="../../fr/strategie-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../fr/strategie-supertrend-rsi/">Stratégie SuperTrend et RSI</a>
+                        <a href="../../fr/strategie-trois-ema/">Stratégie des trois EMA</a>
+                        <a href="../../fr/strategie-macd-croisement-zero/">Stratégie MACD près de zéro</a>
+                        <a href="../../fr/strategie-vwap-pullback/">Stratégie VWAP Pullback</a>
+                        <a href="../../fr/strategie-rsi-stochastique/">Stratégie RSI stochastique</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Entreprise et mentions (en anglais)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">À propos de BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Politique de confidentialité</a>
+                        <a href="../../terms.html" hreflang="en">Conditions générales</a>
+                        <a href="../../data-deletion.html" hreflang="en">Suppression des données</a>
+                        <a href="../../support.html" hreflang="en">Assistance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

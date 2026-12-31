@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>三均线策略：EMA 9、21、200 加密货币指南 | BitLogic</title>
+    <meta name="description" content="用 EMA 9、21 和 200 三条均线加成交量过滤交易加密货币：完整的买卖规则、止盈止损、盈亏比、常见错误，以及如何免费设置提醒。">
+    <link rel="canonical" href="https://bitlogic.info/zh/triple-ema-strategy/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-triple-ema-cross-momentum-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-triple-ema/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/estrategia-tres-emas/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/strategie-trois-ema/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/triple-ema-strategie/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/drie-ema-strategie/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/tre-ema-strategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/tre-ema-strategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/uclu-ema-stratejisi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/triple-ema-strategy/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-triple-ema-cross-momentum-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="三均线策略：EMA 9、21、200 加密货币指南 | BitLogic">
+    <meta property="og:description" content="用 EMA 9、21 和 200 三条均线加成交量过滤交易加密货币：完整的买卖规则、止盈止损、盈亏比、常见错误，以及如何免费设置提醒。">
+    <meta property="og:url" content="https://bitlogic.info/zh/triple-ema-strategy/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="三均线策略：EMA 9、21、200 加密货币指南 | BitLogic">
+    <meta name="twitter:description" content="用 EMA 9、21 和 200 三条均线加成交量过滤交易加密货币：完整的买卖规则、止盈止损、盈亏比、常见错误，以及如何免费设置提醒。">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "加密货币三均线策略：EMA 9、21、200 配合成交量确认",
+      "description": "用 EMA 9、21 和 200 三条均线加成交量过滤交易加密货币：完整的买卖规则、止盈止损、盈亏比、常见错误，以及如何免费设置提醒。",
+      "inLanguage": "zh-Hans",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/zh/triple-ema-strategy/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic 团队",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "EMA"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "什么是三均线策略？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使用三条指数移动平均线的趋势策略：9 衡量动量，21 作为短期参考，200 过滤大趋势。BitLogic 的版本还要求成交量高于 20 根 K 线均值。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "EMA 200 有什么作用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它排除逆着大趋势的交叉。只有 EMA 21 高于 EMA 200 时才寻找买入机会，低于时才寻找卖出机会。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "用什么时间周期？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1 小时及以上的 K 线效果更好。周期太短时，EMA 200 只覆盖几个小时的行情。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "这个策略在应用里叫什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EMA Cross Momentum。它在“策略构建”的“预设策略”中，需要免费账户。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "55% 的胜率有保证吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "没有。它是在特定条件下测得的，不是预测。实盘之前，请用您自己的交易对、时间周期和成本做回测。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BitLogic 会替我执行这个策略吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。币种符合规则时，BitLogic 会通知您，并给出计算好的入场价、目标价和止损价。它不会下单，也不需要 API 密钥，决定权在您手中。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://bitlogic.info/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "三均线策略",
+          "item": "https://bitlogic.info/zh/triple-ema-strategy/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">跳到正文</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../zh/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../zh/crypto-screener/">筛选器</a>
+                    <a href="../../zh/tradingview-alternative/">TradingView 替代方案</a>
+                    <a href="../../zh/what-is-bitlogic/">BitLogic 是什么</a>
+                    <a href="../../zh/#zhinan">指南</a>
+                    <a href="../../crypto-screener/app.html?lang=zh">试用筛选器</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="语言: 简体中文"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ZH</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-triple-ema-cross-momentum-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-triple-ema/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/estrategia-tres-emas/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/strategie-trois-ema/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/triple-ema-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/drie-ema-strategie/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/tre-ema-strategi/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/tre-ema-strategi/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/uclu-ema-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/triple-ema-strategy/" hreflang="zh" lang="zh" aria-current="page">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">免费下载 ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone 和 iPad（App Store）</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android（Google Play）</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows（Microsoft Store）</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester（Windows）</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="当前位置" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">首页</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">三均线策略</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">策略</span>
+                <span>作者： <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic 团队</a></span>
+                <span>发布于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+                <span>更新于 <time datetime="2026-12-31">2026 年 12 月 31 日</time></span>
+            </div>
+
+            <h1>加密货币三均线策略：EMA 9、21、200 配合成交量确认</h1>
+
+            <p><strong>简单来说：</strong><strong>三均线策略</strong>把三条指数移动平均线（9、21、200）和成交量过滤结合起来。它寻找 EMA 9 高于 EMA 21、EMA 21 高于 EMA 200、成交量高于 20 根 K 线均值的币种：短期动量向上，顺着大趋势，并且有真实参与。在 BitLogic 应用中，它是预设策略 <strong>EMA Cross Momentum</strong>。</p>
+            <p class="post-disclaimer">作者：BitLogic 团队。发布于 2026 年 12 月 31 日。这是 BitLogic 应用中的一个预设策略。本文仅供学习，不构成投资建议或交易建议。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=zh" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">免费 · 无需注册 · 浏览器中使用</span><span class="btn-large">免费试用筛选器</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">下载 BitLogic ↓</a>
+            </div>
+
+            <h2>为什么用三条均线而不是两条</h2>
+            <p>经典的双均线交叉（例如 9 和 21）很容易跟踪，但在横盘行情中，两条线会不停上下交叉。每次假交叉都以止损告终，小亏损会越积越多。</p>
+            <p>第三条均线 <strong>EMA 200</strong> 是趋势过滤器：只有大趋势已经向上时，向上交叉才算数；只有大趋势向下时，向下交叉才算数。<strong>成交量</strong>是第二道检查，因为低成交量的波动常常只是噪音。</p>
+            <h2>策略逻辑</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>条件</th><th>做多（买入）</th><th>做空（卖出）</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>短期动量</td><td>EMA(9) 高于 EMA(21)</td><td>EMA(9) 下穿 EMA(21)</td></tr>
+                        <tr><td>大趋势</td><td>EMA(21) 高于 EMA(200)</td><td>EMA(21) 低于 EMA(200)</td></tr>
+                        <tr><td>成交量</td><td>高于 AVG_VOL(20)</td><td>高于 AVG_VOL(20)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>买入信号</h3>
+            <pre class="rule-block"><code>如果 EMA(9) 大于 EMA(21)
+且   EMA(21) 大于 EMA(200)
+且   Volume 大于 AVG_VOL(20)</code></pre>
+            <ul>
+                <li><strong>EMA(9) 高于 EMA(21)：</strong>最近几根 K 线强于最近 21 根的平均水平，这就是动量。</li>
+                <li><strong>EMA(21) 高于 EMA(200)：</strong>大趋势向上。您买的不是长期下跌中的反弹。</li>
+                <li><strong>成交量高于 20 根 K 线均值：</strong>行情背后的交易比平时更活跃。</li>
+            </ul>
+            <h3>卖出信号</h3>
+            <pre class="rule-block"><code>如果 EMA(9) 下穿 EMA(21)
+且   EMA(21) 小于 EMA(200)
+且   Volume 大于 AVG_VOL(20)</code></pre>
+            <p>这是看跌版本：大趋势已经向下、成交量较高时，EMA 9 下穿 EMA 21。规则使用应用简体中文版的用语；菜单中指标的具体名称可能略有不同。</p>
+            <h2>胜率与风险管理</h2>
+            <p>以下是预设策略的数值。每个匹配结果都会显示据此计算的入场价、止盈价和止损价，扫描前您可以自行修改。</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>设置</th><th>预设数值</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>历史胜率</td><td>55%（见说明）</td></tr>
+                        <tr><td>止盈</td><td>每笔 +3.5%</td></tr>
+                        <tr><td>止损</td><td>每笔 −1.5%</td></tr>
+                        <tr><td>盈亏比</td><td>1:2.3</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>关于胜率：</strong>这些数字是在特定条件下测得的，只涉及特定的币种、时间周期和行情阶段，并不是预测。换一批币种或换一个时间，结果可能完全不同。BitLogic 不保证任何策略成功或盈利。</div>
+            <p>盈亏比为 1:2.3 时，一笔盈利大约相当于一笔亏损的 2.3 倍。不计手续费和滑点，只要约 30% 的交易先触及目标价再触及止损，策略就能保本：1 ÷ (1 + 2.3) ≈ 30%。请把这些数值当作起点，观察信号在您关注的交易对上的表现。</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="BitLogic 简体中文策略构建界面：成交量大于 20 根 K 线均值，止盈 3.5%，止损 1.5%" width="540" height="1081" loading="lazy">
+                <figcaption>中文策略构建界面：EMA Cross Momentum 的成交量条件，止盈 3.5%，止损 1.5%。</figcaption>
+            </figure>
+
+            <h2 id="how-to-use">如何在 BitLogic 中使用</h2>
+            <ol>
+                <li>下载 iPhone、Android 或 Windows 版 BitLogic。</li>
+                <li>注册免费账户或登录。使用预设策略需要账户；访客可以用自己的规则扫描（每 24 小时 3 次）。</li>
+                <li>打开<strong>策略构建</strong>，点击<strong>预设策略</strong>。</li>
+                <li>选择 <strong>EMA Cross Momentum</strong>。</li>
+                <li>选择交易所（例如 <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance</a>、<a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit</a> 或 <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX</a>）和市场，然后开始扫描。</li>
+                <li>开启实时监控：BitLogic 会在后台重复扫描（每 5、15 或 30 分钟，每小时，每 4 小时或每天一次），有新币种符合规则时通知您。</li>
+            </ol>
+            <h2>均线交叉的常见错误</h2>
+            <ul>
+                <li><strong>在横盘行情中交易。</strong>EMA 200 过滤有帮助，但价格在它附近来回波动时，信号会反复出现却没有方向。请先看日线。</li>
+                <li><strong>进场太晚。</strong>均线总是滞后于价格。如果交叉之后已经涨了很多，1.5% 的止损离真正的支撑就很远。</li>
+                <li><strong>忘记成交量。</strong>去掉第三个条件，策略就又变回普通的均线交叉。</li>
+                <li><strong>K 线周期太短。</strong>在 1 或 5 分钟图上，EMA 200 只覆盖几个小时，不再代表大趋势。</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">免费下载 BitLogic</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">下载应用</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">下载应用</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">下载应用</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>实盘之前先测试</h2>
+            <p>均线交叉在长趋势中盈利，在横盘中亏损。请用多年数据做回测，计入手续费和滑点，并用没有参与调参的数据验证策略（<a href="../../blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">前向测试</a>）。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 次免费回测 · Windows</span><span class="btn-large">下载 BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+
+            <h2>常见问题</h2>
+            <h3 class="faq-q">什么是三均线策略？</h3>
+            <p>使用三条指数移动平均线的趋势策略：9 衡量动量，21 作为短期参考，200 过滤大趋势。BitLogic 的版本还要求成交量高于 20 根 K 线均值。</p>
+            <h3 class="faq-q">EMA 200 有什么作用？</h3>
+            <p>它排除逆着大趋势的交叉。只有 EMA 21 高于 EMA 200 时才寻找买入机会，低于时才寻找卖出机会。</p>
+            <h3 class="faq-q">用什么时间周期？</h3>
+            <p>1 小时及以上的 K 线效果更好。周期太短时，EMA 200 只覆盖几个小时的行情。</p>
+            <h3 class="faq-q">这个策略在应用里叫什么？</h3>
+            <p>EMA Cross Momentum。它在“策略构建”的“预设策略”中，需要免费账户。</p>
+            <h3 class="faq-q">55% 的胜率有保证吗？</h3>
+            <p>没有。它是在特定条件下测得的，不是预测。实盘之前，请用您自己的交易对、时间周期和成本做回测。</p>
+            <h3 class="faq-q">BitLogic 会替我执行这个策略吗？</h3>
+            <p>不会。币种符合规则时，BitLogic 会通知您，并给出计算好的入场价、目标价和止损价。它不会下单，也不需要 API 密钥，决定权在您手中。</p>
+
+            <h2>结论</h2>
+            <p>三均线策略不去猜测反转，而是等动量、大趋势和成交量指向同一方向。BitLogic 会在交易所成交量最高的 200 个交易对上检查这三个条件，您不必盯着几十张图表。</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=zh" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">免费 · 无需注册 · 浏览器中使用</span><span class="btn-large">免费试用筛选器</span></div>
+                </a>
+                <a href="../macd-zero-line-strategy/" class="ghost-btn">MACD 零轴交叉策略 →</a>
+            </div>
+
+            <p class="post-disclaimer">本文仅供学习，不构成投资建议。胜率是在特定条件下测得的，不保证未来结果。止盈、止损和盈亏比均为预设策略的数值。加密货币交易存在较高的亏损风险。 想看英文版？请阅读<a href="../../blog/prebuilt-triple-ema-cross-momentum-screener/" hreflang="en" lang="en">Triple EMA strategy</a>。</p>
+
+            <div class="related-strategies">
+                <h3>继续阅读</h3>
+                <div class="related-grid">
+                    <a href="../macd-zero-line-strategy/" class="related-card">
+                        <h4>MACD 零轴交叉策略</h4>
+                        <p>早期反转：MACD 已交叉，柱状图仍在零轴另一侧。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                    <a href="../rsi-reversal-strategy/" class="related-card">
+                        <h4>RSI 反转反弹策略</h4>
+                        <p>只在 EMA 50 之上且放量时买入超卖反弹。</p>
+                        <div class="read-more">阅读指南 &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="BitLogic 标志" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">带提醒和无代码策略的加密货币筛选器，适用于 iPhone、Android、Windows 和网页。</p>
+                    <p class="disclaimer">
+                        <strong>提示：</strong> BitLogic 是技术分析工具和市场扫描器，与本网站提到的任何交易所均无关联，不提供财务建议，也不代您执行交易。部分国家和地区限制或禁止加密货币交易，请先了解并遵守当地法律，并自行研究后再做决定。
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>简体中文</h4>
+                    <div class="footer-links">
+                        <a href="../../zh/">首页</a>
+                        <a href="../../zh/crypto-screener/">免费加密货币筛选器</a>
+                        <a href="../../zh/tradingview-alternative/">TradingView 免费替代方案</a>
+                        <a href="../../zh/what-is-bitlogic/">BitLogic 是什么？</a>
+                        <a href="../../zh/rsi-reversal-strategy/">RSI 反转反弹策略</a>
+                        <a href="../../zh/bollinger-squeeze-strategy/">布林带收口突破策略</a>
+                        <a href="../../zh/supertrend-rsi-strategy/">SuperTrend 加 RSI 策略</a>
+                        <a href="../../zh/triple-ema-strategy/">三均线（EMA）策略</a>
+                        <a href="../../zh/macd-zero-line-strategy/">MACD 零轴交叉策略</a>
+                        <a href="../../zh/vwap-pullback-strategy/">VWAP 回调策略</a>
+                        <a href="../../zh/stochastic-rsi-strategy/">随机 RSI（StochRSI）策略</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>公司与法律信息（英文）</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">关于 BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">隐私政策</a>
+                        <a href="../../terms.html" hreflang="en">条款与条件</a>
+                        <a href="../../data-deletion.html" hreflang="en">数据删除</a>
+                        <a href="../../support.html" hreflang="en">支持</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic。保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

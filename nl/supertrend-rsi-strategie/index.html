@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>SuperTrend-strategie met RSI voor crypto | BitLogic</title>
+    <meta name="description" content="SuperTrend-strategie (10, 3) met RSI-filter om trendwissels in crypto te vinden: precieze regels, take profit, stop-loss en alerts zonder te programmeren.">
+    <link rel="canonical" href="https://bitlogic.info/nl/supertrend-rsi-strategie/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-supertrend-flip-rsi-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-supertrend-rsi/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/estrategia-supertrend-rsi/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/strategie-supertrend-rsi/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/supertrend-rsi-strategie/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/supertrend-rsi-strategie/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/supertrend-rsi-strategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/supertrend-rsi-strategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/supertrend-rsi-stratejisi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/supertrend-rsi-strategy/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-supertrend-flip-rsi-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="SuperTrend-strategie met RSI voor crypto | BitLogic">
+    <meta property="og:description" content="SuperTrend-strategie (10, 3) met RSI-filter om trendwissels in crypto te vinden: precieze regels, take profit, stop-loss en alerts zonder te programmeren.">
+    <meta property="og:url" content="https://bitlogic.info/nl/supertrend-rsi-strategie/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SuperTrend-strategie met RSI voor crypto | BitLogic">
+    <meta name="twitter:description" content="SuperTrend-strategie (10, 3) met RSI-filter om trendwissels in crypto te vinden: precieze regels, take profit, stop-loss en alerts zonder te programmeren.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SuperTrend-strategie met RSI: trendwissels in crypto vinden",
+      "description": "SuperTrend-strategie (10, 3) met RSI-filter om trendwissels in crypto te vinden: precieze regels, take profit, stop-loss en alerts zonder te programmeren.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/supertrend-rsi-strategie/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "SuperTrend"
+        },
+        {
+          "@type": "Thing",
+          "name": "RSI"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wat is de SuperTrend-strategie met RSI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Een strategie voor trendwissels: ze stapt in als de SuperTrend (10, 3) van richting wisselt, maar alleen als de RSI(14) in een neutrale zone staat (45 tot 65 voor kopen, 35 tot 55 voor verkopen). Zo vermijd je instappen als de beweging al is uitgeput."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat betekent een flip van de SuperTrend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De koers sloot aan de andere kant van de SuperTrend-lijn en de indicator wisselde van richting, van bearish naar bullish of andersom."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom geen overbought of oversold RSI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Omdat een groot deel van de beweging voorbij is als de SuperTrend wisselt bij een extreme RSI. De zone van 45 tot 65 zoekt momentum dat net begint."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welke instellingen gebruikt de SuperTrend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De gebruikelijke: 10 ATR-perioden en een vermenigvuldiger van 3. De RSI gebruikt 14 perioden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is het winstpercentage van 59% gegarandeerd?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. Het is onder specifieke omstandigheden gemeten en is geen voorspelling. Doe eerst een backtest met je eigen paren, tijdframe en kosten voordat je ermee handelt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Handelt BitLogic deze strategie voor mij?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. BitLogic waarschuwt je als een coin aan de regel voldoet, met een berekende instap, doel en stop. Het voert geen trades uit en vraagt niet om API-sleutels: de beslissing is aan jou."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SuperTrend-strategie",
+          "item": "https://bitlogic.info/nl/supertrend-rsi-strategie/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-supertrend-flip-rsi-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-supertrend-rsi/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/estrategia-supertrend-rsi/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/strategie-supertrend-rsi/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/supertrend-rsi-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/supertrend-rsi-strategie/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/supertrend-rsi-strategi/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/supertrend-rsi-strategi/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/supertrend-rsi-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/supertrend-rsi-strategy/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">SuperTrend-strategie</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strategie</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>SuperTrend-strategie met RSI: trendwissels in crypto vinden</h1>
+
+            <p><strong>Kort gezegd:</strong> de <strong>SuperTrend-strategie met RSI</strong> zoekt het moment waarop de SuperTrend (10, 3) van richting wisselt terwijl de RSI(14) in een neutrale zone staat: tussen 45 en 65 voor kopen, tussen 35 en 55 voor verkopen. Het idee is om de wissel met vers momentum te pakken, niet als de beweging al is uitgeput. Ze is gemaakt voor candles van 1 en 4 uur. In de BitLogic-app is het de voorbeeldstrategie <strong>05 SuperTrend Flip</strong>.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. Dit is een kant-en-klare strategie uit de BitLogic-app. Educatieve inhoud, geen financieel advies en geen handelsadvies.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">BitLogic downloaden ↓</a>
+            </div>
+
+            <h2>Wat is de SuperTrend</h2>
+            <p>De SuperTrend is een trendindicator die een lijn onder de koers tekent bij een stijging en erboven bij een daling. De afstand tot de koers komt uit de ATR (de gemiddelde werkelijke range), dus de lijn past zich aan de volatiliteit aan. Met de gebruikelijke instellingen, 10 ATR-perioden en een vermenigvuldiger van 3, ligt ze drie keer de ATR van de koers.</p>
+            <p>Sluit de koers aan de andere kant van de lijn, dan wisselt de SuperTrend (de flip): van bearish naar bullish of andersom. Die wissel is het signaal. In een zijwaartse markt gebeurt dat heel vaak, en daarom voegt de strategie een RSI-filter toe.</p>
+            <h2>Waarom de RSI in de neutrale zone</h2>
+            <p>Meestal zoek je met de RSI uitersten: oversold onder 30, overbought boven 70. Hier is het omgekeerd. Wordt de SuperTrend bullish terwijl de RSI al op 80 staat, dan is de eerste impuls voorbij en koop je dicht bij de top. Een RSI tussen 45 en 65 wijst op momentum dat door het midden gaat en nog ruimte heeft.</p>
+            <h2>De logica van de strategie</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Voorwaarde</th><th>Long (kopen)</th><th>Short (verkopen)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Trendwissel</td><td>SuperTrend(10, 3) wordt bullish</td><td>SuperTrend(10, 3) wordt bearish</td></tr>
+                        <tr><td>Momentumzone</td><td>RSI(14) tussen 45 en 65</td><td>RSI(14) tussen 35 en 55</td></tr>
+                        <tr><td>Tijdframe</td><td>1 uur en 4 uur</td><td>1 uur en 4 uur</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Koopsignaal</h3>
+            <pre class="rule-block"><code>ALS SuperTrend(10,3)
+    Draait naar bullish
+EN  RSI(14) Is groter dan 45
+EN  RSI(14) Is kleiner dan 65</code></pre>
+            <h3>Verkoopsignaal</h3>
+            <pre class="rule-block"><code>ALS SuperTrend(10,3)
+    Draait naar bearish
+EN  RSI(14) Is kleiner dan 55
+EN  RSI(14) Is groter dan 35</code></pre>
+            <p>Bij verkoop bevestigt een RSI tussen 35 en 55 dat de verkopers het overnemen zonder dat de koers al oversold is, waar hij vaak opveert. De regels gebruiken de woorden van de Nederlandse app; de precieze namen van indicatoren kunnen in het menu iets afwijken.</p>
+            <h2>Winstpercentage en risicobeheer</h2>
+            <p>Dit zijn de waarden van het sjabloon. Elke match toont een instap, een take profit en een stop-loss die daarmee zijn berekend, en je kunt ze voor de scan aanpassen.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Instelling</th><th>Waarde van het sjabloon</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Historisch winstpercentage</td><td>59% long, 57% short (zie de opmerking)</td></tr>
+                        <tr><td>Take profit</td><td>+4,0% per trade</td></tr>
+                        <tr><td>Stop-loss</td><td>−2,0% per trade</td></tr>
+                        <tr><td>Risico/rendement</td><td>1:2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Over deze winstpercentages:</strong> ze zijn onder specifieke omstandigheden gemeten, met bepaalde coins, tijdframes en marktfases. Het is geen voorspelling. Met andere coins of op een ander moment kan de uitkomst heel anders zijn, en BitLogic garandeert bij geen enkele strategie succes of winst.</div>
+            <p>Bij 1:2 levert een winnende trade ongeveer 2 keer zoveel op als een verliezende kost. De strategie speelt quitte als ongeveer 33% van de trades het doel haalt vóór de stop (zonder kosten en slippage): 1 ÷ (1 + 2) ≈ 33%. Zie deze waarden als startpunt en kijk hoe de signalen zich op je eigen paren gedragen.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="Strategiebouwer van BitLogic in het Nederlands: volume groter dan het gemiddelde van 20 candles, take profit 3,5% en stop-loss 1,5%" width="540" height="1081" loading="lazy">
+                <figcaption>De strategiebouwer in het Nederlands: de volumevoorwaarde van EMA Cross Momentum, met een take profit van 3,5% en een stop-loss van 1,5%.</figcaption>
+            </figure>
+
+            <h2 id="zo-gebruik-je-het">Zo gebruik je de strategie in BitLogic</h2>
+            <ol>
+                <li>Download BitLogic voor iPhone, Android of Windows.</li>
+                <li>Maak een gratis account aan of log in. Voor de voorbeeldstrategieën heb je een account nodig; als gast kun je scannen met je eigen regels (3 scans per 24 uur).</li>
+                <li>Open de <strong>Strategiebouwer</strong> en tik op <strong>Voorbeelden</strong>.</li>
+                <li>Kies het voorbeeld <strong>05 SuperTrend Flip</strong>.</li>
+                <li>Kies een exchange (bijvoorbeeld <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance</a>, <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit</a> of <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX</a>) en een markt, en start de scan.</li>
+                <li>Zet live monitoring aan: BitLogic herhaalt de scan op de achtergrond (elke 5, 15 of 30 minuten, elk uur, elke 4 uur of één keer per dag) en waarschuwt je als een nieuwe coin aan de regel voldoet.</li>
+            </ol>
+            <h2>Veelgemaakte fouten met de SuperTrend</h2>
+            <ul>
+                <li><strong>Elke wissel verhandelen.</strong> Zijwaarts wisselt de SuperTrend voortdurend. De RSI houdt een deel tegen, niet alles: kijk of de daggrafiek een richting heeft.</li>
+                <li><strong>Candles van een paar minuten.</strong> Daar is de ATR klein en plakt de lijn aan de koers.</li>
+                <li><strong>Instellingen wijzigen zonder te testen.</strong> Een kleinere vermenigvuldiger geeft meer signalen, en meer valse; een grotere geeft er minder, en later. Controleer het met een backtest.</li>
+                <li><strong>Vergeten dat de stop vast is.</strong> Het sjabloon gebruikt een stop van 2%. Ligt de SuperTrend-lijn veel verder weg, dan kan de stop geraakt worden voordat de trend echt draait.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">BitLogic gratis downloaden</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">ONTDEK HET OP</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Test voordat je handelt</h2>
+            <p>Op candles van 4 uur handelen wisselstrategieën weinig. Om <a href="../../blog/how-much-data-and-trades-for-backtesting/" hreflang="en" lang="en">genoeg trades</a> te verzamelen test je meerdere coins tegelijk, met kosten en slippage, en daarna controleer je de instellingen met een <a href="../../blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">walk-forwardtest</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Wat is de SuperTrend-strategie met RSI?</h3>
+            <p>Een strategie voor trendwissels: ze stapt in als de SuperTrend (10, 3) van richting wisselt, maar alleen als de RSI(14) in een neutrale zone staat (45 tot 65 voor kopen, 35 tot 55 voor verkopen). Zo vermijd je instappen als de beweging al is uitgeput.</p>
+            <h3 class="faq-q">Wat betekent een flip van de SuperTrend?</h3>
+            <p>De koers sloot aan de andere kant van de SuperTrend-lijn en de indicator wisselde van richting, van bearish naar bullish of andersom.</p>
+            <h3 class="faq-q">Waarom geen overbought of oversold RSI?</h3>
+            <p>Omdat een groot deel van de beweging voorbij is als de SuperTrend wisselt bij een extreme RSI. De zone van 45 tot 65 zoekt momentum dat net begint.</p>
+            <h3 class="faq-q">Welke instellingen gebruikt de SuperTrend?</h3>
+            <p>De gebruikelijke: 10 ATR-perioden en een vermenigvuldiger van 3. De RSI gebruikt 14 perioden.</p>
+            <h3 class="faq-q">Is het winstpercentage van 59% gegarandeerd?</h3>
+            <p>Nee. Het is onder specifieke omstandigheden gemeten en is geen voorspelling. Doe eerst een backtest met je eigen paren, tijdframe en kosten voordat je ermee handelt.</p>
+            <h3 class="faq-q">Handelt BitLogic deze strategie voor mij?</h3>
+            <p>Nee. BitLogic waarschuwt je als een coin aan de regel voldoet, met een berekende instap, doel en stop. Het voert geen trades uit en vraagt niet om API-sleutels: de beslissing is aan jou.</p>
+
+            <h2>Conclusie</h2>
+            <p>De SuperTrend laat zien wanneer de trend wisselt; de neutrale RSI controleert of dat met vers momentum gebeurt. BitLogic controleert beide voorwaarden op de 200 meest verhandelde paren van je exchange en waarschuwt je als ze samenvallen.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="../rsi-herstelstrategie/" class="ghost-btn">RSI-herstelstrategie →</a>
+            </div>
+
+            <p class="post-disclaimer">Educatieve inhoud, geen financieel advies. De winstpercentages zijn onder specifieke omstandigheden gemeten en garanderen geen toekomstige resultaten. De waarden voor take profit, stop-loss en risico/rendement zijn die van het sjabloon. Handelen in crypto brengt een groot risico op verlies met zich mee. Liever in het Engels? Lees <a href="../../blog/prebuilt-supertrend-flip-rsi-crypto-screener/" hreflang="en" lang="en">SuperTrend Flip strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../rsi-herstelstrategie/" class="related-card">
+                        <h4>RSI-herstelstrategie</h4>
+                        <p>Oversold alleen kopen boven de EMA 50 en met volume.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../bollinger-squeeze-strategie/" class="related-card">
+                        <h4>Bollinger Squeeze</h4>
+                        <p>Uitbraken na het samenknijpen van de Bollinger Bands.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>SuperTrend-strategi med RSI for krypto | BitLogic</title>
+    <meta name="description" content="SuperTrend-strategi (10, 3) med RSI-filter som finner trendskifter i krypto: nøyaktige regler, take profit, stop loss og varsler uten å programmere.">
+    <link rel="canonical" href="https://bitlogic.info/no/supertrend-rsi-strategi/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-supertrend-flip-rsi-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-supertrend-rsi/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/estrategia-supertrend-rsi/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/strategie-supertrend-rsi/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/supertrend-rsi-strategie/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/supertrend-rsi-strategie/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/supertrend-rsi-strategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/supertrend-rsi-strategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/supertrend-rsi-stratejisi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/supertrend-rsi-strategy/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-supertrend-flip-rsi-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="SuperTrend-strategi med RSI for krypto | BitLogic">
+    <meta property="og:description" content="SuperTrend-strategi (10, 3) med RSI-filter som finner trendskifter i krypto: nøyaktige regler, take profit, stop loss og varsler uten å programmere.">
+    <meta property="og:url" content="https://bitlogic.info/no/supertrend-rsi-strategi/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SuperTrend-strategi med RSI for krypto | BitLogic">
+    <meta name="twitter:description" content="SuperTrend-strategi (10, 3) med RSI-filter som finner trendskifter i krypto: nøyaktige regler, take profit, stop loss og varsler uten å programmere.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SuperTrend-strategi med RSI: finn trendskifter i krypto",
+      "description": "SuperTrend-strategi (10, 3) med RSI-filter som finner trendskifter i krypto: nøyaktige regler, take profit, stop loss og varsler uten å programmere.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/supertrend-rsi-strategi/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "SuperTrend"
+        },
+        {
+          "@type": "Thing",
+          "name": "RSI"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hva er SuperTrend-strategien med RSI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En strategi for trendskifter: Den går inn når SuperTrend (10, 3) skifter retning, men bare hvis RSI(14) ligger i en nøytral sone (45 til 65 for kjøp, 35 til 55 for salg). Slik unngår du å gå inn når bevegelsen allerede er uttømt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hva betyr et flip i SuperTrend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At kursen sluttet på den andre siden av SuperTrend-linjen, og at indikatoren skiftet retning, fra bearish til bullish eller omvendt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor ikke bruke en overkjøpt eller oversolgt RSI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fordi en stor del av bevegelsen er over hvis SuperTrend snur med RSI i et ytterpunkt. Sonen fra 45 til 65 leter etter momentum som nettopp har begynt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilke innstillinger bruker SuperTrend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De vanlige: 10 ATR-perioder og multiplikator 3. RSI bruker 14 perioder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er treffprosenten på 59 % garantert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Den er målt under bestemte forhold og er ikke en spådom. Kjør en backtest med dine egne par, din tidsramme og dine kostnader før du handler etter den."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Handler BitLogic strategien for meg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. BitLogic sier fra når en coin oppfyller regelen, med beregnet inngang, mål og stopp. Appen utfører ingen handler og ber ikke om API-nøkler: Avgjørelsen er din."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SuperTrend-strategi",
+          "item": "https://bitlogic.info/no/supertrend-rsi-strategi/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-supertrend-flip-rsi-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-supertrend-rsi/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/estrategia-supertrend-rsi/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/strategie-supertrend-rsi/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/supertrend-rsi-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/supertrend-rsi-strategie/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/supertrend-rsi-strategi/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/supertrend-rsi-strategi/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/supertrend-rsi-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/supertrend-rsi-strategy/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">SuperTrend-strategi</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strategi</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>SuperTrend-strategi med RSI: finn trendskifter i krypto</h1>
+
+            <p><strong>Kort fortalt:</strong> <strong>SuperTrend-strategien med RSI</strong> leter etter øyeblikket der SuperTrend (10, 3) skifter retning mens RSI(14) ligger i en nøytral sone: mellom 45 og 65 for kjøp og mellom 35 og 55 for salg. Tanken er å fange skiftet med ferskt momentum, ikke når bevegelsen allerede er uttømt. Den er laget for lys på 1 og 4 timer. I BitLogic-appen er det malen <strong>05 SuperTrend Flip</strong>.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Dette er en ferdig strategi i BitLogic-appen. Opplæringsinnhold, ikke finansiell rådgivning og ikke en anbefaling om å handle.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Last ned BitLogic ↓</a>
+            </div>
+
+            <h2>Hva er SuperTrend</h2>
+            <p>SuperTrend er en trendindikator som tegner en linje under kursen i oppgang og over den i nedgang. Avstanden til kursen kommer fra ATR (den gjennomsnittlige faktiske svingningen), så linjen tilpasser seg volatiliteten. Med de vanlige innstillingene, 10 ATR-perioder og multiplikator 3, ligger den tre ganger ATR fra kursen.</p>
+            <p>Når kursen slutter på den andre siden av linjen, snur SuperTrend (et flip): fra bearish til bullish eller omvendt. Det skiftet er signalet. I et sidelengs marked skjer det svært ofte, og derfor legger strategien til et RSI-filter.</p>
+            <h2>Hvorfor RSI i den nøytrale sonen</h2>
+            <p>RSI brukes mest til å finne ytterpunkter: oversolgt under 30 og overkjøpt over 70. Her er det motsatt. Blir SuperTrend bullish med en RSI som allerede er på 80, er den første impulsen over, og du kjøper nær toppen. En RSI mellom 45 og 65 tyder på momentum på vei gjennom midten, med rom til å fortsette.</p>
+            <h2>Logikken i strategien</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Betingelse</th><th>Long (kjøp)</th><th>Short (salg)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Trendskifte</td><td>SuperTrend(10, 3) blir bullish</td><td>SuperTrend(10, 3) blir bearish</td></tr>
+                        <tr><td>Momentumsone</td><td>RSI(14) mellom 45 og 65</td><td>RSI(14) mellom 35 og 55</td></tr>
+                        <tr><td>Tidsramme</td><td>1 time og 4 timer</td><td>1 time og 4 timer</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Kjøpssignal</h3>
+            <pre class="rule-block"><code>HVIS SuperTrend(10,3)
+     Snur til bullish
+OG   RSI(14) Er større enn 45
+OG   RSI(14) Er mindre enn 65</code></pre>
+            <h3>Salgssignal</h3>
+            <pre class="rule-block"><code>HVIS SuperTrend(10,3)
+     Snur til bearish
+OG   RSI(14) Er mindre enn 55
+OG   RSI(14) Er større enn 35</code></pre>
+            <p>Ved salg bekrefter en RSI mellom 35 og 55 at selgerne har tatt over uten at kursen allerede er oversolgt, der den ofte henter seg inn. Reglene bruker ordene fra den norske appen; de nøyaktige indikatornavnene kan avvike litt i menyen.</p>
+            <h2>Treffprosent og risikostyring</h2>
+            <p>Dette er malens verdier. Hvert treff viser en inngang, en take profit og et stop loss som er beregnet ut fra dem, og du kan endre dem før skanningen.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Innstilling</th><th>Malens verdi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Historisk treffprosent</td><td>59 % for long, 57 % for short (se merknaden)</td></tr>
+                        <tr><td>Take profit</td><td>+4,0 % per handel</td></tr>
+                        <tr><td>Stop loss</td><td>−2,0 % per handel</td></tr>
+                        <tr><td>Risiko/gevinst</td><td>1:2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Om treffprosentene:</strong> De er målt under bestemte forhold, med bestemte coins, tidsrammer og markedsfaser. De er ikke en spådom. Med andre coins eller på et annet tidspunkt kan resultatet bli helt annerledes, og BitLogic garanterer verken suksess eller gevinst med noen strategi.</div>
+            <p>Med 1:2 gir en vinnende handel omtrent 2 ganger så mye som en tapende koster. Strategien går i null når omtrent 33 % av handlene når målet før stoppen (før gebyrer og slippage): 1 ÷ (1 + 2) ≈ 33 %. Bruk verdiene som utgangspunkt, og følg med på hvordan signalene oppfører seg på dine egne par.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="Strategibyggeren i BitLogic på norsk: volum større enn snittet av 20 lys, take profit 3,5 % og stop loss 1,5 %" width="540" height="1081" loading="lazy">
+                <figcaption>Strategibyggeren på norsk: volumbetingelsen fra EMA Cross Momentum, med take profit på 3,5 % og stop loss på 1,5 %.</figcaption>
+            </figure>
+
+            <h2 id="slik-bruker-du-den">Slik bruker du den i BitLogic</h2>
+            <ol>
+                <li>Last ned BitLogic til iPhone, Android eller Windows.</li>
+                <li>Opprett en gratis konto, eller logg inn. De ferdige strategiene krever konto; som gjest kan du skanne med dine egne regler (3 skanninger per 24 timer).</li>
+                <li>Åpne <strong>Strategibygger</strong>, og trykk på <strong>Maler</strong>.</li>
+                <li>Velg malen <strong>05 SuperTrend Flip</strong>.</li>
+                <li>Velg en børs (for eksempel <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance</a>, <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit</a> eller <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX</a>) og et marked, og start skanningen.</li>
+                <li>Slå på liveovervåking: BitLogic gjentar skanningen i bakgrunnen (hvert 5., 15. eller 30. minutt, hver time, hver 4. time eller én gang om dagen) og sier fra når en ny coin oppfyller regelen.</li>
+            </ol>
+            <h2>Vanlige feil med SuperTrend</h2>
+            <ul>
+                <li><strong>Å handle hvert skifte.</strong> Sidelengs snur SuperTrend hele tiden. RSI luker ut en del, men ikke alt: Se om dagsgrafen har en retning.</li>
+                <li><strong>Lys på noen få minutter.</strong> Der er ATR liten, og linjen klistrer seg til kursen.</li>
+                <li><strong>Å endre innstillinger uten å teste.</strong> En mindre multiplikator gir flere signaler, også flere falske; en større gir færre og senere. Sjekk det med en backtest.</li>
+                <li><strong>Å glemme at stoppen er fast.</strong> Malen bruker en stopp på 2 %. Ligger SuperTrend-linjen mye lenger unna, kan stoppen bli truffet før trenden virkelig snur.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Last ned BitLogic gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Test før du handler</h2>
+            <p>På lys på 4 timer handler vendingsstrategier sjelden. For å få <a href="../../blog/how-much-data-and-trades-for-backtesting/" hreflang="en" lang="en">nok handler</a> tester du flere coins samtidig, med gebyrer og slippage, og etterpå kontrollerer du innstillingene med en <a href="../../blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">walk-forward-test</a>.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Hva er SuperTrend-strategien med RSI?</h3>
+            <p>En strategi for trendskifter: Den går inn når SuperTrend (10, 3) skifter retning, men bare hvis RSI(14) ligger i en nøytral sone (45 til 65 for kjøp, 35 til 55 for salg). Slik unngår du å gå inn når bevegelsen allerede er uttømt.</p>
+            <h3 class="faq-q">Hva betyr et flip i SuperTrend?</h3>
+            <p>At kursen sluttet på den andre siden av SuperTrend-linjen, og at indikatoren skiftet retning, fra bearish til bullish eller omvendt.</p>
+            <h3 class="faq-q">Hvorfor ikke bruke en overkjøpt eller oversolgt RSI?</h3>
+            <p>Fordi en stor del av bevegelsen er over hvis SuperTrend snur med RSI i et ytterpunkt. Sonen fra 45 til 65 leter etter momentum som nettopp har begynt.</p>
+            <h3 class="faq-q">Hvilke innstillinger bruker SuperTrend?</h3>
+            <p>De vanlige: 10 ATR-perioder og multiplikator 3. RSI bruker 14 perioder.</p>
+            <h3 class="faq-q">Er treffprosenten på 59 % garantert?</h3>
+            <p>Nei. Den er målt under bestemte forhold og er ikke en spådom. Kjør en backtest med dine egne par, din tidsramme og dine kostnader før du handler etter den.</p>
+            <h3 class="faq-q">Handler BitLogic strategien for meg?</h3>
+            <p>Nei. BitLogic sier fra når en coin oppfyller regelen, med beregnet inngang, mål og stopp. Appen utfører ingen handler og ber ikke om API-nøkler: Avgjørelsen er din.</p>
+
+            <h2>Konklusjon</h2>
+            <p>SuperTrend viser når trenden skifter; den nøytrale RSI-en sjekker om det skjer med ferskt momentum. BitLogic sjekker begge betingelsene på børsens 200 mest handlede par og sier fra når de faller sammen.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="../rsi-vendingsstrategi/" class="ghost-btn">RSI-vendingsstrategi →</a>
+            </div>
+
+            <p class="post-disclaimer">Opplæringsinnhold, ikke finansiell rådgivning. Treffprosentene er målt under bestemte forhold og garanterer ikke framtidige resultater. Verdiene for take profit, stop loss og risiko/gevinst er malens. Handel med kryptovaluta innebærer høy risiko for tap. Vil du heller lese på engelsk? Se <a href="../../blog/prebuilt-supertrend-flip-rsi-crypto-screener/" hreflang="en" lang="en">SuperTrend Flip strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../rsi-vendingsstrategi/" class="related-card">
+                        <h4>RSI-vendingsstrategi</h4>
+                        <p>Kjøp bare oversolgt over EMA 50 og med volum.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                    <a href="../bollinger-squeeze-strategi/" class="related-card">
+                        <h4>Bollinger Squeeze</h4>
+                        <p>Utbrudd etter at Bollinger-båndene har snevret seg inn.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

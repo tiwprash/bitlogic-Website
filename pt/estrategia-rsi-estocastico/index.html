@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Estratégia RSI estocástico (StochRSI) para cripto | BitLogic</title>
+    <meta name="description" content="Estratégia de cruzamento do StochRSI para cripto em candles de 15 minutos e 1 hora: regras exatas com %K e %D, take profit, stop loss e alertas.">
+    <link rel="canonical" href="https://bitlogic.info/pt/estrategia-rsi-estocastico/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-stochrsi-cross-momentum-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-rsi-estocastico/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/estrategia-rsi-estocastico/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/strategie-rsi-stochastique/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/stochastic-rsi-strategie/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/stochastische-rsi-strategie/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/stokastisk-rsi-strategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/stokastisk-rsi-strategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/stokastik-rsi-stratejisi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/stochastic-rsi-strategy/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-stochrsi-cross-momentum-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Estratégia RSI estocástico (StochRSI) para cripto | BitLogic">
+    <meta property="og:description" content="Estratégia de cruzamento do StochRSI para cripto em candles de 15 minutos e 1 hora: regras exatas com %K e %D, take profit, stop loss e alertas.">
+    <meta property="og:url" content="https://bitlogic.info/pt/estrategia-rsi-estocastico/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Estratégia RSI estocástico (StochRSI) para cripto | BitLogic">
+    <meta name="twitter:description" content="Estratégia de cruzamento do StochRSI para cripto em candles de 15 minutos e 1 hora: regras exatas com %K e %D, take profit, stop loss e alertas.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Estratégia RSI estocástico: como achar viradas rápidas de momentum em cripto",
+      "description": "Estratégia de cruzamento do StochRSI para cripto em candles de 15 minutos e 1 hora: regras exatas com %K e %D, take profit, stop loss e alertas.",
+      "inLanguage": "pt-BR",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/pt/estrategia-rsi-estocastico/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Equipe do BitLogic",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Stochastic RSI"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "pt",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que é a estratégia do RSI estocástico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Uma estratégia de momentum de curto prazo. Compra quando a linha %K do StochRSI está abaixo de 20 e cruza acima da %D, e vende quando %K está acima de 80 e cruza abaixo da %D."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre RSI e RSI estocástico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O RSI compara a força das altas e das quedas. O RSI estocástico mede onde o RSI está dentro da sua própria faixa recente; por isso é muito mais rápido e chega aos extremos com mais frequência."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que são as linhas %K e %D?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "%K é a linha rápida do StochRSI e %D é uma média dela, usada como linha de sinal. O cruzamento entre as duas marca a mudança de momentum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual tempo gráfico usar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Candles de 15 minutos e de 1 hora, ou seja, intraday."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A taxa de acerto de 56% é garantida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Ela foi medida em condições específicas e não é uma previsão. Faça um backtest com os seus pares, o seu tempo gráfico e os seus custos antes de operar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O BitLogic opera essa estratégia por mim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O BitLogic avisa quando uma moeda cumpre a regra, com entrada, alvo e stop calculados. Ele não executa operações nem pede chaves de API: a decisão é sua."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://bitlogic.info/pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Estratégia StochRSI",
+          "item": "https://bitlogic.info/pt/estrategia-rsi-estocastico/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Pular para o conteúdo</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../pt/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logotipo do BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Abrir o menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../pt/screener-criptomoedas-gratis/">Screener</a>
+                    <a href="../../pt/alternativa-tradingview-gratis/">Alternativa ao TradingView</a>
+                    <a href="../../pt/o-que-e-bitlogic/">O que é o BitLogic</a>
+                    <a href="../../pt/#guias">Guias</a>
+                    <a href="../../crypto-screener/app.html?lang=pt">Testar o screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Idioma: Português"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>PT</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-stochrsi-cross-momentum-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-rsi-estocastico/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/estrategia-rsi-estocastico/" hreflang="pt" lang="pt" aria-current="page">Português</a>
+                            <a href="/fr/strategie-rsi-stochastique/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/stochastic-rsi-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/stochastische-rsi-strategie/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/stokastisk-rsi-strategi/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/stokastisk-rsi-strategi/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/stokastik-rsi-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/stochastic-rsi-strategy/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Baixar grátis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone e iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Trilha de navegação" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Início</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Estratégia StochRSI</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Estratégia</span>
+                <span>Pela <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">equipe do BitLogic</a></span>
+                <span>Publicado em <time datetime="2026-12-31">31 de dezembro de 2026</time></span>
+                <span>Atualizado em <time datetime="2026-12-31">31 de dezembro de 2026</time></span>
+            </div>
+
+            <h1>Estratégia RSI estocástico: como achar viradas rápidas de momentum em cripto</h1>
+
+            <p><strong>Resumo:</strong> a <strong>estratégia do RSI estocástico</strong> (StochRSI) procura viradas rápidas de momentum em zonas extremas. Compra quando a linha %K está abaixo de 20 e cruza acima da %D, e vende quando %K está acima de 80 e cruza abaixo da %D. Foi pensada para intraday, em candles de 15 minutos e 1 hora. No app BitLogic, é a estratégia pronta <strong>06 StochRSI Cross</strong>.</p>
+            <p class="post-disclaimer">Pela equipe do BitLogic. Publicado em 31 de dezembro de 2026. Esta é uma estratégia pronta do app BitLogic. Conteúdo educativo, não é recomendação de investimento nem de operação.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=pt" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Grátis · Sem cadastro · No navegador</span><span class="btn-large">Testar o screener grátis</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Baixar o BitLogic ↓</a>
+            </div>
+
+            <h2>O que é o RSI estocástico</h2>
+            <p>O RSI estocástico aplica a fórmula do oscilador estocástico ao RSI em vez de ao preço. Ele mede onde o RSI atual está dentro da sua faixa recente, de 0 a 100. O resultado é bem mais rápido que o RSI comum: chega aos extremos mais vezes e vira antes.</p>
+            <p>Ele tem duas linhas:</p>
+            <ul>
+                <li><strong>%K:</strong> a linha rápida, o momentum.</li>
+                <li><strong>%D:</strong> uma média da %K, a linha de sinal.</li>
+            </ul>
+            <p>Abaixo de 20 é sobrevenda e acima de 80 é sobrecompra. Como ele é muito sensível, estar na zona não basta: a estratégia espera %K cruzar %D, sinal de que o momentum começou a virar.</p>
+            <h2>A lógica da estratégia</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Condição</th><th>Long (compra)</th><th>Short (venda)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Zona extrema</td><td>%K abaixo de 20</td><td>%K acima de 80</td></tr>
+                        <tr><td>Gatilho</td><td>%K cruza acima da %D</td><td>%K cruza abaixo da %D</td></tr>
+                        <tr><td>Tempo gráfico</td><td>15 minutos e 1 hora</td><td>15 minutos e 1 hora</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Sinal de compra: virada a partir da sobrevenda</h3>
+            <pre class="rule-block"><code>SE STOCHRSI_K É menor que 20
+E  STOCHRSI_K
+   Cruza para cima STOCHRSI_D</code></pre>
+            <p>A compra não acontece porque a moeda está “barata”, e sim quando a pressão vendedora para e a linha rápida volta a passar da linha de sinal.</p>
+            <h3>Sinal de venda: rejeição na sobrecompra</h3>
+            <pre class="rule-block"><code>SE STOCHRSI_K É maior que 80
+E  STOCHRSI_K
+   Cruza para baixo STOCHRSI_D</code></pre>
+            <p>A lógica inversa: o momentum estava esticado para cima e começa a virar. As regras usam as palavras do app em português; os nomes exatos dos indicadores podem variar um pouco no menu.</p>
+            <h2>Taxa de acerto e gestão de risco</h2>
+            <p>Estes são os valores do modelo. Cada resultado traz entrada, take profit e stop loss calculados com eles, e você pode mudá-los antes de escanear.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Ajuste</th><th>Valor do modelo</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Taxa de acerto histórica</td><td>56% em Long, 54% em Short (veja a nota)</td></tr>
+                        <tr><td>Take profit</td><td>+2,5% por operação</td></tr>
+                        <tr><td>Stop loss</td><td>−1,2% por operação</td></tr>
+                        <tr><td>Risco/retorno</td><td>1:2,1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Sobre as taxas de acerto:</strong> foram medidas em condições específicas, com certas moedas, tempos gráficos e fases do mercado. Não são uma previsão. Com outras moedas ou em outro momento o resultado pode ser bem diferente, e o BitLogic não garante sucesso nem lucro com nenhuma estratégia.</div>
+            <p>Com 1:2,1, um acerto rende cerca de 2,1 vezes o que um erro custa. A estratégia empata quando cerca de 32% das operações chegam ao alvo antes do stop (sem contar taxas e slippage): 1 ÷ (1 + 2,1) ≈ 32%. Use esses valores como ponto de partida e observe como os sinais se comportam nos seus pares.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="Editor de estratégias do BitLogic em português: volume maior que a média de 20 candles, take profit de 3,5% e stop loss de 1,5%" width="540" height="1081" loading="lazy">
+                <figcaption>O editor de estratégias em português: a condição de volume da estratégia EMA Cross Momentum, com take profit de 3,5% e stop loss de 1,5%.</figcaption>
+            </figure>
+
+            <h2 id="como-usar">Como usar no BitLogic</h2>
+            <ol>
+                <li>Baixe o BitLogic para iPhone, Android ou Windows.</li>
+                <li>Crie uma conta grátis ou entre na sua. As estratégias prontas exigem conta; como visitante, você pode escanear com as suas próprias regras (3 análises a cada 24 horas).</li>
+                <li>Abra a tela <strong>Criar estratégia</strong> e toque em <strong>Prontas</strong>.</li>
+                <li>Escolha a estratégia <strong>06 StochRSI Cross</strong>.</li>
+                <li>Escolha a corretora (por exemplo <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance</a>, <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit</a> ou <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX</a>) e o mercado, e inicie a análise.</li>
+                <li>Ative o monitoramento ao vivo: o BitLogic repete a análise em segundo plano (a cada 5, 15 ou 30 minutos, a cada hora, a cada 4 horas ou uma vez por dia) e avisa quando uma moeda nova cumpre a regra.</li>
+            </ol>
+            <p>Num teste real na KuCoin, essa mesma estratégia encontrou 3 sinais em 400 pares em 52 segundos; os detalhes estão no guia do <a href="../../blog/kucoin-altcoin-screener/" hreflang="en" lang="en">screener da KuCoin</a>.</p>
+            <h2>Erros comuns com o RSI estocástico</h2>
+            <ul>
+                <li><strong>Comprar só porque está abaixo de 20.</strong> Numa queda forte o StochRSI pode ficar colado em 0 por muito tempo. Espere o cruzamento.</li>
+                <li><strong>Ir contra uma tendência forte.</strong> Na baixa, cruzamentos de alta falham mais. Acrescente um filtro, como a EMA de 50 da <a href="../estrategia-rsi-recuperacao/">estratégia de recuperação do RSI</a>.</li>
+                <li><strong>Confundir com o RSI.</strong> StochRSI em 0 não quer dizer RSI em 0, e sim que o RSI está no piso da sua faixa recente.</li>
+                <li><strong>Ignorar os custos.</strong> Com alvos de 2,5%, taxas e slippage fazem diferença.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Baixar o BitLogic grátis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">DISPONÍVEL NO</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">BAIXAR NA</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">BAIXAR NA</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Teste antes de operar</h2>
+            <p>Estratégias rápidas geram muitas operações, o que ajuda a reunir uma amostra grande. Faça um backtest com taxas e slippage e confira <a href="../../blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">profit factor e drawdown</a> antes de operar.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests grátis · Windows</span><span class="btn-large">Baixar o BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+
+            <h2>Perguntas frequentes</h2>
+            <h3 class="faq-q">O que é a estratégia do RSI estocástico?</h3>
+            <p>Uma estratégia de momentum de curto prazo. Compra quando a linha %K do StochRSI está abaixo de 20 e cruza acima da %D, e vende quando %K está acima de 80 e cruza abaixo da %D.</p>
+            <h3 class="faq-q">Qual a diferença entre RSI e RSI estocástico?</h3>
+            <p>O RSI compara a força das altas e das quedas. O RSI estocástico mede onde o RSI está dentro da sua própria faixa recente; por isso é muito mais rápido e chega aos extremos com mais frequência.</p>
+            <h3 class="faq-q">O que são as linhas %K e %D?</h3>
+            <p>%K é a linha rápida do StochRSI e %D é uma média dela, usada como linha de sinal. O cruzamento entre as duas marca a mudança de momentum.</p>
+            <h3 class="faq-q">Qual tempo gráfico usar?</h3>
+            <p>Candles de 15 minutos e de 1 hora, ou seja, intraday.</p>
+            <h3 class="faq-q">A taxa de acerto de 56% é garantida?</h3>
+            <p>Não. Ela foi medida em condições específicas e não é uma previsão. Faça um backtest com os seus pares, o seu tempo gráfico e os seus custos antes de operar.</p>
+            <h3 class="faq-q">O BitLogic opera essa estratégia por mim?</h3>
+            <p>Não. O BitLogic avisa quando uma moeda cumpre a regra, com entrada, alvo e stop calculados. Ele não executa operações nem pede chaves de API: a decisão é sua.</p>
+
+            <h2>Conclusão</h2>
+            <p>O RSI estocástico é rápido, e essa é a vantagem e o risco dele. O modelo o controla com duas condições: uma zona extrema e um cruzamento de %K com %D. O BitLogic acompanha as duas nos 200 pares mais negociados da corretora e avisa assim que elas coincidem.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=pt" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Grátis · Sem cadastro · No navegador</span><span class="btn-large">Testar o screener grátis</span></div>
+                </a>
+                <a href="../estrategia-rsi-recuperacao/" class="ghost-btn">Estratégia de recuperação do RSI →</a>
+            </div>
+
+            <p class="post-disclaimer">Conteúdo educativo, não é recomendação de investimento. As taxas de acerto foram medidas em condições específicas e não garantem resultados futuros. Os valores de take profit, stop loss e risco/retorno são os do modelo. Operar criptomoedas envolve risco alto de perda. Prefere em inglês? Leia <a href="../../blog/prebuilt-stochrsi-cross-momentum-screener/" hreflang="en" lang="en">StochRSI Cross strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Continue lendo</h3>
+                <div class="related-grid">
+                    <a href="../estrategia-rsi-recuperacao/" class="related-card">
+                        <h4>Estratégia de recuperação do RSI</h4>
+                        <p>Comprar sobrevenda só acima da EMA de 50 e com volume.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                    <a href="../estrategia-vwap-pullback/" class="related-card">
+                        <h4>Estratégia VWAP Pullback</h4>
+                        <p>Comprar correções intraday quando o preço recupera o VWAP com volume.</p>
+                        <div class="read-more">Ler o guia &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logotipo do BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Screener de criptomoedas com alertas e estratégias sem programar para iPhone, Android, Windows e web.</p>
+                    <p class="disclaimer">
+                        <strong>Aviso:</strong> O BitLogic é uma ferramenta de análise técnica e um scanner de mercado. Não tem vínculo com nenhuma das corretoras citadas neste site, não oferece consultoria financeira e não executa operações por você. Faça sempre a sua própria pesquisa antes de operar criptomoedas.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Em português</h4>
+                    <div class="footer-links">
+                        <a href="../../pt/">Início</a>
+                        <a href="../../pt/screener-criptomoedas-gratis/">Screener de criptomoedas grátis</a>
+                        <a href="../../pt/alternativa-tradingview-gratis/">Alternativa gratuita ao TradingView</a>
+                        <a href="../../pt/o-que-e-bitlogic/">O que é o BitLogic?</a>
+                        <a href="../../pt/estrategia-rsi-recuperacao/">Estratégia de recuperação do RSI</a>
+                        <a href="../../pt/estrategia-bollinger-squeeze/">Bollinger Squeeze</a>
+                        <a href="../../pt/estrategia-supertrend-rsi/">Estratégia SuperTrend com RSI</a>
+                        <a href="../../pt/estrategia-tres-emas/">Estratégia de três EMAs</a>
+                        <a href="../../pt/estrategia-macd-cruzamento-zero/">Estratégia MACD na linha zero</a>
+                        <a href="../../pt/estrategia-vwap-pullback/">Estratégia VWAP Pullback</a>
+                        <a href="../../pt/estrategia-rsi-estocastico/">Estratégia RSI estocástico</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Empresa e termos (em inglês)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Sobre o BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Política de privacidade</a>
+                        <a href="../../terms.html" hreflang="en">Termos e condições</a>
+                        <a href="../../data-deletion.html" hreflang="en">Exclusão de dados</a>
+                        <a href="../../support.html" hreflang="en">Suporte</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>Strategie met drie EMA’s (9, 21, 200) voor crypto | BitLogic</title>
+    <meta name="description" content="Strategie met drie EMA’s en volume voor crypto: precieze regels met de EMA 9, 21 en 200, take profit, stop-loss en alerts zonder te programmeren.">
+    <link rel="canonical" href="https://bitlogic.info/nl/drie-ema-strategie/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-triple-ema-cross-momentum-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-triple-ema/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/estrategia-tres-emas/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/strategie-trois-ema/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/triple-ema-strategie/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/drie-ema-strategie/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/tre-ema-strategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/tre-ema-strategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/uclu-ema-stratejisi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/triple-ema-strategy/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-triple-ema-cross-momentum-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="Strategie met drie EMA’s (9, 21, 200) voor crypto | BitLogic">
+    <meta property="og:description" content="Strategie met drie EMA’s en volume voor crypto: precieze regels met de EMA 9, 21 en 200, take profit, stop-loss en alerts zonder te programmeren.">
+    <meta property="og:url" content="https://bitlogic.info/nl/drie-ema-strategie/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Strategie met drie EMA’s (9, 21, 200) voor crypto | BitLogic">
+    <meta name="twitter:description" content="Strategie met drie EMA’s en volume voor crypto: precieze regels met de EMA 9, 21 en 200, take profit, stop-loss en alerts zonder te programmeren.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Strategie met drie EMA’s voor crypto: EMA 9, 21 en 200 met volume",
+      "description": "Strategie met drie EMA’s en volume voor crypto: precieze regels met de EMA 9, 21 en 200, take profit, stop-loss en alerts zonder te programmeren.",
+      "inLanguage": "nl",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/nl/drie-ema-strategie/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-team",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "EMA"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wat is de strategie met drie EMA’s?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Een trendstrategie met drie exponentiële gemiddelden: de 9 meet het momentum, de 21 is de referentie op korte termijn en de 200 filtert de grote trend. De BitLogic-versie eist ook volume boven het gemiddelde van 20 candles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waar dient de EMA 200 voor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hij houdt kruisingen tegen de grote trend in tegen. Je zoekt alleen een koopsignaal als de EMA 21 boven de EMA 200 ligt, en een verkoopsignaal als hij eronder ligt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welk tijdframe kan ik het best gebruiken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ze werkt beter vanaf candles van 1 uur. Op heel korte tijdframes beslaat de EMA 200 maar een paar uur markt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoe heet de strategie in de app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EMA Cross Momentum. Je vindt haar in de Strategiebouwer onder Voorbeelden en je hebt er een gratis account voor nodig."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is het winstpercentage van 55% gegarandeerd?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. Het is onder specifieke omstandigheden gemeten en is geen voorspelling. Doe eerst een backtest met je eigen paren, tijdframe en kosten voordat je ermee handelt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Handelt BitLogic deze strategie voor mij?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. BitLogic waarschuwt je als een coin aan de regel voldoet, met een berekende instap, doel en stop. Het voert geen trades uit en vraagt niet om API-sleutels: de beslissing is aan jou."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bitlogic.info/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Drie-EMA-strategie",
+          "item": "https://bitlogic.info/nl/drie-ema-strategie/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Naar de inhoud</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../nl/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../nl/gratis-crypto-screener/">Screener</a>
+                    <a href="../../nl/gratis-tradingview-alternatief/">TradingView-alternatief</a>
+                    <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                    <a href="../../nl/#gidsen">Gidsen</a>
+                    <a href="../../crypto-screener/app.html?lang=nl">Probeer de screener</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NL</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-triple-ema-cross-momentum-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-triple-ema/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/estrategia-tres-emas/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/strategie-trois-ema/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/triple-ema-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/drie-ema-strategie/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+                            <a href="/da/tre-ema-strategi/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/tre-ema-strategi/" hreflang="no" lang="no">Norsk</a>
+                            <a href="/tr/uclu-ema-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/triple-ema-strategy/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Gratis downloaden ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone en iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Kruimelpad" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Drie-EMA-strategie</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strategie</span>
+                <span>Door het <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-team</a></span>
+                <span>Gepubliceerd op <time datetime="2026-12-31">31 december 2026</time></span>
+                <span>Bijgewerkt op <time datetime="2026-12-31">31 december 2026</time></span>
+            </div>
+
+            <h1>Strategie met drie EMA’s voor crypto: EMA 9, 21 en 200 met volume</h1>
+
+            <p><strong>Kort gezegd:</strong> de <strong>strategie met drie EMA’s</strong> combineert drie exponentiële voortschrijdende gemiddelden (9, 21 en 200) met een volumefilter. Ze zoekt coins met de EMA 9 boven de EMA 21, de EMA 21 boven de EMA 200 en volume boven het gemiddelde van 20 candles: momentum op korte termijn, mee met de grote trend en met echte deelname. In de BitLogic-app is het de voorbeeldstrategie <strong>EMA Cross Momentum</strong>.</p>
+            <p class="post-disclaimer">Door het BitLogic-team. Gepubliceerd op 31 december 2026. Dit is een kant-en-klare strategie uit de BitLogic-app. Educatieve inhoud, geen financieel advies en geen handelsadvies.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">BitLogic downloaden ↓</a>
+            </div>
+
+            <h2>Waarom drie EMA’s en geen twee</h2>
+            <p>De klassieke kruising van twee gemiddelden (bijvoorbeeld 9 en 21) is makkelijk te volgen, maar in een zijwaartse markt kruisen ze voortdurend op en neer. Elke valse kruising eindigt op de stop, en die kleine verliezen tellen op.</p>
+            <p>Het derde gemiddelde, de <strong>EMA 200</strong>, is het trendfilter: kruisingen omhoog tellen alleen als de grote trend al stijgt, kruisingen omlaag alleen als hij daalt. Het <strong>volume</strong> is de tweede controle, want een beweging met weinig volume is vaak ruis.</p>
+            <h2>De logica van de strategie</h2>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Voorwaarde</th><th>Long (kopen)</th><th>Short (verkopen)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Momentum op korte termijn</td><td>EMA(9) boven EMA(21)</td><td>EMA(9) kruist onder EMA(21)</td></tr>
+                        <tr><td>Grote trend</td><td>EMA(21) boven EMA(200)</td><td>EMA(21) onder EMA(200)</td></tr>
+                        <tr><td>Volume</td><td>Boven AVG_VOL(20)</td><td>Boven AVG_VOL(20)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Koopsignaal</h3>
+            <pre class="rule-block"><code>ALS EMA(9)
+    Is groter dan EMA(21)
+EN  EMA(21)
+    Is groter dan EMA(200)
+EN  Volume
+    Is groter dan AVG_VOL(20)</code></pre>
+            <ul>
+                <li><strong>EMA(9) boven EMA(21):</strong> de laatste candles zijn sterker dan het gemiddelde van de laatste 21. Dat is het momentum.</li>
+                <li><strong>EMA(21) boven EMA(200):</strong> de grote trend stijgt. Je koopt geen opleving in een lange daling.</li>
+                <li><strong>Volume boven het gemiddelde van 20 candles:</strong> er wordt meer gehandeld dan normaal achter de beweging.</li>
+            </ul>
+            <h3>Verkoopsignaal</h3>
+            <pre class="rule-block"><code>ALS EMA(9)
+    Kruist omlaag EMA(21)
+EN  EMA(21)
+    Is kleiner dan EMA(200)
+EN  Volume
+    Is groter dan AVG_VOL(20)</code></pre>
+            <p>Dit is de bearish versie: de EMA 9 kruist onder de EMA 21 terwijl de grote trend al daalt en het volume hoog is. De regels gebruiken de woorden van de Nederlandse app; de precieze namen van indicatoren kunnen in het menu iets afwijken.</p>
+            <h2>Winstpercentage en risicobeheer</h2>
+            <p>Dit zijn de waarden van het sjabloon. Elke match toont een instap, een take profit en een stop-loss die daarmee zijn berekend, en je kunt ze voor de scan aanpassen.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Instelling</th><th>Waarde van het sjabloon</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Historisch winstpercentage</td><td>55% (zie de opmerking)</td></tr>
+                        <tr><td>Take profit</td><td>+3,5% per trade</td></tr>
+                        <tr><td>Stop-loss</td><td>−1,5% per trade</td></tr>
+                        <tr><td>Risico/rendement</td><td>1:2,3</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Over deze winstpercentages:</strong> ze zijn onder specifieke omstandigheden gemeten, met bepaalde coins, tijdframes en marktfases. Het is geen voorspelling. Met andere coins of op een ander moment kan de uitkomst heel anders zijn, en BitLogic garandeert bij geen enkele strategie succes of winst.</div>
+            <p>Bij 1:2,3 levert een winnende trade ongeveer 2,3 keer zoveel op als een verliezende kost. De strategie speelt quitte als ongeveer 30% van de trades het doel haalt vóór de stop (zonder kosten en slippage): 1 ÷ (1 + 2,3) ≈ 30%. Zie deze waarden als startpunt en kijk hoe de signalen zich op je eigen paren gedragen.</p>
+
+            <figure class="blog-shot">
+                <img src="../images/builder.webp" alt="Strategiebouwer van BitLogic in het Nederlands: volume groter dan het gemiddelde van 20 candles, take profit 3,5% en stop-loss 1,5%" width="540" height="1081" loading="lazy">
+                <figcaption>De strategiebouwer in het Nederlands: de volumevoorwaarde van EMA Cross Momentum, met een take profit van 3,5% en een stop-loss van 1,5%.</figcaption>
+            </figure>
+
+            <h2 id="zo-gebruik-je-het">Zo gebruik je de strategie in BitLogic</h2>
+            <ol>
+                <li>Download BitLogic voor iPhone, Android of Windows.</li>
+                <li>Maak een gratis account aan of log in. Voor de voorbeeldstrategieën heb je een account nodig; als gast kun je scannen met je eigen regels (3 scans per 24 uur).</li>
+                <li>Open de <strong>Strategiebouwer</strong> en tik op <strong>Voorbeelden</strong>.</li>
+                <li>Kies het voorbeeld <strong>EMA Cross Momentum</strong>.</li>
+                <li>Kies een exchange (bijvoorbeeld <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance</a>, <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit</a> of <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX</a>) en een markt, en start de scan.</li>
+                <li>Zet live monitoring aan: BitLogic herhaalt de scan op de achtergrond (elke 5, 15 of 30 minuten, elk uur, elke 4 uur of één keer per dag) en waarschuwt je als een nieuwe coin aan de regel voldoet.</li>
+            </ol>
+            <h2>Veelgemaakte fouten met kruisende gemiddelden</h2>
+            <ul>
+                <li><strong>Handelen in een zijwaartse markt.</strong> Het filter van de EMA 200 helpt, maar als de koers eromheen schommelt, herhalen de signalen zich zonder vervolg. Kijk eerst naar de daggrafiek.</li>
+                <li><strong>Laat instappen.</strong> Gemiddelden reageren na de koers. Is de coin sinds de kruising al flink gestegen, dan ligt een stop van 1,5% ver van de echte steun.</li>
+                <li><strong>Het volume vergeten.</strong> Zonder de derde voorwaarde is het weer een gewone kruising.</li>
+                <li><strong>Te korte candles.</strong> Op 1 of 5 minuten beslaat de EMA 200 maar een paar uur en is het geen grote trend meer.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">BitLogic gratis downloaden</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">ONTDEK HET OP</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">DOWNLOAD IN DE</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Test voordat je handelt</h2>
+            <p>Kruisende gemiddelden winnen in lange trends en verliezen in zijwaartse fasen. Doe een backtest op jaren aan data, met kosten en slippage, en controleer de strategie op data die je niet voor het afstellen hebt gebruikt (<a href="../../blog/walk-forward-out-of-sample-testing/" hreflang="en" lang="en">walk-forward</a>).</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 backtests gratis · Windows</span><span class="btn-large">BitLogic Backtester downloaden</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+
+            <h2>Veelgestelde vragen</h2>
+            <h3 class="faq-q">Wat is de strategie met drie EMA’s?</h3>
+            <p>Een trendstrategie met drie exponentiële gemiddelden: de 9 meet het momentum, de 21 is de referentie op korte termijn en de 200 filtert de grote trend. De BitLogic-versie eist ook volume boven het gemiddelde van 20 candles.</p>
+            <h3 class="faq-q">Waar dient de EMA 200 voor?</h3>
+            <p>Hij houdt kruisingen tegen de grote trend in tegen. Je zoekt alleen een koopsignaal als de EMA 21 boven de EMA 200 ligt, en een verkoopsignaal als hij eronder ligt.</p>
+            <h3 class="faq-q">Welk tijdframe kan ik het best gebruiken?</h3>
+            <p>Ze werkt beter vanaf candles van 1 uur. Op heel korte tijdframes beslaat de EMA 200 maar een paar uur markt.</p>
+            <h3 class="faq-q">Hoe heet de strategie in de app?</h3>
+            <p>EMA Cross Momentum. Je vindt haar in de Strategiebouwer onder Voorbeelden en je hebt er een gratis account voor nodig.</p>
+            <h3 class="faq-q">Is het winstpercentage van 55% gegarandeerd?</h3>
+            <p>Nee. Het is onder specifieke omstandigheden gemeten en is geen voorspelling. Doe eerst een backtest met je eigen paren, tijdframe en kosten voordat je ermee handelt.</p>
+            <h3 class="faq-q">Handelt BitLogic deze strategie voor mij?</h3>
+            <p>Nee. BitLogic waarschuwt je als een coin aan de regel voldoet, met een berekende instap, doel en stop. Het voert geen trades uit en vraagt niet om API-sleutels: de beslissing is aan jou.</p>
+
+            <h2>Conclusie</h2>
+            <p>De drie EMA’s proberen geen omslag te raden: ze wachten tot momentum, grote trend en volume dezelfde kant op wijzen. BitLogic controleert de drie voorwaarden op de 200 meest verhandelde paren van je exchange, zodat jij geen tientallen grafieken hoeft te volgen.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nl" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Zonder account · In je browser</span><span class="btn-large">Probeer de gratis screener</span></div>
+                </a>
+                <a href="../macd-nullijn-strategie/" class="ghost-btn">MACD-strategie rond de nullijn →</a>
+            </div>
+
+            <p class="post-disclaimer">Educatieve inhoud, geen financieel advies. De winstpercentages zijn onder specifieke omstandigheden gemeten en garanderen geen toekomstige resultaten. De waarden voor take profit, stop-loss en risico/rendement zijn die van het sjabloon. Handelen in crypto brengt een groot risico op verlies met zich mee. Liever in het Engels? Lees <a href="../../blog/prebuilt-triple-ema-cross-momentum-screener/" hreflang="en" lang="en">Triple EMA strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Lees verder</h3>
+                <div class="related-grid">
+                    <a href="../macd-nullijn-strategie/" class="related-card">
+                        <h4>MACD-strategie rond de nullijn</h4>
+                        <p>Vroege omslagen: de MACD kruist terwijl het histogram nog aan de andere kant staat.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                    <a href="../rsi-herstelstrategie/" class="related-card">
+                        <h4>RSI-herstelstrategie</h4>
+                        <p>Oversold alleen kopen boven de EMA 50 en met volume.</p>
+                        <div class="read-more">Lees de gids &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logo van BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Crypto-screener met meldingen en strategieën zonder code voor iPhone, Android, Windows en het web.</p>
+                    <p class="disclaimer">
+                        <strong>Let op:</strong> BitLogic is een hulpmiddel voor technische analyse en een marktscanner. Het is niet verbonden aan de exchanges die op deze site worden genoemd, geeft geen financieel advies en handelt niet voor je. Doe altijd zelf onderzoek voordat je in crypto handelt.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>In het Nederlands</h4>
+                    <div class="footer-links">
+                        <a href="../../nl/">Home</a>
+                        <a href="../../nl/gratis-crypto-screener/">Gratis crypto screener</a>
+                        <a href="../../nl/gratis-tradingview-alternatief/">Gratis TradingView-alternatief</a>
+                        <a href="../../nl/wat-is-bitlogic/">Wat is BitLogic?</a>
+                        <a href="../../nl/rsi-herstelstrategie/">RSI-herstelstrategie</a>
+                        <a href="../../nl/bollinger-squeeze-strategie/">Bollinger Squeeze</a>
+                        <a href="../../nl/supertrend-rsi-strategie/">SuperTrend-strategie met RSI</a>
+                        <a href="../../nl/drie-ema-strategie/">Strategie met drie EMA’s</a>
+                        <a href="../../nl/macd-nullijn-strategie/">MACD-strategie rond de nullijn</a>
+                        <a href="../../nl/vwap-pullback-strategie/">VWAP Pullback-strategie</a>
+                        <a href="../../nl/stochastische-rsi-strategie/">Stochastische RSI-strategie</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bedrijf en juridisch (in het Engels)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Over BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Privacybeleid</a>
+                        <a href="../../terms.html" hreflang="en">Algemene voorwaarden</a>
+                        <a href="../../data-deletion.html" hreflang="en">Gegevens verwijderen</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- Send /index.html to the clean URL (GitHub Pages cannot 301) -->
+<script>if(/\/index\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YLMLJEYY7R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YLMLJEYY7R');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06080f">
+    <title>RSI-vendingsstrategi for krypto | BitLogic</title>
+    <meta name="description" content="Ikke ta imot en fallende kniv: RSI-vendingsstrategien kjøper bare oversolgt over EMA 50 og med volum. Nøyaktige regler, risikostyring og varsler.">
+    <link rel="canonical" href="https://bitlogic.info/no/rsi-vendingsstrategi/">
+    <link rel="alternate" hreflang="en" href="https://bitlogic.info/blog/prebuilt-rsi-reversal-bounce-crypto-screener/">
+    <link rel="alternate" hreflang="es" href="https://bitlogic.info/es/estrategia-rsi-rebote-criptomonedas/">
+    <link rel="alternate" hreflang="pt" href="https://bitlogic.info/pt/estrategia-rsi-recuperacao/">
+    <link rel="alternate" hreflang="fr" href="https://bitlogic.info/fr/strategie-rsi-rebond/">
+    <link rel="alternate" hreflang="de" href="https://bitlogic.info/de/rsi-rebound-strategie/">
+    <link rel="alternate" hreflang="nl" href="https://bitlogic.info/nl/rsi-herstelstrategie/">
+    <link rel="alternate" hreflang="da" href="https://bitlogic.info/da/rsi-vendingsstrategi/">
+    <link rel="alternate" hreflang="no" href="https://bitlogic.info/no/rsi-vendingsstrategi/">
+    <link rel="alternate" hreflang="tr" href="https://bitlogic.info/tr/rsi-tepki-stratejisi/">
+    <link rel="alternate" hreflang="zh" href="https://bitlogic.info/zh/rsi-reversal-strategy/">
+    <link rel="alternate" hreflang="x-default" href="https://bitlogic.info/blog/prebuilt-rsi-reversal-bounce-crypto-screener/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BitLogic">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:title" content="RSI-vendingsstrategi for krypto | BitLogic">
+    <meta property="og:description" content="Ikke ta imot en fallende kniv: RSI-vendingsstrategien kjøper bare oversolgt over EMA 50 og med volum. Nøyaktige regler, risikostyring og varsler.">
+    <meta property="og:url" content="https://bitlogic.info/no/rsi-vendingsstrategi/">
+    <meta property="og:image" content="https://bitlogic.info/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RSI-vendingsstrategi for krypto | BitLogic">
+    <meta name="twitter:description" content="Ikke ta imot en fallende kniv: RSI-vendingsstrategien kjøper bare oversolgt over EMA 50 og med volum. Nøyaktige regler, risikostyring og varsler.">
+    <meta name="twitter:image" content="https://bitlogic.info/og-image.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preload" as="image" href="../../app_logo.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "RSI-vendingsstrategi: kjøp oversolgt uten å ta imot en fallende kniv",
+      "description": "Ikke ta imot en fallende kniv: RSI-vendingsstrategien kjøper bare oversolgt over EMA 50 og med volum. Nøyaktige regler, risikostyring og varsler.",
+      "inLanguage": "nb",
+      "image": [
+        "https://bitlogic.info/og-image.jpg"
+      ],
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://bitlogic.info/no/rsi-vendingsstrategi/"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "BitLogic-teamet",
+        "url": "https://bitlogic.info/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BitLogic",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitlogic.info/app_logo.webp"
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "RSI"
+        },
+        {
+          "@type": "Thing",
+          "name": "EMA"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "nb",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hva er RSI-vendingsstrategien?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En ferdig BitLogic-strategi som bare går etter veien ut av oversolgt når trenden hjelper til: RSI(14) krysser over 30, kursen slutter over EMA 50, og volumet er høyere enn snittet av 20 lys. Shortversjonen bruker den omvendte logikken."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor ikke bare kjøpe når RSI er under 30?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fordi RSI i en fallende trend kan ligge under 30 i dagevis mens kursen faller. Filteret med EMA 50 og bekreftelsen fra volumet luker ut mange av de falske signalene."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilken tidsramme er best?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Malen er laget for lys på 15 minutter og 1 time. På 4 timer eller en dag gir den færre signaler og bedre tid til å bestemme seg."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Er treffprosenten på 58 % garantert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. Den er målt under bestemte forhold og er ikke en spådom. Kjør en backtest med dine egne par, din tidsramme og dine kostnader før du handler etter den."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Må jeg ha konto for å bruke malen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, de ferdige strategiene krever en gratis BitLogic-konto. Som gjest kan du bygge den samme regelen selv og skanne opptil 3 ganger per 24 timer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Handler BitLogic strategien for meg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei. BitLogic sier fra når en coin oppfyller regelen, med beregnet inngang, mål og stopp. Appen utfører ingen handler og ber ikke om API-nøkler: Avgjørelsen er din."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://bitlogic.info/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "RSI-strategi",
+          "item": "https://bitlogic.info/no/rsi-vendingsstrategi/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Gå til innholdet</a>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="../../no/" style="display: flex; align-items: center; gap: 0.65rem;">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032">
+                        <span class="logo-text">BitLogic</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" aria-label="Åpne menyen" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links">
+                    <a href="../../no/gratis-krypto-screener/">Screener</a>
+                    <a href="../../no/gratis-tradingview-alternativ/">Alternativ til TradingView</a>
+                    <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                    <a href="../../no/#guider">Guider</a>
+                    <a href="../../crypto-screener/app.html?lang=nb">Prøv screeneren</a>
+                    <!-- lang-menu -->
+                    <div class="nav-lang">
+                        <a href="#" class="nav-lang-btn" onclick="event.preventDefault()" aria-label="Språk: Norsk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>NO</span> ▾</a>
+                        <div class="dropdown-content">
+                            <a href="/blog/prebuilt-rsi-reversal-bounce-crypto-screener/" hreflang="en" lang="en">English</a>
+                            <a href="/es/estrategia-rsi-rebote-criptomonedas/" hreflang="es" lang="es">Español</a>
+                            <a href="/pt/estrategia-rsi-recuperacao/" hreflang="pt" lang="pt">Português</a>
+                            <a href="/fr/strategie-rsi-rebond/" hreflang="fr" lang="fr">Français</a>
+                            <a href="/de/rsi-rebound-strategie/" hreflang="de" lang="de">Deutsch</a>
+                            <a href="/nl/rsi-herstelstrategie/" hreflang="nl" lang="nl">Nederlands</a>
+                            <a href="/da/rsi-vendingsstrategi/" hreflang="da" lang="da">Dansk</a>
+                            <a href="/no/rsi-vendingsstrategi/" hreflang="no" lang="no" aria-current="page">Norsk</a>
+                            <a href="/tr/rsi-tepki-stratejisi/" hreflang="tr" lang="tr">Türkçe</a>
+                            <a href="/zh/rsi-reversal-strategy/" hreflang="zh" lang="zh">简体中文</a>
+                        </div>
+                    </div>
+                    <!-- /lang-menu -->
+
+                    <div class="nav-download-dropdown">
+                        <a href="#" class="nav-cta-btn" onclick="event.preventDefault()">Last ned gratis ▾</a>
+                        <div class="dropdown-content">
+                            <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener">iPhone og iPad (App Store)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener">Android (Google Play)</a>
+                            <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener">Windows (Microsoft Store)</a>
+                            <span class="dropdown-divider" aria-hidden="true"></span>
+                            <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener">Backtester (Windows)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <article class="blog-post">
+            <nav aria-label="Brødsmulesti" class="breadcrumb-nav">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="../">Forside</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">RSI-strategi</li>
+                </ol>
+            </nav>
+            <div class="blog-meta">
+                <span class="blog-badge">Strategi</span>
+                <span>Av <a href="../../about.html" hreflang="en" style="color: var(--text-secondary);">BitLogic-teamet</a></span>
+                <span>Publisert <time datetime="2026-12-31">31. desember 2026</time></span>
+                <span>Oppdatert <time datetime="2026-12-31">31. desember 2026</time></span>
+            </div>
+
+            <h1>RSI-vendingsstrategi: kjøp oversolgt uten å ta imot en fallende kniv</h1>
+
+            <p><strong>Kort fortalt:</strong> Det høres logisk ut å kjøpe når <strong>RSI</strong> faller under 30, men i en fallende trend kan en coin være oversolgt i dagevis. <strong>RSI-vendingsstrategien</strong> venter på tre ting samtidig: RSI(14) krysser over 30 igjen, kursen ligger over EMA 50, og volumet er høyere enn snittet av 20 lys. Slik kjøper du bare oversolgt i en stigende trend og med ekte kjøpere.</p>
+            <p class="post-disclaimer">Av BitLogic-teamet. Publisert 31. desember 2026. Dette er en ferdig strategi i BitLogic-appen. Opplæringsinnhold, ikke finansiell rådgivning og ikke en anbefaling om å handle.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="#download" class="ghost-btn">Last ned BitLogic ↓</a>
+            </div>
+
+            <h2>Hva er RSI, og hvorfor er den ikke nok alene</h2>
+            <p>Relative Strength Index (RSI) sammenligner styrken i de siste oppgangene og nedgangene på en skala fra 0 til 100. Under 30 kalles oversolgt og over 70 overkjøpt. Med standardperioden på 14 lys reagerer den raskt, og derfor er den så populær i krypto.</p>
+            <p>Problemet er å bruke den som eneste signal. I et kraftig fallende marked kan RSI ligge under 30 i dagevis mens kursen fortsetter ned: den kjente fallende kniven. Oversolgt betyr at kursen har falt raskt, ikke at fallet er over.</p>
+            <p>Strategien løser det med to filtre: et <strong>trendfilter</strong> (EMA 50) og et <strong>deltakelsesfilter</strong> (volumet).</p>
+            <h2>Logikken i strategien</h2>
+            <p>Den er laget for lys på 15 minutter og 1 time, altså for intradag.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Betingelse</th><th>Long (kjøp)</th><th>Short (salg)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Momentum</td><td>RSI(14) krysser over 30</td><td>RSI(14) krysser under 70</td></tr>
+                        <tr><td>Trend</td><td>Sluttkurs over EMA 50</td><td>Sluttkurs under EMA 50</td></tr>
+                        <tr><td>Volum</td><td>Over snittet av 20 lys</td><td>Over snittet av 20 lys</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Kjøpssignal: ut av oversolgt</h3>
+            <pre class="rule-block"><code>HVIS RSI(14) [1h,
+     Sist lukkede]
+     Krysser over 30
+OG   Close [1h]
+     Er større enn
+     EMA(50) [1h]
+OG   Volume [1h]
+     Er større enn
+     AVG_VOL(20) [1h]</code></pre>
+            <ul>
+                <li><strong>RSI-krysset:</strong> Du kjøper ikke mens RSI faller mot 20, men når den kommer over 30 igjen. Det tyder på at den første salgsbølgen er i ferd med å gi seg.</li>
+                <li><strong>EMA 50:</strong> Kursen må slutte over den. Du kjøper en korreksjon i en stigende trend, ikke et sammenbrudd.</li>
+                <li><strong>Volumet:</strong> Over snittet av 20 lys viser det at kjøpere bærer vendingen.</li>
+            </ul>
+            <h3>Salgssignal: avvisning i overkjøpt</h3>
+            <pre class="rule-block"><code>HVIS RSI(14) [1h,
+     Sist lukkede]
+     Krysser under 70
+OG   Close [1h]
+     Er mindre enn
+     EMA(50) [1h]
+OG   Volume [1h]
+     Er større enn
+     AVG_VOL(20) [1h]</code></pre>
+            <p>Det er den omvendte logikken: Du selger en fallende trend som har løpt seg varm et øyeblikk, i stedet for å kjempe mot et stigende marked. Reglene bruker ordene fra den norske appen; de nøyaktige indikatornavnene kan avvike litt i menyen.</p>
+            <h2>Treffprosent og risikostyring</h2>
+            <p>Dette er malens verdier. Hvert treff viser en inngang, en take profit og et stop loss som er beregnet ut fra dem, og du kan endre dem før skanningen.</p>
+
+            <div class="req-table-wrap">
+                <table class="req-table">
+                    <thead>
+                        <tr><th>Innstilling</th><th>Malens verdi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Historisk treffprosent</td><td>58 % for long, 55 % for short (se merknaden)</td></tr>
+                        <tr><td>Take profit</td><td>+3,0 % per handel</td></tr>
+                        <tr><td>Stop loss</td><td>−1,5 % per handel</td></tr>
+                        <tr><td>Risiko/gevinst</td><td>1:2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="post-callout"><strong>Om treffprosentene:</strong> De er målt under bestemte forhold, med bestemte coins, tidsrammer og markedsfaser. De er ikke en spådom. Med andre coins eller på et annet tidspunkt kan resultatet bli helt annerledes, og BitLogic garanterer verken suksess eller gevinst med noen strategi.</div>
+            <p>Med 1:2 gir en vinnende handel omtrent 2 ganger så mye som en tapende koster. Strategien går i null når omtrent 33 % av handlene når målet før stoppen (før gebyrer og slippage): 1 ÷ (1 + 2) ≈ 33 %. Bruk verdiene som utgangspunkt, og følg med på hvordan signalene oppfører seg på dine egne par.</p>
+            <h2 id="slik-bruker-du-den">Slik bruker du den i BitLogic</h2>
+            <ol>
+                <li>Last ned BitLogic til iPhone, Android eller Windows.</li>
+                <li>Opprett en gratis konto, eller logg inn. De ferdige strategiene krever konto; som gjest kan du skanne med dine egne regler (3 skanninger per 24 timer).</li>
+                <li>Åpne <strong>Strategibygger</strong>, og trykk på <strong>Maler</strong>.</li>
+                <li>Velg malen <strong>02 RSI Reversal Bounce</strong>.</li>
+                <li>Velg en børs (for eksempel <a href="../../blog/binance-crypto-screener/" hreflang="en" lang="en">Binance</a>, <a href="../../blog/bybit-futures-screener/" hreflang="en" lang="en">Bybit</a> eller <a href="../../blog/okx-crypto-screener/" hreflang="en" lang="en">OKX</a>) og et marked, og start skanningen.</li>
+                <li>Slå på liveovervåking: BitLogic gjentar skanningen i bakgrunnen (hvert 5., 15. eller 30. minutt, hver time, hver 4. time eller én gang om dagen) og sier fra når en ny coin oppfyller regelen.</li>
+            </ol>
+            <h2>Varianter du kan teste</h2>
+            <ul>
+                <li><strong>Strengere:</strong> Krev et volum på mer enn 1,5 ganger snittet for å luke ut svake vendinger.</li>
+                <li><strong>Lengre trend:</strong> Bytt EMA 50 med EMA 200, eller bruk modusen med flere tidsrammer og filtrer et 1-timessignal med EMA på 4 timer.</li>
+                <li><strong>Færre signaler:</strong> Bruk lys på 4 timer i stedet for 15 minutter. Du får færre varsler og bedre tid til å bestemme deg.</li>
+            </ul>
+            <div id="download"></div>
+
+            <p class="hero-download-label" style="margin: 1.5rem 0 0;">Last ned BitLogic gratis</p>
+            <div class="cta-actions" style="margin: 1.25rem 0 2rem; justify-content: flex-start;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitlogic.screener.pro" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M325.3 234.3L104.6 13.2C98.4 6.9 90.5 3.5 81.3 3.5c-9.5 0-17.7 3.6-24 10.1C51.1 20 48 28.5 48 39.3v433.4c0 10.9 3.1 19.3 9.3 25.7 6.3 6.4 14.5 10.1 24 10.1 9.1 0 17-3.4 23.3-9.7l220.7-221.2c6.2-6.2 9.6-14.7 9.6-21.7s-3.4-15.4-9.6-21.6z" fill="#00e676"/><path d="M473.4 207.2l-105-60.5L325.3 190l43.1 43.1-43.1 43.1 43.1 43.1 105-60.5c11.5-6.6 17.5-16.7 17.5-26.6s-6-20-17.5-26.6z" fill="#ffeb3b"/><path d="M325.3 277.5L368.4 234.4l-43.1-43.1L104.6 13.2c-5.4-5.4-11.8-8.5-18.4-9.2L325.3 277.5z" fill="#ff3d00"/><path d="M325.3 234.4L104.6 498.7c-6.6-5.4-13-12.7-18.4-18.1L325.3 234.4z" fill="#00b0ff"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Google Play</span></div>
+                </a>
+                <a href="https://apps.apple.com/us/app/bitlogic-crypto-alert-screener/id6817704342" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 384 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">App Store</span></div>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9PGBXSLTP4DS" target="_blank" rel="noopener" class="download-btn">
+                    <svg viewBox="0 0 512 512" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="#00a4ef"/></svg>
+                    <div class="btn-text"><span class="btn-small">LAST NED FRA</span><span class="btn-large">Microsoft Store</span></div>
+                </a>
+            </div>
+
+            <h2>Test før du handler</h2>
+            <p>Treffprosenten til en mal sier ikke hvordan det hadde gått med dine coins og dine kostnader. I BitLogic Backtester tester du strategien på flere år med ekte data, med gebyrer og slippage, og ser på <a href="../../blog/good-win-rate-profit-factor-sharpe-drawdown/" hreflang="en" lang="en">profit factor, Sharpe og drawdown</a> før du risikerer penger.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="https://apps.microsoft.com/detail/9NMV7F8CNQCQ" target="_blank" rel="noopener" class="download-btn primary-download">
+                    <svg viewBox="0 0 512 512" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 72.8l219.4-29.8v207H0zM250.7 39l261.3-39v207H250.7zM0 266h219.4v207.8L0 444zM250.7 266h261.3v246l-261.3-37.1z" fill="currentColor"/></svg>
+                    <div class="btn-text"><span class="btn-small">3 gratis backtester · Windows</span><span class="btn-large">Last ned BitLogic Backtester</span></div>
+                </a>
+                <a href="../../blog/no-code-crypto-backtesting/" class="ghost-btn">No-code crypto backtesting →</a>
+            </div>
+
+
+            <h2>Ofte stilte spørsmål</h2>
+            <h3 class="faq-q">Hva er RSI-vendingsstrategien?</h3>
+            <p>En ferdig BitLogic-strategi som bare går etter veien ut av oversolgt når trenden hjelper til: RSI(14) krysser over 30, kursen slutter over EMA 50, og volumet er høyere enn snittet av 20 lys. Shortversjonen bruker den omvendte logikken.</p>
+            <h3 class="faq-q">Hvorfor ikke bare kjøpe når RSI er under 30?</h3>
+            <p>Fordi RSI i en fallende trend kan ligge under 30 i dagevis mens kursen faller. Filteret med EMA 50 og bekreftelsen fra volumet luker ut mange av de falske signalene.</p>
+            <h3 class="faq-q">Hvilken tidsramme er best?</h3>
+            <p>Malen er laget for lys på 15 minutter og 1 time. På 4 timer eller en dag gir den færre signaler og bedre tid til å bestemme seg.</p>
+            <h3 class="faq-q">Er treffprosenten på 58 % garantert?</h3>
+            <p>Nei. Den er målt under bestemte forhold og er ikke en spådom. Kjør en backtest med dine egne par, din tidsramme og dine kostnader før du handler etter den.</p>
+            <h3 class="faq-q">Må jeg ha konto for å bruke malen?</h3>
+            <p>Ja, de ferdige strategiene krever en gratis BitLogic-konto. Som gjest kan du bygge den samme regelen selv og skanne opptil 3 ganger per 24 timer.</p>
+            <h3 class="faq-q">Handler BitLogic strategien for meg?</h3>
+            <p>Nei. BitLogic sier fra når en coin oppfyller regelen, med beregnet inngang, mål og stopp. Appen utfører ingen handler og ber ikke om API-nøkler: Avgjørelsen er din.</p>
+
+            <h2>Konklusjon</h2>
+            <p>Alene sier RSI bare at kursen har falt raskt. Strategien venter til momentum snur, trenden hjelper til og volumet bekrefter. BitLogic sjekker de tre betingelsene på børsens 200 mest handlede par og sier fra når de er oppfylt.</p>
+
+            <div class="cta-actions" style="margin: 1.75rem 0 1.5rem; justify-content: flex-start;">
+                <a href="../../crypto-screener/app.html?lang=nb" class="download-btn primary-download">
+                    <div class="btn-text"><span class="btn-small">Gratis · Uten konto · I nettleseren</span><span class="btn-large">Prøv den gratis screeneren</span></div>
+                </a>
+                <a href="../bollinger-squeeze-strategi/" class="ghost-btn">Bollinger Squeeze →</a>
+            </div>
+
+            <p class="post-disclaimer">Opplæringsinnhold, ikke finansiell rådgivning. Treffprosentene er målt under bestemte forhold og garanterer ikke framtidige resultater. Verdiene for take profit, stop loss og risiko/gevinst er malens. Handel med kryptovaluta innebærer høy risiko for tap. Vil du heller lese på engelsk? Se <a href="../../blog/prebuilt-rsi-reversal-bounce-crypto-screener/" hreflang="en" lang="en">RSI Reversal Bounce strategy</a>.</p>
+
+            <div class="related-strategies">
+                <h3>Les videre</h3>
+                <div class="related-grid">
+                    <a href="../bollinger-squeeze-strategi/" class="related-card">
+                        <h4>Bollinger Squeeze</h4>
+                        <p>Utbrudd etter at Bollinger-båndene har snevret seg inn.</p>
+                        <div class="read-more">Les guiden &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../../app_logo.webp" alt="Logoen til BitLogic" class="logo-img" width="1120" height="1032" loading="lazy">
+                        <span class="logo-text">BitLogic</span>
+                    </div>
+                    <p class="tagline">Krypto screener med varsler og strategier uten koding for iPhone, Android, Windows og nettleseren.</p>
+                    <p class="disclaimer">
+                        <strong>Merk:</strong> BitLogic er et verktøy for teknisk analyse og en markedsskanner. Det har ingen tilknytning til børsene som nevnes på nettstedet, gir ikke finansiell rådgivning og handler ikke for deg. Undersøk alltid selv før du handler med krypto.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>På norsk</h4>
+                    <div class="footer-links">
+                        <a href="../../no/">Forside</a>
+                        <a href="../../no/gratis-krypto-screener/">Gratis krypto screener</a>
+                        <a href="../../no/gratis-tradingview-alternativ/">Gratis alternativ til TradingView</a>
+                        <a href="../../no/hva-er-bitlogic/">Hva er BitLogic?</a>
+                        <a href="../../no/rsi-vendingsstrategi/">RSI-vendingsstrategi</a>
+                        <a href="../../no/bollinger-squeeze-strategi/">Bollinger Squeeze</a>
+                        <a href="../../no/supertrend-rsi-strategi/">SuperTrend-strategi med RSI</a>
+                        <a href="../../no/tre-ema-strategi/">Strategi med tre EMA-er</a>
+                        <a href="../../no/macd-nullinje-strategi/">MACD-strategi ved nullinjen</a>
+                        <a href="../../no/vwap-pullback-strategi/">VWAP Pullback-strategi</a>
+                        <a href="../../no/stokastisk-rsi-strategi/">Stokastisk RSI-strategi</a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Selskap og juridisk (på engelsk)</h4>
+                    <div class="footer-links">
+                        <a href="../../about.html" hreflang="en">Om BitLogic</a>
+                        <a href="../../privacy.html" hreflang="en">Personvern</a>
+                        <a href="../../terms.html" hreflang="en">Vilkår og betingelser</a>
+                        <a href="../../data-deletion.html" hreflang="en">Sletting av data</a>
+                        <a href="../../support.html" hreflang="en">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> BitLogic. Alle rettigheter forbeholdt.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../../nav.js"></script>
+</body>
+</html>
